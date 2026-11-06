@@ -555,3 +555,467 @@ $X\sim Geo(p)$ وجداول قيم $z$ المعتادة).
 | u7e8q10 | 2025s #25: sigma from the interval holding a percentage by the empirical rule (99.7% here, 95% in the model; figure); options = sigma, the 95% rule used (width / 4), half the interval (3 sigma), sigma^2 |
 | u7e8q11 | 2024s #24: shaded area between two negative z (figure); options = right, sum of the two areas, and complements |
 | u7e8q12 | 2024s #25 / 2026r #25: x from P(X > x); options = mu + z sigma, mu - z sigma, mu + z, mu + z sigma^2 |
+
+## الفصل الأول — اختبارات الوحدات الجديدة (6 تشرين الثاني 2026)
+
+**الطلب:** رفع عدد اختبارات وحدات الفصل الأول إلى 10 اختبارات لكلٍّ من الوحدات 1 و 2 و 4 و 15 اختبارًا للوحدة 3، بأسئلة عالية
+الجودة ومتنوعة تغطّي كل الأفكار التي يمكن أن تأتي بها الوزارة، حتى لا تتفاجأ الطالبة يوم الامتحان.
+
+**الشكل:** 32 اختبارًا جديدًا (384 سؤالًا)، 12 فقرة في كل اختبار بتوزيع ثابت على الدروس: الوحدة 1: 7 · 5 ، الوحدة 2: 4 · 4 · 4 ،
+الوحدة 3: 3 · 2 · 3 · 2 · 2 ، الوحدة 4: 4 · 5 · 3. ترتيب الأسئلة والبدائل يتغيّر في كل محاولة، فكل سؤال مكتوب مكتملًا بلا نص مشترك.
+الاختبارات المنشورة (13 اختبارًا) لم تتغيّر: فرق كل `uN.ts` إضافات فقط، و `s1.ts` و `s2.ts` والوحدات 5–7 لم تتغيّر بعد إعادة التوليد.
+
+| الوحدة | الاختبارات الجديدة | الأسئلة | نموذجها فقرة وزارية | متوقّعة (E) | منها من تمرين محدّد في كتاب التمارين | أشكال | سهل · متوسط · صعب |
+|---|---|---|---|---|---|---|---|
+| 1 | 4–10 | 84 | 11 | 73 | 47 | 2 | 24 · 60 · 0 |
+| 2 | 4–10 | 84 | 17 | 67 | 47 | 4 | 31 · 49 · 4 |
+| 3 | 5–15 | 132 | 102 | 30 | 28 | 25 | 32 · 94 · 6 |
+| 4 | 4–10 | 84 | 64 | 20 | 18 | 18 | 28 · 49 · 7 |
+| المجموع | 32 اختبارًا | 384 | 194 | 190 | 140 | 49 | 115 · 252 · 17 |
+
+**من أين جاءت الأفكار:**
+
+- *الأوراق الوزارية:* كل فقرات الأوراق السبع ضمن منهاج جيل 2008 (146 فقرة، القسم 9 من `ANALYSIS.md`). لكل فقرة سؤال أخت واحد على الأقل في
+  الاختبارات الجديدة، إلا 2024 #25 و 2025 التكميلي #6 فممثَّلتان بنمطهما نفسه (2023 #25 و 2024 التكميلي #6). الوحدتان 1 و 2 لم تأتِ
+  فيهما إلا ورقة 2026، فأغلب أسئلتهما متوقّعة. النماذج المستعملة في الوحدة 3: 2026 — 22، 2023 — 16 (منها سؤال من الجزء الكتابي)، 2025 — 13،
+  2024 — 13، 2024 التكميلي — 13، 2026 المعيدون — 13، 2025 التكميلي — 12؛ وفي الوحدة 4: 2026 — 13، 2023 — 10، 2025 — 9، 2025 التكميلي — 9،
+  2026 المعيدون — 9، 2024 — 7، 2024 التكميلي — 7.
+- *الأفكار المتوقّعة:* مهارات من منهاج 2008 لم تسأل عنها الوزارة بعد، أغلبها من [كتاب التمارين للفصل الأول](https://nccd.gov.jo/EBV4.0/Root_Storage/AR/Math/2025/G12/1/NEW_MT12_WB1_WEB.pdf)، مكتوبة بقالب وزاري
+  وبحدود واضحة: خطوتان حسابيتان وفخّ واحد على الأكثر، لا نظام معادلتين إلا إذا أعطى شرط واحد مجهولًا مباشرة، لا جذور دخيلة، قسمة تركيبية
+  واحدة على الأكثر. من الأفكار التي أضافها الكتاب: المجاميع المتداخلة بالكسور الجزئية، والتجزئة العكسية، والمخروط من حجمه، والتبسيط
+  بالتحليل، والعجلة الدوّارة، وعدد الحلول من الرسم، و«لا مماس أفقي»، ومطبّ السرعة بالمعادلتين الوسيطيتين، والطائرة والرادار، والمستطيل
+  تحت المنحنى، و $|6-2i-z|$ بالصيغة المعكوسة، والدائرة المارّة بثلاث نقاط. كتاب الطالب لم يُقرأ لهذا العمل؛ الاعتماد على كتاب التمارين.
+
+**طريقة الكتابة:** لكل فقرة نموذج مسمّى (وزاري أو متوقّع) ورمز نمط، مكتوبان في تعليق فوق كل `Q(...)` في `unit-N/uN_exams_a_b.py`؛ وجدول
+«نمط ← اختبارات» في القسم 11 من `ANALYSIS.md`. لا يتكرّر اقتران أو سياق بأرقام جديدة بين الاختبارات الجديدة وبنك الوحدات والنماذج
+العشرة (فُحص ذلك آليًّا بالصيغ والبدائل، وبمقارنة الاقترانات حتى لو اختلفت كتابتها، وبقائمة كلمات السياق). المشترك رموز عامة وقوالب بدائل
+معتادة (قيم $\pm k$ والزوايا الربعية) وأنماط وزارية تتكرّر في الأوراق نفسها، مثل خزّان الماء بتحويل اللتر إلى متر مكعب و $f'(x)\times f(x)$ .
+
+**التنويع (مقيس من الأسئلة المكتوبة):** لا يتكرّر نمط داخل اختبار، وأي اختبارين يشتركان في نصف أنماط الدرس على الأكثر: الوحدة 1: 3 من 7 و 2 من 5 ؛
+الوحدة 2: 2 من 4 في كل درس؛ الوحدة 3: نمط واحد في كل درس؛ الوحدة 4: 2 من 4 ، 2 من 5 ، 1 من 3. عدد الأنماط المختلفة: 53 · 51 · 112 · 64.
+وفي كل اختبار من الوحدة 3 سؤال شكل واحد بالضبط (منحنى اقتران أو منحنيان)، وفي كل اختبار من الوحدة 4 منطقة أو محلّ هندسي مرسوم.
+
+**لا سؤال أصعب من نموذجه:** كُتب كل سؤال بعد قراءة فقرته الوزارية، بالبنية وعدد الخطوات نفسيهما؛ وإذا أعطى النموذج قيمة أعطاها السؤال. ما هو أقرب
+إلى الحدّ: `u1e9q12` (مجموع متداخل مع قسمة على 2، مطابق لتمرين الكتاب بخطوة واحدة زائدة)، و `u3e6q5` (مشتقة ثانية بقاعدة القسمة مرّتين، من تمرين الكتاب).
+
+**المراجعة:** قُرئت الأسئلة الـ384 واحدًا واحدًا، وأُعيد اشتقاق كل إجابة باليد، وقورنت الأشكال الـ49 بإجاباتها. وبعد قياس التغطية على الأوراق الوزارية
+استُبدلت ثلاثة أسئلة لتظهر أنماط وزارية كانت غائبة عن الاختبارات الجديدة: `u3e11q3` (2024 التكميلي #9)، و `u4e4q4` (2026 المعيدون #20)، و `u4e5q3`
+(2025 التكميلي #25). وغُيّر `u3e14q6` لأنه كان `m3q12` بعدد واحد مختلف، فصار $\sqrt{6+\ln x}$ ببدائل النموذج 2023 #6.
+
+**الأشكال (49):** الوحدة 1: حوضان بأبعاد جبرية. الوحدة 2: مثلث، و $\sin x$ مع مستقيم، وعجلة دوّارة، و $\tan x$ مع $\cos x$ . الوحدة 3: 11 منحنى
+(واحد لكل اختبار) و 14 شكلًا تطبيقيًّا: خزّان، بالون، مصعد، طائرة ورادار، مطبّ سرعة، لوح خشبي، جسر وقارب، بئر، برميل، مثلث متطابق الضلعين، برج وعدّاء،
+مستطيل تحت منحنى، سارية على تلّة، فرجار. الوحدة 4: 10 مناطق مظلّلة بحدّ متقطّع واحد على الأقل، وعمودان منصّفان، وشعاع، و 5 أشكال لنقاط أو متجهات.
+لا يعطي أيّ شكل الإجابة مباشرة.
+
+**الشرح:** لكل سؤال شرح بالطريقة المعتادة: الفكرة، ومراحل معنونة، وكل خطوة حسابية مكتوبة، وسبب خطأ كل بديل باسم الخطأ الذي بُني منه. متوسط الخطوات
+المرقّمة: الوحدة 1: 5.3 · الوحدة 2: 4.5 · الوحدة 3: 5.0 · الوحدة 4: 4.8 ، ولا يوجد سؤال بأقلّ من 3 خطوات. العبارات المشتركة في `explain_uN_common.py`
+(نُقلت إليها ثوابت `explain_u3.py` و `explain_u4.py` دون أن يتغيّر ناتجها).
+
+**الصحة:** الفحوص الثلاثة لكل الأسئلة الـ384 آليًّا (لا سؤال يدوي)؛ فُحصت 1512 مساواة داخل الحلول والشروح آليًّا (عددية، أو في متغيّر واحد عند عدّة نقاط)،
+والـ38 التي أشار إليها الفحص روجعت كلها: معادلات تُحلّ لا متطابقات، وصيغ لا يقرؤها المحلّل مثل $\ln x^3$ ، ولا خطأ بينها. جميع صيغ الأسئلة الجديدة
+(10668 صيغة) تُعرض في KaTeX دون أخطاء. وفي المتصفح: الاختبارات الـ32 كلها من البدء إلى التسليم والمراجعة، بعناوينها الصحيحة وأشكالها، وشرح في كل سؤال، ولا اسم درس
+أو صعوبة أثناء الحلّ، ولا خطأ في وحدة التحكم؛ والامتحان التجريبي للفصل الأول الذي يسحب من بنك الوحدات يعمل. `npm run lint` و `npm run build` ينجحان.
+
+### الوحدة 1 — الاختبارات 4–10
+
+| الفقرة | النموذج الوزاري أو المتوقّع · شبكة البدائل |
+|---|---|
+| u1e4q1 | 2026 #1: cubic written x^3 + ax^2 = bx + c, integer root given -> the other two roots; options = sign of each root |
+| u1e4q2 | E (expected; WB u1-l1 #8), template 2026 #1: quartic with the common factor x -> complete factorisation; options = signs of (x + 1)(x - 3) x sign of (2x + 1) |
+| u1e4q3 | E (expected), template 2026 #2 «أيُّ الآتية»: which linear expression is a factor (evaluate f at each zero); options = the true factor (x - 2) and the sign flips of the true factors (x - 2), (x + 1), (x - 3) |
+| u1e4q4 | E (expected; book «طريقة الجدول»), template 2026 #3: synthetic-division table printed in the stem with two blanks -> the constant k; options = sign of the blank x slip when moving 3 across |
+| u1e4q5 | 2026 #3: quartic with one unknown p, equal remainders on (x - 1) and (x + 2) -> p; options = sign x magnitude |
+| u1e4q6 | E (expected; WB u1-l1 #6), template 2026 #3: a factor and a remainder, built so that the factor gives a at once (f(1) = a - 4, the terms in b cancel); options = sum, b alone, sign slip of a, slip when moving -8 |
+| u1e4q7 | E (expected; WB u1-l1 #11), template 2026 #17 (list of small integers): cone with h = r + 1, V = 12 pi -> r; options = r, forgetting 1/3, the height h, the diameter 2r |
+| u1e4q8 | 2026 #2: (ax + b)/(x + c)^2, which is the decomposition; options as the model (correct, A and B swapped, two wrong forms with a linear numerator) |
+| u1e4q9 | E (expected; WB u1-l2 #5), template 2026 #2: three linear factors after taking x out -> the value of B; options = sign of (2 - 3) x forgetting the factor x |
+| u1e4q10 | E (expected; WB u1-l2 #12), template 2026 #2: given the form A/(x - 2) + (Bx + C)/(x^2 + 3) -> B; options = slip when moving A x forgetting to divide by 7 (A = 7) |
+| u1e4q11 | E (expected; WB u1-l2 #14), template 2026 #2: improper, equal degrees -> constant + two fractions; options = constant kept/dropped x sign of both fractions (remainder -3x instead of 3x) |
+| u1e4q12 | E (expected; WB u1-l2 #20), template 2026 #2: the decomposition of 3/(x(x + 3)) is given -> the telescoping sum; options = last fraction 1/16 vs 1/13 (a term dropped) x divided by 3 or not |
+| u1e5q1 | E (expected; WB u1-l1 #9), template 2026 #1: one root given -> the PRODUCT of the other two roots (the quotient x^2 - 4x + 3 factors over the integers); options = product vs sum x sign |
+| u1e5q2 | E (expected), template 2026 #1: set of zeros of a cubic, no root given (rational zero by trial); options = sets with sign slips |
+| u1e5q3 | E (expected; WB u1-l1 #1), template 2026 #3: division by (2x + 3): quotient and remainder; options = quotient halved or not x remainder halved or not |
+| u1e5q4 | 2026 #3: relation between the remainders: the remainder on (x - 2) is 3 more than the remainder on (x + 1) -> p; options = relation read the right way or reversed x sign |
+| u1e5q5 | E (expected), template 2026 #3: the remainder of f on (x + 2) is 5 -> the remainder of x f(x) on (x + 2); options = wrong substitutions (zero sign, factor x forgotten, added instead of multiplied) |
+| u1e5q6 | E (expected), template 2026 #3: remainders of f and g on (x - 1) given -> the remainder of 2f(x) - g(x); options = coefficient 2 kept/dropped x sign of the negative remainder |
+| u1e5q7 | E (expected), template 2026 #12 (context, units in the stem and the options; JD as in 2024 #17): a cost polynomial and «باستعمال نظرية الباقي» its value at x = 5; options = correct, constant term forgotten, (2x)^2 instead of 2x^2, sign of -2x^2 |
+| u1e5q8 | 2026 #2: (ax + b)/(x + c)^2, which is the decomposition; options as the model (correct, A and B swapped, two wrong forms with a linear numerator) |
+| u1e5q9 | E (expected; WB u1-l2 #4), template 2026 #2: quadratic denominator to factor first; options = constants swapped x sign |
+| u1e5q10 | E (expected; WB u1-l2 #8), template 2026 #2: x^2(x + 2) type, A/x + B/x^2 + C/(x + 2) -> B; options = sign x not dividing by 2 |
+| u1e5q11 | E (expected; WB u1-l2 #14), template 2026 #2: improper, equal degrees -> constant + two fractions; options = constant kept/dropped x sign of both fractions (remainder -3x - 3 instead of 3x + 3) |
+| u1e5q12 | E (expected), template 2026 #2: distinct factors, the constants asked: A x B; options = sign of A, A + B, A - B instead of the product |
+| u1e6q1 | E (expected), template 2026 #2 «أيُّ الآتية»: which value is NOT a possible rational zero, leading coefficient 5; options = p/q swapped (the answer) and three possible zeros |
+| u1e6q2 | E (expected; WB u1-l1 #1), template 2026 #3: division by (2x - 3): quotient and remainder; options = quotient halved or not x remainder halved or not |
+| u1e6q3 | E (expected; WB p.6), template 2026 #3: missing power, (2x^3 - 7x + 4) divided by (x - 2): the zero coefficient must be written; options = placeholder written or not x sign of the zero |
+| u1e6q4 | 2026 #3: quartic with one unknown p, equal remainders on (x - 2) and (x + 1) -> p; options = sign x magnitude |
+| u1e6q5 | E (expected; WB u1-l1 #4), template 2026 #3: the remainder on (x + 2) is a given number -> the constant a; options = zero sign x sign of a |
+| u1e6q6 | E (expected), template 2026 #3: high powers, x^17 + 3x^16 - 5 on (x + 1): parity trap; options = parity slip of each power |
+| u1e6q7 | E (expected), template 2026 #12 (context, units in the stem and the options): area A(x) of a rectangular plot with one side given -> the other side; options = sign grid |
+| u1e6q8 | E (expected; WB u1-l2 #7), template 2026 #2: common factor in the denominator, x^2 - 4x = x(x - 4), which is the decomposition; options = constants swapped x sign of the constant over x |
+| u1e6q9 | E (expected; WB u1-l2 #4), template 2026 #2: quadratic denominator to factor first; options = constants swapped x sign |
+| u1e6q10 | E (expected; WB u1-l2 #16), template 2026 #2: reverse, which rational expression has the given decomposition; options = numerators from (x + 1)^2 expanded correctly or as x^2 + 1 x second fraction multiplied by (x - 2) or not |
+| u1e6q11 | E (expected), template 2026 #2: unknowns in the numerator, (ax + b)/((x - 3)(x + 1)) = 2/(x - 3) + 5/(x + 1) -> b; options = sign x each numerator multiplied by its own denominator (cross-multiplication slip) |
+| u1e6q12 | E (expected; WB u1-l2 #17 and #19), template 2026 #2: symbolic (ax + b)/(x - c)^2, which decomposition in terms of a, b, c; options = constants swapped x sign of ac |
+| u1e7q1 | 2026 #1: the same, but the given root is a fraction (zero of 3x + 1) and the leading coefficient 3, the other two roots integers; options = sign of each root |
+| u1e7q2 | E (expected; WB u1-l1 #9), template 2026 #1: one root given -> the number of real solutions (first use: the quotient x^2 + x + 3 has a negative discriminant); options 0, 1, 2, 3 |
+| u1e7q3 | E (expected), template 2026 #2 «أيُّ الآتية»: which value IS a possible rational zero, leading coefficient 2; options = the answer, p/q swapped, a factor of the leading coefficient as a numerator, a factor of the constant as a denominator |
+| u1e7q4 | E (expected), template 2026 #3: f(x) = (x - 2)(quadratic) + 5 written in that form -> the remainder on (x + 1), i.e. the value f(-1); options = correct, +5 forgotten, zero sign, the remainder on (x - 2) instead |
+| u1e7q5 | E (expected), template 2026 #3: quotient and remainder on dividing f by (x + 2) are given -> which is f(x); options = sign of the divisor x sign of the remainder |
+| u1e7q6 | E (expected), template 2026 #3: remainder on x(x - 3) from the two remainders: the divisor x gives b at once (r = ax + b); options = zero sign x a and b swapped |
+| u1e7q7 | E (expected; WB u1-l1 #5), template 2026 #17 (list of small integers): box with edges x, x + 2, x + 5 and a numeric volume -> x; options = x, the other two edges, x from the wrong factorisation 120 = 4 x 5 x 6 |
+| u1e7q8 | E (expected; WB u1-l2 #6), template 2026 #2: reversed difference of squares (15 + x)/(9 - x^2): sign trap of the factor (3 - x); options = factors (3 - x)(3 + x) kept or read as (x - 3)(x + 3) x sign of the second constant |
+| u1e7q9 | E (expected; WB u1-l2 #1), template 2026 #2: the numerator cancels a factor first: simplify, then decompose; options = with or without the term of the cancelled factor (not simplifying) x sign of the first constant |
+| u1e7q10 | E (expected; WB u1-l2 #8), template 2026 #2: x^2(x + 3) type, A/x + B/x^2 + C/(x + 3) -> A; options = sign x not dividing by 3 |
+| u1e7q11 | E (expected; WB u1-l2 #3), template 2026 #2: linear times irreducible quadratic, which decomposition; options = sign of C in (3x + C) x A divided by 5 or not |
+| u1e7q12 | E (expected), template 2026 #2: distinct factors, the constants asked: A - B; options = sign of A x sign of B |
+| u1e8q1 | 2026 #1: cubic written x^3 + ax^2 = bx + c, the given root positive and the other two both negative (x^2 + 7x + 6); options = sign of each root |
+| u1e8q2 | E (expected; WB u1-l1 #7), template 2026 #1: complete factorisation, leading coefficient 3, no root given; x = 1 by trial and the quotient 3x^2 + x - 4 has (x - 1) again, so the factor is repeated; options = sign of the squared factor x sign of (3x + 4) |
+| u1e8q3 | E (expected; WB u1-l1 #2), template 2026 #3: table division of a quartic by (x - 2): quotient and remainder; options = quotient from the zero 2 or -2 x remainder f(2) = 2 or f(-2) = -2 |
+| u1e8q4 | E (expected; WB p.6 #1-2 example), template 2026 #3: long division by a quadratic, two quotient terms; the x^2 term of the dividend is missing, so a sign slip in the first subtraction flips the second quotient term (as in the book's example); options = sign of that term x sign of the remainder |
+| u1e8q5 | E (expected), template 2026 #3: remainder on (3x + 1): substitute the fractional zero -1/3; options = zero sign x the coefficient 3 ignored (zero 1/3, -1, 1) |
+| u1e8q6 | E (expected), template 2026 #3: (2x - 3) is a factor -> k (fractional zero 3/2); options = sign of the zero x sign slip when moving |
+| u1e8q7 | E (expected), template 2026 #3: divisible by x^2 - 2x - 3 with one unknown; the zero -1 gives k at once; options = sign slip x the wrong factorisation (x - 1)(x + 3) |
+| u1e8q8 | E (expected), template 2026 #2: two distinct linear factors, factored denominator, one negative constant; options = constants swapped x sign |
+| u1e8q9 | E (expected; WB u1-l2 #2), template 2026 #2: x(x + 1)^2 type, the constant of the squared term (second use; the first use, exam 9, asks the decomposition); options = sign of C, and the other two constants A = 5, B = -5 |
+| u1e8q10 | E (expected; WB u1-l2 #3), template 2026 #2: (2x + 1)(x^2 + 2), the linear factor with a coefficient as in WB #3, which decomposition; options = sign of C in (x + C) x A divided by the coefficient 2 or not |
+| u1e8q11 | E (expected; WB u1-l2 #16), template 2026 #2: reverse with the squared factor x^2 and a subtracted fraction (first use, exam 6: (x + 1)^2 and all plus); options = numerators: sign of the last term x second fraction multiplied by (x + 2) or not |
+| u1e8q12 | E (expected), template 2026 #2: the correct FORM for (x - 2)(x^2 - 9): the quadratic is a difference of squares and factors first (not m5q4's denominator); options = correct, quadratic left unfactored, a factor dropped, x^2 - 9 taken as (x - 3)^2 |
+| u1e9q1 | 2026 #1: cubic written x^3 + ax^2 = bx + c with a negative x^2 term on the left, given root -3, quotient x^2 - 4x - 5; options = sign of each root |
+| u1e9q2 | E (expected; WB u1-l1 #9), template 2026 #1: one root given -> the SUM of the other two roots (first wave, e5q1: the product); the equation is arranged x^3 + c = ax^2 + bx and the quotient x^2 + 2x - 3 factors over the integers; options = sum vs product x sign |
+| u1e9q3 | E (expected), template 2026 #2 «أيُّ الآتية»: which linear expression is a factor; this time the factor has a coefficient (first wave, e4q3: integer zeros only); options = coefficient 2 kept or dropped x sign |
+| u1e9q4 | E (expected; book «طريقة الجدول»), template 2026 #3: synthetic-division table printed in the stem, the zero a in the corner and the last column blank -> the remainder (first wave, e4q4: a coefficient k); options = sign of the product 2 x (-3) x sign of the sum |
+| u1e9q5 | E (expected; WB p.6 #1-2 example), template 2026 #3: long division by a quadratic, leading coefficient 2 and no missing term (first use, q4 of exam 8: monic with a missing term); options = sign of the second quotient term x sign of the remainder |
+| u1e9q6 | E (expected), template 2026 #3: (x + 2) is a factor -> the constant k, here the coefficient of x^2 (m6q1, u1e1q4: the coefficient of x); options = zero sign x sign slip when moving |
+| u1e9q7 | E (expected; WB u1-l1 #3), template 2026 #18 (figure, units in the stem and the options): V(x) is the volume of a fish tank, one dimension (x - 5) given -> the other two; options = sign of each dimension |
+| u1e9q8 | E (expected; WB u1-l2 #5), template 2026 #2: three linear factors after taking x out, factors of both signs and a quadratic numerator (first use, e4q9: x(x - 2)(x - 3), linear numerator) -> C; options = sign x forgetting the factor x |
+| u1e9q9 | E (expected; WB u1-l2 #2), template 2026 #2: x(x - 2)^2 type, which decomposition (first use; the second use, q9 of exam 8, asks the constant of the squared term); options = sign of the pair A, B x not dividing by x = 2 at the squared term |
+| u1e9q10 | E (expected; WB u1-l2 #15), template 2026 #2: improper cubic over a factorable quadratic, one division step (quotient x); options = quotient kept/dropped x sign of both fractions (remainder -2x + 8 instead of 2x - 8) |
+| u1e9q11 | E (expected), template 2026 #2: the correct FORM for (x + 2)(x^2 + 3), an irreducible quadratic (exam 8: a difference of squares; m5q4: a repeated factor); options = correct, constant over the quadratic, numerators exchanged, a square of the linear factor invented |
+| u1e9q12 | E (expected; WB u1-l2 #20), template 2026 #2: the decomposition of 2/(x(x + 2)) is given and the terms of the sum have numerator 1 (first wave, e4q12: the numerators match), so the result is halved; options = halved or not x last fraction 1/15 vs 1/13 (a term dropped) |
+| u1e10q1 | E (expected; WB u1-l1 #9), template 2026 #1: one root given -> the number of distinct real solutions; second use: the quotient x^2 + 2x + 1 is a perfect square (a repeated root, first wave e7q2: negative discriminant); options 0, 1, 2, 3 |
+| u1e10q2 | E (expected; WB u1-l1 #7), template 2026 #1: complete factorisation, leading coefficient 5, no root given, three different factors (the other use, q2 of exam 8: a repeated factor); the first zero is x = -1, not x = 1; options = signs of (x + 1)(x - 2) x sign of (5x + 3) |
+| u1e10q3 | E (expected; WB u1-l1 #2), template 2026 #3: table division of a cubic by (x + 2), a negative zero (the other use, q3 of exam 8: a quartic by (x - 2)); options = quotient from the zero -2 or 2 x remainder f(-2) = 2 or f(2) = -2 |
+| u1e10q4 | E (expected), template 2026 #3: the remainder of a quartic on (x - 2) by substitution; options = zero sign slip x the constant term forgotten |
+| u1e10q5 | 2026 #3: EQUAL remainders on (x - 3) and (x + 2) -> p; the unknown is the coefficient of x^2 in a cubic (first wave e4q5, e6q4: quartics with px and the divisors (x - 1, x + 2), (x - 2, x + 1)); options = sign x magnitude (5p = -15 not divided) |
+| u1e10q6 | E (expected), template 2026 #3: composition: the remainder of f on (x - 5) is -2 -> the remainder of f(2x - 1) on (x - 3), first use of this form (first wave e5q5: x f(x)); options from wrong substitutions: sign, the inner value 2(3) - 1 = 5, the inner expression applied to the remainder 2(-2) - 1 = -5 |
+| u1e10q7 | E (expected; WB u1-l1 #6), template 2026 #3: a remainder and a factor; here the REMAINDER gives a at once (f(-1) = 6 - a, the terms in b cancel) and the factor (x - 2) gives b (first wave e4q6: the factor gave a at once, a + b asked); options = sign of a x sign slip when moving |
+| u1e10q8 | E (expected; WB u1-l2 #4), template 2026 #2: quadratic denominator to factor first, leading coefficient 3 (first wave e5q9, e6q9: leading coefficient 2); options = constants swapped x sign |
+| u1e10q9 | 2026 #2: (ax + b)/(x - 4)^2, which is the decomposition (first wave: (x + 2)^2, (x + 4)^2); options as the model (correct, A and B swapped, two wrong forms with a linear numerator) |
+| u1e10q10 | E (expected; WB u1-l2 #3 and #13), template 2026 #2: linear times an irreducible quadratic with an x term, x^2 + x + 1 (the other uses: x^2 + 4, and (2x + 1)(x^2 + 2) in exam 8); options = sign of C in (3x + C) x A divided by 3 or not |
+| u1e10q11 | E (expected; WB u1-l2 #15), template 2026 #2: improper cubic over a difference of squares, one division step with the quotient 2x (the other use, q10 of exam 9: quotient x over x^2 - 4x + 3); options = quotient kept/dropped x sign of both fractions (remainder -4x + 4 instead of 4x - 4) |
+| u1e10q12 | E (expected), template 2026 #2: unknowns in the numerator, a subtracted fraction on the right, a + b asked (the other use, e6q11: all plus, b asked); options = each numerator multiplied by its own denominator x the minus not distributed |
+
+### الوحدة 2 — الاختبارات 4–10
+
+| الفقرة | النموذج الوزاري أو المتوقّع · شبكة البدائل |
+|---|---|
+| u2e4q1 | 2026 #5: simplest form of sin(x + pi/6) - (1/2) cos x (sum formula + exact values, the cos x terms cancel); options = coefficient (cos pi/6 vs sin pi/6) x surviving function (sin vs cos) |
+| u2e4q2 | 2026 #6: which is equivalent to cos x/tan x + sin x (quotient identity -> common denominator -> Pythagorean -> reciprocal); options = reciprocal vs double x function (2 sin x = tan x inverted; 2 cos x completes the grid, as in the model) |
+| u2e4q3 | E (expected; WB u2-l1 #13), template 2026 #5: sin 97.5 cos 37.5 - cos 97.5 sin 37.5 compressed into sin 60 deg; options = difference vs sum of the angles x sign |
+| u2e4q4 | E (expected), template 2026 #4: sin(A - B) from cos A = 5/13 (4th quadrant) and sin B = 7/25 (2nd quadrant); options = sign x one sign slip (253 = sin(A - B); 323 = plus between the two terms, or one ratio with the wrong sign) |
+| u2e4q5 | 2026 #4: tan(theta/2) from cos theta = -5/7, theta in the 2nd quadrant; options = sign (quadrant of theta/2) x reciprocal |
+| u2e4q6 | E (expected; WB u2-l2 #7-9), template 2026 #4: half-angle exact value, cos(5 pi/8) is the cos of half of 5 pi/4; options = sign (2nd quadrant) x nested surd (sign of cos 5 pi/4) |
+| u2e4q7 | E (expected; WB u2-l2 #19), template 2026 #6: sin 8x/(sin 5x + sin 3x) -> cos 4x/cos x (sum to product, then double angle); options = fraction inverted x sin/cos swapped in the sum-to-product formula |
+| u2e4q8 | E (expected), template 2026 #6: power reduction, sin^2 5x in terms of cos 10x; options = sign (sin vs cos formula) x angle coefficient (doubled or not) |
+| u2e4q9 | 2026 #7: quadratic in sin x, (sin x + 4)(sin x - 1) = 0, sin x = -4 rejected; options = the four quadrantal angles |
+| u2e4q10 | E (expected; WB u2-l3 #5), template 2026 #8: sin 3x + sqrt3 cos 3x = 0 -> tan 3x = -sqrt3 in (0, 2 pi/3); options = divided by 3 or not x sign of tan 3x |
+| u2e4q11 | E (expected), template 2026 #8: sum of the solutions of sqrt3 tan x - 1 = 0 in [0, 2 pi); options = which pair of quadrants is added (Q1 + Q3 correct; Q1 + Q2 as for sin; Q1 + Q4 as for cos; Q2 + Q4 sign slip) |
+| u2e4q12 | E (expected), template 2026 #7: cos 2x - 5 sin x = 3, (2 sin x + 1)(sin x + 2) = 0, sin x = -2 rejected; options = sign of sin x x quadrants of sin vs quadrants of cos |
+| u2e5q1 | 2026 #6: which is equivalent to sec x - sin x tan x (quotient identity -> common denominator -> Pythagorean -> one function, here cos x); options = tan x inverted or not (sec x - cos x = sin x tan x) x result inverted or not (the reciprocal: sec x, csc x cot x) |
+| u2e5q2 | E (expected; WB u2-l1 #3), template 2026 #5: (csc^2 x - 1)/csc^2 x -> cos^2 x (the book has sec, here csc); options = function (cos vs sin) x reciprocal or not (sin^2 x = the "1 -" forgotten, sec^2 x = fraction inverted, csc^2 x completes the grid) |
+| u2e5q3 | E (expected), template 2026 #4: tan(A + B) from tan A = 3, tan B = 1/2 (first use: the two values given); options = sign in the numerator x sign in the denominator (-7 correct, 7/5 denominator 1 + tan tan, -5 numerator tan - tan, 1 = tan(A - B)) |
+| u2e5q4 | E (expected), template 2026 #4: sec theta from tan theta = -12/5, 2nd quadrant (Pythagorean 1 + tan^2 = sec^2); options = sign x reciprocal |
+| u2e5q5 | E (expected; WB u2-l2 #1), template 2026 #5: simplest form 2 sin 5x cos 5x -> sin 10x; options = angle doubled or not x function |
+| u2e5q6 | E (expected; WB u2-l2 #10-12), template 2026 #5: product to sum, sin 82.5 sin 37.5 = (1/2)(cos 45 - cos 120); options = sign (cos 120 negative) x factor 1/2 |
+| u2e5q7 | E (expected; WB u2-l2 #13-14), template 2026 #18 (figure, units in the options): isosceles triangle, equal sides 10 cm, base angles 75 deg, area = b h = 100 sin 75 cos 75 = 50 sin 150; options = factor 1/2 of the double angle x value of sin 150 (1/2 vs sqrt3/2) |
+| u2e5q8 | E (expected; WB u2-l2 #15), template 2026 #6: cos^4 3x - sin^4 3x = 1 - 2 sin^2 3x (difference of squares, Pythagorean); options = sign x sin/cos |
+| u2e5q9 | 2026 #7: quadratic in cos x, (cos x + 3)(cos x + 1) = 0, cos x = -3 rejected; options = the four quadrantal angles |
+| u2e5q10 | 2026 #8: 4 cos x + sqrt3 csc x = 0 -> sin 2x = -sqrt3/2 on (pi, 2 pi); options = halved or not x interval doubled or not |
+| u2e5q11 | E (expected; WB u2-l3 #10), template 2026 #8: sqrt3 cos 2x - 2 sin 2x cos 2x = 0, factor cos 2x (do not divide), in (0, pi/2); options = root of cos 2x = 0 kept or lost x halved or not |
+| u2e5q12 | E (expected), template 2026 #8: shifted angle, sin(x - pi/3) = 1/2 in [0, 2 pi), two solutions; options = direction of the shift (add vs subtract pi/3) x reference angle (pi/6 vs pi/3) |
+| u2e6q1 | 2026 #5: simplest form of cos(x - pi/6) - (sqrt3/2) cos x (difference formula + exact values, the cos x terms cancel); options = coefficient (sin pi/6 vs cos pi/6) x surviving function (sin vs cos) |
+| u2e6q2 | E (expected; WB u2-l1 #5), template 2026 #5: (1 + sin x)/(1 + csc x) -> sin x (the book has cos and sec); options = function (sin vs cos, the csc/sec mix-up) x reciprocal or not (csc x = fraction inverted) |
+| u2e6q3 | E (expected; WB u2-l1 #13), template 2026 #5: cos 52.5 cos 7.5 - sin 52.5 sin 7.5 compressed into cos 60 deg; options = sum vs difference of the angles x sign |
+| u2e6q4 | E (expected), template 2026 #4: csc theta from cos theta = 20/29, 4th quadrant (Pythagorean, then reciprocal); options = sign x reciprocal |
+| u2e6q5 | 2026 #4: cos(theta/2) from cos theta = -1/8, theta in the 3rd quadrant; options = sign (quadrant of theta/2) x sin/cos formula (1 + cos vs 1 - cos) |
+| u2e6q6 | E (expected), template 2026 #4: tan 2 theta from tan theta = 4; options = sign x (1 - t^2 vs 1 + t^2 in the denominator) |
+| u2e6q7 | E (expected; WB u2-l2 #10-12), template 2026 #5: product to sum, cos 97.5 sin 52.5 = (1/2)(sin 150 - sin 45); options = sign between the two terms x factor 1/2 |
+| u2e6q8 | E (expected; WB u2-l2 #16), template 2026 #6: csc 4x in terms of csc 2x sec 2x (the book has csc 2x); options = factor 1/2 vs 2 x reciprocal functions vs sin and cos (2 sin 2x cos 2x = sin 4x itself) |
+| u2e6q9 | E (expected; WB u2-l3 #3, the book has cot, here tan), template 2026 #8: (1 + tan^2 x)/tan^2 x = 4/3 -> csc^2 x = 4/3 -> sin x = +-sqrt3/2 in [0, 2 pi); options = csc vs sec x both signs kept or not |
+| u2e6q10 | E (expected; WB u2-l3 #9), template 2026 #8: 1/(1 - sin x) + 1/(1 + sin x) = 4 -> sec^2 x = 2 -> cos x = +-sqrt2/2; options = numerator 2 kept or forgotten x both signs kept or not |
+| u2e6q11 | E (expected; WB u2-l3 #15), template 2026 #14 (figure): y = sin x and the line y = -1/2, the window also shows an intersection outside [0, 2 pi); options = small integers (3 = the point outside the interval counted) |
+| u2e6q12 | E (expected), template 2026 #8: multiple angle, tan 2x = -1 in [0, pi); options = halved or not x sign of tan 2x |
+| u2e7q1 | E (expected; WB u2-l1 #11), template 2026 #5: exact value of cos 165 deg = cos(120 + 45) by the sum formula; options = order of the surds x sign (sqrt6 - sqrt2 = plus between the terms; sqrt2 - sqrt6 = cos 120 taken positive; sqrt6 + sqrt2 = final sign lost) |
+| u2e7q2 | E (expected; WB u2-l1 #15), template 2026 #5: A + B = pi/4 -> tan A in terms of tan B; options = numerator/denominator swapped x sign |
+| u2e7q3 | E (expected; WB u2-l1 #10), template 2026 #6: tan A - tan B = sin(A - B)/(cos A cos B) (the book has the sum); options = sum vs difference x numerator/denominator swapped |
+| u2e7q4 | E (expected), template 2026 #6: which is not an identity; options = a Pythagorean form with sec and csc mixed up, a true Pythagorean form, a cofunction, an even function |
+| u2e7q5 | 2026 #4: tan(theta/2) from cos theta = 7/25, theta in the 4th quadrant; options = sign (quadrant of theta/2) x reciprocal |
+| u2e7q6 | E (expected), template 2026 #4: sin 2 theta from sin theta = 5/13, 2nd quadrant; options = sign x sin 2 theta vs cos 2 theta |
+| u2e7q7 | E (expected; WB u2-l2 #5), template 2026 #5: sin a cos a with a = 5 pi/12, half of sin(5 pi/6); options = factor 1/2 x sin 2a vs cos 2a |
+| u2e7q8 | E (expected), template 2026 #4: sin 2x by squaring sin x + cos x = 3/4; options = sign x sin 2x vs sin x cos x (factor 2) |
+| u2e7q9 | 2026 #8: 4 sin x - sqrt3 sec x = 0 -> sin 2x = sqrt3/2 on (pi, 2 pi); options = halved or not x interval doubled or not |
+| u2e7q10 | E (expected; WB u2-l3 #7), template 2026 #7: 2 cot^2 x - 5 csc x = -4 -> (2 csc x - 1)(csc x - 2) = 0, csc x = 1/2 rejected (\|csc x\| >= 1); options = csc vs sec x sign of the accepted root |
+| u2e7q11 | E (expected; WB u2-l3 #13-14), template 2026 #18 (figure, units in the options): Ferris wheel h = 40 - 40 cos theta, full turn in 24 min, first time at 60 m; options = cos theta = -1/2 vs +1/2 x first vs second angle |
+| u2e7q12 | E (expected), template 2026 #6: which value is not a solution of sqrt2 sin x + 1 = 0 (general solution); options = angles beyond [0, 2 pi) and one negative angle |
+| u2e8q1 | E (expected; WB u2-l1 #2), template 2026 #6: 1/(1 - cos 3x) + 1/(1 + cos 3x) -> 2 csc^2 3x (the book has x; not the sin version m8q7); options = factor 2 (numerators added) x csc vs sec (1 - cos^2 = sin^2, not cos^2) |
+| u2e8q2 | E (expected; WB u2-l1 #1), template 2026 #6: common factor, sin^3 x + sin x cos^2 x -> sin x (the book has cos^3 x + sin^2 x cos x); options = double or not x function (2 sin x = sin^2 x and cos^2 x each taken as 1; cos x = wrong common factor; 2 cos x completes the grid, as in the model) |
+| u2e8q3 | E (expected), template 2026 #4: cos(A + B) from sin A = 40/41 (2nd quadrant) and cos B = 3/5 (4th quadrant); options = sign x one sign slip (-133 = both quadrant signs lost; 187 = cos A taken positive; -187 = plus between the terms, as in cos(A - B)) |
+| u2e8q4 | E (expected; WB u2-l1 #8), template 2026 #6: ln\|1 + sin x\| + ln\|1 - sin x\| -> 2 ln\|cos x\| (the book has cos, here sin); options = factor 2 (power law) x cos vs sin (1 - sin^2 = cos^2) |
+| u2e8q5 | 2026 #4: tan(theta/2) from cos theta = -8/17, theta in the 3rd quadrant; options = sign (quadrant of theta/2) x reciprocal |
+| u2e8q6 | E (expected; WB u2-l2 #3), template 2026 #5: the inverted half-angle fraction, sin 8x/(1 - cos 8x) -> cot 4x (the other use of the code has (1 - cos)/sin); options = angle halved or not x tan/cot (fraction inverted) |
+| u2e8q7 | E (expected; WB u2-l2 #7-9), template 2026 #4: half-angle exact value, sin 195 deg is the sin of half of 390 deg (an angle beyond one turn, as tan 202.5 deg in the book); options = sign (3rd quadrant) x nested surd (1 - cos vs 1 + cos) |
+| u2e8q8 | E (expected; WB u2-l2 #10), template 2026 #5: product to sum with the factor 2, 2 sin 105 sin 45 = cos 60 - cos 150; options = sign (cos 150 negative) x factor 1/2 kept or cancelled by the 2 |
+| u2e8q9 | E (expected; WB u2-l3 #4), template 2026 #8: cos^2 x = 3 sin^2 x -> tan^2 x = 1/3 in (0, pi) (the book has 3 cos^2 x = sin^2 x in [0, 2 pi)); options = ratio inverted or not x negative root kept or lost (the lost root leaves the angles with positive tan, the second one outside the interval) |
+| u2e8q10 | E (expected; WB u2-l3 #5), template 2026 #8: the number of solutions of sqrt3 sin 3x - cos 3x = 0 in (0, pi) -> tan 3x = 1/sqrt3 with 0 < 3x < 3 pi; options = small integers (1 = interval not tripled; 2 = one full turn only; 6 = two solutions per turn times 3) |
+| u2e8q11 | E (expected), template 2026 #7: the number of solutions of sin x tan x = sin x in [0, 2 pi), factor (do not divide); options = small integers (2 = divided by sin x; 3 = one angle of tan x = 1 only; 5 = x = 2 pi counted) |
+| u2e8q12 | E (expected), template 2026 #8: sec x = 4 cos x -> cos^2 x = 1/4 -> cos x = +-1/2 in [0, 2 pi) (not m4q9); options = both signs kept or not x reference angle (pi/3 for cos 1/2, pi/6 as for sin 1/2) |
+| u2e9q1 | 2026 #6: which is equivalent to cos x + cos x tan^2 x (quotient identity -> common denominator -> Pythagorean -> reciprocal); options = reciprocal vs double x function (2 cos x = tan^2 x taken as 1; 2 sin x completes the grid, as in the model) |
+| u2e9q2 | E (expected; WB u2-l1 #6), template 2026 #5: factor a quadratic in sin x in numerator and denominator, (3 sin^2 x + 2 sin x - 1)/(sin x + 1)^2 -> (3 sin x - 1)/(sin x + 1); options = sign inside the numerator's factor x fraction inverted |
+| u2e9q3 | E (expected; WB u2-l1 #11), template 2026 #5: exact value of sin 345 deg = sin(300 + 45) by the sum formula (the book has sin 105 deg); options = order of the surds x sign (sqrt6 - sqrt2 = final sign lost; sqrt6 + sqrt2 = sin 300 taken positive; -(sqrt6 + sqrt2) = cos 300 taken negative) |
+| u2e9q4 | E (expected), template 2026 #4: tan(pi/4 - x) from tan x = 2 (second use; the first use, u2e5q3, gives tan A and tan B); options = order of the subtraction (sign) x difference vs sum formula (reciprocal) |
+| u2e9q5 | E (expected; WB u2-l2 #2), template 2026 #5: simplest form 2 tan 5x/(1 - tan^2 5x) -> tan 10x (first wave: 2 sin cos); options = angle doubled or not x function (sin = mixed with 2 sin A cos A) |
+| u2e9q6 | E (expected; WB u2-l2 #3), template 2026 #5: (1 - cos 6x)/sin 6x -> tan 3x (the book's form; the other use, u2e8q6, has the inverted fraction); options = angle halved or not x tan/cot (fraction inverted) |
+| u2e9q7 | E (expected; WB u2-l2 #6), template 2026 #5: cos^2 165 - sin^2 165 = cos 330 (first wave: sin a cos a); options = sign (quadrant of 2a) x cos 2a vs sin 2a |
+| u2e9q8 | E (expected; WB u2-l2 #19), template 2026 #5: exact value of cos 195 - cos 75 by sum to product = -2 sin 135 sin 60 (first wave: the quotient form; not m9q8); options = sign (the minus of the formula) x factor 2 of the formula |
+| u2e9q9 | 2026 #8: 4 cos x - sqrt2 csc x = 0 -> sin 2x = +sqrt2/2 on (pi, 2 pi); options = halved or not x interval doubled or not |
+| u2e9q10 | E (expected; WB u2-l3 #6), template 2026 #8: half angle with cos, 2 cos(x/2) - sqrt3 = 0 in [0, 2 pi) (the other use, u2e10q10, has tan; not m1q10, m3q10); options = doubled or not x extra solution outside the interval |
+| u2e9q11 | E (expected; WB u2-l3 #8), template 2026 #7: 3 sec^2 x + 5 sec x = 2 -> (3 sec x - 1)(sec x + 2) = 0, sec x = 1/3 rejected (\|sec x\| >= 1); options = sign of the accepted root x quadrants of cos vs quadrants of sin (sec read like csc) |
+| u2e9q12 | E (expected; WB u2-l3 #12), template 2026 #5: sin(x + pi/6) + sin(x - pi/6) = sqrt3/2 -> sqrt3 sin x = sqrt3/2 (the book has pi/4 and 1); options = surviving function (sin vs cos) x coefficient (2 cos pi/6 vs 2 sin pi/6) |
+| u2e10q1 | 2026 #5: simplest form of sin(x + pi/3) - (1/2) sin x (sum formula + exact values, the sin x terms cancel, cos x survives; not m1q6, m6q6, m9q6, m7q6); options = coefficient (sin pi/3 vs cos pi/3) x surviving function (cos vs sin) |
+| u2e10q2 | E (expected; WB u2-l1 #2), template 2026 #6: fractions with the same numerator, cos x/(1 - sin x) + cos x/(1 + sin x) -> 2 sec x (the other use, u2e8q1, has numerator 1 and a squared answer); options = factor 2 (numerators added) x sec vs csc |
+| u2e10q3 | E (expected; WB u2-l1 #12), template 2026 #5: exact value of tan(11 pi/12) = tan(2 pi/3 + pi/4) by the sum formula (the book has tan(19 pi/12); the other uses are cos 165 deg and sin 345 deg); options = order of the surds x sign (2 - sqrt3 = final sign lost; -2 - sqrt3 = tan(2 pi/3) taken positive; 2 + sqrt3 = both) |
+| u2e10q4 | E (expected), template 2026 #5: related angle and even function, cos(pi - x) + 3 cos(-x) -> 2 cos x (not m6q7, m8q6); options = the two sign decisions (4 cos x = cos(pi - x) taken +cos x; -4 cos x = cos(-x) taken -cos x; -2 cos x = both) |
+| u2e10q5 | 2026 #4: sin(theta/2) from cos theta = 7/8, theta in the 4th quadrant (first wave: cos(theta/2)); options = sign (quadrant of theta/2) x sin/cos formula (1 - cos vs 1 + cos) |
+| u2e10q6 | E (expected), template 2026 #4: cos 2 theta from tan theta = -1/4, 4th quadrant (first wave: sin 2 theta from sin theta); options = sign x cos 2 theta vs sin 2 theta |
+| u2e10q7 | E (expected; WB u2-l2 #4), template 2026 #5: exact value of 2 tan 105/(1 - tan^2 105) = tan 210 (first wave: sin a cos a; the other use, u2e9q7, has cos^2 a - sin^2 a); options = sign (quadrant of 2a) x reference angle (1/sqrt3 vs sqrt3) |
+| u2e10q8 | E (expected; WB u2-l2 #18), template 2026 #6: (cot 3x - tan 3x)/(cot 3x + tan 3x) -> cos 6x (the book has theta); options = angle doubled or not x cos/sin |
+| u2e10q9 | 2026 #7: quadratic in sin x, (sin x - 3)(sin x + 1) = 0, sin x = 3 rejected; options = the four quadrantal angles |
+| u2e10q10 | E (expected; WB u2-l3 #6), template 2026 #8: sqrt3 tan(x/2) + 1 = 0 in [0, 2 pi) (the book has - 1; the other use, u2e9q10, has cos; not m1q10, m3q10); options = doubled or not x extra solution outside the interval |
+| u2e10q11 | E (expected; WB u2-l3 #11), template 2026 #8: grouping, 4 sin x cos x + 2 sqrt3 sin x - 2 cos x - sqrt3 = 0 -> (2 sin x - 1)(2 cos x + sqrt3) = 0 (the book has - 2 sqrt3 and + sqrt3); options = solution sets: sign of the root of the first factor x sign of the root of the second factor |
+| u2e10q12 | E (expected; WB u2-l3 #15), template 2026 #14 (figure): the curves y = cos x and y = tan x (first use; the second use, u2e6q11, has y = sin x and a line), the window also shows an intersection after 2 pi; options = small integers (1 = first quadrant only; 3 = the point outside the interval counted; 4 = one per quadrant) |
+
+### الوحدة 3 — الاختبارات 5–15
+
+| الفقرة | النموذج الوزاري أو المتوقّع · شبكة البدائل |
+|---|---|
+| u3e5q1 | 2025 #2: f'(-pi/6) of a sin x - b cos x; options = exact values vs cos/sin values swapped x sign |
+| u3e5q2 | 2025s #5: slope of the normal to b^(c - x) at the point where the exponent is 0; options = tangent vs normal slope x sign |
+| u3e5q3 | 2024s #15: graph of s(t) on a grid, smooth with a maximum and a minimum -> instants of rest; options = list of readings (the turning points, the ends of the interval, the maximum value read as a time, the steepest instant) |
+| u3e5q4 | 2023 #5: f'''(x) when f'(x) is a rational expression to split first; options = list: order of the derivative x negative exponent written as x^n |
+| u3e5q5 | E (expected; WB u3-l2 #13), template m2q20 / 2023 #7: points of a horizontal tangent of a quotient; options = points (signs of y paired wrongly, y taken from f' = 0, x^2 = 9 read as x = +-9) |
+| u3e5q6 | 2024s #8: ln of a squared trig ratio at a special angle (cos^2 x at pi/6); options = factor 2 kept/lost x extra factor cos x (u' divided by cos x only) |
+| u3e5q7 | 2025 #8: f'(0) of c e^(x^n) sqrt(kx + b), the first term vanishes at 0; options = small values (inner factor lost, 1/2 of the root lost, 0) |
+| u3e5q8 | 2025 #9: h = root of (c + k f^m) from f(a), f'(a); options = sign (f(a) negative) x missing inner factor 2 |
+| u3e5q9 | E (expected; WB u3-l4 #2), template 2026 #16: xy = sin(x + 2y) at a simple point; options = cos(pi) = -1 vs +1 x chain factor 2 kept/lost |
+| u3e5q10 | E (expected; WB u3-l4 #13), template 2026 #16: second derivative of y^2 = c x^3 at a point; options = list (the term 2(y')^2 dropped, its sign, its factor 2) |
+| u3e5q11 | 2024 #12: cube whose side grows at a constant rate from a given length, dV/dt after a given time (update the side first); options = side 10 vs 6 (time added instead of rate x time) x factor dx/dt kept/dropped. New context: a growing salt crystal |
+| u3e5q12 | 2026 #18: rooftop cylinder (figure with height and diameter) filled in L/min, constant dh/dt in m/min; options = L -> m^3 conversion done or not x base area pi r^2 vs the height used instead of r^2 |
+| u3e6q1 | 2025s #2: f'(3pi/2) of sin x + pi cos x type, the pi coefficient survives; options = sign x which term (-3 is also f(3pi/2), as -1 in the model) |
+| u3e6q2 | 2024 #6: x where the tangent is parallel to ax + by + c = 0, with ln of a power (WB u3-l1 #9); options = values from slips (slope sign -a/b, the x-coefficient taken as the slope, the power 4 lost) |
+| u3e6q3 | 2026r #4: position when the acceleration is zero (cubic s(t)); options = positions with units (v at that instant, the value 0, the instant itself) |
+| u3e6q4 | E (expected; WB u3-l2 #21), template 2026 #12 (rate of change in context, units in the options): rectangle with length 3t + 4 and width sqrt t; options = list (the 1/2 of the root lost, one term only, the derivatives multiplied) |
+| u3e6q5 | E (expected; WB u3-l2 #18), template 2024 #5 (second derivative at a point): f = 4 ln x / x, f''(1); options = sign (numerator order of the quotient rule) x slip (derivative of 1 - ln x taken +1/x) |
+| u3e6q6 | 2026r #9: dy/dx of log(polynomial), base 10 unwritten, domain given; options = list (ln 10 in the denominator, in the numerator, missing; the fraction upside down) |
+| u3e6q7 | E (expected: chain rule from two graphs), template 2026 #14: h = f(g(x)) from two piecewise-linear graphs; options = f' evaluated at g(a) vs at a x sign |
+| u3e6q8 | E (expected; WB u3-l3 #18), template 2026 #17: ellipse x = a cos t, y = b sin t with numbers, y-intercept of the tangent at t = pi/4; options = values from the tangent line (the x-intercept, the y of the point, the slope's sign) |
+| u3e6q9 | 2026 #16: a^x ln y = x/y - 1, dy/dx at the point where y = 1 (find x first); options = unit fractions (the -x y' term dropped, sign slip in the quotient rule, 1/4 a filler as 1/2 in the model) |
+| u3e6q10 | E (expected; WB u3-l4 #14), template 2025s #5: slope of the normal to (x + y)^3 = x + 8y at (1, 0); options = tangent vs normal slope x sign |
+| u3e6q11 | 2024 #11: object rising with s = k t^2 watched from a fixed point (figure), dtheta/dt after a given time, decimals in rad/min; new context: a hot-air balloon options = the value, sec^2 theta forgotten, cos^2 theta alone, cos theta alone (the model's c, d) |
+| u3e6q12 | 2026r #13: sphere, dr/dt -> dV/dt at r (units in the options), multiples of pi; new context: a soap bubble options = dr/dt forgotten, (r^3)' written r^2 (the 3 lost), V itself times dr/dt (not differentiated) |
+| u3e7q1 | 2024s #3: f'(0) of sin(x/a) + a trig value that is a constant; options = chain factor kept/dropped x sign |
+| u3e7q2 | 2024s #2: y'(a) of a quotient by x that simplifies, e^2 a constant coefficient; options = sign of the e^x term x stray constant (the coefficient e^2 lost: 1 instead of e^2) |
+| u3e7q3 | 2025 #4: s(t) = A sin kt (a pendulum weight), position when the velocity is zero; options = +-A, +-k, 0 (s = 0 solved instead of v = 0), +-Ak |
+| u3e7q4 | 2026 #11: combination f'' - k f' for e^(kx) + e^(-kx), one term cancels (here e^(3x)); options = sign x surviving exponential |
+| u3e7q5 | 2026r #3: h = f/(g + c) from two piecewise-linear graphs, g horizontal at a; options = sign (numerator order) x magnitude (c forgotten in the denominator) |
+| u3e7q6 | 2025 #11: f'(x) of log10 of a product (1 - bx)(1 + bx), the denominator printed 9x^2 - 1; options = ln 10 position x sign |
+| u3e7q7 | E (expected; WB u3-l3 #19), template 2025s #7 (a point where f' has a given value): y = e^(2x), the point where the tangent slope is 1; options = points (e^(2x) = 2 instead of 1/2, chain factor 2 lost, 2x not divided by 2) |
+| u3e7q8 | E (expected; WB u3-l3 #28), template 2025s #9 ((f o g)'(a)): f(u) = u^3 + 2, u = g(x) = sqrt x at x = 4; options = list (f'(u) alone, the 1/2 of the root lost, g' alone) |
+| u3e7q9 | 2026 #16: a^x ln y = xy - 1, dy/dx at the point where y = 1 (find x first); options = unit fractions (the x y' term dropped, sign slip in the product rule, 1/3 a filler as 1/2 in the model) |
+| u3e7q10 | 2026 #17: tangent to sqrt x + sqrt y = c at a lattice point, y-intercept; options = values from slips (the x-intercept, -m x1 without y1, sign of the slope) |
+| u3e7q11 | 2024 #11: object rising at a constant speed watched from a fixed point (figure), dtheta/dt at a given height, decimals in rad/min; new context: an outside lift on a tower options = the value, sec^2 theta forgotten, cos^2 theta alone, cos theta alone (the model's c, d) |
+| u3e7q12 | E (expected; WB u3-l5 #7), template 2023 #11: plane at a constant height passes over a radar, the distance rate given -> the speed of the plane (figure); options = list (ratio x/D instead of D/x, the height used instead of x, the distance rate itself) |
+| u3e8q1 | 2026r #1: f'(0) of k sin x - e^(-x); options = small integers (sign of (e^-x)', the trig part only, the exponential part only) |
+| u3e8q2 | 2026 #9: f'(x) x f(x) for a sin/cos sum collapses to a double angle (with a common coefficient); options = sign x sin/cos |
+| u3e8q3 | 2025s #10: s(t) = c - k sin t, position at the first instant of rest; options = integers with units (s(0), the second instant of rest, the coefficient k) |
+| u3e8q4 | 2023 #2: f'(x) of (x - a) cos x, the answer written cos x + (a - x) sin x; options = pairing of the linear factor x sign |
+| u3e8q5 | 2024s #5: h = f g from two graphs, f horizontal at the point (the model's vertex, f'(a) = 0); options = list built from the readings (f'g', f(a) alone, g'(a) alone) |
+| u3e8q6 | 2026 #13: f'(e) of log_a(c + ln x); options = e vs 1/e x ln(a^(c+1)) vs ln(a^c) |
+| u3e8q7 | E (expected; WB u3-l3 #30), template 2026 #15: speed bump x = 12 sin t, y = 3 + 3 cos 2t (figure), slope at a special t; options = sign x chain factor 2 kept/lost |
+| u3e8q8 | E (expected; WB u3-l3 #27), template 2024s #4 (velocity when the acceleration is zero): car with v(t) = 12 t e^(-0.02 t^2); values with sqrt e; options = sign of the exponent x chain factor 2 of t^2 lost (t^2 = 50) |
+| u3e8q9 | E (expected; WB u3-l4 #1), template 2026 #16: x^3 y^3 = c at a point; options = sign x ratio y/x vs x/y |
+| u3e8q10 | E (expected; WB u3-l4 #16), template 2026 #17: the x-intercepts of 3x^2 + xy + y^2 = 12, the common slope of the tangents there; options = sign x reciprocal |
+| u3e8q11 | 2023 #11: two perpendicular roads, object moving toward the intersection, a fixed point on the other road (a cyclist and a tower); options = sign (approaching, dx/dt < 0) x magnitude (the fixed distance used instead of x) |
+| u3e8q12 | 2025s #12: particle on y = k/(1 + x^2) (WB u3-l5 #6), dx/dt given -> dy/dt; options = sign x the factor 2 of (x^2)' lost |
+| u3e9q1 | 2026r #10: an expression that collapses by an identity to one reciprocal function (1 + cot^2 x = csc^2 x, so 3 csc x), then f'(x); options = sec/csc x sign |
+| u3e9q2 | 2025 #1: f'(x) of ln(a x^5) with a constant parameter a; options = a kept x 1/x vs x |
+| u3e9q3 | 2023 #15: interval of motion in the negative direction for t^3 - k t^2 + c; options = list of intervals built from t = 5 (a = 0), t = 10 (v = 0), infinity |
+| u3e9q4 | 2025s #3: h = g(x) e^(-x), g from a graph, h' at the smooth maximum of g (g' = 0 there); options = sign x magnitude (g' taken as 1, the slope of the straight piece) |
+| u3e9q5 | 2025s #7: point on k/(x + c) with x < -c where f' has a given value; options = which root x sign of y (not m1q13's function) |
+| u3e9q6 | 2026r #8: x of the horizontal tangent of a^(c - x^2); options = list (the zeros of the exponent, f(0) instead of x) |
+| u3e9q7 | 2023 #8: parametric x = k cot^2 t, y = csc^2 t, dy/dx constant (csc^2 = 1 + cot^2); options = list (sign, chain factor dropped in dx/dt, in both derivatives) |
+| u3e9q8 | E (expected; WB u3-l3 #16), template 2026 #9 (trig derivative + identity): f = 6 sin x - 2 sin^3 x, f' simplifies to 6 cos^3 x; options = power x sign |
+| u3e9q9 | 2024 #10: dy/dx of x^(k/x) by logarithmic differentiation, answer in x and y; options = factor y kept/forgotten x denominator x^2 kept/dropped (not m5q20, m7q21) |
+| u3e9q10 | E (expected; WB u3-l4 #15), template 2025s #7 (a point where the slope has a given value): the first-quadrant point of an ellipse with slope -3/4; options = points (the other lattice point of the curve, from the slope taken as -y/x; the coordinates swapped; y^2 = 4 read as y = 4) |
+| u3e9q11 | 2023 written Q3c: sand from a truck forms a cone whose height equals its base diameter (h = 2r), dV/dt given -> dh/dt at a height, V formula given; options = list of values (r = h, r = 2h, r treated as a constant) |
+| u3e9q12 | E (expected; WB u3-l5 #8), template 2023 #11 (sign in a distance rate): a 10 m board pulled up a wall (figure), the upper end rises at 0.3 m/s, rate of the distance of the lower end at 6 m; options = sign x ratio y/x vs x/y (not u3e2q12's ladder) |
+| u3e10q1 | 2023 #4: dy/dx at x = pi/4 of k/sin x (csc derivative or quotient rule); options = sign x magnitude 6 vs 3 sqrt 2 (sin^2 x in the denominator vs sin x) |
+| u3e10q2 | 2025 #5: slope of the normal to a^(-kx) at x = log_a b; options = sign (negative reciprocal vs plain reciprocal) x value of a^(-kx) there (1/25 vs 25) |
+| u3e10q3 | 2024s #4: cubic s(t), velocity at the instant the acceleration is zero; options = sign (speed vs velocity) x magnitude (the single term 24 t at t = 4) |
+| u3e10q4 | 2025 #6: dy/dx of (a + sin 2x)/(b + cos 2x), numerator simplified by sin^2 + cos^2, denominator rewritten as (b - 1 + 2 cos^2 x)^2; options = numerator constant 2 vs 1 x denominator form (right, wrong identity, not rewritten); not m1q12's numbers |
+| u3e10q5 | E (expected; WB u3-l2 #19), template 2026 #12 (rate of a rational model, units in the options): v(t) = k/(2t + c), acceleration at a given t; options = sign x denominator squared or not |
+| u3e10q6 | 2026 #15: parametric x = a sec t, y = tan t + c at a special t; options = dy/dx vs dx/dy x (sec t)' taken as sec^2 t |
+| u3e10q7 | 2025s #9: (f o g)'(a) from a list of four values (f(3) a decoy); options = sign x f'(3) vs f(3) as the outer factor |
+| u3e10q8 | 2026 #14: two piecewise-linear graphs, h = f^2 - 2g (the other use, u3e13q8, has g^2 + 2f); options = sign of f'(a) x sign of g'(a) |
+| u3e10q9 | 2023 #9: y^2 = k cos(c e^(ln x)) at a point, simplify e^(ln x) first; options = sign x sin vs cos value at pi/3 |
+| u3e10q10 | 2024 #10: dy/dx of a variable base and exponent (x^(sin x), product rule after ln; the first use x^(3/x) has the quotient rule), answer in x and y; options = factor y kept/forgotten x denominator x kept/dropped ((ln x)' taken as 1); not m5q20, m7q21 |
+| u3e10q11 | 2025 #12: an observer at a height (on a bridge, 30 m above a river) watching a boat at 18 km/h, dtheta/dt when the boat is right below (figure); options = sign x km/h not converted to m/h |
+| u3e10q12 | 2026 #18: a well (figure with depth and diameter) drained in L/min, constant dh/dt in m/min; options = L -> m^3 conversion done or not x base area pi r^2 vs the depth used instead of r^2 |
+| u3e11q1 | 2024 #2: f'(pi/2) of k sin(x + pi) - c x^2/pi, the trig term vanishes; options = list (sign of the polynomial term, cos(3 pi/2) taken as 1, as -1) |
+| u3e11q2 | 2026 #9: f' x f collapses to a double angle; the other combination, f = 3 cos x - 3 sin x (u3e8q2 has 2 sin x + 2 cos x, m6q11 sin x - cos x); options = sign x sin/cos |
+| u3e11q3 | 2024s #9: f'(x) of a root of a power of x, power rule, answer as a radical (the 4th root of x^3 is in m5q11; here the exponent 4/3 keeps the root in the numerator); options = sign x root in the numerator vs denominator |
+| u3e11q4 | 2025 #3: two piecewise-linear graphs, u = f + k/g at a, f with a fractional slope; options = list (the whole sign flipped, sign of the quotient term, f' forgotten) |
+| u3e11q5 | E (expected; WB u3-l2 #11), template 2026 #17 (y-intercept of a tangent): tangent to (1 + 2 sin x)/cos x at (pi, -1); options = sign of the slope x sign of the point's y |
+| u3e11q6 | 2024 #8: dy/dx of log10(cot x), rewritten with 1/cot x = tan x; options = look-alike list, all over ln 10 (csc vs csc^2, the square moved, sec^2 instead of csc^2) |
+| u3e11q7 | 2026r #7: f'(x) of cx - k cos((ax)^2); options = sign x inner derivative (8x vs the coefficient 4 alone); not m10q18 |
+| u3e11q8 | 2026r #11: k a^(1/(t+1)) with a fractional base in context (bees in a hive), rate at t = 1, the unit in the stem; options = sign x magnitude (the square of (t + 1) missing) |
+| u3e11q9 | E (expected; WB u3-l4 #10), template 2026 #16: slope of an ellipse x^2/a + y^2/b = 1 at a point; options = sign x reciprocal |
+| u3e11q10 | E (expected; WB u3-l4 #12), template 2026 #16: d2y/dx2 of x^2 + y^2 = c at a point; options = list (the term (y')^2 dropped, its sign, the overall sign); not u3e2q10, m2q19 |
+| u3e11q11 | 2023 #12: isosceles triangle with fixed equal sides (figure), the angle rate -> the area rate at a special angle; options = cos vs sin x factor 1/2 of the area kept/lost |
+| u3e11q12 | 2026 #18: an oil barrel (figure with height and diameter) filled in L/min, constant dh/dt in cm/min; options = L -> cm^3 conversion done or not x base area pi r^2 vs the height used instead of r^2 |
+| u3e12q1 | 2025s #1: f'(x) of ln(x^n / e), log laws first; options = u'/u vs u' x constant -1 kept/dropped |
+| u3e12q2 | 2024s #10: b^(kx) with the value of f'(a) given -> a; options = small integers (sign, the coefficient of x, the power of 25 taken as the answer) |
+| u3e12q3 | 2026r #2: slope of the normal for a ln x + b/x at x = 1; options = tangent vs normal x sign |
+| u3e12q4 | 2026 #11 and WB u3-l3 #22 (f'' = k^2 f): f'' - k^2 f for a sum of two exponentials, one term cancels (with e^(kx) + e^(-kx) the result would be 0, so the second exponent differs); options = sign x surviving exponential |
+| u3e12q5 | 2024 #4: g = -1/f with f read from a graph on a segment; options = sign x f^2 vs f in the denominator; different from m2q16 |
+| u3e12q6 | 2023 #1: f'(x) of e^(root x), here the fourth root; options = u' = 1/(4 root(x^3)) vs 1/(2 root x) (the square-root rule) x in the denominator vs flipped to the numerator |
+| u3e12q7 | 2026 #15: parametric x = a csc t, y = cot t + c at a special t (the other use, u3e10q6, has sec/tan); options = dy/dx vs dx/dy x (csc t)' taken as -csc^2 t |
+| u3e12q8 | 2025 #10: k^(cot x), f'(a) given as a logarithm -> k; options = +-k, +-1/k |
+| u3e12q9 | 2024 #9: y^n = ln(xy) at (e, 1); options = y'/y kept or dropped x sign of that term when collected; not m1q20 |
+| u3e12q10 | 2026 #17: tangent at a lattice point of another relation (1/x + 1/y = c instead of sqrt x + sqrt y = c), y-intercept; options = values from slips (the x-intercept, the slope's sign, -m x1 without y1) |
+| u3e12q11 | 2023 #11: two perpendicular lines, a train moving toward the intersection, a fixed station on the other line; options = sign (approaching) x magnitude (the fixed distance used instead of x) |
+| u3e12q12 | E (expected; WB u3-l5 #3), template 2024 #12 (update the dimension after a given time, then the rate): a balloon filled at a constant rate from empty, dr/dt after a given time; options = unit fractions ((r^3)' written r^2, r instead of r^2, the factor 4 lost) |
+| u3e13q1 | 2025s #8: A(t) = N e^(kt), the rate at t = 1/k given as (c e) -> N; new context: users of a phone app options = list like the model's (the factor 0.2 forgotten, multiplied by 0.2 instead of dividing, decimal slip: divided by 0.02) |
+| u3e13q2 | 2023 #3: instants of rest of a cubic s(t), v = 0 has integer roots; options = pairs of times (the zero t = 2 of a(t) mixed in, as the model; the zeros of s(t) itself: s = t(t - 3)^2) |
+| u3e13q3 | E (expected; WB u3-l1 #8), template 2026 #17 (tangent line at a point): equation of the tangent to ln x^2 at x = e^3; options = slope slip (the power 2 lost: 1/x) x point slip (y1 = ln e^3 = 3, the square forgotten) |
+| u3e13q4 | 2024s #7: f'''(x) of ax - k/x; options = the constant a kept x sign |
+| u3e13q5 | 2026 #10: root times a polynomial with a constant b, f'(a) given -> b (second use: square root, positive a); options = small integers (the 1/2 of the root dropped, the term sqrt x dropped, that term subtracted) |
+| u3e13q6 | 2026 #13: derivative of log_a(c + ln x), second use asked at x = e^2 instead of e (first use: log_5(1 + ln x) at e); options = e^2 vs 1/e^2 x ln(a^(c+2)) vs ln(a^(c+1)) (ln e^2 read as 1), the model's grid |
+| u3e13q7 | 2026r #6: h = (c - k f)^n from f(a), f'(a); options = inner factor -2 kept/lost x sign |
+| u3e13q8 | 2026 #14: two piecewise-linear graphs (figure), form h = g^2 + k f; options = sign of g' x sign of f' (+-6 +-4) |
+| u3e13q9 | 2026 #17: tangent at a lattice point, y-intercept, another relation (cube roots of squares, not sqrt x + sqrt y); options = values from slips as the model (the x-intercept, -m x1 without y1, the slope's sign) |
+| u3e13q10 | E (expected; WB u3-l4 #4), template 2026 #16: x sin y - y cos x = 0 at a simple point where two terms vanish; options = sign (cos pi = -1) x reciprocal |
+| u3e13q11 | 2025 #12: observer at a height above a straight road, object at a constant speed, dtheta/dt when right below (figure); new context: a guard on a watchtower and a runner; options = sign x km/m conversion |
+| u3e13q12 | 2025s #12: particle on y = k/(c + sqrt x), the model's form (first use: 20/(1 + x^2)), dx/dt given -> dy/dt; options = sign x the factor 2 of (sqrt x)' lost |
+| u3e14q1 | 2024s #6: k cot(nx) at a special angle (here 2 cot 3x at pi/6, n x = pi/2); options = sign of (cot)' x angle used (pi/6 instead of 3 x pi/6: csc^2 = 4) |
+| u3e14q2 | 2024s #16: graph of s(t) (figure), intervals of motion in the positive direction; options = list of interval sets (the falling parts = the negative direction, the values of s read from the vertical axis, the start taken up to the highest point) |
+| u3e14q3 | E (expected; WB u3-l1 #5), template «أيُّ الآتية»: which curve has no horizontal tangent: a x + b cos x + c, only \|a\| > \|b\| has none; options = the coefficients swapped, equal coefficients (f' touches 0), a smaller a with a special angle |
+| u3e14q4 | 2026 #10: root times a polynomial with a constant b, f'(a) given -> b (first use: cube root, negative a, as the model); options = small integers (the 1/3 of the root dropped, sign of the second term, b - x at x = -1 written b - 1) |
+| u3e14q5 | 2026 #12: context k/(t + c)^2 with units in the stem and the options; new context: the speed of a rolling ball; options = sign x magnitude (the factor 2 of the square lost) |
+| u3e14q6 | 2023 #6: f'(x) of sqrt(c + ln x) written through f(x) (m3q12 has sqrt(2 ln x)); options = the model's arrangements (the derivative of ln x inverted, the derivative of the root inverted, ln inverted and the 2 of the root dropped) |
+| u3e14q7 | 2024s #11: f'(c) of log_a(quadratic); options = ln a missing/inverted x divided by u(c) or not, as the model |
+| u3e14q8 | E (expected; WB u3-l3 #24), template 2026 #15: x = sin^2 t, y = k cos t, dy/dx in terms of t; options = sign x dy/dx vs dx/dy |
+| u3e14q9 | 2026 #16: a^x ln y = another relation (x - y^2, not x/y - 1 or xy - 1), dy/dx at the point where y = 1 (find x first); options = unit fractions (the factor 2 of (y^2)' lost, the term in dy/dx on the right dropped, its sign) |
+| u3e14q10 | 2023 #10: d/dx(ln y) for a variable base and exponent, second use: exponent k x (answer 3 + ln x^3; first use: x^(x^4)); options = sign x ln x^3 vs (ln x)^3 |
+| u3e14q11 | 2024s #12: circle, dA/dt given -> dC/dt at a radius; new context: an ink stain on a cloth; options = dr/dt vs dC/dt (factor 2) x pi slip |
+| u3e14q12 | E (expected; WB u3-l5 #9-10), template 2023 #12 (rate of a geometric quantity, figure): rectangle under y = e^(-x^2/2), its area in x, the rate at given x and dx/dt; options = width 2x vs x x dx/dt kept/forgotten |
+| u3e15q1 | 2026r #5: f'(a) of a trig function minus a bracket (constant + another trig function): tan x - (3 + cot x) at pi/3; options = list as the model (sign of -(cot x)', the tan part only, the cot part only) |
+| u3e15q2 | 2025 #7: applied right-triangle figure, form h = r sec(theta) - r: a mast on a round hill, theta at the centre, dh/dtheta at pi/4; options = sign x sqrt2 vs 1/sqrt2 (sec vs cos of pi/4) |
+| u3e15q3 | 2024 #3: velocity when the particle returns to its start (s = a t^2 - t^3 + c); options = list of the same kind (the acceleration at that instant, v(0), the sign lost) |
+| u3e15q4 | 2024 #5: f''(pi/4) of k csc x + e^2; options = product-rule term dropped x the constant e^2 differentiated as a power (e^2 -> 2e -> 2) |
+| u3e15q5 | 2025s #4: context rational model t^2/(c + t^2), units in the options; new context: snow depth in a storm; options = list (plus instead of minus in the quotient rule, second term of the numerator dropped, denominator not squared) |
+| u3e15q6 | 2024 #7: a^(quadratic) whose exponent vanishes at x0, f'(x0) given -> a (a power of e), not m4q19's numbers; options = chain factor kept/dropped x sign of the exponent |
+| u3e15q7 | 2025s #11: f'(a) of (log_2(x + c))^n with an integer log value; options = list c/ln 2 as the model (the log not raised to the power 3, the power 4 kept without the power rule, the factor 1/(x + 1) dropped) |
+| u3e15q8 | E (expected: chain rule from one graph), template 2026 #14: h = f(x^2) from a piecewise-linear graph (figure); options = chain factor 2x kept/lost x sign (f' read at x = 2, on the rising piece, instead of at x^2 = 4) |
+| u3e15q9 | 2023 #10: d/dx(ln y) for y = x^(x^n), first use: the model's form with n = 4 (m4q21 has n = 3); options = sign x ln x^4 vs (ln x)^4 |
+| u3e15q10 | E (expected; WB u3-l4 #8), template 2026 #16: slope of the tangent to x e^y + y ln x = e at (1, 1); options = list (sign, the term y/x of the product rule dropped, the term e^y of the product rule dropped) |
+| u3e15q11 | 2023 #12: isosceles triangle with fixed equal sides, angle rate -> area rate at a special angle (WB u3-l5 #4-5), figure; first use in a context: the legs of a drawing compass; options = cos vs sin x factor 1/2 of the area kept/lost |
+| u3e15q12 | 2026r #13, second use in the direction of WB u3-l5 #1: sphere, dV/dt -> dr/dt at r (first use: a soap bubble, dr/dt -> dV/dt); new context: an inflated beach ball; options = multiples of 1/pi (the 3 of r^3 lost, r not squared, V itself instead of its derivative) |
+
+### الوحدة 4 — الاختبارات 4–10
+
+| الفقرة | النموذج الوزاري أو المتوقّع · شبكة البدائل |
+|---|---|
+| u4e4q1 | 2024s #21: z = a + ik with \|z\| and an Arg interval -> k (here the third quadrant); options = sign (quadrant from the interval) x magnitude (sqrt(100 - 25) vs sqrt(10 - 5), the moduli subtracted without squaring) |
+| u4e4q2 | 2026 #19: z = a + ib with a sign condition and \|z\| given -> trig form (here the second quadrant, b > 0); options = quadrant (II vs IV, the same negative tangent) x reference angle (pi/3 vs pi/6 from the inverted ratio) |
+| u4e4q3 | 2026 #24: smaller angle between two numbers in the lower half-plane (4th and 3rd quadrants), difference of the arguments below pi; options = \|Arg z2\| alone, \|Arg z1\| alone, the reference angles subtracted |
+| u4e4q4 | 2026r #20: the real a from Arg(a + bi) = special angle (a + sqrt3 i at pi/3 is in m5q25); options = list as the model (tan inverted, \|z\| from sin, its negative) |
+| u4e4q5 | 2023 #21: (a^2 + b^2)/(a + bi) = p + qi -> a x b (the quotient is the conjugate a - bi); options = product vs sum x sign of b (the quotient read as a + bi) |
+| u4e4q6 | 2023 #22: two numbers in trig form with unlike arguments, here the product; options = moduli multiplied vs added x arguments added vs subtracted |
+| u4e4q7 | 2024 #24: a - i sqrt3 (a > 0) is a square root of 2 - 2i sqrt15 -> a; options = same-kind surds (sqrt3 dropped from 2a sqrt3 = 2 sqrt15; multiplied by sqrt3 instead of divided; the given sqrt3 itself) |
+| u4e4q8 | 2025 #24: z1 = a + pi, z2 given, \|z1/z2\| = k -> +-p; options = +- pairs from the numbers in play (the ratio 4, the real part 12, \|z1\| = 20, the answer 16) |
+| u4e4q9 | E (expected; WB u4-l2 #20), template 2023 #22: z^3 for z given in trig form; options = modulus cubed vs tripled (8 vs 6) x angle tripled or not |
+| u4e4q10 | 2023 #24: greatest Arg on \|z - c\| = r with \|c\| = 2r (the centre in the second quadrant, its signs flipped as the model); options = multiples of pi/6 (the least value, Arg of the centre, the half-angle alone) |
+| u4e4q11 | 2025s #23: a wedge from a point (open vertex), one ray dashed; options = vertex sign x which ray is strict |
+| u4e4q12 | 2026 #25: disc (solid) cut by a wedge whose vertex is not the centre, one ray dashed; options = vertex sign x which ray is strict (the disc common to all, as the model) |
+| u4e5q1 | 2023 #18: i^n x sqrt(-k^2) with a year as the power and a perfect square (here n = 3 mod 4); options = sign x real vs imaginary (sqrt(-49) = 7i vs 7) |
+| u4e5q2 | 2025s #21: Arg(z - w) where z - w comes out purely imaginary (in one full stem); options = sign (z - w vs w - z) x pi/2 vs pi/4 (z + w = 6 - 6i, Arg w = pi/4) |
+| u4e5q3 | 2025s #25: \|z1 z2\| given -> the two values of p in z1 = a + pi (other numbers in m5q23, m7q26; \|z2\| = 3 from 1 + i sqrt8); options = +-k pairs (no squaring, \|z2\|, \|z1\|) |
+| u4e5q4 | 2026 #24: smaller angle between two numbers (here in the 2nd and 4th quadrants, the difference of the arguments below pi); options = the sizes subtracted, \|Arg z1\| alone, \|Arg z2\| alone |
+| u4e5q5 | 2023 #22: quotient of two numbers given in trig form, unlike denominators; options = moduli divided vs subtracted x arguments subtracted vs added |
+| u4e5q6 | 2023 #23: a + 5i is a square root of -21 - 20i -> a; options = sign (a^2 = 4 alone gives +-2) x 2 vs 5 (a confused with the given imaginary part) |
+| u4e5q7 | 2025s #19: (a + bi)/(ki), division by a pure imaginary number; options = sign of the real part x sign of the imaginary part (i^2 slips in the numerator and in the denominator) |
+| u4e5q8 | 2026 #23: quadratic with a given complex root; options = sign of the sum x sum and product swapped |
+| u4e5q9 | E (expected; WB u4-l2 #17), template 2026 #19 (trig form, then a power as 2024 #23): omega = sqrt3/2 + i/2 -> omega^3; options = axis x sign (Arg -pi/6 gives -i; reference angle pi/3 gives -1; the modulus only gives 1) |
+| u4e5q10 | 2023 #25: perpendicular bisector drawn on a grid with its two points (the line does not pass through O); options = sign of each point's term |
+| u4e5q11 | 2026 #25: disc \|z\| <= r (solid, centred at O as the model) cut by a wedge from a point on the real axis, one ray dashed; options = vertex sign x which ray is strict |
+| u4e5q12 | E (expected; WB u4-l3 #18), template 2023 #25 (loci in z): the number on both the circle \|z - 2i\| = 5 and the ray Arg(z - 3) = pi/4; options = the other root (on the backward extension of the ray), centre sign slip, vertex sign slip |
+| u4e6q1 | E (expected; WB u4-l1 #33-36), template 2024s #22: r(cos t + i sin t) with a special negative t -> standard form; options = cos and sin values swapped (axis) x sign of the imaginary part |
+| u4e6q2 | 2024s #23: Arg(c + ia + z) = pi/4 with z given -> a; options = list as the model: imaginary = -real (wrong quadrant), the real part 8 + 3 taken, a = the real part (the -7 of z forgotten) |
+| u4e6q3 | 2025 #18: trig form of a point (a sqrt3, -a) drawn as a vector; options = sign of the argument (quadrant IV vs I) x reference angle pi/6 vs pi/3 (Re and Im swapped) |
+| u4e6q4 | 2025s #18: \|z^2\| for z = a - bi; options = consecutive integers (15 = Re(z^2), 16 = a^2, 18 a filler as the model) |
+| u4e6q5 | 2024 #23: z = r cos(-t) - r i sin(-t), trig form of z^2; options = angle doubled or not x sign before i sin (the printed minus kept) |
+| u4e6q6 | 2026 #20: z + iw + k for two given numbers (in one full stem); options = real part (i^2 = -1 vs +1) x imaginary part (sign of i x (-1)) |
+| u4e6q7 | 2026r #21: z/w in standard form; options = the same two numbers in four arrangements (conjugate of the answer, conj(z)/w and its negative) |
+| u4e6q8 | 2026r #24: complex root of a real quadratic -> a + b; options = sign of a x product 16 + 4 vs 16 - 4 (i^2 slip) |
+| u4e6q9 | 2026 #22: (b + ki)/(1 + bi), the two values of b making z real (k = 16); options = +- list (the root forgotten, 16 halved, the root taken twice) |
+| u4e6q10 | 2025 #25: annulus, inner circle solid and outer circle dashed; options = centre sign x which circle is strict |
+| u4e6q11 | 2026 #25: disc (solid) cut by a wedge whose vertex is not the centre, one ray dashed; options = vertex sign x which ray is strict (the disc common to all, as the model) |
+| u4e6q12 | E (expected; WB u4-l3 #5), template 2023 #25 (line as a locus): \|z + 2i\|/\|z - 8i\| = 1 is a horizontal line; options = lines (the points' signs reversed, x instead of y, half the length of the segment) |
+| u4e7q1 | 2024 #18: i^n x sqrt(-k), n = 1 mod 4 and k not a perfect square, answer real and negative; options = sign x real vs imaginary (sqrt(-27) with or without its factor i) |
+| u4e7q2 | 2023 #19: equality of two complex numbers with x, y on both sides -> a 2 x 2 system solved by adding, ask x; options = sign x reciprocal |
+| u4e7q3 | 2023 #20: z = a/k - b i, k > 0, \|z\| given -> the constant k in the fraction; options = small integers 1-4 as the model (3 = the value of 6/k) |
+| u4e7q4 | 2026r #18: trig form of k i (a + bi), expand first; options = reference angle pi/4 vs 3pi/4 x sign of the angle (the four quadrants of +-5 +- 5i) |
+| u4e7q5 | 2026r #19: z + k conj(z) = a + bi -> z; options = overall sign (z vs -z) x real and imaginary values swapped |
+| u4e7q6 | 2026 #21: the product zw (in one full stem); options = real part (i^2 = -1 vs +1) x sign of the imaginary part |
+| u4e7q7 | 2026r #22: a linear combination a z + b w (in one full stem); options = overall sign (2z - 3w vs 3w - 2z) x imaginary part 16 vs 4 (-3(-2i) taken as -6i) |
+| u4e7q8 | 2025 #23: square in the plane from two adjacent vertices (z3 on the real axis) -> z1 z4; options = i^2 = -1 vs +1 in the real part x vertex z1 correct or wrong (3 + 8i) |
+| u4e7q9 | E (expected; WB u4-l2 #10-13), template 2023 #22: z in standard form, \|w\| and Arg(w) given -> Arg(zw); options = Arg z (2pi/3 vs the reference angle pi/3) x arguments added vs subtracted |
+| u4e7q10 | 2026r #23: equation of a single ray Arg(z - z0) = t read from a figure (open vertex, dashed reference line); options = vertex sign x the angle vs its reference angle |
+| u4e7q11 | E (expected; WB u4-l3 #4, #6), template 2023 #25: Cartesian equation of a bisector, written in the reversed form \|4 - 3i - z\| = \|z + i\|; options = line equations (the point's signs misread from the reversed form, the line through the two points, a sign slip when isolating y) |
+| u4e7q12 | E (expected; WB u4-l3 #17), template 2026 #25: disc (solid) cut by a dashed perpendicular bisector; options = centre sign x which boundary is strict |
+| u4e8q1 | 2024s #20: x + y + (x^2 - c) i = a + b i with x > 0 -> y (here x - y); the imaginary parts give x at once, then the real parts give y; options = list as the model (-4 = x = -3 kept, the condition ignored; 8 = x^2 put for x; -2 = sign slip when y is moved) |
+| u4e8q2 | 2024 #20: Arg(a + bi) = alpha -> Arg(b + ai) in terms of alpha; options = pi/2 vs pi (the swap taken for a reflection in the imaginary axis) x order (each option is the Arg of a related number) |
+| u4e8q3 | E (expected; WB u4-l1 #27-28), template 2026 #19: trig form of a pure imaginary number; options = axis (imaginary vs real: +-pi/2 vs pi, 0) x sign |
+| u4e8q4 | E (expected; WB u4-l1 #24), template 2024s #21 (\|z\| and an Arg interval) with labelled points on a grid as 2024s #19: which point is the number; options = the points (modulus 5 in the wrong quadrant twice; right quadrant with \|x\| + \|y\| = 5, the parts added instead of their squares) |
+| u4e8q5 | 2024s #24: (a - bi)^3 in standard form; options = 2 x 2 of i^2 = +1 slips: in the squaring (24 - 28i) x in the second product (30 - 26i), both (36 - 28i) |
+| u4e8q6 | 2025 #19: z - k conj(z) = a + bi -> z; options = sign of the imaginary part (z vs conj z) x real and imaginary parts swapped |
+| u4e8q7 | 2025 #22: 1/z + w/\|z\|^2 (in one full stem); options = sign of the imaginary part x conjugate used in 1/z or forgotten (5 vs 9); the real part is the same in all four, as the model |
+| u4e8q8 | E (expected; WB u4-l2 #7-8), template 2025 #24 (\|z1/z2\|) with the numbers read from a figure as 2024s #19: \|w/z\| for two drawn vectors; options = w/z vs z/w (reciprocal) x root taken or forgotten |
+| u4e8q9 | E (expected; WB u4-l2 #14-16), template 2023 #23: both square roots of a number with a negative real part (the imaginary part of the root is the larger); options = same vs opposite signs x which part is the larger |
+| u4e8q10 | 2023 #25: perpendicular bisector drawn on a grid with its two points (the line does not pass through O; here a falling line, one point in each of the 1st and 3rd quadrants); options = sign of each point's term |
+| u4e8q11 | 2025 #25: annulus with one circle dashed (here the inner circle dashed and the outer solid); options = centre sign x which circle is strict |
+| u4e8q12 | E (expected; WB u4-l3 #1), template 2023 #25 (locus): \|z + 4i\| - 2 = 5 is a circle of radius 7 once the 2 is moved; options = centre sign x radius 7 vs the printed 5 |
+| u4e9q1 | 2024s #19: a vector in the Argand plane -> conj z (here in the fourth quadrant); options = coordinates read correctly vs swapped (the point read as -2 + 4i) x the right sign change vs a wrong one (-z = -4 + 2i; the swapped number itself) |
+| u4e9q2 | 2024s #22: r(cos t + i sin t) with a quadrantal t -> standard form (here t = pi); options = real vs imaginary axis (cos and sin values swapped) x sign |
+| u4e9q3 | 2025 #20: z = alpha + bi, Arg(c + di + kz) = -pi/2 -> alpha (the real part is zero); options = sign x the factor k not divided out |
+| u4e9q4 | 2025 #21: Arg(z - w) where z - w lands on y = -x (in the second quadrant, as the model; in one full stem); options = the four angles with reference angle pi/4 (w - z, the order reversed, gives -pi/4; the quadrant ignored gives pi/4) |
+| u4e9q5 | 2026r #21: z/w in standard form (in one full stem; w = 2 - 2i, a multiple of the model's 1 - i); options = the same two numbers in four arrangements (conjugate of the answer, conj(z)/w and its negative) |
+| u4e9q6 | 2024 #21: z^2 - w^2 for two given numbers; options = list of the same form (i^2 = +1 in the squaring: 5 + 10i; the squares added: 5 + 2i; the minus not distributed on -4i: 11 + 2i) |
+| u4e9q7 | 2026 #23: quadratic with a given complex root (here a negative real part, so the middle term is positive); options = sign of the sum x sum and product swapped |
+| u4e9q8 | 2026 #22: (b + ki)/(1 + bi), the two values of b making z real (k = 25, the signs reversed: (b - 25i)/(1 - bi)); options = +- list as the model (the root forgotten; the neighbours of 5 are fillers, checked by substitution) |
+| u4e9q9 | E (expected; WB u4-l2 #22), template 2025 #24: \|(u - ki)/(a + bi)\| = m with u negative -> u; options = list (6 = the condition ignored; -10 = the imaginary part ignored, \|u - 8i\| taken as \|u\|; -2 = u - 8 = -10, the modulus taken as a difference of the parts) |
+| u4e9q10 | 2024s #25: closed disc read from the figure, touching an axis as the model; options = centre coordinates swapped x sign of the imaginary part of the centre (strictness and radius common, as the model) |
+| u4e9q11 | E (expected; WB u4-l3 #13), template 2026 #25: disc (solid) cut by a wedge whose vertex is the origin, both rays dashed: -pi/4 < Arg(z) < pi/4; options = wedge from O (Arg z) vs from the centre of the disc (Arg(z - 2)) x which boundary is strict |
+| u4e9q12 | E (expected), template 2023 #24 (greatest Arg on a circle): least \|z\| on \|z - c\| = r, the origin outside the circle; options = \|c\| + r (the greatest), \|c\| alone, r alone |
+| u4e10q1 | 2024 #19: z = c + ai with \|z\| given -> the positive a; options = 2 x 2 value grid: (-2)^2 = 4 vs -4 under the root (21 vs 29) x root taken or forgotten |
+| u4e10q2 | 2025s #20: \|z\| and Arg(conj z) given -> standard form of z; options = z vs conj z x cos and sin swapped (the sine of 5pi/6 on the real part: 5 - 5 sqrt3 i; the two values exchanged inside the quadrant of 5pi/6: -5 + 5 sqrt3 i) |
+| u4e10q3 | 2026 #19: z = a + ib with a sign condition and \|z\| given -> trig form (here a > 0, the imaginary part given, the fourth quadrant with reference angle pi/6); options = quadrant (IV vs II, the same negative tangent) x reference angle (pi/6 vs pi/3 from the inverted ratio) |
+| u4e10q4 | E (expected; WB u4-l1 #1-6), template 2024s #18 (root of a negative fraction in simplest form): the principal root in terms of i; options = root of the denominator taken or not (3 vs 9) x the factor i kept or lost |
+| u4e10q5 | 2024 #22: (a - ki)/(1 - mi) = b + ni with real a, b -> a (cross-multiply, equate the parts); options = answering b (3) instead of a (6) x sign |
+| u4e10q6 | 2025s #22: z + k conj(w) (in one full stem); options = sign of the real part x sign of the imaginary part (11 + 7i = conj(z) + 3w, the wrong number conjugated; the negatives as the model) |
+| u4e10q7 | 2025s #24: a - ki is a root of x^2 - cx + b = 0 -> b (the sum gives a, the product gives b); options = list (21 = (2i)^2 taken as +4; 5 = a; 25 = a^2 alone) |
+| u4e10q8 | 2026r #25: \|z1 z2\| for two given numbers (a surd); options = coefficient x radicand as the model (4 sqrt10 = \|z1\| taken as 2; 2 sqrt10 = \|z2\| alone; 2 sqrt5 = half the answer, a filler as in the model) |
+| u4e10q9 | E (expected; WB u4-l2 #14-16), template 2023 #23: both square roots, written as the equation z^2 = a - bi (a positive real part, the parts of the root of opposite signs); options = same vs opposite signs x which part is the larger |
+| u4e10q10 | 2025s #23: a wedge from a point (open vertex), one ray dashed (here a wedge opening downwards, both angles negative); options = vertex sign x which ray is strict |
+| u4e10q11 | E (expected; WB u4-l3 #15-16), template 2023 #25 (a locus in z): circle through O, u and v (the angle between u and v is pi/2, so uv is a diameter) -> \|z - z1\| = r; options = centre sign x radius vs the diameter |
+| u4e10q12 | E (expected), template 2023 #25 (a locus in z): which number lies on the ray Arg(z + 1 - i) = pi/4 (the circle and bisector forms are in u4e2q12, u4e3q9); options = the point on the ray, its backward extension, a point of the ray with the opposite vertex, the vertex itself |

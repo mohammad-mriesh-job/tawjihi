@@ -21,7 +21,9 @@ src/
                                (unit-5: exams 5–10 in u5_exams_5_10.py, helpers in u5_helpers.py, explanations split
                                into explain_u5_e5…e10.py with shared wording in explain_u5_common.py;
                                units 6 and 7 the same: exams 4–8 in uN_exams_4_8.py, helpers and figure
-                               drawers in uN_helpers.py, explain_uN_e4…e8.py + explain_uN_common.py)
+                               drawers in uN_helpers.py, explain_uN_e4…e8.py + explain_uN_common.py;
+                               units 1–4 the same: added exams in uN_exams_a_b.py, with helpers and drawers from
+                               mock-exams/s1_helpers.py, explain_uN_eK.py + explain_uN_common.py)
       mock-exams/              mock_sN.py (entry) · sN_papers_*.py · sN_helpers.py · explain_sN*.py · sN.ts (GENERATED) · fig/
       previous-ministry/       official past papers (PDF), README.md index, ANALYSIS.md (ministry item analysis)
 ```
@@ -80,7 +82,9 @@ In short:
    rebalanced this way; unit 6 was left as is because students had finished it). Write the model in a comment
    above the `Q(...)` (e.g. `# 2026 #13: log base a of (c + ln x), f'(e); options = e vs 1/e x ln(a^n)`), or for an
    expected item `# E (expected: <skill>), template 2026 #6: …`; semester-1 ANALYSIS.md section 9 lists every
-   pattern by lesson and section 10 the mapping of all ten papers. Restyling options alone is NOT modelling (that was tried for papers 6–10
+   pattern by lesson, section 10 the mapping of all ten papers and section 11 the semester-1 unit exams (10 · 10 · 15 · 10
+   exams, user's choice 2026-11-06; lesson mix per new exam 7 · 5 | 4 · 4 · 4 | 3 · 2 · 3 · 2 · 2 | 4 · 5 · 3; the comment starts
+   with the pattern code, e.g. `# [a1] 2026 #1: …`). Restyling options alone is NOT modelling (that was tried for papers 6–10
    and rejected). The blueprint is the 2026 paper (items 1–25 = semester 1: unit 1 → 1–3, unit 2 → 4–8, unit 3 →
    9–18, unit 4 → 19–25); our 30-item semester-1 mocks scale this to 4 · 6 · 12 · 8 in the same order. Together the
    ten papers cover every in-scope 2023–2026 pattern (each 2026 item directly in at most five papers) plus expected

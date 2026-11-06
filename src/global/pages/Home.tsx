@@ -33,6 +33,9 @@ function scrollTo(id: string) {
   document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
+/** Arabic counting: 3–10 اختبارات, from 11 on اختبارًا (unit 3 has 15). */
+const examsWord = (n: number) => (n > 10 ? 'اختبارًا' : 'اختبارات');
+
 function UnitCard({ unit, color }: { unit: Unit; color: string }) {
   const scores = unit.exams.map((e) => bestPercent(e.id));
   const done = scores.filter((s) => s !== null).length;
@@ -72,7 +75,7 @@ function UnitCard({ unit, color }: { unit: Unit; color: string }) {
           </Typography>
           <Stack direction="row" spacing={1} sx={{ mb: 1.5, flexWrap: 'wrap', gap: 1 }}>
             <Chip size="small" label={`${unit.lessons.length} دروس`} />
-            <Chip size="small" label={`${unit.exams.length} اختبارات`} />
+            <Chip size="small" label={`${unit.exams.length} ${examsWord(unit.exams.length)}`} />
             <Chip size="small" label={`${questions} سؤالًا`} />
           </Stack>
           <LinearProgress
@@ -81,7 +84,7 @@ function UnitCard({ unit, color }: { unit: Unit; color: string }) {
             sx={{ height: 8, borderRadius: 4, mb: 0.5, '& .MuiLinearProgress-bar': { bgcolor: color } }}
           />
           <Typography variant="caption" color="text.secondary">
-            أنجزتِ {done} من {unit.exams.length} اختبارات
+            أنجزتِ {done} من {unit.exams.length} {examsWord(unit.exams.length)}
           </Typography>
         </CardContent>
       </CardActionArea>

@@ -649,3 +649,377 @@ the comments in `mock-exams/s1_papers_1_5.py` and `s1_papers_6_10.py`.
 | m10q28 | 2023 #20: modulus fixes a constant inside a fraction; options = small values |
 | m10q29 | 2024s #19: conjugate read from a point in the complex plane; options = which signs change |
 | m10q30 | 2024s #25: a disc read from the figure; options = centre coordinates swapped x signs |
+
+## 11. The semester-1 unit exams (units 1–4, added 2026-11-06)
+
+**Request.** More exams on the semester-1 units, 10 each for units 1, 2 and 4 and 15 for unit 3, of high quality and varied, covering
+every idea the ministry could bring so that a student is not surprised on exam day. The 13 published exams stay as they are; 32 new
+exams (384 items) are appended.
+
+**Pool.** Two sources:
+
+1. Every in-scope official item of the seven papers (section 9; 146 items). Each has at least one sibling in the new exams, except
+   2024 #25 and 2025s #6, which are the same patterns as 2023 #25 and 2024s #6.
+2. Expected items (E): skills of the 2008 book the ministry has not asked yet, mostly exercises of the official
+   [exercise book](https://nccd.gov.jo/EBV4.0/Root_Storage/AR/Math/2025/G12/1/NEW_MT12_WB1_WEB.pdf), each turned into one multiple-choice item with a ministry template and held to the limits of section 9. Ideas the book adds to section 9:
+   telescoping sums by partial fractions, reverse decomposition (which rational expression has this decomposition), a cone found from its
+   volume, simplification by factoring, a Ferris wheel, counting solutions from a graph, "no horizontal tangent", a speed bump given
+   parametrically, a plane and a radar, a rectangle under a curve, the reversed form |6 − 2i − z|, the circle through three points. The student
+   book was not read for this work.
+
+**Allocation.** A local search assigned the pattern uses to the exams, slot by slot, with these rules: a fixed lesson mix (unit 1: 7 · 5;
+unit 2: 4 · 4 · 4; unit 3: 3 · 2 · 3 · 2 · 2; unit 4: 4 · 5 · 3); a pattern at most once in an exam; a cap on one family in an exam (e.g. at most
+two root items); any two exams share at most half of their patterns per lesson; easy and hard items spread evenly; unit 3 has exactly one graph item
+per exam; unit 4 has at least one drawn locus per exam. Measured on the final items: no repeated pattern in an exam; most shared patterns between two
+exams: unit 1: 3 of 7 and 2 of 5; unit 2: 2 of 4 in each lesson; unit 3: 1 in each lesson; unit 4: 2 of 4, 2 of 5, 1 of 3. Different patterns used: 53 · 51 · 112 · 64.
+
+**A pattern can have several uses, and each use must look different in the exam, not only in its numbers** (a form, a sign condition, a
+quadrant, another function). Coverage was measured after writing by matching the models named in the comments against the official items; that check found
+three official patterns with no sibling yet, and three slots were rewritten for them (`u3e11q3`, `u4e4q4`, `u4e5q3`).
+
+The item-by-item list (item → model → option grid) is in `QUALITY.md`; below is pattern → exams. Model = official item, or E (WB = exercise-book exercise).
+
+### u1-l1 remainder & factor theorems
+
+| Pattern | Model | Skill | New exams |
+|---|---|---|---|
+| a1 | 2026 #1 | cubic written x^3 + ax^2 = bx + c, one integer root given -> the other two roots | 4, 8, 9 |
+| a2 | 2026 #1 | same, but the given root is a fraction (zero of 2x - 1 or 3x + 1) and the leading coefficient 2 or 3 | 7 |
+| a3 | E WB u1-l1 #9, template 2026 #1 | one root given -> the SUM (first use) or the PRODUCT (second use) of the other two roots | 5, 9 |
+| a4 | E WB u1-l1 #9, template 2026 #1 | one root given -> «عدد الحلول الحقيقية للمعادلة»: first use the quotient has a negative discriminant (one real solution), second use a repeated root (two distinct solutions) | 7, 10 |
+| a6 | E WB u1-l1 #7 | complete factorisation of a cubic with leading coefficient not 1 (like 3x^3+14x^2-7x-10), no root given | 8, 10 |
+| a7 | E WB u1-l1 #8 | quartic with a common factor x (like 2x^4+x^3-5x^2+2x): complete factorisation | 4 |
+| a8 | E | set of zeros of a cubic, no root given (rational zero by trial) | 5 |
+| a9 | E | which value is NOT a possible rational zero (first use: p/q swapped), or which IS a possible rational zero (second use) | 6, 7 |
+| a10 | E | «أيُّ الآتية يُعدّ عاملًا للاقتران»: options four linear factors, exactly one is a factor (evaluate f at each zero) | 4, 9 |
+| b1 | E WB u1-l1 #2 | table/synthetic division of a cubic or quartic by (x - a): quotient and remainder | 8, 10 |
+| b2 | E WB u1-l1 #1 | division by (2x + 3)-type divisor: quotient and remainder | 5, 6 |
+| b3 | E book «طريقة الجدول» | the synthetic-division table is printed as an array in the stem with one or two blanks (a coefficient, or the remainder) -> the missing constant | 4, 9 |
+| b4 | E WB p.6 | missing powers: e.g. (2x^3 - 5) or (x^4 - 16) divided by (x - 2): the zero coefficients must be written | 6 |
+| b5 | E WB p.6 #1-2 | long division by a quadratic like x^2 - 3x + 1 (two quotient terms): quotient and remainder | 8, 9 |
+| b6 | E, template 2026 #3 | f(x) = (x - a)(quadratic) + r written in that form -> the remainder on (x - a), or the value f(b) | 7 |
+| b7 | E | quotient q(x) and remainder r on dividing f by (x - a) are given -> the value f(b) (or which is f(x)) | 7 |
+| c1 | E | value of the remainder of a degree 4-5 polynomial on (x + 1) or (x - 2) by substitution | 10 |
+| c2 | E, template 2026 #3 | remainder on (2x - 1) or (3x + 1): substitute the fractional zero | 8 |
+| c3 | 2026 #3 | polynomial with one unknown p, EQUAL remainders on (x - a) and (x + b) -> p | 4, 6, 10 |
+| c4 | 2026 #3 | relation: remainder on (x - a) is twice (or 3 more than) the remainder on (x + b) -> the constant | 5 |
+| c5 | E WB u1-l1 #4 | remainder on (x + 2)-type divisor is a given number -> the constant a | 6 |
+| c6 | E | high powers: like x^{2k+1} + 3x^{2k} - 2 on (x + 1) or (x - 1): parity trap | 6 |
+| c7 | E, template 2026 #3 | remainder on x(x - a) or x(x + a) from the two remainders: the divisor x gives b at once (r = ax + b). Not m1q2 / m8q4 numbers | 7 |
+| c8 | E | composition: remainder of f on (x - 3) is 5 -> remainder of f(2x + 1) on (x - 1) | 5, 10 |
+| c9 | E | remainders of f and g on (x - a) are given -> remainder of f(x) g(x) or 2f(x) - g(x) on (x - a) | 5 |
+| c10 | E | a short context polynomial (cost, profit, height) and «باستعمال نظرية الباقي» its value at x = a | 5 |
+| d1 | E | (x - a) is a factor -> the constant k | 9 |
+| d2 | E | (ax - b) is a factor -> the constant k (fractional zero) | 8 |
+| d3 | E WB u1-l1 #6 | two constants a, b: a remainder and a factor, built so ONE condition gives one constant at once (like f = ax^3 + bx^2 + bx + 3, f(-1) = 3 - a) | 4, 10 |
+| d4 | E | divisible by a quadratic like x^2 - x - 6 with ONE unknown (one zero gives it at once). Not m4q2 numbers | 8 |
+| e1 | E WB u1-l1 #3 | V(x) is the volume of a box, one dimension (x - 4)-type given (figure optional) -> the other two dimensions | 9 |
+| e2 | E WB u1-l1 #5 | box with dimensions x, x + 1, x + 5-type and a numeric volume (figure optional) -> x | 7 |
+| e3 | E WB u1-l1 #11 | cone: height = radius + k, volume numeric multiple of pi, V = (1/3) pi r^2 h given -> radius | 4 |
+| e5 | E | area of a rectangle A(x) (quadratic or cubic) with one side given -> the other side | 6 |
+
+### u1-l2 partial fractions
+
+| Pattern | Model | Skill | New exams |
+|---|---|---|---|
+| p1 | 2026 #2 | (ax + b)/(x + c)^2: which is the decomposition | 4, 5, 10 |
+| p2 | E, template 2026 #2 | two distinct linear factors, factored denominator | 8 |
+| p3 | E WB u1-l2 #4, template 2026 #2 | quadratic denominator to factor first (like 2x^2 - 5x - 3) | 5, 6, 10 |
+| p4 | E WB u1-l2 #6 | reversed difference of squares: (36 + 5x)/(16 - x^2): sign trap of the factor (4 - x) | 7 |
+| p5 | E WB u1-l2 #7 | common factor: (8x + 3)/(x^2 - 3x) | 6 |
+| p6 | E WB u1-l2 #5 | three linear factors after taking x out: (9 - 5x)/(x^3 - 4x^2 + 3x) -> the value of A, B or C | 4, 9 |
+| p7 | E WB u1-l2 #1 | numerator cancels a factor first (like (x^2 - 2x - 3)/((x + 1)(x + 2)(x - 1))): simplify, then decompose | 7 |
+| p8 | E WB u1-l2 #2 | x(x - 1)^2-type: which decomposition (first use) or the constant of the squared term (second use) | 8, 9 |
+| p9 | E WB u1-l2 #8 | x^2(x + 1)-type: A/x + B/x^2 + C/(x + 1): value of B or A | 5, 7 |
+| p10 | E WB u1-l2 #3 | linear times irreducible quadratic: which decomposition | 7, 8, 10 |
+| p11 | E WB u1-l2 #12 | given the form A/(x - k) + (Bx + C)/(x^2 + m): value of B or C | 4 |
+| p12 | E WB u1-l2 #14 | improper, equal degrees: constant + two fractions | 4, 5 |
+| p13 | E WB u1-l2 #15 | improper cubic over a factorable quadratic, one division step: quotient + fractions | 9, 10 |
+| p14 | E WB u1-l2 #16 | reverse: which rational expression has the given decomposition (combine the fractions), e.g. 2/(x-1) + 1/(x-1)^2 + 1/(x+1) | 6, 8 |
+| p15 | E | unknown in the numerator: (ax + b)/((x-1)(x+2)) = 3/(x-1) + 2/(x+2) -> a or b or a + b | 6, 10 |
+| p16 | E, template 2026 #2 | which is the correct FORM (A, B, C unknown) for a given denominator | 8, 9 |
+| p17 | E WB u1-l2 #19 | symbolic: 1/(x^2 - c^2) or (ax + b)/(x - c)^2 with letters: which decomposition in terms of c | 6 |
+| p18 | E WB u1-l2 #20 | decompose 2/(x(x + 2))-type, then the telescoping sum 2/(1x3) + 2/(3x5) + ... + 2/(11x13)-type: value of the sum | 4, 9 |
+| p19 | E | distinct factors with the constants asked: A + B, A x B or A - B | 5, 7 |
+
+### u2-l1 identities 1
+
+| Pattern | Model | Skill | New exams |
+|---|---|---|---|
+| i1 | 2026 #5 | simplest form: sin or cos(x +- special angle) + k sin x or k cos x, one term cancels | 4, 6, 10 |
+| i2 | 2026 #6 | which is equivalent: a sum with a quotient identity, Pythagorean, then one reciprocal function (not cos x + sin x tan x, sin x + cos x cot x, tan x + cot x) | 4, 5, 9 |
+| i3 | E WB u2-l1 #2 | fractions: 1/(1 - cos x) + 1/(1 + cos x) = 2 csc^2 x type (not the sin version m8q7) | 8, 10 |
+| i4 | E WB u2-l1 #1 | common factor: cos^3 x + sin^2 x cos x -> cos x type | 8 |
+| i5 | E WB u2-l1 #3, #5 | (sec^2 x - 1)/sec^2 x = sin^2 x | 5, 6 |
+| i6 | E WB u2-l1 #6 | factor a quadratic in sin x in numerator and denominator: (3s^2 + 4s + 1)/(s^2 + 2s + 1) | 9 |
+| i7 | E WB u2-l1 #11-12, template 2026 #5 | exact value by sum/difference: sin 105 deg, tan(19 pi/12) type | 7, 9, 10 |
+| i8 | E WB u2-l1 #13 | compressed: cos 10 cos 80 - sin 10 sin 80 type -> exact value | 4, 6 |
+| i9 | E | tan(A + B) from the values tan A, tan B (first use) | 5, 9 |
+| i10 | E, template 2026 #4 | sin or cos(A +- B) from ratios in given quadrants | 4, 8 |
+| i11 | E WB u2-l1 #15 | A + B = pi/4 -> tan A in terms of tan B | 7 |
+| i12 | E WB u2-l1 #10 | (tan A + tan B) equals which: sin(A + B)/(cos A cos B) | 7 |
+| i13 | E WB u2-l1 #8 | ln\|1 + cos t\| + ln\|1 - cos t\| equals: 2 ln\|sin t\| | 8 |
+| i14 | E | related angles and even-odd: simplest form (not m6q7, m8q6) | 10 |
+| i15 | E | which is NOT an identity (cofunction/even-odd/Pythagorean | 7 |
+| i17 | E | one ratio and a quadrant -> another ratio (through a Pythagorean or reciprocal identity) | 5, 6 |
+
+### u2-l2 identities 2
+
+| Pattern | Model | Skill | New exams |
+|---|---|---|---|
+| d1 | 2026 #4 | tan(theta/2) from cos theta (a fraction) and an interval | 4, 7, 8 |
+| d2 | 2026 #4 | sin(theta/2) or cos(theta/2) from cos theta and an interval | 6, 10 |
+| d3 | E, template 2026 #4 | sin 2theta or cos 2theta from one ratio and a quadrant | 7, 10 |
+| d4 | E | tan 2theta from tan theta | 6 |
+| d5 | E WB u2-l2 #1-2 | simplify: 2 sin 3x cos 3x -> sin 6x | 5, 9 |
+| d6 | E WB u2-l2 #3 | (1 - cos 4x)/sin 4x -> tan 2x type | 8, 9 |
+| d7 | E WB u2-l2 #4-6 | exact value of 2 tan a/(1 - tan^2 a) | 7, 9, 10 |
+| d8 | E WB u2-l2 #7-9 | half-angle exact value: sin 75 deg, cos(23 pi/12), tan 202.5 deg type | 4, 8 |
+| d9 | E WB u2-l2 #10-12 | product to sum exact value: sin 75 sin 15 | 5, 6, 8 |
+| d10 | E WB u2-l2 #13-14 | isosceles triangle, equal sides a, apex angle 75 deg (figure): area in terms of a, or for a = 7 cm | 5 |
+| d11 | E WB u2-l2 #15-16 | cos^4 2x - sin^4 2x | 5, 6 |
+| d12 | E WB u2-l2 #17-18 | (cot t - tan t)/(cot t + tan t) -> cos 2t: which is equivalent | 10 |
+| d13 | E WB u2-l2 #19 | sum to product: sin 10x/(sin 9x + sin x) -> cos 5x/cos 4x | 4, 9 |
+| d14 | E | sin 2x by squaring sin x +- cos x = k (not m2... values 1/2, 2/3, 1/3) | 7 |
+| d15 | E | power reduction: cos^2 kx or sin^2 kx in terms of cos 2kx: which is equivalent | 4 |
+
+### u2-l3 trig equations
+
+| Pattern | Model | Skill | New exams |
+|---|---|---|---|
+| e1 | 2026 #7 | quadratic in cos x or sin x factoring with one rejected root, single answer in [0, 2pi) | 4, 5, 10 |
+| e2 | 2026 #8 | a sin x + b sec x = 0 (or a cos x + b csc x) -> sin 2x = k on a half-period interval | 5, 7, 9 |
+| e3 | E WB u2-l3 #3 | (1 + cot^2 x)/cot^2 x = 2 -> sec or csc value | 6 |
+| e4 | E WB u2-l3 #4 | 3 cos^2 x = sin^2 x -> tan^2 x = 3 | 8 |
+| e5 | E WB u2-l3 #5 | sqrt3 sin 3x - cos 3x = 0 type -> tan 3x = k: solutions in a short interval, or the number of solutions | 4, 8 |
+| e6 | E WB u2-l3 #6 | sqrt3 tan(x/2) - 1 = 0 type in [0, 2pi) | 9, 10 |
+| e7 | E WB u2-l3 #7 | cot^2 x + a csc x = b -> quadratic in csc x, one root rejected | 7 |
+| e8 | E WB u2-l3 #8 | 4 sec^2 x - 9 sec x + 2 = 0 -> sec x = 2, 1/4 rejected | 9 |
+| e9 | E WB u2-l3 #9 | 1/(1 - sin x) + 1/(1 + sin x) = 4 -> sec^2 x = 2 | 6 |
+| e10 | E WB u2-l3 #10 | cos 2x - 2 sin 2x cos 2x = 0: factor (do not divide), solutions in a short interval | 5 |
+| e11 | E WB u2-l3 #11 | grouping: 4 sin x cos x - 2 sqrt3 sin x - 2 cos x + sqrt3 = 0 | 10 |
+| e12 | E WB u2-l3 #12 | sin(x + pi/4) + sin(x - pi/4) = 1 -> sqrt2 sin x = 1 | 9 |
+| e15 | E WB u2-l3 #13-14 | Ferris wheel (figure optional): h = 67.5 - 67.5 cos t style, full turn in T minutes -> time to reach a given height | 7 |
+| e16 | E WB u2-l3 #15 | figure: the curves y = cos x and y = tan x (first use), y = sin x and y = 1/2-type line (second use) on [0, 2pi): number of solutions from the graph | 6, 10 |
+| e17 | E | number of solutions (first use) or sum of solutions (second use) in an interval (not m3q9, m5q9, u2e3q10, u2e3q12) | 4, 8 |
+| e18 | E | which value is NOT a solution (general solution) | 7 |
+| e20 | E | multiple angle in an interval (sin 3x = -1, tan 2x = -1 type) | 6 |
+| e21 | E | shifted angle: sin(x + pi/6) = 1/2 type | 5 |
+| e22 | E | equation with a double-angle identity (cos 2x + a sin x = b) | 4 |
+| e24 | E | sec x = 2 cos x or csc x = 2 sin x type in an interval | 8 |
+
+### u3-l1 special derivatives, tangent/normal, motion
+
+| Pattern | Model | Skill | New exams |
+|---|---|---|---|
+| 6a1 | 2025 #2 | f'(-pi/6) of a sin x - b cos x | 5 |
+| 6a2 | 2025s #2 | f'(3pi/2) of sin x + pi cos x type: the pi coefficient survives | 6 |
+| 6a3 | 2024 #2 | f'(pi/2) of k sin(x + pi) - x^2/pi | 11 |
+| 6a4 | 2024s #3 | f'(0) of sin(x/a) + cos(pi/2): a constant trig term | 7 |
+| 6a5 | 2024s #6 | k cot 2x at pi/6 (or 2025s #6 cot pi x at 1/4) | 14 |
+| 6a6 | 2023 #4 | k/sin x at pi/4 (csc derivative) | 10 |
+| 6a7 | 2026r #1 | f'(0) of k sin x - e^{-x} | 8 |
+| 6a8 | 2026r #5 | f'(pi/4) of tan x - (c + csc x) type | 15 |
+| 6o | 2026 #9 | f' x f for sin x + cos x type simplifies to a double angle (second use: another combination, e.g. cos x - sin x) | 8, 11 |
+| 6p | 2026r #10 | collapses by an identity to one reciprocal function, then f'(x) | 9 |
+| 6b1 | 2025 #1 | f'(x) of ln(a x^3) with parameter a | 9 |
+| 6b2 | 2025s #1 | f'(x) of ln(x^n/e) | 12 |
+| 6q | 2024s #9 | f'(x) of a root of a power of x (power rule), answer as a radical | 11 |
+| 6c | 2024s #2 | y'(a) of an exponential quotient that simplifies | 7 |
+| 6e | 2024s #10 | b^{kx} with f'(a) given -> a | 12 |
+| 6f1 | 2025 #5 | slope of the normal to a^{-kx} at x = log_a b | 10 |
+| 6f2 | 2025s #5 | slope of the normal to b^{c - x} where the exponent is 0 | 5 |
+| 6f3 | 2026r #2 | slope of the normal for a ln x + b/x at x = 1 | 12 |
+| 6g | 2025 #7 | applied right-triangle figure: length k csc t - k (or k sec t - k): d/dt at a special angle | 15 |
+| 6h | 2025s #8 | A(t) = N e^{kt} (a growth context with units): the rate at t = 1/k given -> N | 13 |
+| 6i | 2024 #6 | x where the tangent is parallel to ax + by + c = 0 for e^x - kx or ln x^2 (WB u3-l1 #9) | 6 |
+| 6j1 | 2023 #3 | times of rest of a cubic s(t) with v = 0 having integer roots | 13 |
+| 6j2 | 2024s #15 | figure: graph of s(t) on a grid (smooth with turning points): instants of rest | 5 |
+| 6k1 | 2024s #4 | velocity when the acceleration is zero (cubic) | 10 |
+| 6k2 | 2026r #4 | position when the acceleration is zero (cubic) | 6 |
+| 6l1 | 2025 #4 | s(t) = A sin kt (a spring, a pendulum weight): position when the velocity is zero | 7 |
+| 6l2 | 2025s #10 | s(t) = c - k sin t (or cos with v(0) not 0): position at the first instant of rest | 8 |
+| 6m | 2024 #3 | velocity when the particle returns to its start (s = at^2 - bt^3 + c) | 15 |
+| 6n1 | 2023 #15 | interval of motion in the negative direction (cubic) | 9 |
+| 6n2 | 2024s #16 | figure: graph of s(t): intervals of motion in the positive direction | 14 |
+| aE1 | E WB u3-l1 #5 | «أيُّ الآتية ليس لمنحناه مماس أفقي»: 3x + sin x + 2 type among three that have one | 14 |
+| aE2 | E WB u3-l1 #4, #8 | equation (or y-intercept) of the tangent at a point for 2e^x + x or ln x^2 at x = e^2 | 13 |
+
+### u3-l2 product/quotient, higher derivatives
+
+| Pattern | Model | Skill | New exams |
+|---|---|---|---|
+| 7a | 2023 #2 | f'(x) of (x - a) cos x type, answer written cos x + (a - x) sin x | 8 |
+| 7b1 | 2023 #5 | f'''(x) when f'(x) is a rational expression to split first | 5 |
+| 7b2 | 2024s #7 | f'''(x) of ax - 1/x type | 13 |
+| 7b3 | 2024 #5 | f''(pi/4) of csc x + e^2 type (or sec x + constant) | 15 |
+| 7h | 2026 #11 | f'' + k f' (or f'' - k^2 f, WB u3-l3 #22) for e^{kx} + e^{-kx} type | 7, 12 |
+| 7g | 2026 #10 | root times polynomial with a constant b, f'(a) given (a negative a in one use) -> b | 13, 14 |
+| 7c1 | 2024s #5 | figure, two graphs: h = f g, h'(a) | 8 |
+| 7c2 | 2025 #3 | figure, two piecewise-linear graphs: u = f + k/g, u'(a) | 11 |
+| 7c3 | 2025s #3 | figure, one graph: h = g(x) e^{-x} at a smooth maximum of g | 9 |
+| 7c4 | 2024 #4 | figure, one graph: g = -1/f, g'(a) | 12 |
+| 7c5 | 2026r #3 | figure, two graphs: h = f/(g + c) with g horizontal at a | 7 |
+| 7d | 2025 #6 | dy/dx of (a + sin 2x)/(b + cos 2x), simplified numerator | 10 |
+| 7e1 | 2026 #12 | context k/(t + c)^2 with units in stem and options | 14 |
+| 7e2 | 2025s #4 | context rational model t^2/(c + t^2) (units in options) | 15 |
+| 7f | 2025s #7 | point on y = k/(x + c) with a domain restriction where f' has a given value | 9 |
+| l2a | E WB u3-l2 #19-20 | v(t) = 10/(2t + 15) type velocity of a car: acceleration at a given t | 10 |
+| l2b | E WB u3-l2 #21 | rectangle with length 6t + 5 and width sqrt t (cm, seconds): rate of change of the area at t | 6 |
+| l2c | E WB u3-l2 #13 | points of a horizontal tangent of x^2/(x^2 + 1) type (quotient) | 5 |
+| l2d | E WB u3-l2 #11 | tangent to (1 + sin x)/cos x at (pi, -1) type: slope or y-intercept | 11 |
+| l2e | E WB u3-l2 #18 | f = ln x/x: f''(x) or f''(1) | 6 |
+
+### u3-l3 chain rule, parametric
+
+| Pattern | Model | Skill | New exams |
+|---|---|---|---|
+| 8a | 2023 #1 | f'(x) of e^{cuberoot(x)} | 12 |
+| 8b | 2023 #6 | f'(x) of sqrt(ln x)-type written through f(x) | 14 |
+| 8c1 | 2026r #8 | x of the horizontal tangent of a^{c - x^2} or a^{x^2 + c} | 9 |
+| 8c2 | 2024 #7 | a^{quadratic} whose exponent vanishes at x0, f'(x0) given -> a (a power of e) | 15 |
+| 8d1 | 2026 #15 | parametric a sec t, tan t + c (or a csc t, cot t) at a special t | 10, 12 |
+| 8d2 | 2023 #8 | parametric where dy/dx is constant (x = tan^2 t, y = sec^2 t type) or simple in t | 9 |
+| 8e | 2024s #8 | f'(pi/4 or pi/6) of ln(sec^2 x) or ln(cos^2 x) type | 5 |
+| 8f1 | 2026 #13 | f'(e) of log_a(c + ln x) | 8, 13 |
+| 8f2 | 2024s #11 | f'(c) of log_a(quadratic) | 14 |
+| 8f3 | 2025 #11 | f'(x) of log10 of a product (a - bx)(a + bx) | 7 |
+| 8f4 | 2025s #11 | f'(a) of (log_2(x - 1))^n with an integer log value | 15 |
+| 8f5 | 2024 #8 | dy/dx of log10(trig function), rewritten | 11 |
+| 8f6 | 2026r #9 | dy/dx of log(polynomial), base 10 unwritten, domain given | 6 |
+| 8g | 2025 #8 | f'(0) of c e^{x^n} sqrt(kx + b) (one term vanishes at 0) | 5 |
+| 8h1 | 2025 #9 | h = nth root of (c + k f^m) with f(a), f'(a) given (or WB u3-l3 #21 sqrt(4 + 3f)) | 5 |
+| 8h2 | 2026r #6 | h = (c - k f)^n with f(a), f'(a) given | 13 |
+| 8i | 2025 #10 | k^{cot x} (or k^{tan x}, 3^{cot x} WB #12), f'(a) given as a logarithm -> k | 12 |
+| 8j | 2025s #9 | (f o g)'(a) from a list of four values (one a decoy) | 10 |
+| 8k1 | 2026 #14 | figure, two piecewise-linear graphs: h = f^2 - g (or g^2 + kf) | 10, 13 |
+| 8k2 | E, template 2026 #14 | figure, two graphs: h = f(g(x)), h'(a) | 6 |
+| 8k3 | E, template 2026 #14 | figure, one graph: h = sqrt(f(x)) or h = f(2x) or f(x^2) at a | 15 |
+| 8l | 2026r #7 | f'(x) of x - k cos((ax)^2) type | 11 |
+| 8m | 2026r #11 | context k a^{1/(t+1)} with a fractional base, units in stem | 11 |
+| l3a | E WB u3-l3 #24-26 | x = sin^2 t, y = 2 cos t: dy/dx in terms of t, or where the tangent is vertical | 14 |
+| l3b | E WB u3-l3 #30-31 | speed bump (figure): x = 10 sin t, y = 2 + 2 cos 2t, lengths in cm: slope at a special t | 8 |
+| l3c | E WB u3-l3 #18 | ellipse x = a cos t, y = b sin t with numbers: y-intercept of the tangent at t = pi/4 | 6 |
+| l3d | E WB u3-l3 #19-20 | y = e^{ax}: the point where the tangent slope is 1, or the constant k in the normal x + y = k with numbers | 7 |
+| l3e | E WB u3-l3 #27 | car with v(t) = 15 t e^{-0.05 t^2} type: the velocity when the acceleration is zero | 8 |
+| l3f | E WB u3-l3 #16-17 | f = 3 sin x - sin^3 x: f'(x) simplifies to 3 cos^3 x | 9 |
+| l3g | E WB u3-l3 #28-29 | f(u) = u^5 + 1, u = g(x) = sqrt x: (f o g)'(1) type | 7 |
+
+### u3-l4 implicit differentiation
+
+| Pattern | Model | Skill | New exams |
+|---|---|---|---|
+| 9a1 | 2026 #16 | a^x ln y = x/y - 1 type: dy/dx at the point where y = 1 (find x first) | 6, 7, 14 |
+| 9a2 | 2023 #9 | y^2 = k cos(c e^{ln x}) type at a point | 10 |
+| 9a3 | 2024 #9 | y^n = ln(xy) at a point | 12 |
+| 9b1 | 2023 #10 | d/dx(ln y) for a variable base and exponent | 14, 15 |
+| 9b2 | 2024 #10 | dy/dx of x^{1/x} type, answer in x and y | 9, 10 |
+| 9c | 2026 #17 | tangent to sqrt x + sqrt y = c or another relation at a lattice point: y-intercept (or x-intercept) | 7, 12, 13 |
+| l4a | E WB u3-l4 #1 | x^3 y^3 = 144 type: dy/dx at a point or as an expression | 8 |
+| l4b | E WB u3-l4 #2 | xy = sin(x + y) type at a simple point | 5 |
+| l4c | E WB u3-l4 #4 | x sin y - y cos x = 1 type at a simple point | 13 |
+| l4d | E WB u3-l4 #8 | tangent to x e^y + y ln x = 2 at (1, ln 2) type: slope or intercept | 15 |
+| l4e | E WB u3-l4 #10 | ellipse x^2/2 + y^2/8 = 1 type: slope at a point | 11 |
+| l4f | E WB u3-l4 #15 | ellipse: the point in the first quadrant where the slope equals a given value | 9 |
+| l4g | E WB u3-l4 #14 | normal to (x + y)^3 = x^2 + y at (1, 0) type: slope or intercept. Not m3q20, m7q20 | 6 |
+| l4h | E WB u3-l4 #16 | x^2 + xy + y^2 = 7 type: x-intercepts of the curve, the common slope of the tangents there | 8 |
+| l4i | E WB u3-l4 #12 | d2y/dx2 of x^2 + y^2 = 8 type at a point. Not u3e2q10, m2q19 | 11 |
+| l4j | E WB u3-l4 #11 | d2y/dx2 of x^2 y - 4x = 5 or y^2 = x^3 type at a point | 5 |
+
+### u3-l5 related rates
+
+| Pattern | Model | Skill | New exams |
+|---|---|---|---|
+| 10a | 2023 #11 | two perpendicular roads, moving object toward the intersection, fixed point on the other road: rate of the distance | 8, 12 |
+| 10b | 2023 #12 | isosceles triangle, fixed equal sides, angle rate -> area rate at a special angle (WB u3-l5 #4-5), figure | 11, 15 |
+| 10c | 2024s #12 | circle: dA/dt given -> dC/dt at a radius | 14 |
+| 10d | 2025 #12 | observer at height h above a straight path, object at speed v, dtheta/dt when right below (figure) | 10, 13 |
+| 10e | 2025s #12 | particle on y = k/(c + sqrt x) or y = 10/(1 + x^2) (WB u3-l5 #6): dx/dt given -> dy/dt | 8, 13 |
+| 10f | 2024 #11 | object rising with h = k t^2 or at constant speed, watched from a fixed point (figure): dtheta/dt, rad/min decimals. New contexts (lift on a building, a hot-air balloon), not rocket/drone | 6, 7 |
+| 10g | 2024 #12 | cube side grows at a constant rate from a given length: dV/dt after a given time | 5 |
+| 10h | 2026 #18 | cylinder (figure with height and diameter) filled or drained in L/min: constant dh/dt in m/min (or cm/min) | 5, 10, 11 |
+| 10i | 2026r #13 | sphere: dr/dt -> dV/dt at r (units in options), or WB u3-l5 #1 dV/dt -> dr/dt | 6, 15 |
+| 10j | 2023 written Q3c | sand cone with height tied to the radius (h = 2r type), dV/dt given -> dh/dt at a height (V formula given) | 9 |
+| l5a | E WB u3-l5 #3 | balloon filled at a constant rate for T seconds (from V = 0): radius then, dr/dt then | 12 |
+| l5b | E WB u3-l5 #7 | plane at height 6 km passes over a radar: when the distance is 10 km the distance rate is 300 km/h -> the speed of the plane (figure) | 7 |
+| l5c | E WB u3-l5 #8 | builder pulls a 5 m board up a wall: top rises 0.15 m/s | 9 |
+| l5d | E WB u3-l5 #9-10 | rectangle under y = e^{-x^2/2} (figure): area in x, its rate at given x and dx/dt | 14 |
+
+### u4-l1 complex numbers
+
+| Pattern | Model | Skill | New exams |
+|---|---|---|---|
+| 11a | 2024 #18 | i^n x sqrt(-k): sign x real vs imaginary (other use: 2023 #18). Not m1q27, m9q28, m10q26 | 5, 7 |
+| 11b | 2023 #19 | equality of complex numbers with x, y on both sides (WB u4-l1 #25-26 form), one unknown at once or a simple system as the model | 7, 8 |
+| 11c | 2024 #19 | z = c + ai with \|z\| given -> the positive a (other use: 2023 #20 k in a fraction) | 7, 10 |
+| 11d | 2024s #19 | figure: a vector in the Argand plane -> conj z | 9 |
+| 11e | 2024s #21 | z = a + ik with \|z\| and an Arg interval -> k | 4 |
+| 11f | 2024s #22 | r(cos t + i sin t) with a quadrantal t -> standard form | 6, 9 |
+| 11g | 2024s #23 | Arg(c + ia + z) = pi/4 with z given -> a (other use: 2025 #20, = -pi/2) | 6, 9 |
+| 11h | 2024 #20 | Arg(a + bi) = alpha -> Arg(b + ai) in terms of alpha | 8 |
+| 11i | 2025 #18 | figure: a point (a sqrt3, -a) as a vector -> trig form | 6 |
+| 11j | 2025s #21 | Arg(z - w) for two given numbers (difference purely imaginary in one use | 5, 9 |
+| 11k | 2025s #18 | \|z^2\| for z = a - bi | 6 |
+| 11l | 2025s #20 | \|z\| and Arg(conj z) -> standard form | 10 |
+| 11n | 2026 #19 | z = a + ib with a sign condition and \|z\| given -> trig form | 4, 10 |
+| 11n2 | 2026r #18 | trig form of k i (a + bi): expand first | 7 |
+| 11o | 2026 #24 | smaller angle between two numbers (difference below pi) | 4, 5 |
+| 11p | 2026r #20 | the real a from Arg(a + bi) = special angle | 4 |
+| 11q | 2025s #25 | \|z1 z2\| given -> two values of p | 5 |
+| l1a | E WB u4-l1 #1-6 | principal root in terms of i: sqrt(-28/9), 3 sqrt(-32) type | 10 |
+| l1c | E WB u4-l1 #27-28 | trig form of a real or pure imaginary number: 6, -5i | 8 |
+| l1d | E WB u4-l1 #24 | figure: several labelled points in the plane | 8 |
+
+### u4-l2 operations
+
+| Pattern | Model | Skill | New exams |
+|---|---|---|---|
+| 12a1 | 2023 #21 | (a^2 + b^2)/(a + bi) = p + qi -> a x b | 4 |
+| 12a2 | 2024 #22 | (a - ki)/(1 - mi) = b + ni with real a, b -> a | 10 |
+| 12b1 | 2023 #22 | z1/z2 or z1 z2 given in trig form | 4, 5 |
+| 12b2 | 2024 #23 | z = r cos(-t) - r i sin(-t): trig form of z^2 | 6 |
+| 12c | 2023 #23 | one square root of p + qi has the form a + ki -> a (other use: 2024 #24) | 4, 5 |
+| 12d | 2024s #24 | (a - bi)^3 in standard form | 8 |
+| 12e | 2025 #19 | z - k conj z = a + bi -> z (other use: 2026r #19 z + k conj z) | 7, 8 |
+| 12f1 | 2026 #20 | z + iw + k for two given numbers | 6 |
+| 12f2 | 2026 #21 | zw | 7 |
+| 12f3 | 2026r #21 | z/w in standard form | 6, 9 |
+| 12f4 | 2026r #22 | a z + b w | 7 |
+| 12f5 | 2025 #22 | 1/z + w/\|z\|^2 | 8 |
+| 12f6 | 2025s #22 | z + k conj(w) | 10 |
+| 12f7 | 2024 #21 | z^2 - w^2 | 9 |
+| 12g | 2025 #23 | figure: square in the plane, two adjacent vertices given -> product (or a value) of the other vertices | 7 |
+| 12h | 2025 #24 | z1 = a + pi, z2 given, \|z1/z2\| = k -> +-p | 4 |
+| 12i | 2025s #19 | (a + bi)/(ki) | 5 |
+| 12j1 | 2026 #23 | quadratic with a given complex root | 5, 9 |
+| 12j2 | 2025s #24 | a - ki is a root of x^2 - cx + b -> b | 10 |
+| 12j3 | 2026r #24 | complex root of a real quadratic -> a + b | 6 |
+| 12k | 2026 #22 | (b + ki)/(1 + bi): the two values of b making z real | 6, 9 |
+| 12l | 2026r #25 | two given numbers: \|z1 z2\| (a surd) | 10 |
+| l2a | E WB u4-l2 #22 | \|(u - 9i)/(3 + i)\| = 5, u negative -> u | 9 |
+| l2c | E WB u4-l2 #17 | omega = 1/2 + (sqrt3/2) i: omega^3 (or trig form) | 5 |
+| l2d | E WB u4-l2 #19-20 | z1 conj(z1) or z2^3 for z given in trig form | 4 |
+| l2e | E WB u4-l2 #7-8 | figure: z and w as points: Arg(wz) or \|w/z\| | 8 |
+| l2f | E WB u4-l2 #10-13 | z in standard form, \|w\| and Arg(w) given: Arg(zw) or \|zw\| | 7 |
+| l2g | E WB u4-l2 #14-16 | both square roots of a number like -15 + 8i | 8, 10 |
+
+### u4-l3 loci
+
+| Pattern | Model | Skill | New exams |
+|---|---|---|---|
+| 13a | 2023 #24 | greatest Arg on \|z - c\| = r with \|c\| = 2r | 4 |
+| 13b | 2023 #25 | figure: perpendicular bisector with its two points (not through O) -> \|z - z1\| = \|z - z2\| | 5, 8 |
+| 13c | 2024s #25 | figure: closed disc -> \|z - z0\| <= r | 9 |
+| 13d | 2025 #25 | figure: annulus, one circle dashed | 6, 8 |
+| 13e | 2025s #23 | figure: wedge from a point, one ray dashed | 4, 10 |
+| 13f | 2026 #25 | figure: disc cut by a wedge from a point, one ray dashed | 4, 5, 6 |
+| 13g | 2026r #23 | figure: a single ray with open vertex -> Arg(z - z0) = t | 7 |
+| l3a | E WB u4-l3 #4, #6 | Cartesian equation of \|z + 3 + 5i\| = \|z - i\| | 7 |
+| l3b | E WB u4-l3 #1 | z with \|z + 5i\| - 3 = 1: centre and radius (radius 4, not 3) | 8 |
+| l3c | E WB u4-l3 #5 | locus of \|z + 3i\|/\|z - 6i\| = 1: a line (which) | 6 |
+| l3d | E WB u4-l3 #17 | figure: disc cut by a dashed perpendicular bisector: system of inequalities | 7 |
+| l3e | E WB u4-l3 #13 | figure: disc with -pi/3 < Arg(z) < 0 (sector from the origin): system | 9 |
+| l3f | E WB u4-l3 #18 | the number on both \|z - 3i\| = 13-type circle and a ray Arg(z - 4) = pi/4: simple numbers. Not u4e1q12, m2q29 | 5 |
+| l3g | E WB u4-l3 #15-16 | circle through the origin and the points u, v (u = -7 + 7i, v = 7 + 7i type) -> \|z - z1\| = r | 10 |
+| l3h | E | which number lies on a given locus | 10 |
+| l3i | E | greatest or least value of \|z\| for z on \|z - c\| = r | 9 |

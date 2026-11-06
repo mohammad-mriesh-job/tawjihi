@@ -2,18 +2,7 @@
 wrong: {original option index: reason}; option 0 is the correct one as written in u4.py."""
 from explain_common import E, QUADS
 
-IPOW = r"قوى $i$ تتكرّر كل أربع: $i^1=i$ ، $i^2=-1$ ، $i^3=-i$ ، $i^4=1$. لحساب $i^n$ نقسم $n$ على $4$ ، والباقي يحدّد القيمة"
-CONJ = r"مرافق $a+bi$ هو $a-bi$ (نغيّر إشارة الجزء التخيلي فقط)، وحاصل ضربهما عدد حقيقي: $(a+bi)(a-bi)=a^2+b^2$"
-DIVC = r"لقسمة عددين مركبين نضرب البسط والمقام في مرافق المقام، فيصبح المقام عددًا حقيقيًّا"
-MOD = r"مقياس $z=a+bi$ هو بُعده عن الأصل: $|z|=\sqrt{a^2+b^2}$"
-ARG = r"السعة الرئيسة بين $-\pi$ و $\pi$: نحسب زاوية الإسناد $\theta$ من $\tan\theta=\left|\frac ba\right|$ ، ثم حسب الربع: الأول $\theta$ ، الثاني $\pi-\theta$ ، الثالث $-\pi+\theta$ ، الرابع $-\theta$"
-CIRCLE = r"المعادلة $|z-z_1|=r$ تعني أن بُعد $z$ عن $z_1$ ثابت ويساوي $r$ ، فهي دائرة مركزها النقطة التي تمثّل $z_1$ ونصف قطرها $r$"
-PERP = r"المعادلة $|z-z_1|=|z-z_2|$ تعني أن $z$ على البُعد نفسه من النقطتين، فهي العمود المنصّف للقطعة الواصلة بينهما"
-RAY = r"المعادلة $\text{Arg}(z-z_1)=\theta$ تمثّل شعاعًا يبدأ بالنقطة $z_1$ (ولا يشملها لأن $\text{Arg}(0)$ غير معرّفة) ويصنع زاوية $\theta$ مع الاتجاه الموجب لمستقيم يوازي المحور الحقيقي"
-POLAR = r"في الصورة المثلثية: عند الضرب نضرب المقاييس ونجمع السعات، وعند القسمة نقسم المقاييس ونطرح السعات"
-EQ = r"تساوي عددين مركبين يعني تساوي الجزأين الحقيقيين وتساوي الجزأين التخيليين"
-FORM = r"لكتابة $|z-z_1|$ من معادلة مثل $|z+a+bi|$: نُخرج إشارة سالبة: $z+a+bi=z-(-a-bi)$ ، فالمركز $(-a,-b)$ (إشارتا المركز عكس إشارتي المعادلة)"
-I2 = r"تذكّري دائمًا: $i^2=-1$"
+from explain_u4_common import *
 
 EXPLAIN = {
 # ============================================================ الاختبار الأول
@@ -667,3 +656,14 @@ EXPLAIN = {
     },
 ),
 }
+
+from explain_u4_e4 import EXPLAIN as _X4
+from explain_u4_e5 import EXPLAIN as _X5
+from explain_u4_e6 import EXPLAIN as _X6
+from explain_u4_e7 import EXPLAIN as _X7
+from explain_u4_e8 import EXPLAIN as _X8
+from explain_u4_e9 import EXPLAIN as _X9
+from explain_u4_e10 import EXPLAIN as _X10
+for _part in (_X4, _X5, _X6, _X7, _X8, _X9, _X10):
+    assert not set(_part) & set(EXPLAIN), set(_part) & set(EXPLAIN)
+    EXPLAIN.update(_part)

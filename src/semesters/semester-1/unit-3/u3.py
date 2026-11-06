@@ -334,6 +334,10 @@ Q('u3e4q12', L[5], 'hard',
   truth=(120*60+160*80)/sqrt(120**2+160**2)),
 ]
 
+from u3_exams_5_8 import EXAMS_5_8
+from u3_exams_9_12 import EXAMS_9_12
+from u3_exams_13_15 import EXAMS_13_15
+
 exams = [dict(id=f'u3-e{i+1}', title=tt, questions=qq) for i, (tt, qq) in enumerate(
-    [('الاختبار الأول', E1), ('الاختبار الثاني', E2), ('الاختبار الثالث', E3), ('الاختبار الرابع', E4)])]
+    [('الاختبار الأول', E1), ('الاختبار الثاني', E2), ('الاختبار الثالث', E3), ('الاختبار الرابع', E4)] + EXAMS_5_8 + EXAMS_9_12 + EXAMS_13_15)]
 build(meta, exams, 'u3')

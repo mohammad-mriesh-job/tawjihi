@@ -815,3 +815,14 @@ EXPLAIN = {
     tip=r"عند $x=-2$: $(x-1)=-3$ ، فلا تنسي الإشارة السالبة.",
 ),
 }
+
+from explain_u1_e4 import EXPLAIN as _X4
+from explain_u1_e5 import EXPLAIN as _X5
+from explain_u1_e6 import EXPLAIN as _X6
+from explain_u1_e7 import EXPLAIN as _X7
+from explain_u1_e8 import EXPLAIN as _X8
+from explain_u1_e9 import EXPLAIN as _X9
+from explain_u1_e10 import EXPLAIN as _X10
+for _part in (_X4, _X5, _X6, _X7, _X8, _X9, _X10):
+    assert not set(_part) & set(EXPLAIN), set(_part) & set(EXPLAIN)
+    EXPLAIN.update(_part)

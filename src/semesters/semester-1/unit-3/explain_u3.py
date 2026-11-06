@@ -2,17 +2,7 @@
 wrong: {original option index: reason}; option 0 is the correct one as written in u3.py."""
 from explain_common import E
 
-DER = r"قواعد مشتقات الاقترانات الخاصة: $(e^x)'=e^x$ ، $(\ln x)'=\dfrac1x$ ، $(a^x)'=a^x\ln a$ ، $(\sin x)'=\cos x$ ، $(\cos x)'=-\sin x$ ، $(\tan x)'=\sec^2x$ ، $(\sec x)'=\sec x\tan x$"
-PROD = r"قاعدة مشتقة الضرب: $(uv)'=u'v+uv'$ (مشتقة الأول × الثاني + الأول × مشتقة الثاني)"
-QUOT = r"قاعدة مشتقة القسمة: $\left(\dfrac uv\right)'=\dfrac{u'v-uv'}{v^2}$ (مشتقة البسط × المقام − البسط × مشتقة المقام، على مربع المقام)"
-CHAIN = r"قاعدة السلسلة: مشتقة الاقتران المركّب = مشتقة الخارجي (والداخل كما هو) × مشتقة الداخلي"
-IMPL = r"في الاشتقاق الضمني نشتق كل حدّ بالنسبة إلى $x$ ، و $y$ اقتران في $x$ ، فمشتقة أيّ حدّ فيه $y$ تُضرب في $\dfrac{dy}{dx}$ (قاعدة السلسلة)"
-PARAM = r"مشتقة المعادلات الوسيطية: $\dfrac{dy}{dx}=\dfrac{dy/dt}{dx/dt}$"
-RATES = r"خطوات المعدّلات المرتبطة: (1) نكتب علاقة بين الكميات، (2) نشتق الطرفين بالنسبة إلى الزمن $t$ ، (3) نعوّض القيم في اللحظة المطلوبة."
-MOTION = r"في الحركة: السرعة $v(t)=s'(t)$ ، والتسارع $a(t)=v'(t)=s''(t)$ ، والسكون اللحظي يعني $v(t)=0$"
-LINE = r"معادلة المستقيم بمعلومية ميل ونقطة: $y-y_1=m(x-x_1)$"
-LOGA = r"مشتقة اللوغاريتم لأساس $a$: $\dfrac{d}{dx}\log_a u=\dfrac{u'}{u\ln a}$"
-SEGMENT = r"المشتقة على قطعة مستقيمة تساوي ميلها: $m=\dfrac{y_2-y_1}{x_2-x_1}$ (فرق الصادات ÷ فرق السينات)"
+from explain_u3_common import *
 
 EXPLAIN = {
 # ============================================================ الاختبار الأول
@@ -972,3 +962,18 @@ EXPLAIN = {
     },
 ),
 }
+
+from explain_u3_e5 import EXPLAIN as _X5
+from explain_u3_e6 import EXPLAIN as _X6
+from explain_u3_e7 import EXPLAIN as _X7
+from explain_u3_e8 import EXPLAIN as _X8
+from explain_u3_e9 import EXPLAIN as _X9
+from explain_u3_e10 import EXPLAIN as _X10
+from explain_u3_e11 import EXPLAIN as _X11
+from explain_u3_e12 import EXPLAIN as _X12
+from explain_u3_e13 import EXPLAIN as _X13
+from explain_u3_e14 import EXPLAIN as _X14
+from explain_u3_e15 import EXPLAIN as _X15
+for _part in (_X5, _X6, _X7, _X8, _X9, _X10, _X11, _X12, _X13, _X14, _X15):
+    assert not set(_part) & set(EXPLAIN), set(_part) & set(EXPLAIN)
+    EXPLAIN.update(_part)

@@ -259,7 +259,9 @@ Q('u2e3q12', L3, 'medium',
   truth=lambda: sum(sols(2*sin(x)-sqrt(3), 0, 2*pi))),
 ]
 
-exams = [dict(id='u2-e1', title='الاختبار الأول', questions=E1),
-         dict(id='u2-e2', title='الاختبار الثاني', questions=E2),
-         dict(id='u2-e3', title='الاختبار الثالث', questions=E3)]
+from u2_exams_4_7 import EXAMS_4_7
+from u2_exams_8_10 import EXAMS_8_10
+
+exams = [dict(id=f'u2-e{i+1}', title=tt, questions=qq) for i, (tt, qq) in enumerate(
+    [('الاختبار الأول', E1), ('الاختبار الثاني', E2), ('الاختبار الثالث', E3)] + EXAMS_4_7 + EXAMS_8_10)]
 build(meta, exams, 'u2')
