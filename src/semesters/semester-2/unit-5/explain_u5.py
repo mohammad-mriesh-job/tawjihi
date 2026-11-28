@@ -934,3 +934,18 @@ from explain_u5_e10 import EXPLAIN as _X10
 for _part in (_X5, _X6, _X7, _X8, _X9, _X10):
     assert not set(_part) & set(EXPLAIN), set(_part) & set(EXPLAIN)
     EXPLAIN.update(_part)
+
+# exams 11-20
+from explain_u5_e11 import EXPLAIN as _X11
+from explain_u5_e12 import EXPLAIN as _X12
+from explain_u5_e13 import EXPLAIN as _X13
+from explain_u5_e14 import EXPLAIN as _X14
+from explain_u5_e15 import EXPLAIN as _X15
+from explain_u5_e16 import EXPLAIN as _X16
+from explain_u5_e17 import EXPLAIN as _X17
+from explain_u5_e18 import EXPLAIN as _X18
+from explain_u5_e19 import EXPLAIN as _X19
+from explain_u5_e20 import EXPLAIN as _X20
+for _part in (_X11, _X12, _X13, _X14, _X15, _X16, _X17, _X18, _X19, _X20):
+    assert not set(_part) & set(EXPLAIN), set(_part) & set(EXPLAIN)
+    EXPLAIN.update(_part)

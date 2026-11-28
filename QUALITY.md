@@ -1019,3 +1019,175 @@ $X\sim Geo(p)$ وجداول قيم $z$ المعتادة).
 | u4e10q10 | 2025s #23: a wedge from a point (open vertex), one ray dashed (here a wedge opening downwards, both angles negative); options = vertex sign x which ray is strict |
 | u4e10q11 | E (expected; WB u4-l3 #15-16), template 2023 #25 (a locus in z): circle through O, u and v (the angle between u and v is pi/2, so uv is a diameter) -> \|z - z1\| = r; options = centre sign x radius vs the diameter |
 | u4e10q12 | E (expected), template 2023 #25 (a locus in z): which number lies on the ray Arg(z + 1 - i) = pi/4 (the circle and bisector forms are in u4e2q12, u4e3q9); options = the point on the ray, its backward extension, a point of the ray with the opposite vertex, the vertex itself |
+
+## الوحدة 5 (التكامل) — الاختبارات 11–20 (27 تشرين الثاني 2026)
+
+**الطلب:** عشرة اختبارات إضافية لوحدة التكامل بأسئلة متنوعة قدر الإمكان وبجودة عالية، تغطّي كل الأفكار التي يمكن أن تأتي بها
+الوزارة على الوحدة حتى تكون الطالبة جاهزة لأيّ سؤال، مع إجابات مفصّلة في صفحة المراجعة.
+
+**الشكل:** صار للوحدة 20 اختبارًا (240 سؤالًا). كل اختبار جديد 12 فقرة بترتيب امتحان 2026 وتوزيعه: تكامل اقترانات خاصة والحركة 5 ·
+التعويض 2 · الكسور الجزئية 1 · الأجزاء 1 · المساحات والحجوم 2 · المعادلات التفاضلية 1. الاختبارات 1–10 لم تتغيّر (فرق `u5.ts`
+إضافات فقط، وبيانات الاختبارات العشرة الأولى مطابقة حرفيًّا)، والنماذج التجريبية والوحدات الأخرى لم تتغيّر بعد إعادة التوليد.
+
+**من أين جاءت الأفكار:**
+
+- *الفقرات الموضوعية الوزارية:* نُسخت كل فقرات التكامل في الأوراق الثماني (2023–2026، 98 فقرة) من الملفات الممسوحة فقرةً فقرة: النص
+  والبدائل وكيف بُني كل بديل، وحُلّت كلها وتُحقّق منها بـ sympy (لا مفتاح إجابة في الملفات). 100 سؤال جديد أخوات مباشرة لفقرات مسمّاة:
+  2026 — 19، 2024 التكميلي — 15، 2023 — 13، 2025 — 12، 2023 التكميلي — 11، 2024 — 10، 2026 المعيدون — 10، 2025 التكميلي — 10.
+  كل فقرة من الفقرات الـ98 لها أخت في الاختبارات الجديدة أو في نمطها نفسه، إلا «الموقع من $v=c-(at-b)^2$ مع موقع ابتدائي»
+  (2025 التكميلي #7)، وهو في الاختبار التاسع (`u5e9q5`) والنموذج السابع (`n7q5`).
+- *الأسئلة المقالية في الأوراق نفسها (14 سؤالًا):* المساحة بين منحنيين (في 7 أوراق) والحجم بطريقة الحلقات (في 7 أوراق)، والتكامل الدوري
+  بالأجزاء، والتعويض ثم الكسور الجزئية، و $x\sec^2x\tan x$ بالأجزاء، ومعادلة تفاضلية في سياق، وطرف أيمن يتحلّل بالتجميع قبل الفصل؛ كُتبت
+  بقالب الاختيار من متعدد، وهي أكثر الأفكار احتمالًا أن تتحوّل إلى فقرات موضوعية.
+- *أوراق المنهاج القديم (6 أسئلة):* نُسخت فقرات التكامل في أوراق 2021–2023 القديمة (90 فقرة)، وأُخذت منها أفكار لم تسألها أوراق 2023–2026:
+  خصائص التكامل المحدود بقيم معطاة، والتحليل والاختصار قبل التكامل، وثابت من تكامل محدود يساوي صفرًا، والتكامل مقابل المساحة من الرسم،
+  والتعويض مع اقتران مجرّد وقيم معطاة، وتعريف الاقتران الأصلي — كلها ضمن منهاج 2008 وبأسلوب الأوراق الحالية.
+- كتاب التمارين للفصل الثاني غير متاح على موقع المركز الوطني (الروابط المتوقعة تعطي 404)، فلم يُستعمل.
+
+**طريقة الكتابة:** لكل فقرة نموذج مسمّى ورمز نمط في تعليق فوق كل `Q(...)` في `u5_exams_11_13.py` و `u5_exams_14_17.py` و
+`u5_exams_18_20.py`، وجدول «نمط ← اختبارات» في القسم 10 من `semester-2/previous-ministry/ANALYSIS.md`. لا سؤال أصعب من نموذجه:
+البنية وعدد الخطوات والفخّ نفسها؛ وما فيه عامل سلسلة زائد (مثل $\cos^3 2x$ و $e^{x+2y}$) فخّ تستعمله الوزارة في الدرس نفسه
+(2026 #32 و 2026 #37)، وعُلّم $\cos^3 2x$ متوسطًا.
+
+**التنويع (مقيس من الأسئلة المكتوبة):** 95 نمطًا مختلفًا في 120 سؤالًا، ولا يتكرّر نمط داخل اختبار. أي اختبارين يشتركان في نمطين على الأكثر
+من الخمسة في الدرس الأول، ولا يشتركان في أيّ نمط من نمطَي التعويض، وفي نمط واحد على الأكثر من المساحات والحجوم. في كل اختبار بند حركة
+واحد على الأكثر من قانون السرعة وآخر من منحنى السرعة–الزمن، وحجم واحد ومساحة بين منحنيين واحدة على الأكثر. لا يتكرّر اقتران أو سياق
+بأرقام جديدة مع بنك الوحدة والنماذج التجريبية: فُحص ذلك آليًّا بالصيغ والبدائل، وبمقارنة الاقترانات حتى لو اختلفت كتابتها، وبكلمات
+السياق؛ وعُدّلت عشرة أسئلة بعد المراجعة لهذا أو لأن بديلًا لم يكن خطأً حقيقيًّا.
+
+**الصعوبة:** 31 سهلًا · 71 متوسطًا · 18 صعبًا (3 · 7 · 2 في ثمانية اختبارات، و 4 · 7 · 1 و 3 · 8 · 1 في اختبارين).
+
+**الأشكال (23):** منحنى السرعة–الزمن (6)، والمساحة تحت $\frac{k}{x}$ أو $\frac{k}{x+c}$ (3)، والمساحة تحت منحنى بلا أرقام على المحاور (2)،
+والمساحة بين منحنيين (3)، والحلقات (4)، والحجم الدوراني لمنحنى واحد (3)، والمنحنى $|x-c|+d$ (1)، والتكامل مقابل المساحة من الرسم (1).
+
+**الإجابات المفصّلة في صفحة المراجعة:** لكل سؤال الفكرة، ثم مراحل معنونة تكتب كل خطوة حسابية (التعويض وحدوده الجديدة، الاقتران الأصلي
+لكل حدّ، التعويض بالحدّين والطرح، $e^0=1$ و $\ln1=0$)، ثم «تحقّق» حيث يناسب (اشتقاق الناتج أو تعويض النقطة والشرط الأوّلي)، وسبب خطأ
+كل بديل بالعدد الذي يعطيه. متوسط الخطوات المرقّمة 7.3 لكل سؤال (أقلّها 5)، مقابل 6.0 في الاختبارات السابقة.
+
+**الصحة:** الفحوص الثلاثة لكل الأسئلة الـ120 آليًّا (لا سؤال يدوي)؛ فُحصت 776 مساواة في الحلول والشروح آليًّا، والـ40 التي أشار إليها الفحص
+روجعت كلها (معادلات تُحلّ وكتابة لا يقرؤها المحلّل) ولا خطأ بينها؛ وأُعيد اشتقاق كل إجابة باليد وقورنت الأشكال الـ23 بإجاباتها؛ وجميع الصيغ
+(4781 صيغة) تُعرض في KaTeX دون أخطاء. وفي المتصفح: الاختبارات العشرة كلها من البدء إلى التسليم والمراجعة، بأشكالها وشرح كل سؤال، ولا اسم
+درس ولا صعوبة أثناء الحلّ، ولا خطأ في وحدة التحكم. `npm run lint` و `npm run build` ينجحان.
+
+| الفقرة | النموذج الوزاري أو المتوقّع · شبكة البدائل |
+|---|---|
+| u5e11q1 | 2023 #2: integral of 1/sin^2(3x) + pi; options = cot vs tan x {minus sign and the constant times x} vs {plus sign and the constant left alone} |
+| u5e11q2 | 2026 #28: integral of sin^2 x on [0, pi] = a pi; here sin^2(x/3) on [0, 3pi/2] (sin(2x/3) vanishes at both limits); options = +-k pairs: the identity's sign, the 1/2 of the identity dropped |
+| u5e11q3 | 2024s #6: P' = -0.42 e^(-0.06t), P(0) = 548 -> P(t); here growth (the area covered by a water plant, use 2: growth); options = decimal slip in 0.56/0.07 (8 vs 80) x constant adjusted with e^0 = 1 or taken as the initial value |
+| u5e11q4 | 2024 #6: displacement for v = 2cos(t/3) on [0, 2pi], the interval ending at a special angle (use 1); here 4cos(2t/3) on [0, pi] (the lower limit gives sin 0 = 0, as in the model); options = sign (the integral of cos taken as -sin) x special value (sin(2pi/3) taken as 1/2) |
+| u5e11q5 | 2024s #12: v-t graph, the start x = 3 given -> the total distance (a new shape: a plateau, a dip below the axis, a rise above it); options = distance, displacement, final position, the area above the axis only |
+| u5e11q6 | 2023s #8: sin^2 x sin 2x; options = sign, sin <-> cos, a power-pattern filler (the integral of cos^4 x sin x) |
+| u5e11q7 | 2025 #6: sqrt(x^2 - x^4) on [-1, 0] (\|x\| = -x), then u = 1 - x^2; options = sign (\|x\| taken as x) x the 1/2 kept or lost |
+| u5e11q8 | 2025 #10: 1/(x^2 (x - 1)) (use 1: x^2 (x - c)); options = which log carries the minus x sign of the 3/x term |
+| u5e11q9 | 2023s #9: integral from 1 to 2 of ln x^2 by parts; options = the factor 4 on the first term only, the lower-limit value forgotten, added |
+| u5e11q10 | 2026r #6: shaded area under 5/x from 1 to a equals 15 (figure, use 2) -> a; options = powers of e: the coefficient as the exponent, ln 1 taken as 1, the area as the exponent (not divided by 2) |
+| u5e11q11 | E (expected; essays 2023s Q2b, 2025s Q2b), template 2026 #35: the area between two curves from their formulas, no figure (the intersections found first; use 1: two parabolas); options = the curves subtracted in the wrong order (negative), the intersection equation solved with the signs swapped (the integral on [-2, 1]), the lower curve not subtracted |
+| u5e11q12 | 2023s #13: dy/dx = tan x - x e^(-x^2) through (0, 0) (use 2: trig + an f' e^f term); here cot x - e^(cos x) sin x through (pi/2, 0); options = sign of the ln term x sign of the constant (one option also flips the exponential term, as the model) |
+| u5e12q1 | 2026r #1: integral of 2e^(4x) + 2^(4x) (one chain factor); options = coefficient 9/3 kept or the 9 lost x chain factor 3 divided under 7^(3x) or not (ln 7 in all four) |
+| u5e12q2 | 2025 #4: integral from a to 2a of (x + 1)/x = ln 6 -> a; here (x - 2)/x = ln 3 (the log term subtracted); options = 2x2: a vs 3a (the lower limit added in [x]) x ln 3 + ln 4 taken as ln(3 + 4) |
+| u5e12q3 | 2024s #6: P' = -0.42 e^(-0.06t), P(0) = 548 -> P(t) (use 1: decay; the temperature of a cooling cup of tea); options = decimal slip in 4.5/0.09 (50 vs 5) x constant adjusted with e^0 = 1 or taken as the initial value |
+| u5e12q4 | 2026r #5: total distance for v = 2cos t on [0, 3pi/2] (one interior zero, use 1); here A cos(t/k); options = a list: the displacement (also the first stretch), the stretch after the turn only, the coefficient 5 dropped |
+| u5e12q5 | 2024s #12: v-t graph, the start x = 2 given -> the total distance (a new shape: rising from v = 2, a long fall through the axis, a short stretch below it); options = distance, displacement, final position, the area above the axis only |
+| u5e12q6 | 2023s #7: (1 - 2x) times a cube root of (x^2 - x) (the given factor is -f'); here (2x - 4) times a square root of (4x - x^2); options = sign (the given factor taken as +du) x root index and power swapped |
+| u5e12q7 | 2024 #8: integral from 0 to 1 of 20x(1 - x)^3 by u = 1 - x; here x(2 - x)^3 on [0, 2] by u = 2 - x; options = sign (dx = -du with the limits not handled) x x = 2 - u vs 2 + u |
+| u5e12q8 | 2024 #9: 4/((x - 2)(x + 2)) (use 2: the fake ln of the denominator among the options); options = B's sign slip (the sum of the logs), ln of the expanded denominator times 3 or times 3/2 (as if the numerator were its derivative) |
+| u5e12q9 | 2026 #34: sec^2(sqrt x) by u = sqrt x then parts (use 2: an exponential of sqrt x; e^(sqrt x) itself is n5q12, so e^(-sqrt x)); options = the signs of the two terms |
+| u5e12q10 | 2026 #35: area under 4/x from 1 to a equals 12 (stem only, use 1) -> a; options = powers of e: ln 1 taken as 1, the coefficient as the exponent, the area as the exponent (not divided by 7) |
+| u5e12q11 | E (expected; essays 2024s Q3a, 2024 Q3b, 2026r Q3a, 2023 Q3a), template 2026 #36: washers from a figure (use 1: a line and a parabola that touches the x-axis); options = pi times the integral of (f - g)^2, pi forgotten, the subtraction in the wrong order |
+| u5e12q12 | 2025s #12: x dy/dx = sqrt(y) (3x + 1) through (1, 1); here sqrt(y) (4x - 1) through (1, 9); options = 2 sqrt y vs sqrt y (each constant fitted to the point) x sign of the constant |
+| u5e13q1 | 2026 #26: integral of cot(x/2) (use 1: tan(x/k)); options = ln\|sin\| vs -ln\|cos\| (the cot and tan antiderivatives swapped) x coefficient 5 (divided by the inner 1/5) vs 1/5 (chain factor multiplied) |
+| u5e13q2 | 2026 #27: integral of 2^(2x+2)/ln 2; options = exponent with the chain factor absorbed (5^(5x+2)/5 = 5^(5x+1)) or not x (ln 5)^2 vs ln 5 |
+| u5e13q3 | 2024 #4: integral from 0 to 4 of \|x - 2\| + 1 read from its graph; here \|x + 1\| + 2 on [-3, 1]; options = list: the +2 not integrated, the 2 added once, the absolute value dropped |
+| u5e13q4 | 2024 #3: integral from 0 to a of 1/(a + x/2), the parameter cancels; here 1/(a + x/3) on [0, 3a]; options = two constants (right, chain factor 3 forgotten) and two expressions in a (the lower-limit value alone, the upper-limit value alone) |
+| u5e13q5 | 2023s #6: displacement for v = 12t - 3t^2 on [0, 6] (here the particle does not return to its start); options as the model: v(T) evaluated, -v(T), v'(T) (the acceleration), the right displacement |
+| u5e13q6 | 2025s #8: (x^2 - 2x + 1)^3/x^8 = (1 - 1/x)^6/x^2, u = 1 - 1/x; here k = 4 with the plus sign (k = 2 is n10q6): (x^2 + 2x + 1)^4/x^10 = (1 + 1/x)^8/x^2, u = 1 + 1/x (du = -dx/x^2); options = sign (du) x power raised (9) or not (8) |
+| u5e13q7 | 2024s #9: e^x/(1 - e^x)^3; here e^(-x)/(2 + e^(-x))^3 (du = -e^(-x) dx); options = sign of du x divided vs multiplied by the new power -2 |
+| u5e13q8 | 2024s #11: (2x + 1)/(x - x^2), a factor 1 - x (use 1: here 3 - x); options = constants swapped x sign of the second (the chain factor -1 of the integral of 1/(3 - x) forgotten) |
+| u5e13q9 | 2023s #10: x csc^2 x by parts (the second integral is the integral of cot); here 3x csc^2 x (x sec^2 x is u5e1q9, x csc^2 2x is n7q13); options = the model's grid: ln\|sin\| vs ln\|cos\| (the tan/cot rules swapped) x sign of v (v = +cot x: one option carries both slips through, one flips only the first term) |
+| u5e13q10 | 2025s #3: area under x(2 - x)^2 between its zeros (figure without numbers); here x(1 - x)^2; options = the reciprocal of the answer and two expansion slips ((1 - x)^2 taken as 1 - x^2, or as 1 + x^2) |
+| u5e13q11 | E (expected; essays 2024s Q3a, 2024 Q3b, 2026r Q3a, 2023 Q3a), template 2026 #36: washers from a figure (use 3: a line and a cubic, the region in the first quadrant); options = pi times the integral of (f - g)^2, pi forgotten, the subtraction in the wrong order |
+| u5e13q12 | 2026 #37: dy/dx = 1/(sin^2 x cos^2 y) (use 2: sin^2 y on the y side; 1/(cos^2 x sin^2 y) is u5e5q12 and 1/(sin^2 x sin^2 y) is n6q16, so the x side is sec x tan x); options = 1/4 vs 1/2 on sin 2y (the chain factor 1/2 of the integral of cos 2y forgotten) x the sign of the sin 2y term (the cos^2 power-reduction formula used for sin^2) |
+| u5e14q1 | 2026r #2: (sec^2 x + tan^2 x)/(sec^2 x - tan^2 x), the denominator equal to 1; here 2tan^2 x + sec^2 x over sec^2 x - tan^2 x = 3sec^2 x - 2; options = tan vs sec (the antiderivative of sec^2) x sign of the x term |
+| u5e14q2 | 2023s #4: (2 - 3x)^2 for x < 1 and 3x^2 - 2x for x >= 1 on [0, 3]; here the polynomial piece first and the power (5 - 2x)^3 second, on [-1, 2]; options = first piece only, second piece only, the chain-factor sign slip in the power piece (dividing by +2 gives -10) |
+| u5e14q3 | 2023s #5: f'(x) = e^x + e^(-x) through (0, -1) -> f; here 2e^x + 3e^(-x) through (0, 2); options = sign of the e^(-x) term (integrated as +3e^(-x)) x sign of the constant (e^0 = 1; each row with the constant its own working gives) |
+| u5e14q4 | 2023 #12: v-t graph and the start x = 3 -> the final position; here a new shape (a sharp rise to 4 m/s, a fall through the axis at t = 3, then backward motion at 2 m/s) with the start x = 4; options = displacement or distance x start added or not |
+| u5e14q5 | E (old curriculum: 2023o #5, 2022 #7, 2021s #9), template 2023s #11: properties of the definite integral from given values; here the integral of f on [0, 2] and on [5, 2] (reversed) -> the integral of 2f - 1 on [0, 5]; options = the reversed limit flipped or not x the constant -1 integrated over the length 5 or taken as -1 |
+| u5e14q6 | 2024s #3: 3x/(1 - 2x^2) -> -(3/4) ln\|1 - 2x^2\|; here 5x/(2 - 3x^2); options = sign of du = -6x dx x divided by 6 or by 3 (the coefficient of x^2 only) |
+| u5e14q7 | E (old curriculum: 2023o #14), template 2023s #11: x f'(x^2 - 1) on [1, 2] from f(0), f(3); here x f'(x^2 + 1) on [1, 2] from f(1), f(2), f(5) (u runs from 2 to 5); options = the 1/2 of du = 2x dx kept or lost x f at the new limits 2, 5 or at the original limits 1, 2 |
+| u5e14q8 | E (expected; 2025s essay Q2a-1: u = e^x, then an improper fraction and two linear factors), template 2026r #7: here u = e^x then 3/((u - 2)(u + 1)) only; options = the constants of the two factors swapped, (u - 1)(u + 2), x sign (which log is positive) |
+| u5e14q9 | E (expected; 2024s essay Q2a-2: e^(3x) cos 5x by parts twice), template 2023 #9: here e^(3x) sin x; options = the denominator a^2 + b^2 = 10 vs a^2 - b^2 = 8 (the sign slip when I is moved to the left) x sign of the cos x term |
+| u5e14q10 | 2024s #8: the area under k/(x + 3) on [0, 9] equals ln 16 -> k (the rule printed on the figure only); second use: k/(x + 9) on [0, 18] and ln 81 -> k = 4 (ln 27 - ln 9 = ln 3); options = k and its reciprocal x the lower limit k ln 9 subtracted or forgotten (k ln 27 = ln 81 gives 4/3) |
+| u5e14q11 | E (expected; essays 2023 Q2b: x^3 - 3x and y = x with two shaded loops; 2024 Q2b), template 2025 #3: figure without numbers; here x^3 - 5x and 4x (meeting at x = -3, 0, 3); options = curves in the wrong order (-81/2), a wrong intersection (the zeros +-sqrt 5 of f, where it crosses the x-axis, taken as the limits: 65/2), one loop only (81/4) |
+| u5e14q12 | 2026r #12: dy/dx = y + 2xy through (1, 1) -> ln\|y\| = x + x^2 - 2; here dy/dx = 4xy - y = y(4x - 1) through (-1, 1); options = sign of the x^2 term x sign of the constant |
+| u5e15q1 | 2026 #26: the integral of cot(x/2); second use: cot(kx) with an integer k, here cot 2x; options = ln\|sin\| vs -ln\|cos\| (tan's antiderivative) x 1/2 (divided by the chain factor 2) vs 2 (multiplied) |
+| u5e15q2 | 2025 #5: (e/2)^(2 - x) on [0, 2], ln(e/2) = 1 - ln 2; here (e/3)^(1 - x) on [0, 1], ln(e/3) = 1 - ln 3; options = right, the sign (chain factor -1 of 1 - x dropped), the lower-limit value e/3 added instead of subtracted, both |
+| u5e15q3 | 2026r #4: 6/(2x + 2) on [0, 1] -> 3 ln 2 (with ln(2x + 2) the lower limit gives ln 2, not 0); here 12/(3x + 3) on [0, 3] -> 4 ln 4; options = k ln m: the lower limit 4 ln 3 forgotten (4 ln 12), ln 12 - ln 3 taken as ln 9, the chain factor 3 multiplied (36 ln 4) |
+| u5e15q4 | 2026r #11: v-t graph and the start x = 2 -> the final position, options consecutive integers; here a staircase graph that crosses the axis at t = 6, with the start x = 1; options = consecutive integers (displacement 7, distance 9, start + distance 10) |
+| u5e15q5 | E (old curriculum: 2022 #13 difference of cubes, 2021 #4, 2022s #7), template 2026 #31: simplify before integrating; here (x^3 - 8)/(x - 2) = x^2 + 2x + 4; options = the quotient right or with the sign slip x^2 - 2x + 4 x the power rule (divided by the new power) applied or not |
+| u5e15q6 | 2026r #10 / 2024 #7: cos^3 x sin^2 x with u = sin x; here cos^3 x sin^6 x; options = 1/7, 1/9 matched to sin^7, sin^9 or swapped x sign of the second term (cos^2 = 1 + sin^2 slip) |
+| u5e15q7 | 2025 #8: price from P'(x) = -6x/sqrt(8 + x^2) (x in hundreds) and one value; here the cost of producing one device (it falls as production grows), C'(x) = -10x/sqrt(x^2 + 16), x in thousands, 70 JD at 3000 devices (x = 3); options = coefficient -10 vs -5/2 (u^(-1/2) integrated as 2u^(1/2) or as u^(1/2)/2) x sign of the constant (each constant fits its coefficient at x = 3) |
+| u5e15q8 | 2026 #33: (x^2 + 3)/(x^3 + x) = 3/x - 2x/(x^2 + 1); second use: a denominator that factors by grouping (the 2025 essay's form): x^3 + 2x^2 + x + 2 = (x + 2)(x^2 + 1), A = 3, B = -2 (a multiple of 2x); options = which ln carries which coefficient x sign of the second term |
+| u5e15q9 | 2023 #10: 5x cos 5x by parts; here 3x cos 3x (u = x, v = sin 3x; 3x sin 3x would be the mock item n1q12, x sin 3x, times 3); options = the model's grid: sin and cos swapped in both terms (v taken as cos 3x, carried through) x sign of the second term (the double minus) |
+| u5e15q10 | 2026 #36: volume of sqrt(ln x) up to x = e^2, the lower limit 1 (ln x = 0) not printed; first use: sqrt(x^2 ln x) up to x = e, lower limit 1 from ln x = 0, one round of parts (v = x^3/3); options = 2e^3 vs 3e^3 (at the upper limit e^3/3 taken without subtracting e^3/9) x the lower-limit value -1/9 subtracted or its sign lost |
+| u5e15q11 | E (expected; essays 2023s Q2b, 2025s Q2b: x^2 + 11 and x^4 - 1, the intersections from a biquadratic), template 2026 #35: here 3x^2 and 4 - x^4, x^4 + 3x^2 - 4 = (x^2 + 4)(x^2 - 1); options = curves in the wrong order (negative), one side [0, 1] only, f not subtracted (38/5) |
+| u5e15q12 | 2024 #13: dy/dx = e^(x + y) through (0, 0) -> e^(-y) = 2 - e^x; here e^(x + 2y) (the chain factor on the y side); options = the integral of e^(-2y) with the 2 divided (-e^(-2y)/2) or multiplied (-2e^(-2y)) x sign of the constant |
+| u5e16q1 | 2023s #3: tan^2 2x - sec^2 2x collapses to -1; here tan^2(x/2) - sec^2(x/2); options = -x, x (identity with the wrong sign), x - 4tan(x/2) (tan^2 = 1 - sec^2, the sec^2 terms add), 4tan(x/2) - x (the minus before sec^2 ignored) |
+| u5e16q2 | 2025s #4: the integral from -3 to a of -1/(x - 2) = ln(5/3) with a < 2 -> a = -1; here the integral from 4 to a of 1/(x - 2) = ln 3 with a > 2; options = the two roots 8, -4 of \|a - 2\| = 6 and their negatives (the roots of \|a + 2\| = 6) |
+| u5e16q3 | 2026 #29: dy/dx = e^(3x) - e^(-x) through (0, 2); here e^(x/2) - e^(-x) through (0, 2); options = sign of the e^(-x) term (-e^(-x) integrated as -e^(-x)) x sign of the constant (each row with the constant its own working gives) |
+| u5e16q4 | E (old curriculum: 2023o #2, 2022 #1, 2021s #1: differentiate a given indefinite integral), template 2026 #29: here the integral of f = x e^(2x) + C -> f(1); options = the product rule (3e^2), each factor differentiated (2e^2), F itself evaluated (e^2), a sign slip in the product rule (e^2 - 2e^2 = -e^2) |
+| u5e16q5 | E (old curriculum: 2021s #8: the integral from 0 to k of x(2 - x) = 0 -> k = 3, the zero 2 of the integrand a trap), template 2025 #4: here x^2 - 5x (a polynomial used nowhere else) -> k = 15/2; options = 15/2, the zero 5 of the integrand, x^2 integrated as x^3 (k = 5/2), 5x integrated as 5x^2 (k = 15) |
+| u5e16q6 | 2024s #4: ((x + 1)^4 - 21)/(x^2 + 2x + 1)^2 = 1 - 21(x + 1)^(-4); here ((x - 2)^4 - 6)/(x^2 - 4x + 4)^2 = 1 - 6(x - 2)^(-4); options = sign (the two minus signs give +2) x the power rule on (x - 2)^(-4) or on the quadratic as a block (its derivative ignored) |
+| u5e16q7 | 2023 #8: the integral of sin^3 x (identity, then u = cos x); here cos^3 2x (u = sin 2x, du = 2cos 2x dx), with the chain factor of the same family's 2026 #32 (sin^3 x is n4q7, and cos^3 x would give n4q7's four options), so medium; options = sign x sin vs cos (the antiderivative of sin^3 2x and its negative) |
+| u5e16q8 | 2025 #2 / 2026r #3: improper fraction, one-step division; first use: (x^3 + 3x^2 - 2)/(x + 3) = x^2 - 2/(x + 3) (x^3 + 3x^2 = x^2(x + 3)); options = x^3/3 vs x^3 (power raised but not divided) x sign of the ln term (remainder -2) |
+| u5e16q9 | 2023 #9: 6x ln x -> 3x^2 ln x - 3x^2/2; here 5x^4 ln x (v = x^5); options = the power of x in the first term (v = x^5, or the power not raised: x^4) x sign of the second term |
+| u5e16q10 | 2024s #8: the area under k/(x + 3) on [0, 9] equals ln 16 -> k = 2 (the rule printed on the figure only); first use: k/(x + 4) on [0, 12] and ln 32 -> k = 5/2; options = k and its reciprocal x the lower limit k ln 4 subtracted or forgotten (k ln 16 = ln 32 gives 5/4) |
+| u5e16q11 | E (expected; essay 2025 Q3a: 2 + sin x and y = 2 on [0, pi], washers), template 2026 #36: here 1 + cos x and y = 1, the hump over [-pi/2, pi/2] (limits from cos x = 0, not printed); options = (f - g)^2 instead of f^2 - g^2 (pi^2/2), pi forgotten, the inner disc not subtracted (pi f^2: 4pi + 3pi^2/2) |
+| u5e16q12 | 2026 #37: dy/dx = 1/(sin^2 x cos^2 y), power reduction on the y side; first use: sin x/cos^2 y (another pair than u5e5q12, n6q16 and exam 13's sec x tan x/sin^2 y); options = 1/4 vs 1/2 sin 2y (the 1/2 of the integral of cos 2y forgotten) x sign of the x side (the integral of sin x is -cos x) |
+| u5e17q1 | 2023 #3: the integral of cot(-x) = ln\|csc x\| + C (the factor -1 of the inner, the answer written through csc); here tan(-x) = -ln\|sec x\| + C; options = sign (the -1 of the inner ignored) x the argument sec x or the product sec x tan x (the model's filler) |
+| u5e17q2 | 2025s #1: 3 sqrt(x) - 2^(-x); here 5 sqrt(x^3) - 4^(-x); options = 5 divided by the new exponent 5/2 (2) or multiplied by it (25/2) x sign of the exponential term (the chain factor -1 of -x dropped) |
+| u5e17q3 | 2025s #2: \|2x - 3\|/(3 - 2x) on [2, 4] (a constant integrand -1); here \|5 - 2x\|/(2x - 5) on [-2, 2], where 5 - 2x > 0; options = sign (\|5 - 2x\| opened as 2x - 5) x the integrand's value vs the integral (times the length 4) |
+| u5e17q4 | 2023 #6: v = -3t/(t^2 + 2) on [0, 4] -> -(3/2) ln 9; second use: v = -5t/(t^2 + 12) on [0, 6] -> -(5/2) ln 4; options = sign (the distance is the positive twin) x ln 4 vs ln 2 (the 1/2 of du = 2t dt applied twice) |
+| u5e17q5 | E (old curriculum: 2022s #3, 2021s #16: the integral of f and of \|f\| from a piecewise-linear graph; 2023o #8), template 2024 #4: here f on [0, 5], below the axis on [0, 3] and above it on [3, 5]; options = the signed integral (-3), the total area (7), \|integral\| (3), the area above the axis only (2) |
+| u5e17q6 | 2025 #9: tan x sec^3 x on [0, pi/4] -> ((sqrt 2)^3 - 1)/3; here tan x sec^4 x on [0, pi/4] -> ((sqrt 2)^4 - 1)/4 = 3/4; options = the power of sec(pi/4) = sqrt 2 computed or left as sqrt 2 x the lower-limit term sec^4 0 = 1 subtracted or added |
+| u5e17q7 | 2023 #7: (ln x)^4/x -> (1/5)(ln x)^5; here (ln x)^5/x; options = power n + 1 = 6 vs n + 2 = 7 x (ln x)^k vs ln x^k (the power moved inside the log) |
+| u5e17q8 | 2025s #5: (x^2 + 3x + 9)/(x + 3) = x + 9/(x + 3) integrated into ax^2 + 9 ln\|x + 3\| -> a = 1/2; second use: (5x^2 - 10x + 3)/(x - 2) = 5x + 3/(x - 2) -> a = 5/2; options = 5/2, 10 (multiplied by the new power 2), 5 (not divided), 1/2 (the quotient's 5 dropped) |
+| u5e17q9 | 2023 #11: the integral from 0 to 1 of x 4^x -> (4 ln 4 - 3)/(ln 4)^2; here x 5^x; options = sign of the second part x the lower-limit term 5^0 = 1 kept (4) or forgotten (5) |
+| u5e17q10 | 2026 #36: volume of sqrt(ln x) up to x = e^2, the lower limit 1 not printed; second use: f(x) = sqrt(x - 1)/x up to x = e, lower limit 1 from x - 1 = 0, a direct integral (f^2 = 1/x - 1/x^2); options = the integral of -1/x^2 taken as +1/x or as -1/x (sign lost) x the lower-limit value 1 subtracted or forgotten |
+| u5e17q11 | E (expected; essays 2023 Q2b, 2024 Q2b, 2024s Q2b), template 2025 #3: figure without numbers; second use: the hump of 6x - x^2 cut by the horizontal line y = 5 (meeting at x = 1, 5); options = curves in the wrong order (-32/3), the parabola's own zeros 0, 6 taken as the limits (6), the line not subtracted (92/3) |
+| u5e17q12 | E (expected; essays 2023s Q3b: x^2 - x^2 e^(-y) + e^(-y) - 1 = (x^2 - 1)(1 - e^(-y)); 2024s Q3b), template 2026r #12: here x^2 y - 4y + x^2 - 4 = (x^2 - 4)(y + 1) factored by grouping, through (3, 0); options = the factor y + 1 or the slip y - 1 x sign of the constant |
+| u5e18q1 | 2023s #2: integral of sin(5 - 3x); options = right, sign lost when dividing by -k, chain factor dropped (its sign kept), the inner function integrated inside the trig function |
+| u5e18q2 | 2024s #1: definite integral of (1/2)^(2x-4) on [1, 2]; options = sign of ln(1/2) = -ln 2 x lower limit forgotten |
+| u5e18q3 | 2024 #2: cot^2 3x + 2 via the Pythagorean identity; here tan^2 2x + 3; options = the -1 of the identity dropped (3x vs 2x) x the chain factor 2 multiplied instead of divided (2 tan 2x vs (1/2) tan 2x) |
+| u5e18q4 | 2026 #30: total distance for v = 4 sin t on [0, 2pi] (two equal arches); here A sin(kt) over two arches; options = list of nameable slips: the displacement 0, one arch only, the chain factor 3 not divided |
+| u5e18q5 | 2025s #11: displacement from a v-t graph, answered as a signed number (start x = 0); options = displacement vs distance x sign |
+| u5e18q6 | 2025 #7: e^(6x)(2 - 2/e^x)^5 = 32 e^x (e^x - 1)^5 on [-2, 0] (only the lower limit contributes); here k = 2, a = 3: e^(3x)(3 - 3/e^x)^2 = 9 e^x (e^x - 1)^2; options = sign x power raised or not (the not-raised pair written with the bracket 1 - 1/e^2, as the model) |
+| u5e18q7 | 2025s #9: a quantity from its rate -k e^(-kt)/(1 + e^(-kt))^2 and its initial value (u = 1 + e^(-kt)); options = sign of the fraction x sign of the constant (water in a tank, k = 0.2) |
+| u5e18q8 | 2026 #33: (x^2 + 3)/(x^3 + x) = 3/x - 2x/(x^2 + 1); here (x^2 + a)/(x^3 + bx) with B = -6 a multiple of 2; options = which ln carries which coefficient x sign of the second term |
+| u5e18q9 | 2023s #11: integral of x f'(x) on [0, 1] from f(0), f(1) and the integral of f; here on [0, 3] (f(0) a decoy); options as the model: [x f] only, f(b) - f(0), [f] - integral |
+| u5e18q10 | 2026r #8: area under x e^(x^2) between x = 0 and x = 2 (substitution); here x e^(x^2 - 1) on [1, 2]; options = the 1/2 present or not x e^0 = 1 subtracted or added |
+| u5e18q11 | E (expected; essays 2023 Q2b, 2024 Q2b, 2024s Q2b), template 2025 #3: the area between a parabola and a line read from a figure without numbers; options = curves in the wrong order (negative), a wrong intersection (sign slip when moving 2x), the parabola's own zero taken as the upper limit |
+| u5e18q12 | 2023 #13: dy = sec x tan x dx through (pi, -4), sec(pi) = -1; here csc^2 x through (3pi/4, 2), cot(3pi/4) = -1; options = sign of the antiderivative x sign of the constant |
+| u5e19q1 | 2024 #1: integral of 3^(-x) + sin(-x); options = the inner -1 used or forgotten in both terms x ln a in the denominator or missing (here 2^(-x) + cos(-x)) |
+| u5e19q2 | 2025 #1: cos x cos 3x/(cos 2x + cos 4x) = 1/2 by sum-to-product; options = sign x 1/2 vs 1 (the factor 2 of the identity) |
+| u5e19q3 | 2023 #4: integral of \|4 - 2x\| on [3, 4] where the inside keeps one sign; options = +-k pairs (abs dropped -> negative) |
+| u5e19q4 | 2024 #5: f'(x) = (2e^x + 1)^2 and f(0) = 6; all four options pass the point and differ in the expansion or the integration: here (2e^x - 1)^2, f(0) = 3; options = 1/2 of e^(2x) not applied, constant term of the square as -1, middle term dropped ((a - b)^2 taken as a^2 + b^2) |
+| u5e19q5 | 2024s #7: position at 2pi from v = sin(t/2), starting at the origin (s = 4 m); options = the constant from s(0) = 0 kept or forgotten x the chain factor divided or multiplied |
+| u5e19q6 | 2026 #31: x^5 (1 + 1/x)^5 = (x + 1)^5, then the power rule; options = right, power not raised, the bracket's power ignored with either sign |
+| u5e19q7 | 2024s #10 / 2026r #9: definite integral of x times a cube root of (x -+ 1)^2 with the leftover x written in u; options = sign x (x = u + c vs u - c) |
+| u5e19q8 | 2025 #10: 1/(x^2 (x - 1)), a repeated linear factor; here the repeated factor is (x - 2)^2; options = which log carries the minus x sign of the 1/(x - 2) term |
+| u5e19q9 | E (expected; 2025s essay Q2a-2: x sec^2 x tan x), template 2023s #10 (x csc^2 x by parts): v found by a simple substitution (v = 1/2 sec^2 x); options = sign of the second term x the 1/2 kept on one term only |
+| u5e19q10 | 2025 #3: first-quadrant area under 5 - 5^x read from a figure without numbers; options = divided vs multiplied by ln a x the lower-limit value kept or forgotten (here c = a^2, the zero at x = 2) |
+| u5e19q11 | E (expected; essays 2024s Q3a, 2024 Q3b, 2026r Q3a, 2023 Q3a), template 2026 #36: washers - the volume about the x-axis of the region between two parabolas (as 2023 Q3a); options = pi times the integral of (f - g)^2, pi forgotten, the order of subtraction |
+| u5e19q12 | E (expected; 2025 essay Q3b: dN/dt = N(1 - t/2), N(0) = 202 -> N(2)), template 2026r #12 (separable, through a point; its y + 2xy is factored first, as 3N - 2tN here); options = the exponent right or with the power-rule slip (integral of 2t taken as 2t^2) x the initial value as a factor or added (e^(a + b) taken as e^a + e^b) |
+| u5e20q1 | 2023 #1: definite integral of 3^x on [-1, 1]; options = ln a in the denominator or missing x the bracket right or with a limit slip (here 2^x on [-1, 2], 2^(-1) read as -1/2) |
+| u5e20q2 | 2024s #2: 1/(sin^2 x cos^2 x) = 4 csc^2 2x (double angle); here 3/(sin x cos x)^2; options = sign of the integral of csc^2 x cot vs tan |
+| u5e20q3 | 2024s #5: integral of \|x + 1\| on [-2, 2], split at the zero; options = list (absolute value dropped, the split at the wrong point x = 2 instead of -2, one triangle only) |
+| u5e20q4 | 2023 #5: f'(x) = (3x^3 + 1)/x split term by term and f(1) = 6; options = one slip each: a term left un-integrated, sign of the constant, sign of the ln term (this one still passes the point) |
+| u5e20q5 | 2025 #11: displacement from a v-t graph answered with its direction, the start x0 given but not needed; options = displacement 3 vs distance 15 x right/left |
+| u5e20q6 | 2026 #32: sin^2 3x/cos^4 3x = tan^2 3x sec^2 3x; here sin^3 2x/cos^5 2x = tan^3 2x sec^2 2x; options = coefficient divided vs multiplied by the chain factor x tan vs sec |
+| u5e20q7 | 2025s #6: definite cos 2x/(sin x cos x + 1) on [0, pi/4] = ln(3/2); here + 2; options = logs of simple numbers (the 1/2 of sin x cos x dropped, lower limit forgotten, the filler ln 1 = 0) |
+| u5e20q8 | 2026r #7: (2x + 4)/(x^2 + x), two distinct linear factors; options = constants swapped x sign of the second |
+| u5e20q9 | 2026 #34: sec^2(sqrt x) by the substitution u = sqrt x, then parts; here a trig function of sqrt x (sin 2 sqrt x; cos sqrt x and sin sqrt x are already n1q13 and n6q12); options = signs of the two terms |
+| u5e20q10 | 2026 #35: area under 4/x from x = 1 to x = a equals 12 -> a = e^3; here k/(x - h) from x = h + 1 (stem only); options = powers of e (the shift h not added, ln 1 taken as 1 = the coefficient as the exponent, the coefficient not divided) |
+| u5e20q11 | 2026 #36: volume about the x-axis of the region under sqrt(ln x) from its x-intercept (not printed) to x = e^2, by parts; here sqrt((x - 1) e^x) up to x = 3; options = 2x2 as the model: the lower-limit value subtracted or its sign lost x the parts sign slip ((x - 1)e^x + e^x = x e^x) |
+| u5e20q12 | 2024 #11: general solution of dy/dx = 1/(xy); here x/y^2; options = variables exchanged x the y factor not moved |

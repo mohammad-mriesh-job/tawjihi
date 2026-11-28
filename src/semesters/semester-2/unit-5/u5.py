@@ -339,7 +339,10 @@ IndexQ('u5e4q12', L[6], 'medium',
 ]
 
 from u5_exams_5_10 import EXAMS_5_10
+from u5_exams_11_13 import EXAMS_11_13
+from u5_exams_14_17 import EXAMS_14_17
+from u5_exams_18_20 import EXAMS_18_20
 
 exams = [dict(id=f'u5-e{i+1}', title=tt, questions=qq) for i, (tt, qq) in enumerate(
-    [('الاختبار الأول', E1), ('الاختبار الثاني', E2), ('الاختبار الثالث', E3), ('الاختبار الرابع', E4)] + EXAMS_5_10)]
+    [('الاختبار الأول', E1), ('الاختبار الثاني', E2), ('الاختبار الثالث', E3), ('الاختبار الرابع', E4)] + EXAMS_5_10 + EXAMS_11_13 + EXAMS_14_17 + EXAMS_18_20)]
 build(meta, exams, 'u5')

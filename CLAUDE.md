@@ -18,8 +18,9 @@ src/
     semester-N/
       index.ts                 the semester's units + mock set
       unit-M/                  uM.py (questions) · explain_uM.py (explanations) · uM.ts (GENERATED) · fig/
-                               (unit-5: exams 5–10 in u5_exams_5_10.py, helpers in u5_helpers.py, explanations split
-                               into explain_u5_e5…e10.py with shared wording in explain_u5_common.py;
+                               (unit-5: exams 5–10 in u5_exams_5_10.py, exams 11–20 in u5_exams_11_13.py,
+                               u5_exams_14_17.py, u5_exams_18_20.py, helpers in u5_helpers.py, explanations split
+                               into explain_u5_e5…e20.py with shared wording in explain_u5_common.py;
                                units 6 and 7 the same: exams 4–8 in uN_exams_4_8.py, helpers and figure
                                drawers in uN_helpers.py, explain_uN_e4…e8.py + explain_uN_common.py;
                                units 1–4 the same: added exams in uN_exams_a_b.py, with helpers and drawers from

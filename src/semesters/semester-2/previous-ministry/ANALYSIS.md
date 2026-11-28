@@ -127,7 +127,7 @@ The list mock papers must cover. Items marked † were asked in two or more pape
 - By parts: substitution then parts (2026 #34; essays 2026r, 2025); x^n ln x and ln of a power (2023 #9, 2024 #10,
   2023s #9)†; x·trig (2023 #10, 2023s #10)†; definite x·a^x (2023 #11); ∫x f′(x) from given values (2023s #11).
 - Areas and volumes: area under k/x or k/(x + c) → a constant (2026 #35, 2026r #6, 2024s #8)†; area from a figure
-  (2025 #3, 2025s #3, 2026r #8)†; volume of revolution from a figure (2026 #36). Area between two curves and washers
+  (2025 #3, 2025s #3)†, area under x e^{x²} by substitution (2026r #8); volume of revolution from a figure (2026 #36). Area between two curves and washers
   appear only in essays (2023–2025, 2026r) — candidates for the next multiple-choice paper.
 - Differential equations: separable general solution (2026 #37, 2024 #11)†; particular solution by direct integration
   (2023 #13, 2023s #13)†; separable particular solution (2026r #12, 2024 #13, 2025 #12, 2025s #12)†.
@@ -368,3 +368,162 @@ p from the variance, x from P(μ < X < x)).
 | n10q28 | 2024 #23: empirical rule in words, one side of the mean (figure); "less than the mean by more than one sigma" = below mu - sigma here; options = 16 %, 34 % (mu - sigma .. mu), 84 % (the complement), 13.5 % (one band only) |
 | n10q29 | 2025s #23: probability below a value under the mean in context, mean and SD in words, with the table; options = right, the table value, the table value - 0.5, 0.5 + the tail |
 | n10q30 | 2024 #25: P(-a < Z < b) from the table; options = right, -a treated as +a, from 0, the neighbouring column with the sign ignored |
+
+## 10. The unit-5 exams 11–20 (added 2026-11-27)
+
+**Request.** Ten more exams on integration, as varied as possible and of high quality, covering every idea the ministry could bring on
+the unit, with detailed answers in the review page. The ten published exams stay as they are; exams 11–20 (120 items) are appended.
+
+**Sources.**
+
+1. *The multiple-choice items of the eight papers* in this folder (98 integration items), transcribed again item by item for this work
+   (stem, options, how each option was built, steps and traps; every item re-solved with sympy, since the scans carry no key). 100 new
+   items are direct siblings of a named item; every one of the 98 has a sibling or a same-pattern sibling, except 2025s #7 (position from
+   v = c − (at − b)² and a start), which is in u5e9q5 and n7q5.
+2. *The unit-5 essay parts of the same papers* (14 items): area between two curves (asked in 7 papers) and washers (7 papers), a cyclic
+   integral by parts, substitution then partial fractions, x sec²x tan x by parts, a differential equation in context, a right side that
+   factors by grouping. These are the likeliest new multiple-choice items (section 7).
+3. *The six old-curriculum papers* (`old-curriculum/`, 90 integration items transcribed; 6 out of the 2008 scope). Ideas they ask that the
+   2023–2026 papers do not: properties of the definite integral with given values (the most frequent), signed integral vs area from a
+   figure, the antiderivative definition (differentiate a given indefinite integral), area between two curves as a multiple-choice item,
+   an unknown limit from an area, substitution with an abstract f and given values, a hidden constant integrand, factor and cancel first
+   (difference of cubes or squares, √(perfect square) = |linear|), a parameter from definite integrals (∫₀ᵏ p = 0, two equal integrals),
+   other trig identities (sin 3x / sin x, product-to-sum), an initial condition read from a figure, a separable equation with v = √s.
+   Six of them are used (codes o1–o6 below); the rest stay as candidates.
+
+The semester-2 exercise book was not available on the curriculum centre's site (the expected links return 404).
+
+**Allocation.** A local search assigned 120 pattern uses to the ten exams with: the 2026 layout 5 · 2 · 1 · 1 · 2 · 1 per exam; a pattern at
+most once in an exam; at most one motion-from-a-formula item and one velocity–time graph per exam, one volume and one area-between-curves
+item, one trig-of-a-linear-inner item, one exponential item; any two exams share at most half of their patterns per lesson; 3–5 easy and
+1–2 hard items; one to three figures per exam. Measured on the final items: 95 different patterns, no repeat inside an exam, two exams
+share at most 2 of 5 lesson-1 patterns, none of the substitution patterns, at most 1 of 2 areas-and-volumes patterns.
+
+**Corrections to section 5.** 2026r #8 has no figure: it is the area under x e^{x²} on [0, 2], found by substitution.
+
+Pattern → new exams (model = official item; E = expected: an essay part or an old-curriculum item):
+
+### u5-l1 special integrals, motion
+
+| Pattern | Model | Skill | New exams |
+|---|---|---|---|
+| t1 | 2026 #26 | integral of tan or cot of a linear inner | 13, 15 |
+| t2 | 2023 #2 | integral of 1/sin^2(kx) or 1/cos^2(kx) plus a constant such as pi or e | 11 |
+| t3 | 2023s #2 | integral of sin or cos of (c - kx) (negative chain factor) | 18 |
+| t4 | 2024 #1 | integral of a^(-x) plus a trig function of -x | 19 |
+| t5 | 2023 #3 | integral of tan(-x) or cot(-kx), the answer written through sec or csc (ln\|sec x\| = -ln\|cos x\|) | 17 |
+| x1 | 2026 #27 | integral of a^(mx+n) divided by the constant ln a | 13 |
+| x2 | 2026r #1 | integral of k e^(mx) + a^(mx) with one chain factor m | 12 |
+| x3 | 2025s #1 | integral of k x^(p/q) (a root) minus a^(-x) | 17 |
+| x4 | 2023 #1 / 2023s #1 | definite integral of a^x or (a^c)^x on [0, 1] or [-1, 1] | 20 |
+| x5 | 2024s #1 | definite integral of (1/a)^(kx + b) (a base below 1) | 18 |
+| x6 | 2025 #5 | definite integral of (e/k)^(c - x) or (k/e)^x (ln of the base = 1 - ln k) | 15 |
+| i1 | 2026 #28 | integral of sin^2 or cos^2 of kx over a period part = a pi (power reduction) -> a | 11 |
+| i2 | 2026r #2 | a quotient whose denominator is sec^2 - tan^2 or csc^2 - cot^2 (= 1) and whose numerator is a Pythagorean sum | 14 |
+| i3 | 2024 #2 | integral of cot^2(kx) + c or tan^2(kx) + c via the Pythagorean identity | 18 |
+| i4 | 2023s #3 | a difference that collapses to a constant (tan^2 kx - sec^2 kx = -1, csc^2 - cot^2 = 1), possibly plus one more term | 16 |
+| i5 | 2024s #2 | 1/(sin^2 x cos^2 x) = 4 csc^2 2x (double angle) in another form: 1/(sin x cos x)^2 with a coefficient, or sec^2 x csc^2 x | 20 |
+| i6 | 2025 #1 | a trig quotient that collapses with sum-to-product (or product-to-sum) to a constant | 19 |
+| b1 | 2023 #4 | definite integral of \|linear\| on an interval where the inside keeps one sign (no split needed) | 19 |
+| b2 | 2024 #4 | figure: f(x) = \|x - c\| + d (a V on a grid) and its definite integral read as triangles and a rectangle | 13 |
+| b3 | 2024s #5 | definite integral of \|linear\| over an interval containing its zero (split at the zero) | 20 |
+| b4 | 2025s #2 | definite integral of \|linear\| divided by the same linear with the opposite sign, on an interval where the sign is fixed (a constant integrand +-1) | 17 |
+| b5 | 2023s #4 | definite integral of a piecewise function across its break (a power of a linear piece and a polynomial piece) | 14 |
+| g1 | 2026r #4 | definite integral of k/(ax + b) giving k ln m, the lower limit not giving ln 1 = 0 | 15 |
+| g2 | 2024 #3 | definite integral from 0 to a of 1/(a + x/k) (or k/(ka + x)) where the parameter cancels | 13 |
+| g3 | 2025 #4 | integral from a to na of (x + c)/x = ln m -> a | 12 |
+| g4 | 2025s #4 | integral from p to a of k/(x - c) = ln m with a condition a < c (or a > c) -> a | 16 |
+| c1 | 2026 #29 | dy/dx = e^(kx) - e^(-x) (or a^x - e^(-x)) is the slope of a curve through (0, c) -> the curve | 16 |
+| c2 | 2023 #5 | f'(x) = (polynomial + constant)/x^n split term by term, and f(1) -> f | 20 |
+| c3 | 2023s #5 | f'(x) = a e^x +- b e^(-x) through (0, c) -> f | 14 |
+| c4 | 2024 #5 | f'(x) = (p e^x + q)^2 expanded, and f(0) -> f | 19 |
+| p1 | 2024s #6 | a quantity changing at k e^(ct) (decay in one use, growth in the other | 11, 12 |
+| m1 | 2026 #30 / 2026r #5 | total distance for v = A sin(kt) or A cos(t/k) on an interval where v changes sign (one interior zero in one use, two arches in the other) | 12, 18 |
+| m2 | 2024 #6 / 2023 #6 | displacement = integral of v: first use v = A cos(t/k) or A sin(kt) on an interval ending at a special angle (options = sign x special value) | 11, 17 |
+| m3 | 2023s #6 | displacement for a polynomial velocity (the particle returns to its start or not) | 13 |
+| m4 | 2024s #7 / 2025s #7 | position at time T from v(t) and the start position: one use from s(0) != 0 with v = c - (at - b)^2 (2025s #7 form), one use from the origin with a trig velocity (2024s #7 form) | 19 |
+| v1 | 2023 #12 / 2024 #12 / 2026r #11 | velocity-time graph (piecewise linear on a grid, a part below the axis) and the start x0 -> the final position | 14, 15 |
+| v2 | 2024s #12 / 2023s #12 | velocity-time graph -> the total distance, the start given as a distractor | 11, 12 |
+| v3 | 2025 #11 / 2025s #11 | velocity-time graph -> the displacement, answered with its direction (right/left) in one use and as a signed number in the other | 18, 20 |
+| o1 | E (old curriculum: 2023o #5, 2022 #7, 2021s #9), template 2023s #11 | properties of the definite integral with given values: from the integral of f on [a, b] and on [b, c] (or of f and g on one interval), find the integral of a combination k f + m with one reversed limit or adjacent intervals | 14 |
+| o2 | E (old curriculum: 2022 #13, 2021 #4, 2022s #7, 2022 #4), template 2026 #31 | factor and cancel before integrating: (x^3 - a^3)/(x - a), (x^2 - a^2)/(x + a), or sqrt(x^2 - 2cx + c^2) = \|x - c\| on an interval | 15 |
+| o3 | E (old curriculum: 2021s #8, 2022s #6, 2021 #14), template 2025 #4 | a parameter from a definite integral: the integral from 0 to k of a polynomial = 0 (the trap: the root of the integrand) or two equal integrals -> k | 16 |
+| o4 | E (old curriculum: 2022s #3, 2021s #16, 2023o #8), template 2024 #4 | figure: a piecewise-linear graph of f on a grid with parts below the x-axis: the value of the integral of f (signed) vs the area (integral of \|f\|) | 17 |
+| o6 | E (old curriculum: 2023o #2, 2022 #1, 2021s #1), template 2026 #29 | the antiderivative definition: given the integral of f(x) = F(x) + C (a product such as x e^(2x) or x ln x - x), find f(x) or f(a) by differentiating | 16 |
+
+### u5-l2 substitution
+
+| Pattern | Model | Skill | New exams |
+|---|---|---|---|
+| q1 | 2026 #31 | x^n (1 + c/x)^n or x^n (c - 1/x)^n = (x + c)^n or (cx - 1)^n, then the power rule | 19 |
+| q2 | 2025 #7 | e^(nx) (a - a/e^x)^k = a^k e^x (e^x - 1)^k, definite (only one limit contributes) | 18 |
+| q3 | 2025s #8 | (x^2 -+ 2x + 1)^k / x^(2k+2) = (1 -+ 1/x)^(2k) / x^2, u = 1 -+ 1/x | 13 |
+| q4 | 2024s #4 | a quotient that simplifies with a perfect square: ((x + c)^4 - k)/(x^2 + 2cx + c^2)^2 -> 1 - k (x + c)^(-4) | 16 |
+| r1 | 2026 #32 | sin^m(kx)/cos^(m+2)(kx) = tan^m sec^2 (or cos^m/sin^(m+2) = cot^m csc^2) | 20 |
+| r2 | 2026r #10 / 2024 #7 | an odd power of cos (or sin) times a power of the other, u = sin x (or cos x) | 15 |
+| r3 | 2023 #8 | an odd power alone: sin^3(kx) or cos^3(kx) (identity, then substitution) | 16 |
+| r4 | 2023s #8 | sin^n x sin 2x or cos^n x sin 2x (double angle, then substitution) | 11 |
+| r5 | 2025 #9 | definite integral of tan x sec^n x or tan^n x sec^2 x on [0, pi/4] or [0, pi/3] | 17 |
+| l1 | 2023 #7 | (ln x)^n / x or (ln kx)^n / x | 17 |
+| l2 | 2023s #7 | (a - 2x) times a root of (x^2 - ax) (the given factor is -f') | 12 |
+| l3 | 2024s #3 | kx/(c - mx^2) -> ln | 14 |
+| l4 | 2024s #9 | e^x/(c +- e^x)^n or cos x/(c + sin x)^n | 13 |
+| o5 | E (old curriculum: 2023o #14), template 2023s #11 | substitution with an abstract f and given values: the integral from a to b of x f'(x^2 + c) from values of f (u = x^2 + c, the 1/2) | 14 |
+| l5 | 2025s #6 | definite f'/f with a trig or exponential inner (e.g. cos 2x/(sin x cos x + c), e^x/(e^x + c)) -> a ln value | 20 |
+| d1 | 2026r #9 / 2024s #10 | definite integral of x times a cube root of (x +- c)^2 (one use) or x sqrt(x + c) (other use) with the leftover x written as u -+ c | 19 |
+| d2 | 2024 #8 | definite integral of k x (1 - x)^n (or x (2 - x)^n) by u = 1 - x | 12 |
+| d3 | 2025 #6 | sqrt(a^2 x^2 - x^4) on a negative interval (\|x\| = -x), then substitution | 11 |
+| k1 | 2025 #8 | a price (or cost) from its rate k x / sqrt(c + x^2) and one value (x in hundreds or thousands) | 15 |
+| k2 | 2025s #9 | a quantity from its rate -k e^(-kt)/(1 + e^(-kt))^2 and its initial value (u = 1 + e^(-kt)) | 18 |
+
+### u5-l3 partial fractions
+
+| Pattern | Model | Skill | New exams |
+|---|---|---|---|
+| f1 | 2026 #33 | a linear factor times an irreducible quadratic: (x^2 + a)/(x^3 + bx) in one use | 15, 18 |
+| f2 | 2026r #7 / 2024s #11 / 2025s #10 | two distinct linear factors (one use with 1 - x as 2024s #11, one with the fake ln of the denominator among the options as 2024 #9) | 12, 13, 20 |
+| f3 | 2025 #10 | a repeated linear factor: x^2 (x - c) in one use, x (x - c)^2 in the other | 11, 19 |
+| f4 | 2026r #3 / 2025 #2 / 2025s #5 | improper fraction, one-step division (quotient + a constant over the linear divisor) | 16, 17 |
+| f5 | E (expected; 2025s essay Q2a-1), template 2026r #7 | substitution u = e^x first, then two linear factors: integral of e^x/(e^(2x) + p e^x + q) | 14 |
+
+### u5-l4 by parts
+
+| Pattern | Model | Skill | New exams |
+|---|---|---|---|
+| h1 | 2026 #34 / 2026r essay Q2a-2 | substitution u = sqrt x, then by parts: one use a trig function of sqrt x (cos sqrt x, sin sqrt x, not sec^2 / csc^2 / cos 2 sqrt x), the other e^(sqrt x) | 12, 20 |
+| h2 | 2023 #9 | k x^n ln x by parts | 16 |
+| h3 | 2024 #10 / 2023s #9 | ln of a power or a root (ln x^n, ln cube-root x), definite on [1, e] or [1, 2] in this use | 11 |
+| h4 | 2023 #10 | k x trig(kx) by parts | 15 |
+| h5 | 2023s #10 | x sec^2 x or x csc^2(kx) by parts (the second integral is the integral of tan or cot) | 13 |
+| h6 | 2023 #11 | definite integral from 0 to 1 of x a^x by parts | 17 |
+| h7 | 2023s #11 | integral from a to b of x f'(x) from given values of f and of the integral of f | 18 |
+| h8 | E (expected; 2024s essay Q2a-2), template 2023 #9 | cyclic: integral of e^(ax) sin(bx) or e^(ax) cos(bx) (by parts twice, then solve) | 14 |
+| h9 | E (expected; 2025s essay Q2a-2), template 2023s #10 | x sec^2 x tan x (or x sin x cos x) by parts with v found by a simple substitution (v = 1/2 tan^2 x or 1/2 sec^2 x) | 19 |
+
+### u5-l5 areas and volumes
+
+| Pattern | Model | Skill | New exams |
+|---|---|---|---|
+| a1 | 2026 #35 / 2026r #6 | area under k/x from x = 1 to x = a equals m -> a | 11, 12, 20 |
+| a2 | 2024s #8 | figure: the area under k/(x + c) on [0, b] equals ln m -> k (the rule printed on the figure, as the model) | 14, 16 |
+| a3 | 2025 #3 | figure without numbers: first-quadrant area under c - a^x (the limits come from the formula) | 19 |
+| a4 | 2025s #3 | figure without numbers: area under a cubic with a double zero between its zeros (x(c - x)^2 or x^2(c - x)) | 13 |
+| a5 | 2026r #8 | area under x e^(x^2), x/(x^2 + c) or x sqrt(x^2 + c) between given lines (by substitution) | 18 |
+| a6 | 2026 #36 | figure: volume about the x-axis of the region under sqrt(g(x)) from an x-intercept (not printed) to a line, one round of by parts or a direct integral | 15, 17, 20 |
+| a7 | E (expected; essays 2023 Q2b, 2024 Q2b, 2024s Q2b), template 2025 #3 | figure without numbers: the area between two curves (a parabola and a line | 14, 17, 18 |
+| a8 | E (expected; essays 2023s Q2b, 2025s Q2b), template 2026 #35 | the area between two curves from their formulas, no figure (the intersections found first) | 11, 15 |
+| a9 | E (expected; essays 2024s Q3a, 2024 Q3b, 2026r Q3a, 2023 Q3a), template 2026 #36 | figure: washers - the volume about the x-axis of the region between two curves | 12, 13, 19 |
+| a10 | E (expected; essay 2025 Q3a), template 2026 #36 | washers with a horizontal line: the region between y = c + sin x (or c + cos x) and y = c over part of a period, about the x-axis | 16 |
+
+### u5-l6 differential equations
+
+| Pattern | Model | Skill | New exams |
+|---|---|---|---|
+| e1 | 2026 #37 | separable, general solution with trig on both sides (power reduction on one side): 1/(sin^2 x cos^2 y) type | 13, 16 |
+| e2 | 2024 #11 | general solution of dy/dx = x^m/y^n or 1/(x y) type (variables separated) | 20 |
+| e3 | 2023 #13 / 2023s #13 | particular solution of dy/dx = g(x) by direct integration through a point (one use a trig derivative such as sec x tan x or csc^2, one use trig + x e^(x^2) type) | 11, 18 |
+| e4 | 2026r #12 | dy/dx = y times a polynomial in x through a point, answer in ln\|y\| form | 14 |
+| e5 | 2024 #13 | dy/dx = e^(ax + by) through a point | 15 |
+| e6 | 2025 #12 / 2025s #12 | x dy/dx = sqrt(y) (ax + b) or a product with a cancelling factor through a point | 12 |
+| e7 | E (expected; 2025 essay Q3b), template 2026r #12 | a context: dN/dt = N (a - bt) (birds, fish, ...) with N(0) given -> N at a time | 19 |
+| e8 | E (expected; essays 2023s Q3b, 2024s Q3b), template 2026r #12 | a right side that factors by grouping (x^2 y - y + x^2 - 1 = (x^2 - 1)(y + 1)) before separating | 17 |
