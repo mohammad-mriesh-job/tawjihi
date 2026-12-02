@@ -1,12 +1,16 @@
 import type { MockPaper, MockSet } from './types';
 import { units } from './index';
-import { semesters } from '../../semesters';
+import { fullYear, semesters } from '../../semesters';
 
-export const mockSets: MockSet[] = semesters.flatMap((s) => (s.mocks ? [s.mocks] : []));
+/** the full-year set: 50 items in 3 hours, both semesters in one paper */
+export const fullYearSet: MockSet = fullYear.mocks;
 
-export const setInfo: Record<string, { semester: string; units: string }> = Object.fromEntries(
-  semesters.flatMap((s) => (s.mocks ? [[s.mocks.id, { semester: s.title, units: s.unitsLabel }]] : [])),
-);
+export const mockSets: MockSet[] = [...semesters.flatMap((s) => (s.mocks ? [s.mocks] : [])), fullYearSet];
+
+export const setInfo: Record<string, { semester: string; units: string }> = Object.fromEntries([
+  ...semesters.flatMap((s) => (s.mocks ? [[s.mocks.id, { semester: s.title, units: s.unitsLabel }]] : [])),
+  [fullYearSet.id, { semester: fullYear.title, units: fullYear.unitsLabel }],
+]);
 
 export function setOfPaper(id: string) {
   return mockSets.find((set) => set.exams.some((e) => e.id === id));

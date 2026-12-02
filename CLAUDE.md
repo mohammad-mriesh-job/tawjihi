@@ -27,6 +27,10 @@ src/
                                mock-exams/s1_helpers.py, explain_uN_eK.py + explain_uN_common.py)
       mock-exams/              mock_sN.py (entry) · sN_papers_*.py · sN_helpers.py · explain_sN*.py · sN.ts (GENERATED) · fig/
       previous-ministry/       official past papers (PDF), README.md index, ANALYSIS.md (ministry item analysis)
+  full-year/
+    index.ts                   the full-year mock set (both semesters in one paper, as the ministry paper since 2026)
+    mock-exams/                mock_fy.py (entry) · fy_p<k>_a.py (items 1–25) · fy_p<k>_b.py (items 26–50) · fy_helpers.py ·
+                               explain_fy_p<k>_a/b.py · fy.ts (GENERATED) · fig/ · PAPERS.md (item → model, generated)
 ```
 
 Nothing content-related lives outside `src/` (only `public/favicon.svg`). `previous-ministry/` PDFs are reference
@@ -38,7 +42,7 @@ material; the site never imports them.
 npm run dev | npm run lint | npm run build          # lint + build must pass (CI runs both)
 python3 -m venv .venv && .venv/bin/pip install sympy "antlr4-python3-runtime==4.11" matplotlib numpy
 .venv/bin/python src/global/question-bank/run.py u3        # one generator (writes u3.ts + fig/ next to u3.py)
-.venv/bin/python src/global/question-bank/run.py mock_s1   # mock papers
+.venv/bin/python src/global/question-bank/run.py mock_s1   # mock papers (mock_s2; mock_fy = the full-year papers)
 .venv/bin/python src/global/question-bank/run.py all
 ```
 
@@ -48,7 +52,8 @@ change a figure, restore it with `git checkout -- <svg>` so diffs stay clean.
 ## Invariants (do not break students' saved data)
 
 - Question ids, exam ids, paper ids, routes and localStorage keys never change once published.
-- Mock answer positions come from a seeded RNG consumed paper by paper (`build_mock`, seed 2026). **New papers are
+- Mock answer positions come from a seeded RNG consumed paper by paper (`build_mock`; seed 2026 for s1, 2027 for s2,
+  2028 for the full-year set fy). **New papers are
   appended after existing ones; never insert, reorder or remove a published paper**, and never change a published
   question's options — a saved attempt stores the chosen option index. Before committing, confirm the old papers in
   the generated `sN.ts` are byte-identical to the previous commit.
@@ -95,7 +100,12 @@ In short:
    (16 · 9 · 5). Papers 6–10 model every 2026 item (most twice, directly or as the same pattern from another year) and
    spread the other 2023–2026 patterns over the five
    (the variety rule above applied to mock papers; the few left out are in the unit exams; mapping in semester-2
-   ANALYSIS.md section 9).
+   ANALYSIS.md section 9). The ten full-year papers (`full-year/mock-exams`, added 2026-12-02) are the 2026 paper itself:
+   50 items in 3 hours, U1–U7 = 3 · 5 · 10 · 7 · 12 · 8 · 5 in the paper's order, item 19 with the `i` note, one shared
+   z, w stem per paper (and a shared vector stem in four papers), the normal table shared by the last items; every
+   2026 item is modelled in at least one paper, every other pattern of the two ANALYSIS files spread over the ten (a code
+   at most once per paper, any two papers share at most 6 codes), and expected items with the same limits.
+   `PAPERS.md` there lists every item with its model (generated from the comments).
 2. **Stay inside the 2008 curriculum.** Lesson ids are in each `uN.py` `meta`. Extrema, monotonicity, concavity,
    optimisation, limits/continuity appear in 2023–2025 papers but are NOT in the 2008 semester-1 units.
 3. **Phrase like the ministry**: `إذا كان: …، فإنّ … هو/هي:` · `أيُّ الآتية …؟` · `حلول المعادلة … في الفترة … هي:`;
@@ -148,4 +158,5 @@ In short:
 ## Docs
 
 `README.md` (Arabic, for maintainers), `QUALITY.md` (sources, verification, per-mock-set coverage),
-`previous-ministry/ANALYSIS.md` (ministry item-writing analysis). Update them when content changes.
+`previous-ministry/ANALYSIS.md` (ministry item-writing analysis), `full-year/mock-exams/PAPERS.md` (item → model of the
+full-year papers). Update them when content changes.

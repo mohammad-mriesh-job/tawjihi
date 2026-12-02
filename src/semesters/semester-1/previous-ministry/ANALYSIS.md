@@ -1023,3 +1023,13 @@ The item-by-item list (item → model → option grid) is in `QUALITY.md`; below
 | l3g | E WB u4-l3 #15-16 | circle through the origin and the points u, v (u = -7 + 7i, v = 7 + 7i type) -> \|z - z1\| = r | 10 |
 | l3h | E | which number lies on a given locus | 10 |
 | l3i | E | greatest or least value of \|z\| for z on \|z - c\| = r | 9 |
+
+## 12. The full-year papers (both semesters in one paper, added 2026-12-02)
+
+Ten 50-item papers in `src/semesters/full-year/mock-exams` follow the 2026 paper itself: semester 1 = items 1–25 (unit 1 → 1–3,
+unit 2 → 4–8, unit 3 → 9–18, unit 4 → 19–25; lesson mixes 2·1 | 2·1·2 or 1·2·2 | 2·2·3·2·1 or 1·3·3·2·1 | 2·4·1 or 3·3·1), item 19 with the
+`i` note, one shared z, w stem per paper. Their semester-1 items use 186 pattern codes (184 of section 11 and the two new ones below) (every 2026 pattern in two
+or three papers, the codes asked in most papers more often, the expected codes once), a code at most once per paper, one graph item in
+unit 3 per paper, and the same writing rules (sibling of a named item, never harder, a 2×2 grid of real mistakes, new functions,
+numbers and contexts). New in these papers: the second derivative of a parametric curve (`l3h`, from the essays) and ten forms of the
+shared z, w stem (`12F`). `full-year/mock-exams/PAPERS.md` lists every item with its model.

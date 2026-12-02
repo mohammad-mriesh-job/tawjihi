@@ -36,14 +36,14 @@ import type { MockPaper, MockQuestion } from '../data/types';
 import { raw } from '../lib/storage';
 import { mockAttempts, mockKey as key } from '../lib/mockStore';
 import type { MockResult, MockSession } from '../lib/mockStore';
-import { formatClock } from '../lib/timing';
+import { formatClock, formatMinutes } from '../lib/timing';
 import { figureUrl } from '../lib/figures';
 
 /* ------------------------------------------------------------------ model */
 
 const PAPER_LETTERS = ['a', 'b', 'c', 'd'];
 const SHEET_LETTERS = ['أ', 'ب', 'ج', 'د'];
-const ORDINAL = ['الأولى', 'الثانية', 'الثالثة', 'الرابعة', 'الخامسة', 'السادسة', 'السابعة', 'الثامنة', 'التاسعة', 'العاشرة', 'الحادية عشرة', 'الثانية عشرة', 'الثالثة عشرة', 'الرابعة عشرة'];
+const ORDINAL = ['الأولى', 'الثانية', 'الثالثة', 'الرابعة', 'الخامسة', 'السادسة', 'السابعة', 'الثامنة', 'التاسعة', 'العاشرة', 'الحادية عشرة', 'الثانية عشرة', 'الثالثة عشرة', 'الرابعة عشرة', 'الخامسة عشرة', 'السادسة عشرة', 'السابعة عشرة', 'الثامنة عشرة', 'التاسعة عشرة', 'العشرون'];
 const ANNOUNCE_AT = [30, 15, 5]; // minutes left
 
 /** items grouped into printed pages (a shared stem stays on the same page as both of its items) */
@@ -56,12 +56,14 @@ function paginate(qs: MockQuestion[]): number[][] {
     blocks.push(block);
     i += block.length - 1;
   }
+  // the ministry prints the 50-item paper on 12 pages: longer papers get fuller pages
+  const capacity = qs.length > 40 ? 5.4 : 4.2;
   const pages: number[][] = [];
   let cur: number[] = [];
   let w = 0;
   for (const b of blocks) {
     const bw = b.reduce((sum, i) => sum + weight(qs[i]), 0);
-    if (cur.length && w + bw > 4.2) {
+    if (cur.length && w + bw > capacity) {
       pages.push(cur);
       cur = [];
       w = 0;
@@ -86,6 +88,10 @@ function Cover({ paper, pages, onStart, onShowResult, hasResult }: {
   const set = setOfPaper(paper.id);
   const info = set ? setInfo[set.id] : undefined;
   const hm = `${Math.floor(paper.minutes / 60)}:${String(paper.minutes % 60).padStart(2, '0')}`;
+  // the ministry's pace: 90 minutes for 30 items, 180 minutes for 50 (to the nearest half minute)
+  const pace = Math.round((paper.minutes / paper.questions.length) * 2) / 2;
+  const paceText = Number.isInteger(pace) ? `${pace} دقائق` : `${Math.floor(pace)} دقائق ونصف`;
+  const duration = paper.minutes >= 120 ? formatMinutes(paper.minutes) : `${paper.minutes} دقيقة`;
   return (
     <Container maxWidth="md" sx={{ py: 4 }}>
       <Button component={RouterLink} to="/" startIcon={<ArrowForwardIcon />} sx={{ mb: 2 }}>
@@ -116,10 +122,10 @@ function Cover({ paper, pages, onStart, onShowResult, hasResult }: {
           <Typography sx={{ fontWeight: 700, mb: 1 }}>قبل أن تبدئي — عيشي جوّ القاعة:</Typography>
           <Box component="ul" sx={{ m: 0, pr: 2.5, lineHeight: 2 }}>
             <li>جهّزي ورقة مسودّة وقلمًا وآلة حاسبة غير مبرمجة، وأغلقي الهاتف والكتاب.</li>
-            <li>خصّصي {paper.minutes} دقيقة متواصلة دون مقاطعة، كما في الامتحان الحقيقي.</li>
+            <li>خصّصي {duration} متواصلة دون مقاطعة، كما في الامتحان الحقيقي.</li>
             <li>الإجابة تكون بالتظليل على ورقة القارئ الضوئي فقط (البدائل في ورقة الأسئلة للقراءة).</li>
             <li>سيُنبّهك «المراقب» عندما يبقى 30 و 15 و 5 دقائق، ويُسلَّم الامتحان تلقائيًّا عند انتهاء الوقت.</li>
-            <li>ابدئي بالأسئلة السهلة ولا تتوقّفي طويلًا عند سؤال واحد: المعدّل المناسب 3 دقائق لكل فقرة.</li>
+            <li>ابدئي بالأسئلة السهلة ولا تتوقّفي طويلًا عند سؤال واحد: المعدّل المناسب {paceText} لكل فقرة.</li>
           </Box>
         </Box>
         <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5} sx={{ mt: 3 }}>
@@ -458,17 +464,22 @@ function Results({ paper, pages, result, onRetry }: { paper: MockPaper; pages: n
 
   const byUnit = new Map<string, { title: string; unitId: string; c: number; t: number }>();
   const bySkill = new Map<string, { c: number; t: number; unitId: string }>();
+  const bySemester = new Map<number, { c: number; t: number }>();
   qs.forEach((q, i) => {
     const u = unitOfLesson(q.lesson);
     const k = u?.id ?? '?';
     const ru = byUnit.get(k) ?? { title: u ? `الوحدة ${u.number}: ${u.title}` : k, unitId: k, c: 0, t: 0 };
     const rs = bySkill.get(q.tag) ?? { c: 0, t: 0, unitId: k };
+    const rm = bySemester.get(u?.semester ?? 0) ?? { c: 0, t: 0 };
     ru.t++;
     rs.t++;
+    rm.t++;
     if (s.answers[i] === q.answer) {
       ru.c++;
       rs.c++;
+      rm.c++;
     }
+    bySemester.set(u?.semester ?? 0, rm);
     byUnit.set(k, ru);
     bySkill.set(q.tag, rs);
   });
@@ -505,6 +516,13 @@ function Results({ paper, pages, result, onRetry }: { paper: MockPaper; pages: n
           <Chip label={`فقرات متروكة: ${blank}`} color={blank ? 'warning' : 'default'} />
           <Chip label={`ظلّلتِ ${byHalf} فقرة في النصف الأول من الوقت`} />
         </Stack>
+        {bySemester.size > 1 && (
+          <Stack direction="row" sx={{ justifyContent: 'center', flexWrap: 'wrap', gap: 1, mt: 1 }}>
+            {[...bySemester.entries()].sort((a, b) => a[0] - b[0]).map(([n, r]) => (
+              <Chip key={n} variant="outlined" color="primary" label={`${n === 1 ? 'الفصل الأول' : 'الفصل الثاني'}: ${r.c} من ${r.t}`} />
+            ))}
+          </Stack>
+        )}
         <Alert severity={pct >= 50 ? 'success' : 'warning'} sx={{ mt: 2, textAlign: 'right' }}>
           {verdict}
         </Alert>

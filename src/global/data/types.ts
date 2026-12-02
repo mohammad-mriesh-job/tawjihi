@@ -80,6 +80,15 @@ export interface MockSet {
   exams: MockPaper[];
 }
 
+/** src/semesters/full-year: mock papers that cover both semesters in one paper. */
+export interface FullYear {
+  /** e.g. 'الفصلان الأول والثاني' */
+  title: string;
+  /** e.g. 'الوحدات من 1 إلى 7' */
+  unitsLabel: string;
+  mocks: MockSet;
+}
+
 /** One folder under src/semesters (semester-N/index.ts). */
 export interface Semester {
   number: 1 | 2;

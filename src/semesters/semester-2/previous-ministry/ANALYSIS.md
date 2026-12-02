@@ -527,3 +527,15 @@ Pattern → new exams (model = official item; E = expected: an essay part or an 
 | e6 | 2025 #12 / 2025s #12 | x dy/dx = sqrt(y) (ax + b) or a product with a cancelling factor through a point | 12 |
 | e7 | E (expected; 2025 essay Q3b), template 2026r #12 | a context: dN/dt = N (a - bt) (birds, fish, ...) with N(0) given -> N at a time | 19 |
 | e8 | E (expected; essays 2023s Q3b, 2024s Q3b), template 2026r #12 | a right side that factors by grouping (x^2 y - y + x^2 - 1 = (x^2 - 1)(y + 1)) before separating | 17 |
+
+## 11. The full-year papers (both semesters in one paper, added 2026-12-02)
+
+Ten 50-item papers in `src/semesters/full-year/mock-exams` follow the 2026 paper itself: semester 2 = items 26–50 (unit 5 → 26–37 with the
+lesson mix 5·2·1·1·2·1, unit 6 → 38–45, unit 7 → 46–50), the normal table shared by the last items that need it (or inside the one item
+that does), a shared vector stem (2026 #39–40 and three other forms) in four papers. Unit 5 uses the 95 pattern codes of section 10 with
+the same number of uses as the unit exams 11–20; units 6 and 7 use codes written for these papers from section 5 (midpoints, collinearity,
+ratios in figures, combinations, displacement, magnitudes, equal vectors, dividing a segment, scaled and unit vectors, boxes, lines and
+their relations, perpendicularity, the sign of the dot product from a figure, dot products from side vectors, triangle areas, angles,
+properties of the dot product, the foot of the perpendicular; the geometric, binomial and normal patterns with every form of section 5).
+All 25 semester-2 items of 2026 are modelled, most in two or three papers, and 181 of the 200 items of the eight papers directly.
+`full-year/mock-exams/PAPERS.md` lists every item with its model.

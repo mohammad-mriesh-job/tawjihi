@@ -18,7 +18,7 @@ import DescriptionOutlinedIcon from '@mui/icons-material/DescriptionOutlined';
 import WorkspacePremiumOutlinedIcon from '@mui/icons-material/WorkspacePremiumOutlined';
 import type { ReactNode } from 'react';
 import { mocks, units } from '../data';
-import { mockSets, setInfo } from '../data/mocks';
+import { fullYearSet, mockSets, setInfo } from '../data/mocks';
 import { mockAttempts } from '../lib/mockStore';
 import type { MockSet, Unit } from '../data/types';
 import { bestPercent } from '../lib/storage';
@@ -123,7 +123,7 @@ function MockPaperCards({ set, label }: { set: MockSet; label: string }) {
                 </Typography>
                 <Typography variant="h6">نموذج ({pp.model})</Typography>
                 <Typography variant="body2" color="text.secondary">
-                  {pp.questions.length} فقرة · {pp.minutes} دقيقة
+                  {pp.questions.length} فقرة · {pp.minutes >= 120 ? formatMinutes(pp.minutes) : `${pp.minutes} دقيقة`}
                 </Typography>
                 {best !== null && <Chip size="small" color="success" label={`أفضل نتيجة ${best}%`} sx={{ mt: 1 }} />}
               </CardContent>
@@ -238,7 +238,7 @@ export default function Home() {
   const jump = [
     { id: 'sem-1', label: 'الفصل الأول' },
     { id: 'sem-2', label: 'الفصل الثاني' },
-    { id: 'full', label: 'الامتحان الشامل' },
+    { id: 'full', label: 'النماذج الوزارية الكاملة' },
   ];
   return (
     <Stack spacing={4}>
@@ -284,16 +284,56 @@ export default function Home() {
       ))}
 
       <Paper id="full" variant="outlined" sx={{ overflow: 'hidden', borderColor: 'secondary.main', scrollMarginTop: 80 }}>
-        <Box sx={{ bgcolor: 'secondary.main', color: 'white', px: { xs: 2, md: 3 }, py: 2 }}>
-          <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
-            <WorkspacePremiumOutlinedIcon />
-            <Typography variant="h5">الامتحان الشامل — الفصلان معًا</Typography>
-          </Stack>
-          <Typography sx={{ opacity: 0.92 }}>الخطوة الأخيرة قبل الامتحان: كل الوحدات بنفس عدد أسئلة الامتحان الوزاري وزمنه.</Typography>
+        <Box
+          sx={{
+            bgcolor: 'secondary.main',
+            color: 'white',
+            px: { xs: 2, md: 3 },
+            py: 2,
+            display: 'flex',
+            flexWrap: 'wrap',
+            gap: 1.5,
+            alignItems: 'center',
+            justifyContent: 'space-between',
+          }}
+        >
+          <Box>
+            <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
+              <WorkspacePremiumOutlinedIcon />
+              <Typography variant="h5">الامتحان الوزاري الكامل — الفصلان معًا</Typography>
+            </Stack>
+            <Typography sx={{ opacity: 0.92 }}>الخطوة الأخيرة قبل الامتحان: المادة كاملة في ورقة واحدة، 50 فقرة في 3 ساعات كما في الامتحان الوزاري.</Typography>
+          </Box>
+          {fullYearSet.exams.length > 0 && (
+            <Chip
+              size="small"
+              label={`النماذج الكاملة: ${fullYearSet.exams.filter((e) => mockAttempts(e.id).length > 0).length} من ${fullYearSet.exams.length}`}
+              sx={{ bgcolor: 'rgba(255,255,255,0.18)', color: 'white' }}
+            />
+          )}
         </Box>
-        <Box sx={{ p: { xs: 2, md: 3 }, bgcolor: '#fdf4ec' }}>
-          <RandomExamCard mockKey="mock-full" />
-        </Box>
+        <Stack spacing={4} sx={{ p: { xs: 2, md: 3 }, bgcolor: '#fdf4ec' }}>
+          {fullYearSet.exams.length > 0 && (
+            <Box>
+              <SubHeading
+                icon={<DescriptionOutlinedIcon />}
+                color="#b45309"
+                title="1. نماذج وزارية كاملة — 50 فقرة في 3 ساعات"
+                hint={`${fullYearSet.exams.length} نماذج بشكل ورقة الوزارة وتوزيعها على الوحدات السبع (3 · 5 · 10 · 7 · 12 · 8 · 5)، بأسئلة جديدة لا تتكرّر في اختبارات الوحدات ولا في نماذج الفصلين، تغطّي أفكار الأوراق الوزارية والأفكار المتوقّعة: ورقة أسئلة مطبوعة، وتظليل على ورقة القارئ الضوئي، ثم تحليل للنتيجة وحلّ مفصّل لكل فقرة.`}
+              />
+              <MockPaperCards set={fullYearSet} label={setInfo[fullYearSet.id].semester} />
+            </Box>
+          )}
+          <Box>
+            <SubHeading
+              icon={<QuizOutlinedIcon />}
+              color="#b45309"
+              title={fullYearSet.exams.length > 0 ? '2. امتحان شامل عشوائي من بنك الوحدات' : 'امتحان شامل عشوائي من بنك الوحدات'}
+              hint="50 سؤالًا تُسحب عشوائيًّا من اختبارات الوحدات بتوزيع الامتحان الوزاري نفسه؛ يتغيّر في كل محاولة."
+            />
+            <RandomExamCard mockKey="mock-full" />
+          </Box>
+        </Stack>
       </Paper>
     </Stack>
   );
