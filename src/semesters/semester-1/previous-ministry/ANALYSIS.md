@@ -1033,3 +1033,11 @@ or three papers, the codes asked in most papers more often, the expected codes o
 unit 3 per paper, and the same writing rules (sibling of a named item, never harder, a 2×2 grid of real mistakes, new functions,
 numbers and contexts). New in these papers: the second derivative of a parametric curve (`l3h`, from the essays) and ten forms of the
 shared z, w stem (`12F`). `full-year/mock-exams/PAPERS.md` lists every item with its model.
+
+Papers 11–20 (added 2026-12-03, the user's request: a student who finishes the twenty has practised every idea the ministry could
+bring) keep the layout and the lesson mixes and carry what papers 1–10 left out: the 89 section-11 codes not used there (unit 1: 26,
+unit 2: 15, unit 3: 28, unit 4: 20), every 2026 semester-1 item again in another form (another quadrant, another question on the same
+figure, the book's other form), and second uses of the codes the ministry asks most. The twenty papers use 275 semester-1 codes; a code
+at most once per paper, and any two of papers 11–20 share at most 6 codes. A second use never takes the function of the model or of
+another ministry item of the same pattern, nor a published item rescaled, shifted or with one number changed, nor a published context
+with new numbers (the unit-3 speed bump of `l3b` became a tunnel entrance).

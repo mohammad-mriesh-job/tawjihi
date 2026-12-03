@@ -539,3 +539,10 @@ their relations, perpendicularity, the sign of the dot product from a figure, do
 properties of the dot product, the foot of the perpendicular; the geometric, binomial and normal patterns with every form of section 5).
 All 25 semester-2 items of 2026 are modelled, most in two or three papers, and 181 of the 200 items of the eight papers directly.
 `full-year/mock-exams/PAPERS.md` lists every item with its model.
+
+Papers 11–20 (added 2026-12-03, the user's request: a student who finishes the twenty has practised every idea the ministry could
+bring) keep the layout. Unit 5 takes the second uses of its 95 codes (all were in papers 1–10) in new forms; units 6 and 7 add two
+expected codes from the book, the angle between two lines (`D12`) and the cumulative geometric probability P(X ≤ k) = 1 − (1 − p)^k
+(`G6`), and repeat the 2026 items and the frequent patterns in other forms (the Z form and the X form of 2026 #49, the empirical rule
+as a percentage, a count or σ, μ instead of σ in 2026 #50). The twenty papers use 164 semester-2 codes; any two of papers 11–20 share
+at most 6 codes (semesters together).

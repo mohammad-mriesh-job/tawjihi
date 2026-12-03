@@ -104,8 +104,12 @@ In short:
    50 items in 3 hours, U1–U7 = 3 · 5 · 10 · 7 · 12 · 8 · 5 in the paper's order, item 19 with the `i` note, one shared
    z, w stem per paper (and a shared vector stem in four papers), the normal table shared by the last items; every
    2026 item is modelled in at least one paper, every other pattern of the two ANALYSIS files spread over the ten (a code
-   at most once per paper, any two papers share at most 6 codes), and expected items with the same limits.
-   `PAPERS.md` there lists every item with its model (generated from the comments).
+   at most once per paper, any two papers share at most 6 codes), and expected items with the same limits. Papers 11–20
+   (added 2026-12-03, the user's request: a student who finishes the twenty has practised every idea the ministry could
+   bring) keep the layout and carry what 1–10 left out: every semester-1 code of ANALYSIS section 11 and unit-5 code of
+   semester-2 section 10 not yet used, the 2026 patterns again in new forms, and second uses of the frequent patterns —
+   never the function of the model or of another ministry item of the same pattern, not even rescaled (k·f, the same angle
+   at the point) or with one number changed. `PAPERS.md` there lists every item with its model (generated from the comments).
 2. **Stay inside the 2008 curriculum.** Lesson ids are in each `uN.py` `meta`. Extrema, monotonicity, concavity,
    optimisation, limits/continuity appear in 2023–2025 papers but are NOT in the 2008 semester-1 units.
 3. **Phrase like the ministry**: `إذا كان: …، فإنّ … هو/هي:` · `أيُّ الآتية …؟` · `حلول المعادلة … في الفترة … هي:`;
