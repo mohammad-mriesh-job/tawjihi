@@ -17,6 +17,26 @@ kq17 = Symbol('k')                                       # item 41
 TRI41_17 = {'O': (0.0, 0.0), 'A': (1.0, 2.6), 'B': (4.6, 0.0), 'P': (2.2, 1.733)}   # P = A + (1/3)(B - A)
 p17, q17 = symbols('p q')                                # item 42
 ZS17 = (R(4, 10), R(5, 10), R(6, 10), R(127, 100), R(128, 100), R(129, 100))   # the one table of items 49-50
+BIN17, GEO17 = Symbol('Bin'), Symbol('Geo')               # item 47: the two distributions as option values
+
+
+def fig_semi17():
+    """f17q30: the graph of 1 + sqrt(4 - x^2) on a grid: the upper half of the circle with centre (0, 0) and radius 2, lifted by 1"""
+    def draw(fig, ax):
+        axes_style(ax, (-3.0, 3.0), (-0.7, 3.8), grid=True)
+        ax.set_xticks(range(-2, 3)); ax.set_yticks(range(1, 4)); ax.set_yticklabels(['1', '2', ''])
+        ax.text(-0.13, 3.1, '3', ha='right', va='bottom', fontsize=11)   # the label 3 above the top of the arc, not on it
+        xs = np.linspace(-2, 2, 801)
+        ax.plot(xs, 1 + np.sqrt(np.maximum(4 - xs**2, 0)), color='#1f5fbf', lw=2)
+        ax.plot([-2, 2], [1, 1], 'o', color='#1f5fbf', ms=4)
+        ax.text(1.55, 2.75, r'$f(x)$', color='#1f5fbf', fontsize=12)
+    return draw
+
+
+def tri_kind17(a_, b_, c_):
+    """f17q39: (right-angled?, two equal sides?) of the triangle with vertices a_, b_, c_, from the squared side lengths"""
+    s2 = sorted([(b_ - a_).dot(b_ - a_), (c_ - b_).dot(c_ - b_), (a_ - c_).dot(a_ - c_)])
+    return (s2[0] + s2[1] == s2[2], len(set(s2)) < 3)
 
 B17 = [
 # ---------------- unit 5
@@ -40,18 +60,18 @@ Q('f17q27', U5[1], 'medium',
   r"$2a-\ln3=\ln12 \Rightarrow 2a=\ln12+\ln3=\ln36 \Rightarrow a=\dfrac12\ln36=\ln6$",
   truth=lambda: solve(Eq(expand_log(ig((x - 1)/x, (x, ap17, 3*ap17)), force=True), log(12)), ap17)[0],
   tag='التكامل المحدود: إيجاد ثابت'),
-# [c1] 2026 #29: dy/dx = e^(3x) - e^(-x) is the slope of a curve through (0, c); here the directive's other form a^x - e^(-x):
-# 2^x - e^(-x) through (0, 1) (published: e^(5x), e^(4x), e^(2x), e^(x/2) with -e^(-x), and e^x + 4e^(-2x)); options =
-# 2x2: the integral of 2^x divided or multiplied by ln 2 (each row with the constant its own working gives) x the sign of
-# the constant (the model's second switch)
-IndexQ('f17q28', U5[1], 'medium',
-  F(r"يُمثّل الاقتران: $\dfrac{dy}{dx}=«0»$ ميل المماس لمنحنى الاقتران $y$. إذا كان منحنى $y$ يمرّ بالنقطة $(0,\,1)$ ، فإنّ قاعدة الاقتران $y$ هي:", (r'2^{x}-e^{-x}', 2**x - exp(-x))),
-  [O(r'y=\frac{2^{x}}{\ln 2}+e^{-x}-\frac{1}{\ln 2}', 2**x/log(2) + exp(-x) - 1/log(2), 'eq'),
-   O(r'y=\frac{2^{x}}{\ln 2}+e^{-x}+\frac{1}{\ln 2}', 2**x/log(2) + exp(-x) + 1/log(2), 'eq'),
-   O(r'y=2^{x}\ln 2+e^{-x}-\ln 2', 2**x*log(2) + exp(-x) - log(2), 'eq'),
-   O(r'y=2^{x}\ln 2+e^{-x}+\ln 2', 2**x*log(2) + exp(-x) + log(2), 'eq')],
-  r"$y=\displaystyle\int\left(2^x-e^{-x}\right)dx=\frac{2^x}{\ln2}+e^{-x}+C$ ، و $y(0)=\dfrac{1}{\ln2}+1+C=1 \Rightarrow C=-\dfrac{1}{\ln2}$",
-  truth=lambda vals: only(vals, lambda Y_: ode_ok(Y_, 2**x - exp(-x), 0, 1)), tag='إيجاد الاقتران بمعلومية مشتقته ونقطة'),
+# [t5] 2023 #3: the integral of cot(-x) = ln|csc x| + C (the factor -1 of the inner, the answer written through csc); published:
+# cot(-2x) (f10q26), tan(-4x) (f20q27), tan(-x) (u5e17q1), cot(-x/3) (f30q30), each answer through sec or csc; here a coefficient in
+# front and the answer written the other way, through cos: 6 tan(-3x) = -6 tan 3x -> -2 ln|sec 3x| = 2 ln|cos 3x| + C
+# (ln|sec u| = -ln|cos u|); options = 2x2 grid: the sign (the -1 of the inner ignored: 2 ln|sec 3x|) x the coefficient 6 divided by
+# the chain factor 3 (2) or multiplied by it (18)
+Q('f17q28', U5[1], 'medium',
+  F(r"ناتج: $\displaystyle\int «0»\,dx$ هو:", (r'6\tan(-3x)', 6*tan(-3*x))),
+  [A(r'2\ln|\cos 3x|+C', 2*log(cos(3*x))), A(r'2\ln|\sec 3x|+C', 2*log(sec(3*x))),
+   A(r'18\ln|\cos 3x|+C', 18*log(cos(3*x))), A(r'18\ln|\sec 3x|+C', 18*log(sec(3*x)))],
+  r"$6\tan(-3x)=-6\tan3x$ ، و $\displaystyle\int-6\tan3x\,dx=-6\times\frac13\ln|\sec3x|+C=-2\ln|\sec3x|+C$" "\n"
+  r"$-2\ln|\sec3x|=-2\ln\left|\frac{1}{\cos3x}\right|=2\ln|\cos3x|$ ، إذن الناتج $2\ln|\cos3x|+C$",
+  truth=6*tan(-3*x), tag='تكامل الاقترانات المثلثية'),
 # [c2] 2023 #5: f'(x) = (3x^3 + 1)/x split term by term, and f(1) -> f; here the denominator x^3, so the x^2 term gives
 # the ln and the constant gives a negative power: (3x^2 + 4)/x^3 = 3/x + 4x^(-3), f(1) = 1 (published: (8x^4 - 3)/x,
 # (6x^3 + 2)/x, (6x^2 + 5)/x, (4x^4 - 2)/x^2); options = one slip each, its constant recomputed from f(1) = 1 as the
@@ -64,16 +84,20 @@ Q('f17q29', U5[1], 'medium',
   r"$f(1)=0-2+C=1 \Rightarrow C=3$ ، فتكون $f(x)=3\ln|x|-\dfrac{2}{x^2}+3$",
   truth=(lambda F_: F_ + 1 - F_.subs(x, 1))(integrate((3*x**2 + 4)/x**3, x).subs(log(x), log(Abs(x)))),
   tag='إيجاد الاقتران بمعلومية مشتقته ونقطة'),
-# [p1] 2024s #6: P' = -0.42 e^(-0.06t), P(0) = 548 -> P(t); use 1: decay, in a new context (the chlorine concentration in
-# a swimming pool after it is treated): K' = -0.15 e^(-0.05t), K(0) = 4 mg/L; options = the model's grid: decimal slip in
-# 0.15/0.05 (3 vs 0.3) x the constant adjusted with e^0 = 1 or taken as the initial value
-IndexQ('f17q30', U5[1], 'medium',
-  F(r"في دراسة لتغيّر تركيز الكلور في مياه أحد المسابح بعد معالجتها، تبيّن أنّ تركيز الكلور $K(t)$ (بالملّيغرام لكلّ لتر) يتغيّر بمعدّل $K'(t)=«0»$ ، حيث $t$ الزمن بالساعات منذ معالجة المياه. إذا كان تركيز الكلور في المياه لحظة معالجتها $4$ ملّيغرامات لكلّ لتر، فإنّ قاعدة الاقتران $K(t)$ هي:", (r'-0.15e^{-0.05t}', -R(15, 100)*exp(-R(5, 100)*t))),
-  [O(r'K(t)=3e^{-0.05t}+1', 3*exp(-R(5, 100)*t) + 1, 'eq'), O(r'K(t)=3e^{-0.05t}+4', 3*exp(-R(5, 100)*t) + 4, 'eq'),
-   O(r'K(t)=0.3e^{-0.05t}+3.7', R(3, 10)*exp(-R(5, 100)*t) + R(37, 10), 'eq'), O(r'K(t)=0.3e^{-0.05t}+4', R(3, 10)*exp(-R(5, 100)*t) + 4, 'eq')],
-  r"$K(t)=\displaystyle\int-0.15e^{-0.05t}dt=\frac{-0.15}{-0.05}e^{-0.05t}+C=3e^{-0.05t}+C$ ، و $K(0)=3+C=4 \Rightarrow C=1$",
-  truth=lambda vals: only(vals, lambda N_: ode_t_ok(N_, -R(15, 100)*exp(-R(5, 100)*t), 0, 4)),
-  tag='إيجاد الاقتران من معدّل تغيّره في سياق حياتي'),
+# [n24-30] NEW idea (not in papers 1-10; first form f24q30): a definite integral read as the area of part of a circle (the semicircle has
+# no antiderivative in the course, so the figure is the method); here the half-disc LIFTED by 1, f(x) = 1 + sqrt(4 - x^2) on [-2, 2]: a
+# 4 x 1 rectangle under a half-disc of radius 2 -> 4 + 2pi (f24q30: sqrt(6x - x^2) from 0 to 3, a quarter of the circle with centre (3, 0));
+# source: as f24q30 (old curriculum: the definite integral as a geometric area; the 2008 book, area under a curve); template 2024 #4 (the
+# integral of |x - 2| + 1 read from its graph as triangles and a rectangle): options = 2x2 grid: the rectangle under the arc counted or
+# forgotten x half the disc (2pi) or the whole disc (4pi)
+Q('f17q30', U5[1], 'medium',
+  F(r"معتمدًا على الشكل الآتي الذي يُمثّل منحنى الاقتران: $f(x)=«0»$ ، فإنّ قيمة $\displaystyle\int_{-2}^{2}f(x)\,dx$ هي:", (r'1+\sqrt{4-x^{2}}', 1 + sqrt(4 - x**2))),
+  [O(r'4+2\pi', 4 + 2*pi), O(r'2\pi', 2*pi), O(r'4+4\pi', 4 + 4*pi), O(r'4\pi', 4*pi)],
+  r"$y=\sqrt{4-x^2}$ نصف الدائرة العلوي الذي مركزه $(0,\,0)$ ونصف قطره $2$ ، و $f(x)$ هو نصف الدائرة مرفوعًا وحدة واحدة" "\n"
+  r"$\displaystyle\int_{-2}^{2}f(x)\,dx=\int_{-2}^{2}1\,dx+\int_{-2}^{2}\sqrt{4-x^2}\,dx=4+\frac12\pi(2)^2=4+2\pi$",
+  truth=num(Integral(1 + sqrt(4 - x**2), (x, -2, 2))),
+  figure=figure('f17q30', fig_semi17(), 3.8, 2.9),
+  tag='التكامل المحدود: مساحة جزء من دائرة'),
 # [l2] 2023s #7: (1 - 2x) times the cube root of (x^2 - x) (the given factor is -f'); here (6 - 2x) times the cube root of
 # the SQUARE of x^2 - 6x + 10 (a power under the root: u^(2/3); positive for every x; published roots: cube, fourth and
 # square roots of u itself); options = the model's grid: sign (the factor taken as +du) x root index and power swapped
@@ -136,35 +160,36 @@ Q('f17q35', U5[5], 'medium',
   figure=figure('f17q35', bare_area([(36 - 6**x, '#1f5fbf')], [(36 - 6**x, 0*x, 0, 2)], (-0.5, 2.5), (-9, 43),
                                     [(1.6, 30, r'$f(x)$', '#1f5fbf')]), 3.4, 2.9),
   tag='المساحة تحت منحنى من الشكل'),
-# [a9] E (expected; essays 2024s Q3a, 2024 Q3b, 2026r Q3a, 2023 Q3a), template 2026 #36: washers from a figure; use 1: a
-# line above a parabola with the whole region lifted off the x-axis, y = x + 2 above y = x^2 + 2 on [0, 1], so the inner
-# radius is never zero (published pairs: sqrt x and x, sqrt x and x^2, 2x and x^2, x + 1 and (x - 1)^2, x and x^3,
-# 3 - x^2 and x^2 + 1, 5 - x^2 and x + 3, x^2 and y = 1, 9 - x^2 and y = 5, x and 1/x, 2x - x^2 and x^2, sqrt x and
-# y = 1); options = pi times the integral of (f^2 - g^2) (4pi/5), pi times the integral of (f - g)^2 (pi/30), pi
-# forgotten, the subtraction in the wrong order
+# [n23-36] NEW idea (not in papers 1-10; first form f23q36): the area between a curve that CROSSES the x-axis inside the interval and the
+# axis (split at the zero; the signed integral is the trap); here a trigonometric curve, sin 2x between x = 0 and x = 2pi/3 with its zero
+# pi/2 inside: 1 above the axis and 1/4 below -> 5/4 (f23q36: the quadratic x^2 - x - 2 on [1, 3]); source: as f23q36 (2008 book u5-l5,
+# the area when the function changes sign; old-curriculum signed integral vs area); template 2026 #35 (the area between a curve, the x-axis
+# and two lines, stem only): options = list: the area (5/4), the signed integral (3/4), the part above the axis only (1), the part below
+# only (1/4)
 Q('f17q36', U5[5], 'hard',
-  F(r"اعتمادًا على الشكل الآتي الذي يُبيّن منحنيي الاقترانين: $f(x)=«0»$ و $g(x)=«1»$ ، فإنّ حجم المُجسَّم الناتج من دوران المنطقة المُظلَّلة حول المحور $x$ (بالوحدات المكعبة) هو:", (r'x+2', x + 2), (r'x^{2}+2', x**2 + 2)),
-  [O(r'\frac{4\pi}{5}', 4*pi/5), O(r'\frac{\pi}{30}', pi/30), O(r'\frac{4}{5}', R(4, 5)), O(r'-\frac{4\pi}{5}', -4*pi/5)],
-  r"التقاطع: $x+2=x^2+2 \Rightarrow x(x-1)=0$ ، أي عند $x=0$ و $x=1$ ، و $f\ge g$ بينهما" "\n"
-  r"$V=\pi\displaystyle\int_0^1\left((x+2)^2-(x^2+2)^2\right)dx=\pi\int_0^1\left(4x-3x^2-x^4\right)dx=\pi\left(2-1-\frac15\right)=\frac{4\pi}{5}$",
-  truth=(lambda r_: pi*integrate((x + 2)**2 - (x**2 + 2)**2, (x, r_[0], r_[1])))(sorted(solve(Eq(x + 2, x**2 + 2), x))),
-  figure=figure('f17q36', bare_fill([(x + 2, '#1f5fbf'), (x**2 + 2, '#d04a1a')], (x + 2, x**2 + 2, 0, 1), (-0.65, 1.75), (-0.3, 3.9),
-                                    [(-0.42, 1.12, r'$f(x)$', '#1f5fbf'), (-0.62, 2.62, r'$g(x)$', '#d04a1a')]), 3.6, 2.8),
-  tag='الحجوم الدورانية: طريقة الحلقات'),
-# [e3] 2023s #13: dy/dx = tan x - x e^(-x^2) through (0, 0) (trig + an f' e^f term); use 2: here sin x - 4x e^(-2x^2)
-# through (0, 3) (sin, whose antiderivative -cos x is -1 at 0, so the trig sign changes the constant; the exponential
-# term is the whole derivative of e^(-2x^2), minus sign included); options = 2x2: the trig antiderivative -cos x or cos x
-# (each with the constant that fits the point) x sign of the constant
-Q('f17q37', U5[6], 'easy',
-  F(r"إذا كانت: $\dfrac{dy}{dx}=«0»$ ، فإنّ الحلّ الخاص الذي يُحقّق النقطة $(0,\,3)$ هو:", (r'\sin x-4xe^{-2x^{2}}', sin(x) - 4*x*exp(-2*x**2))),
-  [O(r'y=-\cos x+e^{-2x^{2}}+3', -cos(x) + exp(-2*x**2) + 3, 'eq'), O(r'y=-\cos x+e^{-2x^{2}}-3', -cos(x) + exp(-2*x**2) - 3, 'eq'),
-   O(r'y=\cos x+e^{-2x^{2}}+1', cos(x) + exp(-2*x**2) + 1, 'eq'), O(r'y=\cos x+e^{-2x^{2}}-1', cos(x) + exp(-2*x**2) - 1, 'eq')],
-  r"$y=\displaystyle\int\left(\sin x-4xe^{-2x^2}\right)dx=-\cos x+e^{-2x^2}+C$ (مشتقة $-2x^2$ هي $-4x$)" "\n"
-  r"عند $(0,\,3)$: $3=-\cos0+e^0+C=-1+1+C \Rightarrow C=3$ ، إذن $y=-\cos x+e^{-2x^2}+3$",
-  truth=lambda: (lambda F_: F_ + 3 - F_.subs(x, 0))(integrate(sin(x) - 4*x*exp(-2*x**2), x)), tag='المعادلات التفاضلية: الحل الخاص'),
+  F(r"مساحة المنطقة المحصورة بين منحنى الاقتران: $f(x)=«0»$ والمحور $x$ والمستقيمين: $x=0\ ,\ x=\frac{2\pi}{3}$ بالوحدات المربعة هي:", (r'\sin 2x', sin(2*x))),
+  [O(r'\frac{5}{4}', R(5, 4)), O(r'\frac{3}{4}', R(3, 4)), O('1', 1), O(r'\frac{1}{4}', R(1, 4))],
+  r"$\sin2x=0$ عند $x=\frac{\pi}{2}$ (داخل الفترة): $f(x)>0$ على $\left(0,\,\frac{\pi}{2}\right)$ و $f(x)<0$ على $\left(\frac{\pi}{2},\,\frac{2\pi}{3}\right]$" "\n"
+  r"$\displaystyle\int_0^{\frac{\pi}{2}}\sin2x\,dx=\left[-\frac{\cos2x}{2}\right]_0^{\frac{\pi}{2}}=1$ ، و $\displaystyle\int_{\frac{\pi}{2}}^{\frac{2\pi}{3}}\sin2x\,dx=-\frac{\cos\frac{4\pi}{3}}{2}+\frac{\cos\pi}{2}=\frac14-\frac12=-\frac14$" "\n"
+  r"$A=1+\left|-\frac14\right|=\frac54$",
+  truth=lambda: (lambda cuts_: sum(Abs(integrate(sin(2*x), (x, l_, r_))) for l_, r_ in zip(cuts_, cuts_[1:])))(
+      [0] + sorted(solveset(sin(2*x), x, Interval.open(0, 2*pi/3))) + [2*pi/3]),
+  tag='المساحة بين منحنى والمحور x'),
+# [n24-37] NEW idea (not in papers 1-10; first form f24q37): which function satisfies a differential equation (check by substitution, or
+# solve); here a power of y on the right, dy/dx = y^2 (separable: dy/y^2 = dx -> -1/y = x + c -> y = -1/(x + c); f24q37: x dy/dx = 3y,
+# y = A x^3); source: as f24q37 (2008 book, the meaning of a solution of a differential equation); template 2024 #11 (general solution of a
+# separated equation, four solutions as options): options = 2x2 grid: the minus of the integral of y^(-2) kept or lost (+1/y) x the constant
+# inside the fraction (y = -1/(x + c)) or added outside (y = -1/x + c)
+IndexQ('f17q37', U5[6], 'easy',
+  r"أيُّ الاقترانات الآتية يُحقّق المعادلة التفاضلية: $\dfrac{dy}{dx}=y^{2}$ ؟",
+  [O(r'y=-\frac{1}{x+2}', -1/(x + 2), 'eq'), O(r'y=\frac{1}{x+2}', 1/(x + 2), 'eq'),
+   O(r'y=-\frac{1}{x}+2', -1/x + 2, 'eq'), O(r'y=\frac{1}{x}+2', 1/x + 2, 'eq')],
+  r"$y=-\dfrac{1}{x+2}=-(x+2)^{-1} \Rightarrow \dfrac{dy}{dx}=(x+2)^{-2}=\dfrac{1}{(x+2)^2}=y^2$ ✔" "\n"
+  r"أو بالحل: $\dfrac{dy}{y^2}=dx \Rightarrow -\dfrac{1}{y}=x+c \Rightarrow y=-\dfrac{1}{x+c}$",
+  truth=lambda vals: only(vals, lambda Y_: same(diff(Y_, x) - Y_**2, 0)), tag='المعادلات التفاضلية: التحقق من الحل'),
 # ---------------- unit 6
 # [VP] 2026 #39-40 (two items under one shared stem), form 1 of this set: A, B given and C(., ., k) -> the point D with
-# AB = DC ; k > 0 from |BC| = sqrt 26. Item 1 is answerable without k's value: its options carry k.
+# AB = DC ; item 2 gives k = 1 and asks the kind of the triangle ABC. Item 1 is answerable without k's value: its options carry k.
 # Item 1: options = the slips of 2026 #40's kind: A + C - B, B + C - A (DC read as D - C), C - B (A not added: the vector
 # BC itself), A + B - C (the vertices taken in another order)
 Q('f17q38', U6[1], 'easy',
@@ -175,15 +200,20 @@ Q('f17q38', U6[1], 'easy',
   truth=lambda: (lambda d_: T3(d_.subs(solve(list((B38_17 - A38_17) - (C38_17 - d_)), list(d_), dict=True)[0])))(Matrix(symbols('d1:4'))),
   tag='المتجهات: نقطة ومتجه موقع (نص مشترك)',
   lead=shared(r"إذا كانت: $A(5,\,1,\,3)$ ، $B(2,\,3,\,-2)$ ، $C(3,\,-1,\,k)$ ثلاث نقاط في الفضاء، حيث $k$ ثابت", 38, 39)),
-# [VP] 2026 #40, item 2: |BC| = sqrt 26 with k > 0 -> k; options = positive values (as f12q39): the right root, the (k + 2)
-# sign slip (k - 2 = 3: 5), the root before subtracting 2 (k + 2 = 3 read as k: 3), no square root taken (k + 2 = 9: 7)
-Q('f17q39', U6[1], 'medium',
-  r"إذا كان: $|\overrightarrow{BC}|=\sqrt{26}$ ، فإنّ قيمة الثابت $k$ ، حيث $k>0$ ، هي:",
-  [O('1', 1), O('5', 5), O('3', 3), O('7', 7)],
-  r"$\overrightarrow{BC}=C-B=\langle 1,\,-4,\,k+2\rangle$ ، و $1+16+(k+2)^2=26 \Rightarrow (k+2)^2=9 \Rightarrow k+2=\pm3$" "\n"
-  r"$k=1$ أو $k=-5$ ، وبما أن $k>0$ فإن $k=1$",
-  truth=lambda: [s_ for s_ in solve((C38_17 - B38_17).dot(C38_17 - B38_17) - 26, kk17) if s_ > 0][0],
-  tag='المتجهات: المقدار وإيجاد ثابت (نص مشترك)'),
+# [n29-38] NEW idea (not in papers 1-10; first form f29q38): the kind of a triangle from its three vertices (the distance between two points
+# in space, then the converse of Pythagoras); here item 2 of the shared stem, k = 1 given: AB^2 = 38, BC^2 = 26, AC^2 = 12 and 12 + 26 = 38,
+# right-angled at C and scalene (f29q38: right-angled and isosceles at B); source: as f29q38 (the book, u6-l1, distance between two points:
+# "show that the triangle is right-angled"); template 2026 #45 (a triangle in space whose right angle is not stated) with the text options of
+# 2025 #21: options = 2x2 grid: the right angle found (12 + 26 = 38) or missed x two equal sides claimed or not
+IndexQ('f17q39', U6[1], 'medium',
+  r"إذا كان: $k=1$ ، فإنّ العبارة الصحيحة التي تصف المثلث $ABC$ هي:",
+  [T('قائم الزاوية ومختلف الأضلاع', (True, False)), T('قائم الزاوية ومتطابق الضلعين', (True, True)),
+   T('مختلف الأضلاع وليس قائم الزاوية', (False, False)), T('متطابق الضلعين وليس قائم الزاوية', (False, True))],
+  r"عند $k=1$: $C(3,\,-1,\,1)$ ، و $AB^2=(2-5)^2+(3-1)^2+(-2-3)^2=9+4+25=38$" "\n"
+  r"$BC^2=(3-2)^2+(-1-3)^2+(1+2)^2=1+16+9=26$ ، $AC^2=(3-5)^2+(-1-1)^2+(1-3)^2=4+4+4=12$" "\n"
+  r"الأطوال مختلفة، و $AC^2+BC^2=12+26=38=AB^2$ ، إذن المثلث قائم الزاوية في $C$ ومختلف الأضلاع",
+  truth=lambda vals: only(vals, lambda v_: v_ == tri_kind17(A38_17, B38_17, C38_17.subs(kk17, 1))),
+  tag='المسافة بين نقطتين: نوع المثلث'),
 # [v2c] 2025 #18: v = <4, a, 6>, u = <-6, 9, b>, u || v -> a; use 1: components in brackets, the unknown in the third
 # component of the shorter vector and a ratio below one, u = <8, -2, a> = -(2/3)<-12, 3, 6> (none of the model's numbers 4, 6, -6, 9) (published ratios: -3/4, -3/2, -2, -1/2);
 # options = the model's grid: the ratio -2/3 or its reciprocal -3/2 (v = k u solved the other way) x sign
@@ -234,16 +264,19 @@ Q('f17q44', U6[3], 'easy',
   r"$\vec{\mathbf{u}}=\overrightarrow{AB}=\langle 1+2,\ -1-3,\ 2-1\rangle=\langle 3,\,-4,\,1\rangle$ ، و $\vec{\mathbf{c}}=\langle 3,\,-2,\,-5\rangle$" "\n"
   r"$\vec{\mathbf{u}}\cdot\vec{\mathbf{c}}=3(3)+(-4)(-2)+1(-5)=9+8-5=12$",
   truth=(V(1, -1, 2) - V(-2, 3, 1)).dot(V(3, -2, -5)), tag='الضرب القياسي ومتجهات بين نقاط'),
-# [D8] E (expected: the angle between two vectors given by components), template 2025 #20; use 2: an obtuse special angle,
-# here 5pi/6 (published: 45 degrees and 2pi/3 by components; f16q45 takes 30 degrees), the vectors written with i, j, k:
-# u = i - k, v = -i + j + 2k, u . v = -3, |u| = sqrt 2, |v| = sqrt 6, cos = -3/(2 sqrt 3) = -sqrt3/2; options = special
-# angles: the sign of the cosine dropped (pi/6), sqrt3/2 read as a sine (2pi/3), both (pi/3)
+# [n21-45] NEW idea (not in papers 1-10; first form f21q45): the dot product of two side vectors of a regular figure from the definition
+# u . v = |u||v| cos(theta), no coordinates; here a side and a diagonal of a square, AB . BD in the square ABCD with side 4: the vectors
+# follow each other head to tail, so the angle between them is 135 (not the interior 45), and |BD| = 4 sqrt2 -> 4(4 sqrt2) cos 135 = -16
+# (f21q45: AB . BC in an equilateral triangle); source: as f21q45 (the 2008 book, the definition of the dot product and the angle between
+# two vectors drawn from one point); template 2025 #20 / 2024s #20 (the dot product, the magnitudes and the angle linked by the
+# definition): options = 2x2 grid: the angle 135 or the interior 45 (sign) x the diagonal 4 sqrt2 or the side 4 taken for |BD|
 Q('f17q45', U6[3], 'medium',
-  r"إذا كان: $\vec{\mathbf{u}}=\hat{i}-\hat{k}$ ، $\vec{\mathbf{v}}=-\hat{i}+\hat{j}+2\hat{k}$ ، فإنّ قياس الزاوية بين المتجهين $\vec{\mathbf{u}}$ و $\vec{\mathbf{v}}$ هو:",
-  [O(r'\frac{5\pi}{6}', 5*pi/6), O(r'\frac{\pi}{6}', pi/6), O(r'\frac{2\pi}{3}', 2*pi/3), O(r'\frac{\pi}{3}', pi/3)],
-  r"$\vec{\mathbf{u}}=\langle 1,\,0,\,-1\rangle$ ، $\vec{\mathbf{v}}=\langle -1,\,1,\,2\rangle$ ، و $\vec{\mathbf{u}}\cdot\vec{\mathbf{v}}=-1+0-2=-3$" "\n"
-  r"$|\vec{\mathbf{u}}|=\sqrt2$ ، $|\vec{\mathbf{v}}|=\sqrt6$ ، و $\cos\theta=\dfrac{-3}{\sqrt2\,\sqrt6}=\dfrac{-3}{2\sqrt3}=-\dfrac{\sqrt3}{2} \Rightarrow \theta=\dfrac{5\pi}{6}$",
-  truth=ang(V(1, 0, -1), V(-1, 1, 2)), tag='الزاوية بين متجهين'),
+  r"إذا كان $ABCD$ مربعًا طول ضلعه $4$ وحدات، فإنّ $\overrightarrow{AB}\cdot\overrightarrow{BD}$ يساوي:",
+  [O('-16', -16), O('16', 16), O(r'-8\sqrt{2}', -8*sqrt(2)), O(r'8\sqrt{2}', 8*sqrt(2))],
+  r"الزاوية بين متجهين تُقاس عندما يبدآن من النقطة نفسها؛ $\overrightarrow{AB}$ و $\overrightarrow{BD}$ متتاليان، و $\angle ABD=45^{\circ}$ ، فالزاوية بينهما $180^{\circ}-45^{\circ}=135^{\circ}$" "\n"
+  r"$|\overrightarrow{BD}|=4\sqrt2$ (قطر المربع) ، و $\overrightarrow{AB}\cdot\overrightarrow{BD}=4\times4\sqrt2\times\cos135^{\circ}=16\sqrt2\times\left(-\dfrac{\sqrt2}{2}\right)=-16$",
+  truth=(lambda A_, B_, D_: (B_ - A_).dot(D_ - B_))(V(0, 0, 0), V(4, 0, 0), V(0, 4, 0)),
+  tag='الضرب القياسي بمعلومية المقدارين والزاوية'),
 # ---------------- unit 7
 # [G2] 2023 #21: P(X > k) for a given geometric variable (the model: Geo(0.6), P(X > 2) = 0.16); use 1, in a context (an archer shoots until
 # the first hit, p = 0.3, more than three arrows: P(X > 3) = 0.7^3; published: Geo(0.6) P(X > 3), Geo(0.1) P(X > 2) without context; p = 0.4
@@ -254,25 +287,33 @@ Q('f17q46', U7[1], 'medium',
   [D('0.343'), D('0.147'), D('0.657'), D('0.2401')],
   r"$X\sim Geo(0.3)$ ، و «أكثر من ثلاثة سهام» تعني $X>3$: الأسهم الثلاثة الأولى تخطئ الهدف: $P(X>3)=(1-0.3)^3=(0.7)^3=0.343$",
   truth=1 - sum(geo(R(3, 10), k_) for k_ in range(1, 4)), tag='التوزيع الهندسي: احتمال «أكبر من»'),
-# [B1] 2026 #47: quality control, 7 chips, 10 % defective, rejected when 2 or more are defective (0.1497); use 1: rejected
-# if 2 or more, in a new context and a new rate (a seed company: 5 seeds from each bag, 20 % do not germinate); options as
-# the model = P(X >= 2), P(X <= 1), P(X = 0), P(X >= 1)
-Q('f17q47', U7[1], 'medium',
-  r"تفحص شركة لإنتاج البذور عيّنة عشوائية مكوّنة من $5$ بذور من كلّ كيس قبل بيعه، ويُرفَض الكيس إذا وُجدت في العيّنة بذرتان غير صالحتين للإنبات فأكثر. إذا كانت نسبة البذور غير الصالحة للإنبات في إنتاج الشركة $20\%$ ، فإنّ احتمال رفض الكيس هو تقريبًا:",
-  [D('0.2627'), D('0.7373'), D('0.3277'), D('0.6723')],
-  r"$X\sim B(5,\,0.2)$: $P(X\ge2)=1-(0.8)^5-5(0.2)(0.8)^4=1-0.32768-0.4096=0.26272\approx0.2627$",
-  truth=r4(1 - binom(5, R(1, 5), 0) - binom(5, R(1, 5), 1)), tag='توزيع ذي الحدين: احتمال «على الأقل»'),
-# [N2] 2023 #24 family: the empirical rule with the curve figure and the note; sixth use: the value above which 16 % of the
-# data lie (mu + sigma; f4q48 took the value below which 97.5 % lie, mu + 2 sigma), car speeds on a highway N(90, 8^2) km/h;
-# options = neighbouring band values: mu + sigma (16 % above), mu + 2 sigma (2.5 % above), mu (50 %), mu - sigma (84 %
-# above: the side switched)
-Q('f17q48', U7[2], 'easy',
-  r"تتوزّع سرعات السيارات على أحد الطرق الخارجية توزيعًا طبيعيًّا وسطه الحسابي $90\ \text{km/h}$ وانحرافه المعياري $8\ \text{km/h}$. السرعة التي تزيد عليها سرعات $16\%$ من السيارات هي:" "\n"
-  r"ملحوظة: يمكنك الاستفادة من القاعدة التجريبية المبيّنة في الشكل الآتي.",
-  [O('98', 98, units='km/h'), O('106', 106, units='km/h'), O('90', 90, units='km/h'), O('82', 82, units='km/h')],
-  r"$16\%=13.5\%+2.35\%+0.15\%$ ، أي المساحة على يمين $\mu+\sigma$" "\n" r"$\mu+\sigma=90+8=98\ \text{km/h}$",
-  truth=lambda: 90 + 8*[k_ for k_ in range(-3, 4) if R(1, 2) - (emp(0, k_) if k_ >= 0 else -emp(k_, 0)) == R(16, 100)][0],
-  figure=figure('f17q48', emp_fig, 4.4, 2.4), tag='التوزيع الطبيعي: القاعدة التجريبية'),
+# [n26-47] NEW idea (not in papers 1-10; first form f26q47): the distribution of X with its parameters from a context (a fixed number n of
+# independent trials, X = the number of successes -> B(n, p)); here X counts the COMPLEMENT of the rate given: a vaccine protects 90 % of
+# those who take it, 15 people, X = the number NOT protected -> B(15, 0.1) (f26q47: X counts the people with the given rate 30 %,
+# B(12, 0.3)); source: as f26q47 (the 2008 book, unit 7 lesson 1, writing X ~ B(n, p) and X ~ Geo(p) from a context); template 2025 #21
+# (which experiment is geometric): options = 2x2 grid: binomial or geometric x p = 0.1 (the event X counts) or the printed rate 0.9
+Q('f17q47', U7[1], 'easy',
+  r"إذا كانت نسبة الذين يحميهم لقاح من مرض معيّن $90\%$ ممّن يتلقّونه، واختير $15$ شخصًا ممّن تلقّوا اللقاح عشوائيًّا، وكان المتغيّر العشوائي $X$ يدلّ على عدد الذين **لا** يحميهم اللقاح منهم، فإنّ توزيع المتغيّر العشوائي $X$ هو:",
+  [T(r'$X\sim B(15,\,0.1)$', Tuple(BIN17, 15, R(1, 10))), T(r'$X\sim B(15,\,0.9)$', Tuple(BIN17, 15, R(9, 10))),
+   T(r'$X\sim Geo(0.1)$', Tuple(GEO17, R(1, 10))), T(r'$X\sim Geo(0.9)$', Tuple(GEO17, R(9, 10)))],
+  r"عدد المحاولات ثابت ($n=15$ شخصًا)، والمحاولات مستقلة، ولكلٍّ منها نتيجتان، و $X$ يعدّ الذين لا يحميهم اللقاح، فالنجاح هنا «لا يحميه اللقاح»" "\n"
+  r"احتمال النجاح $p=1-0.9=0.1$ ، إذن $X\sim B(15,\,0.1)$",
+  truth=lambda: (lambda n_, p_: Tuple(BIN17, n_, p_))(15, 1 - R(90, 100)),
+  tag='تحديد توزيع المتغير العشوائي ومعلمتيه'),
+# [n28-49] NEW idea (not in papers 1-10; first form f28q49): comparing marks from different normal distributions by their standard (z)
+# scores; here FOUR marks, each in its own exam, and the option is the mark itself: 74 in N(68, 9) has z = 2, the best (f28q49: two
+# subjects of one student, z = 1.5 and 2; f11q49: lower is better; f23q50: both below the means); source: as f28q49 (the 2008 book, the
+# standard normal distribution: z-scores compare values of different distributions); template 2023s #25 / 2024 #24 (a z-score from
+# N(mu, sigma^2) with the variance in the stem): options = list: the largest z (right), the largest raw mark (91: z = 1.5), the largest
+# distance from the mean (79: 12, z = 4/3), the largest quotient by the variance instead of sigma (63: 3/4, z = 1.5)
+IndexQ('f17q48', U7[2], 'medium',
+  r"تقدّم أربعة طلبة لأربعة امتحانات مختلفة، وتتبع علامات المتقدّمين لكلّ امتحان توزيعًا طبيعيًّا. أيُّ الآتية تُمثّل الأداء الأفضل مقارنةً بالمتقدّمين للامتحان نفسه؟",
+  [T(r'العلامة $74$ في امتحان علاماته $N(68,\,9)$', (74, 68, 9)), T(r'العلامة $91$ في امتحان علاماته $N(85,\,16)$', (91, 85, 16)),
+   T(r'العلامة $79$ في امتحان علاماته $N(67,\,81)$', (79, 67, 81)), T(r'العلامة $63$ في امتحان علاماته $N(60,\,4)$', (63, 60, 4))],
+  r"$z=\dfrac{x-\mu}{\sigma}$ و $\sigma$ هو الجذر التربيعي للتباين: $\dfrac{74-68}{3}=2$ ، $\dfrac{91-85}{4}=1.5$ ، $\dfrac{79-67}{9}=\dfrac43$ ، $\dfrac{63-60}{2}=1.5$" "\n"
+  r"أكبر قيمة معيارية $z=2$ ، إذن العلامة $74$ تُمثّل الأداء الأفضل",
+  truth=lambda vals: (lambda zs_: only(vals, lambda v_: (v_[0] - v_[1])/sqrt(v_[2]) == max(zs_)))([(m_ - mu_)/sqrt(var_) for m_, mu_, var_ in vals]),
+  tag='التوزيع الطبيعي: المقارنة بالقيم المعيارية'),
 # [N5] 2023 #25: x from a given probability with the table; use 1: P(X < x) above 0.5, N(45, 36), P(X < x) = 0.6915 ->
 # z = 0.5 -> x = 48 (f9q50 took N(65, 25) with 0.9192); options = mu + z sigma, the z itself, z sigma (mu forgotten),
 # mu + z sigma^2 (the variance used)

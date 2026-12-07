@@ -10,14 +10,35 @@ from fy_helpers import *
 import numpy as np
 
 ap11 = Symbol('a', positive=True)                        # item 28: the parameter of the limits
-cc11 = Symbol('c')                                       # item 44: the unknown component
-pp11 = Symbol('pp', positive=True)                       # item 46: the success probability
 nn11 = Symbol('nn', positive=True)                       # item 47: the number of trials
-vt30_11 = [(0, 0), (1, 3), (2, 0), (3, -3), (5, -3), (6, 0)]   # item 30: a triangle above the axis, a longer trapezoid below it
-q41_11 = {'P': (0, 0), 'Q': (5, 1), 'R': (2, 4)}         # item 41: a = PQ and b = PR leave the same corner, c = QR
-a41_11, b41_11, c41_11 = (Matrix(q41_11['Q']) - Matrix(q41_11['P']), Matrix(q41_11['R']) - Matrix(q41_11['P']),
-                          Matrix(q41_11['R']) - Matrix(q41_11['Q']))
-ZS11 = (R(28, 100), R(12, 10), R(13, 10), R(14, 10), R(15, 10))  # the one table of items 49-50
+AB44_11, AC44_11 = V(3, 1, 2), V(1, 2, 2)                # item 44: two sides from A; BC = AC - AB = <-2, 1, 0>, the right angle at C
+ZS50_11 = (R(1, 2), 1, R(3, 2), 2, R(5, 2))              # item 50: the table in its stem (z = -1.5 by symmetry, and z = 1)
+mu11, sg11 = symbols('mu11 sg11', positive=True)         # item 50: the unknown mean and standard deviation
+
+
+def fig_v11():
+    """2024 #4 drawing for f11q30: the V-shaped graph of |2x - 8| + 1 (arms of slope 2, vertex (4, 1)) on a grid, arrowheads on
+    both arms, nothing shaded; the limits of the integral are only in the stem (abs_fig draws arms of slope 1 only)."""
+    def draw(fig, ax):
+        axes_style(ax, (-0.7, 8.0), (-0.6, 7.6), grid=True)
+        ax.set_xticks(range(1, 8)); ax.set_yticks(range(1, 8))
+        xs = np.linspace(1.1, 6.9, 401)
+        ys = np.abs(2*xs - 8) + 1
+        ax.plot(xs, ys, color='#1f5fbf', lw=2)
+        for i_, j_ in ((6, 0), (-7, -1)):
+            ax.annotate('', xy=(xs[j_], ys[j_]), xytext=(xs[i_], ys[i_]),
+                        arrowprops=dict(arrowstyle='-|>', color='#1f5fbf', lw=1.4, mutation_scale=12))
+        ax.text(6.2, 3.6, r'$f(x)$', color='#1f5fbf', fontsize=12)
+    return draw
+
+
+def right_vertex11(ab_, ac_):
+    """f11q44: the vertex of triangle ABC, given by the sides AB and AC, whose two side vectors (both starting at it) have a zero
+    dot product, else 'none'"""
+    P_ = {'A': V(0, 0, 0), 'B': ab_, 'C': ac_}
+    hits = [v_ for v_ in 'ABC' if (lambda o1, o2: (P_[o1] - P_[v_]).dot(P_[o2] - P_[v_]))(*[w_ for w_ in 'ABC' if w_ != v_]) == 0]
+    return hits[0] if len(hits) == 1 else 'none'
+
 
 B11 = [
 # ---------------- unit 5
@@ -51,27 +72,27 @@ Q('f11q28', U5[1], 'hard',
   [O(r'5\ln 3', 5*log(3)), O(r'\ln 3', log(3)), O(r'5\ln(5a)', 5*log(5*a)), O(r'5\ln(15a)', 5*log(15*a))],
   r"$\displaystyle\int\frac{5}{5a+x}dx=5\ln(5a+x)$ ، و $\left[5\ln(5a+x)\right]_0^{10a}=5\ln(15a)-5\ln(5a)=5\ln\dfrac{15a}{5a}=5\ln3$",
   truth=simplify(ig(5/(5*ap11 + x), (x, 0, 10*ap11))), tag='التكامل المحدود: ناتج لوغاريتمي'),
-# [m2] 2023 #6: displacement from v = kt/(t^2 + c) (the ln form); second use (paper 14 takes the cosine form):
-# v = -6t/(t^2 + 8) on [0, 4] (u = t^2 + 8, the ratio 24/8 = 3; published: -3t/(t^2 + 2), -10t/(t^2 + 9), 4t/(t^2 + 3),
-# -4t/(t^2 + 1)) -> -3 ln 3; options = the grid of u5e10q5: sign (the distance, the positive twin, or the limits
-# subtracted the wrong way) x the 1/2 from du = 2t dt kept or forgotten
-Q('f11q29', U5[1], 'medium',
-  F(r"يتحرّك جُسيم في مسار مستقيم، وتُعطى سرعته المتجهة بالاقتران: $v(t)=«0»$ ، حيث $t$ الزمن بالثواني، و $v$ سرعته المتجهة بالمتر لكل ثانية. إزاحة الجُسيم بالأمتار في الفترة $[0,\,4]$ تساوي:", (r'\frac{-6t}{t^{2}+8}', -6*t/(t**2 + 8))),
-  [O(r'-3\ln 3', -3*log(3)), O(r'3\ln 3', 3*log(3)), O(r'-6\ln 3', -6*log(3)), O(r'6\ln 3', 6*log(3))],
-  r"$u=t^2+8 \Rightarrow du=2t\,dt$ ، و $\displaystyle\int_0^4\frac{-6t}{t^2+8}\,dt=-3\Big[\ln(t^2+8)\Big]_0^4=-3(\ln24-\ln8)=-3\ln3$",
-  truth=ig(-6*t/(t**2 + 8), (t, 0, 4)), tag='الحركة: الإزاحة من السرعة'),
-# [v2] 2023s #12: v-t graph, the start given -> the total distance; second use (paper 12 takes the 2024s #12 form), a
-# new shape: a triangle above the axis on [0, 2] (peak 3) and a longer trapezoid below it on [2, 6] (v = -3 on [3, 5]),
-# so the displacement is negative (f10q30, f3q30, n8q14, u5e11q5, u5e12q5 all end with a positive displacement);
-# start x = 8; options = distance (12), the areas subtracted (6), the final position (8 - 6 = 2), the area above the
-# axis only (3)
+# [c1] 2026 #29: dy/dx = e^(3x) - e^(-x) is the slope of a curve through (0, c) -> the curve; here a POLYNOMIAL term in place of e^(kx), 4x - e^(-x)
+# through (0, 3) (published: e^(kx) - e^(-x) with k = 5, 4, 2, 1/2, 2^x - e^(-x), e^x + 4e^(-2x): two exponentials every time); options = the model's
+# grid: the sign of the e^(-x) term (its antiderivative +e^(-x), or -e^(-x) with the minus kept) x the sign of the constant (each row with the
+# constant its own working gives: 2 or 4)
+IndexQ('f11q29', U5[1], 'medium',
+  F(r"يُمثّل الاقتران: $\dfrac{dy}{dx}=«0»$ ميل المماس لمنحنى الاقتران $y$. إذا كان منحنى $y$ يمرّ بالنقطة $(0,\,3)$ ، فإنّ قاعدة الاقتران $y$ هي:", (r'4x-e^{-x}', 4*x - exp(-x))),
+  [O(r'y=2x^{2}+e^{-x}+2', 2*x**2 + exp(-x) + 2, 'eq'), O(r'y=2x^{2}+e^{-x}-2', 2*x**2 + exp(-x) - 2, 'eq'),
+   O(r'y=2x^{2}-e^{-x}+4', 2*x**2 - exp(-x) + 4, 'eq'), O(r'y=2x^{2}-e^{-x}-4', 2*x**2 - exp(-x) - 4, 'eq')],
+  r"$y=\displaystyle\int(4x-e^{-x})dx=2x^{2}+e^{-x}+C$ ، و $y(0)=0+1+C=3 \Rightarrow C=2$",
+  truth=lambda vals: only(vals, lambda Y_: ode_ok(Y_, 4*x - exp(-x), 0, 3)), tag='إيجاد الاقتران بمعلومية مشتقته ونقطة'),
+# [b2] 2024 #4: the integral of |x - c| + d read from its graph (two triangles and a rectangle); other uses: |x - 3| + 2 on [0, 6], |x + 1| + 2 on [-3, 1],
+# |x - 1| + 3 on [-1, 5], an inverted V, all with arms of slope 1; here a STEEP V, f(x) = |2x - 8| + 1 on [2, 6] (arms of slope 2, vertex (4, 1): each
+# triangle has base 2 and height 4) -> 4 + 4 + 4 = 12; options = the model's list: the right value, the +1 not integrated (the two triangles only: 8),
+# the 1 added once (9), the absolute value dropped (= the rectangle only: 4)
 Q('f11q30', U5[1], 'medium',
-  r"معتمدًا على الشكل الآتي الذي يُمثّل منحنى السرعة المتجهة – الزمن لجسم يتحرّك على المحور $x$ في الفترة الزمنية $[0,\,6]$. إذا بدأ الجسم الحركة من $x=8$ عندما $t=0$ ، فإنّ المسافة الكلية التي قطعها الجسم في هذه الفترة هي:",
-  [O('12', 12, units='m'), O('6', 6, units='m'), O('2', 2, units='m'), O('3', 3, units='m')],
-  r"فوق محور $t$: مثلث على $[0,2]$ مساحته $\frac12\times2\times3=3$ ، وتحته شبه منحرف على $[2,6]$ مساحته $\frac{4+2}{2}\times3=9$" "\n"
-  r"المسافة: $3+9=12\ \text{m}$ (الموقع الابتدائي لا يدخل في المسافة)",
-  truth=pw_integral(vt30_11, 0, 6, absolute=True), figure=figure('f11q30', vt5(vt30_11, 6, -3, 3), 4.0, 3.0),
-  tag='الحركة من منحنى السرعة–الزمن'),
+  F(r"معتمدًا على الشكل الآتي الذي يُمثّل منحنى الاقتران: $f(x)=«0»$ ، فإنّ قيمة $\displaystyle\int_{2}^{6}f(x)\,dx$ هي:", (r'\left|2x-8\right|+1', Abs(2*x - 8) + 1)),
+  [O('12', 12), O('8', 8), O('9', 9), O('4', 4)],
+  r"المنطقة تحت المنحنى من $2$ إلى $6$: مستطيل مساحته $4\times1=4$ ، وفوقه مثلثان متطابقان مساحة كل منهما $\frac12\times2\times4=4$" "\n"
+  r"$\displaystyle\int_2^6f(x)\,dx=4+4+4=12$",
+  truth=num(Integral(Abs(2*x - 8) + 1, (x, 2, 6))),
+  figure=figure('f11q30', fig_v11(), 3.8, 3.4), tag='التكامل المحدود: القيمة المطلقة'),
 # [q1] 2026 #31: x^5 (1 + 1/x)^5 = (x + 1)^5, then the power rule; here the other form the directive names,
 # x^n (c - 1/x)^n = (cx - 1)^n: x^4 (2 - 1/x)^4 = (2x - 1)^4 (published: (x + c)^n only, c = 1, 2, 3, -1, -2, -3);
 # options = 2x2 grid: the inner factor 2 divided out or forgotten x the power raised (5) or not (4)
@@ -81,28 +102,33 @@ Q('f11q31', U5[2], 'easy',
    A(r'\frac{1}{8}(2x-1)^{4}+C', (2*x - 1)**4/8), A(r'\frac{1}{4}(2x-1)^{4}+C', (2*x - 1)**4/4)],
   r"$x^4\left(2-\frac1x\right)^4=\left(x\left(2-\frac1x\right)\right)^4=(2x-1)^4$ ، إذن التكامل: $\dfrac{(2x-1)^5}{5\times2}+C=\dfrac1{10}(2x-1)^5+C$",
   truth=x**4*(2 - 1/x)**4, tag='التكامل بالتعويض بعد التبسيط'),
-# [q3] 2025s #8: (x^2 - 2x + 1)^3/x^8 = (1 - 1/x)^6/x^2, u = 1 - 1/x; here the square of 3x + 1 with k = 2 (published:
-# (x - 1)^2 with k = 3, (x + 1)^2 with k = 2 and 4, (2x - 1)^2 with k = 3): (9x^2 + 6x + 1)^2/x^6 = (3 + 1/x)^4/x^2,
-# u = 3 + 1/x (du = -dx/x^2, no constant factor, as in the model); options = sign (du) x power raised (5) or not (4)
+# [n30-32] NEW idea (not in papers 1-10; first form f30q32): a trig function of ln x over x by u = ln x (the inner is ln x, the outer a trig function, not
+# a power); source: book u5-l2 (substitution, f(g(x)) g'(x)), as f30q32; template 2023 #7 ((ln x)^n / x, u = ln x) with the outer of 2026 #26 (the
+# integral of tan or cot): here tan(ln x)/x -> -ln|cos(ln x)| + C (f30q32: cos(3 ln x)/x -> a sine); options = the 2026 #26 grid: the sign (ln|cos|
+# without the minus) x the antiderivative of tan taken as that of cot (ln|sin|)
 Q('f11q32', U5[2], 'medium',
-  F(r"ناتج: $\displaystyle\int «0»\,dx$ هو:", (r'\frac{(9x^{2}+6x+1)^{2}}{x^{6}}', (9*x**2 + 6*x + 1)**2/x**6)),
-  [A(r'-\frac{1}{5}\left(3+\frac{1}{x}\right)^{5}+C', -(3 + 1/x)**5/5), A(r'\frac{1}{5}\left(3+\frac{1}{x}\right)^{5}+C', (3 + 1/x)**5/5),
-   A(r'-\frac{1}{4}\left(3+\frac{1}{x}\right)^{4}+C', -(3 + 1/x)**4/4), A(r'\frac{1}{4}\left(3+\frac{1}{x}\right)^{4}+C', (3 + 1/x)**4/4)],
-  r"$9x^2+6x+1=(3x+1)^2$ ، إذن $\dfrac{(3x+1)^4}{x^6}=\dfrac{(3x+1)^4}{x^4}\cdot\dfrac1{x^2}=\left(3+\dfrac1x\right)^4\dfrac1{x^2}$" "\n"
-  r"$u=3+\dfrac1x \Rightarrow du=-\dfrac{1}{x^2}\,dx$: $\displaystyle-\int u^4\,du=-\frac{u^5}{5}+C=-\frac15\left(3+\frac1x\right)^5+C$",
-  truth=(9*x**2 + 6*x + 1)**2/x**6, tag='التكامل بالتعويض'),
-# [f1] 2026 #33: (x^2 + 3)/(x^3 + x) = 3/x - 2x/(x^2 + 1); second use (paper 17 takes the x^3 + bx form): a denominator
-# that factors by grouping, as the 2025 essay (published: (x - 1)(x^2 + 4), (x + 2)(x^2 + 1)): x^3 - 2x^2 + 3x - 6 =
-# (x - 2)(x^2 + 3), A = 3, B = 4 (a multiple of 2x, no constant, as in the model; the second term positive here);
-# options = the model's grid: which ln carries which coefficient x sign of the second term
+  F(r"ناتج: $\displaystyle\int «0»\,dx$ هو:", (r'\frac{\tan(\ln x)}{x}', tan(log(x))/x)),
+  [A(r'-\ln|\cos(\ln x)|+C', -log(cos(log(x)))), A(r'\ln|\cos(\ln x)|+C', log(cos(log(x)))),
+   A(r'\ln|\sin(\ln x)|+C', log(sin(log(x)))), A(r'-\ln|\sin(\ln x)|+C', -log(sin(log(x))))],
+  r"$u=\ln x \Rightarrow du=\dfrac{1}{x}\,dx$" "\n"
+  r"$\displaystyle\int\frac{\tan(\ln x)}{x}\,dx=\int\tan u\,du=-\ln|\cos u|+C=-\ln|\cos(\ln x)|+C$",
+  truth=tan(log(x))/x, tag='التكامل بالتعويض: اقترانات مثلثية'),
+# [n29-33] NEW idea (not in papers 1-10; first form f29q33): THREE distinct linear factors in a cubic denominator; source: the 2008 book (u5-l3, distinct
+# linear factors, any number of them), as f29q33; template 2026 #33 (a cubic denominator factored first, three constants, the grid sign x two coefficients
+# swapped): here the cubic factors by GROUPING, x^3 - 2x^2 - x + 2 = x^2(x - 2) - (x - 2) = (x - 2)(x - 1)(x + 1) (f29q33: a common factor x, then a
+# difference of squares), (4x^2 - 8x + 6)/(...) = 2/(x - 2) - 1/(x - 1) + 3/(x + 1); options = the model's grid: the constants of x - 1 and x + 1 right
+# or swapped (the covers x = 1 and x = -1 exchanged) x the sign of the x - 1 constant (2 = -2B solved as B = 1)
 Q('f11q33', U5[3], 'medium',
-  F(r"ناتج: $\displaystyle\int «0»\,dx$ هو:", (r'\frac{7x^{2}-8x+9}{x^{3}-2x^{2}+3x-6}', (7*x**2 - 8*x + 9)/(x**3 - 2*x**2 + 3*x - 6))),
-  [A(r'3\ln|x-2|+2\ln(x^{2}+3)+C', 3*log(x - 2) + 2*log(x**2 + 3)), A(r'3\ln|x-2|-2\ln(x^{2}+3)+C', 3*log(x - 2) - 2*log(x**2 + 3)),
-   A(r'2\ln|x-2|+3\ln(x^{2}+3)+C', 2*log(x - 2) + 3*log(x**2 + 3)), A(r'2\ln|x-2|-3\ln(x^{2}+3)+C', 2*log(x - 2) - 3*log(x**2 + 3))],
-  r"$x^3-2x^2+3x-6=x^2(x-2)+3(x-2)=(x-2)(x^2+3)$ ، و $\dfrac{7x^2-8x+9}{(x-2)(x^2+3)}=\dfrac{A}{x-2}+\dfrac{Bx+D}{x^2+3}$" "\n"
-  r"عند $x=2$: $21=7A \Rightarrow A=3$ ، ومعامل $x^2$: $7=A+B \Rightarrow B=4$ ، والحدّ الثابت: $9=3A-2D \Rightarrow D=0$" "\n"
-  r"$\displaystyle\int\left(\frac{3}{x-2}+\frac{4x}{x^2+3}\right)dx=3\ln|x-2|+2\ln(x^2+3)+C$",
-  truth=(7*x**2 - 8*x + 9)/(x**3 - 2*x**2 + 3*x - 6), tag='التكامل بالكسور الجزئية: عامل تربيعي'),
+  F(r"ناتج: $\displaystyle\int «0»\,dx$ هو:", (r'\frac{4x^{2}-8x+6}{x^{3}-2x^{2}-x+2}', (4*x**2 - 8*x + 6)/(x**3 - 2*x**2 - x + 2))),
+  [A(r'2\ln|x-2|-\ln|x-1|+3\ln|x+1|+C', 2*log(x - 2) - log(x - 1) + 3*log(x + 1)),
+   A(r'2\ln|x-2|+\ln|x-1|+3\ln|x+1|+C', 2*log(x - 2) + log(x - 1) + 3*log(x + 1)),
+   A(r'2\ln|x-2|+3\ln|x-1|-\ln|x+1|+C', 2*log(x - 2) + 3*log(x - 1) - log(x + 1)),
+   A(r'2\ln|x-2|+3\ln|x-1|+\ln|x+1|+C', 2*log(x - 2) + 3*log(x - 1) + log(x + 1))],
+  r"$x^3-2x^2-x+2=x^2(x-2)-(x-2)=(x-2)(x^2-1)=(x-2)(x-1)(x+1)$" "\n"
+  r"$\dfrac{4x^2-8x+6}{(x-2)(x-1)(x+1)}=\dfrac{A}{x-2}+\dfrac{B}{x-1}+\dfrac{C}{x+1}$" "\n"
+  r"$x=2$: $6=3A \Rightarrow A=2$ ، $x=1$: $2=-2B \Rightarrow B=-1$ ، $x=-1$: $18=6C \Rightarrow C=3$" "\n"
+  r"الناتج: $2\ln|x-2|-\ln|x-1|+3\ln|x+1|+C$",
+  truth=(4*x**2 - 8*x + 6)/(x**3 - 2*x**2 - x + 2), tag='التكامل بالكسور الجزئية: عوامل خطية'),
 # [h4] 2023 #10: 5x cos 5x by parts; here k = 1/2: (x/2) cos(x/2) (u = x, v = sin(x/2); published: k = 5, 6, 4, 3 and
 # 4x sin 2x, all with a whole k); options = the model's grid: sin and cos swapped in both terms (v taken as cos(x/2),
 # carried through) x sign of the second term
@@ -138,17 +164,17 @@ Q('f11q36', U5[5], 'hard',
   truth=pi*ig(log(x)/x, (x, solve(log(x)/x, x)[0], E**2)),
   figure=figure('f11q36', vol_fig(sqrt(log(x)/x), 1, E**2, 8.7, (-0.7, 9.4), (-0.12, 0.95), r'$x=e^{2}$', (8.05, 0.6)), 3.6, 2.8),
   tag='الحجوم الدورانية من الشكل'),
-# [e1] 2026 #37: dy/dx = 1/(sin^2 x cos^2 y), separable, power reduction on the y side; second use (paper 12 takes the
-# first): the pair cos x and sin^2 y (published pairs: csc^2 x and cos^2 y (model), csc x cot x and cos^2 y, sec^2 x and
-# cos^2 y, csc^2 x and sin^2 y, sec x tan x and sin^2 y, sin x and cos^2 y, sec^2 x and sin^2 y); options = the model's
-# grid: 1/4 vs 1/2 on sin 2y (the chain factor 1/2 of the integral of cos 2y forgotten) x the sign of the x side (the
-# integral of cos x taken as -sin x)
+# [n30-37] NEW idea (not in papers 1-10; first form f30q37): a particular solution written explicitly as a root, its sign chosen by the given point
+# (y0 < 0); source: book u5-l6 (separable equations, the particular solution), as f30q37; template 2024 #11 (dy/dx = x^m/y^n, separated variables) with
+# the point of 2026r #12: here a TRIG right side, dy/dx = cos x / y through (0, -2): y^2/2 = sin x + C, y^2 = 2 sin x + 4, y = -sqrt(2 sin x + 4)
+# (f30q37: 4x/y); options = 2x2 grid: the sign of the root (the point's y = -2 ignored) x the 1/2 of the integral of y kept (2 sin x) or lost (sin x)
 IndexQ('f11q37', U5[6], 'medium',
-  F(r"حلّ المعادلة التفاضلية: $\dfrac{dy}{dx}=«0»$ هو:", (r'\frac{\cos x}{\sin^{2}y}', cos(x)/sin(y)**2)),
-  [O(r'\frac{1}{2}y-\frac{1}{4}\sin 2y=\sin x+C', y/2 - sin(2*y)/4 - sin(x) - Cc, 'rel'), O(r'\frac{1}{2}y-\frac{1}{4}\sin 2y=-\sin x+C', y/2 - sin(2*y)/4 + sin(x) - Cc, 'rel'),
-   O(r'\frac{1}{2}y-\frac{1}{2}\sin 2y=\sin x+C', y/2 - sin(2*y)/2 - sin(x) - Cc, 'rel'), O(r'\frac{1}{2}y-\frac{1}{2}\sin 2y=-\sin x+C', y/2 - sin(2*y)/2 + sin(x) - Cc, 'rel')],
-  r"$\sin^2y\,dy=\cos x\,dx$ ، و $\sin^2y=\dfrac{1-\cos2y}{2}$ ، إذن $\dfrac12y-\dfrac14\sin2y=\sin x+C$",
-  truth=lambda vals: only(vals, lambda F_: ode_gen_ok(F_, cos(x)/sin(y)**2)), tag='المعادلات التفاضلية: الحل العام'),
+  F(r"حلّ المعادلة التفاضلية: $\dfrac{dy}{dx}=«0»$ الذي تُحقّقه النقطة $(0,\,-2)$ هو:", (r'\frac{\cos x}{y}', cos(x)/y)),
+  [O(r'y=-\sqrt{2\sin x+4}', -sqrt(2*sin(x) + 4), 'eq'), O(r'y=\sqrt{2\sin x+4}', sqrt(2*sin(x) + 4), 'eq'),
+   O(r'y=-\sqrt{\sin x+4}', -sqrt(sin(x) + 4), 'eq'), O(r'y=\sqrt{\sin x+4}', sqrt(sin(x) + 4), 'eq')],
+  r"$y\,dy=\cos x\,dx \Rightarrow \dfrac{y^2}{2}=\sin x+C_1 \Rightarrow y^2=2\sin x+C$ ، وعند $(0,\,-2)$: $4=0+C \Rightarrow C=4$" "\n"
+  r"$y^2=2\sin x+4$ ، والنقطة فيها $y=-2<0$ ، إذن $y=-\sqrt{2\sin x+4}$",
+  truth=lambda vals: only(vals, lambda Y_: ode_ok(Y_, cos(x)/y, 0, -2)), tag='المعادلات التفاضلية: الحل الخاص'),
 # ---------------- unit 6
 # [v4b] 2025s #14: a combination in i, j, k with a vanishing component; here a - 3b with the i component vanishing
 # (-6 - 3(-2) = 0; published: 2u - v with k, 3f - g with j, 2f - g; 3u - 2v and 2u - 3v are asked without a vanishing
@@ -176,23 +202,16 @@ Q('f11q40', U6[1], 'easy',
   r"$\overrightarrow{ST}=\langle 1+1,\ -1-5,\ 6+3\rangle=\langle 2,\,-6,\,9\rangle$ ، و $|\overrightarrow{ST}|=\sqrt{4+36+81}=11$" "\n"
   r"متجه الوحدة: $\dfrac1{11}\langle 2,\,-6,\,9\rangle=\left\langle \dfrac2{11},\,-\dfrac6{11},\,\dfrac9{11}\right\rangle$",
   truth=T3((V(1, -1, 6) - V(-1, 5, -3))/(V(1, -1, 6) - V(-1, 5, -3)).norm()), tag='متجه الوحدة'),
-# [v13] 2023s #16: arrows around a figure -> which relation is right; here three arrows around a triangle, two of them
-# leaving the same corner (a and b from one vertex, c joining their heads: a + c = b; published: a closed loop (n6q21),
-# two paths around a quadrilateral (f10q41)); options = the right relation c = b - a and three with a sign flipped:
-# c = a - b (the subtraction in the wrong order), c = a + b (a and b read as head to tail), c = -a - b (the three
-# arrows read as a closed loop)
-IndexQ('f11q41', U6[1], 'medium',
-  r"معتمدًا على الشكل الآتي الذي يُمثّل كلًّا من المتجهات $\vec{\mathbf{a}},\ \vec{\mathbf{b}},\ \vec{\mathbf{c}}$ ، أيّ من الآتية يُمثّل علاقة صحيحة بين المتجهات؟",
-  [T(r"$\vec{\mathbf{c}}=\vec{\mathbf{b}}-\vec{\mathbf{a}}$", T3(c41_11 - b41_11 + a41_11)),
-   T(r"$\vec{\mathbf{c}}=\vec{\mathbf{a}}-\vec{\mathbf{b}}$", T3(c41_11 - a41_11 + b41_11)),
-   T(r"$\vec{\mathbf{c}}=\vec{\mathbf{a}}+\vec{\mathbf{b}}$", T3(c41_11 - a41_11 - b41_11)),
-   T(r"$\vec{\mathbf{c}}=-\vec{\mathbf{a}}-\vec{\mathbf{b}}$", T3(c41_11 + a41_11 + b41_11))],
-  r"السهمان $\vec{\mathbf{a}}$ و $\vec{\mathbf{b}}$ يبدآن من الرأس نفسه، والسهم $\vec{\mathbf{c}}$ يبدأ من رأس $\vec{\mathbf{a}}$ وينتهي عند رأس $\vec{\mathbf{b}}$" "\n"
-  r"قاعدة المثلث: $\vec{\mathbf{a}}+\vec{\mathbf{c}}=\vec{\mathbf{b}}$ ، إذن $\vec{\mathbf{c}}=\vec{\mathbf{b}}-\vec{\mathbf{a}}$",
-  truth=lambda vals: only(vals, lambda r_: all(c_ == 0 for c_ in r_)),
-  figure=figure('f11q41', loop_fig(q41_11, [('P', 'Q', r'$\vec{\mathbf{a}}$', (0.15, -0.45)), ('P', 'R', r'$\vec{\mathbf{b}}$', (-0.45, 0.15)),
-                                            ('Q', 'R', r'$\vec{\mathbf{c}}$', (0.45, 0.2))]), 3.4, 2.4),
-  tag='المتجهات: الجمع الهندسي من الشكل'),
+# [v1b] 2026r #13: one end and the midpoint -> the other end (other uses: M of PQ with a zero coordinate, N with an unknown, S of RT, all asking the
+# other end; f28q39 gives A and the vector AM and asks B); here the reverse of f28q39: the end A(6, -1, 4) and the midpoint M(3, 2, -1) are given and
+# the VECTOR AB is asked, AB = 2 AM = <-6, 6, -10> (B itself is not needed); options = 2x2 grid: AM doubled or not (<-3, 3, -5>) x the direction AB or BA
+# (the subtraction reversed)
+Q('f11q41', U6[1], 'easy',
+  r"إذا كانت $M(3,\,2,\,-1)$ نقطة منتصف $\overline{AB}$ ، حيث $A(6,\,-1,\,4)$ ، فإنّ $\overrightarrow{AB}$ هو:",
+  [vec_opt(-6, 6, -10), vec_opt(-3, 3, -5), vec_opt(6, -6, 10), vec_opt(3, -3, 5)],
+  r"$\overrightarrow{AM}=M-A=\langle 3-6,\ 2+1,\ -1-4\rangle=\langle -3,\,3,\,-5\rangle$" "\n"
+  r"$M$ منتصف $\overline{AB}$ ، إذن $\overrightarrow{AB}=2\overrightarrow{AM}=\langle -6,\,6,\,-10\rangle$",
+  truth=lambda: (lambda B_: T3(B_ - V(6, -1, 4)))(2*V(3, 2, -1) - V(6, -1, 4)), tag='المتجهات: منتصف قطعة مستقيمة'),
 # [L3] 2025s #17 / 2024 #19: the point where a line meets a coordinate plane; use 1: the yz plane (x = 6 - 3t = 0, t = 2;
 # published yz: <2, -5, 1> + t<-1, 4, 2>; paper 16 takes the xy plane); options as f1q43, all four in the asked plane =
 # 2x2 grid: the sign of t right or slipped x the sign of the product (-2)(t) in y kept or lost
@@ -201,24 +220,31 @@ Q('f11q42', U6[2], 'medium',
   [pt_opt(0, 1, 6), pt_opt(0, 9, -10), pt_opt(0, 9, 6), pt_opt(0, 1, -10)],
   r"على المستوى $yz$ يكون $x=0$: $6-3t=0 \Rightarrow t=2$" "\n" r"النقطة: $(0,\ 5-2(2),\ -2+4(2))=(0,\,1,\,6)$",
   truth=lambda: (lambda p_: T3(p_.subs(t, solve(p_[0], t)[0])))(V(6, 5, -2) + t*V(-3, -2, 4)), tag='تقاطع مستقيم مع مستوى إحداثي'),
-# [L9] E (expected; the book: the line through two points), template 2026 #38: here P(-1, 2, 3), Q(3, -1, 5), the
-# direction Q - P = <4, -3, 2> (published: A(-2, 1, 4), B(1, 3, -2); A(2, -3, 1), B(-1, 0, 4)); options = Q - P with P as
-# the point, P + Q taken as the direction, the point Q used as the direction, Q - P with the double negative slipped in
-# x (3 - 1 = 2)
+# [n25-43] NEW idea (not in papers 1-10; first form f25q43): the PARAMETRIC equations of a line (the book's other form of the line, x = x0 + at, ...);
+# source: the 2008 book, lines in space, as f25q43; template 2026 #38 (a vector equation with a missing component): here the REVERSE reading, the
+# parametric equations x = 2 + 3t, y = -1, z = 5 - 2t are given (the y equation has no t: a zero direction component) -> a vector equation (f25q43:
+# a point and a direction given -> the parametric equations); options = the model's grid: point and direction swapped x the missing component misplaced
+# (the direction read as <3, -2, 0>)
 Q('f11q43', U6[2], 'easy',
-  r"معادلة متجهة للمستقيم المارّ بالنقطتين: $P(-1,\,2,\,3)$ و $Q(3,\,-1,\,5)$ هي:",
-  [line_opt((-1, 2, 3), (4, -3, 2)), line_opt((-1, 2, 3), (2, 1, 8)), line_opt((-1, 2, 3), (3, -1, 5)), line_opt((-1, 2, 3), (2, -3, 2))],
-  r"الاتجاه: $\overrightarrow{PQ}=\langle 3+1,\ -1-2,\ 5-3\rangle=\langle 4,\,-3,\,2\rangle$ ، والنقطة $P$" "\n"
-  r"$\vec{\mathbf{r}}=\langle -1,\,2,\,3\rangle+t\langle 4,\,-3,\,2\rangle$",
-  truth=Tuple(Tuple(-1, 2, 3), T3(V(3, -1, 5) - V(-1, 2, 3))), tag='معادلة المستقيم في الفضاء'),
-# [D1a] 2023 #19: perpendicular vectors, linear in the unknown; second use: the vectors with i, j, k (paper 18 takes the
-# first), the unknown in the j component (published: in the first and the third); options = right, the sign lost when
-# moving 10 (-2c = 10), a sign slip in one product ((-2)(1) taken as +2: c = 7), the j components equated (c = -2)
-Q('f11q44', U6[3], 'easy',
-  r"إذا كان المتجهان: $\vec{\mathbf{u}}=3\hat{i}+c\hat{j}-2\hat{k}$ ، $\vec{\mathbf{v}}=4\hat{i}-2\hat{j}+\hat{k}$ متعامدين، فإنّ قيمة الثابت $c$ هي:",
-  [O('5', 5), O('-5', -5), O('7', 7), O('-2', -2)],
-  r"$\vec{\mathbf{u}}\cdot\vec{\mathbf{v}}=0$: $(3)(4)+(c)(-2)+(-2)(1)=12-2c-2=10-2c=0 \Rightarrow c=5$",
-  truth=solve(V(3, cc11, -2).dot(V(4, -2, 1)), cc11)[0], tag='التعامد وإيجاد ثوابت'),
+  r"إذا كانت: $x=2+3t\ ,\ y=-1\ ,\ z=5-2t$ المعادلات الوسيطية للمستقيم $l$ ، فإنّ معادلة متجهة للمستقيم $l$ هي:",
+  [line_opt((2, -1, 5), (3, 0, -2)), line_opt((3, 0, -2), (2, -1, 5)), line_opt((2, -1, 5), (3, -2, 0)), line_opt((3, -2, 0), (2, -1, 5))],
+  r"الحدود الثابتة تُعطي النقطة $(2,\,-1,\,5)$ ، ومعاملات $t$ تُعطي متجه الاتجاه، والمعادلة $y=-1$ لا تحوي $t$ فمركّبته الثانية صفر: $\langle 3,\,0,\,-2\rangle$" "\n"
+  r"$\vec{\mathbf{r}}=\langle 2,\,-1,\,5\rangle+t\langle 3,\,0,\,-2\rangle$",
+  truth=lambda: (lambda r_: Tuple(T3(r_.subs(t, 0)), T3(diff(r_, t))))(V(2 + 3*t, -1, 5 - 2*t)), tag='المعادلات الوسيطية للمستقيم'),
+# [n23-45] NEW idea (not in papers 1-10; first form f23q45): which vertex of a triangle holds the right angle (the two side vectors that START at a vertex,
+# one dot product per vertex); source: the 2008 book, the dot product (perpendicular vectors in a triangle) and the essays of 2023-2025, as f23q45;
+# template 2026 #45 (the right angle not stated, found from a zero dot product): here the triangle is given by TWO SIDE VECTORS from A, AB = <3, 1, 2>
+# and AC = <1, 2, 2> (f23q45: three vertices), so the third side BC = AC - AB = <-2, 1, 0> comes first; AB . AC = 9, BA . BC = 5, CA . CB = 0;
+# options = the statements: at C (right), at A and at B (the zero product AC . BC read as the angle at the first letter of either vector), not
+# right-angled (only the given pair checked, AB . AC = 9)
+IndexQ('f11q44', U6[3], 'medium',
+  r"إذا كان: $\overrightarrow{AB}=\langle 3,\,1,\,2\rangle$ ، $\overrightarrow{AC}=\langle 1,\,2,\,2\rangle$ ، حيث $A,\ B,\ C$ رؤوس المثلث $ABC$ ، فإنّ المثلث $ABC$:",
+  [T('قائم الزاوية في الرأس $C$', 'C'), T('قائم الزاوية في الرأس $A$', 'A'), T('قائم الزاوية في الرأس $B$', 'B'),
+   T('ليس قائم الزاوية', 'none')],
+  r"$\overrightarrow{BC}=\overrightarrow{AC}-\overrightarrow{AB}=\langle -2,\,1,\,0\rangle$" "\n"
+  r"عند $C$: $\overrightarrow{CA}\cdot\overrightarrow{CB}=\langle -1,\,-2,\,-2\rangle\cdot\langle 2,\,-1,\,0\rangle=-2+2+0=0$ ، وعند $A$: $\overrightarrow{AB}\cdot\overrightarrow{AC}=3+2+4=9\ne0$ ، وعند $B$: $\overrightarrow{BA}\cdot\overrightarrow{BC}=6-1+0=5\ne0$ ، إذن المثلث قائم الزاوية في $C$",
+  truth=lambda vals: only(vals, lambda v_: v_ == right_vertex11(AB44_11, AC44_11)),
+  tag='تحديد الزاوية القائمة في مثلث من رؤوسه'),
 # [D6] 2024s #20: |b| from the angle, the dot product and |a|; here 60 degrees (published: 30 degrees twice, 45 degrees;
 # u6e2q11 has 60 degrees with |a| = 6, a . b = 12), |a| = 4, a . b = 10 -> |b| = 5; options = right, cos ignored (5/2),
 # multiplied by cos instead of divided (5/4), |a| ignored (20)
@@ -228,16 +254,15 @@ Q('f11q45', U6[3], 'medium',
   r"$\vec{\mathbf{a}}\cdot\vec{\mathbf{b}}=|\vec{\mathbf{a}}||\vec{\mathbf{b}}|\cos60^\circ$: $10=4\times|\vec{\mathbf{b}}|\times\dfrac12=2|\vec{\mathbf{b}}| \Rightarrow |\vec{\mathbf{b}}|=5$",
   truth=10/(4*cos(pi/3)), tag='الضرب القياسي: إيجاد مقدار متجه'),
 # ---------------- unit 7
-# [G4] 2026 #46: a ratio of two geometric probabilities -> E(X); first use: P(X = 2)/P(X = 4) = 49/36 (two apart,
-# (1 - p)^2 = 36/49, 1 - p = 6/7, p = 1/7; published 1 - p: 5/6, 4/5, 5/7, 3/7, 9/10, 3/4, 3/5, and n1q26 has the
-# option set of 1 - p = 2/3); options = 1/p, p, 1 - p, 1/(1 - p)
+# [G3] 2023s #23: E(X) of a geometric variable read from a context (other uses: parking spaces p = 1/4, an angler p = 1/5, Geo(0.125) given, electric cars
+# 4 %, E(X) given -> P(X = 4)); here p is not given but counted from a SAMPLE SPACE: two fair dice rolled until the sum is 5 for the first time, p = 4/36
+# = 1/9 -> E(X) = 9; options = the model's list: 1/p, p, q/p (the rolls before the first success, 8), 1/q (9/8)
 Q('f11q46', U7[1], 'medium',
-  r"إذا كان: $X\sim Geo(p)$ ، وكان: $\dfrac{P(X=2)}{P(X=4)}=\dfrac{49}{36}$ ، فإنّ التوقّع للمتغيّر العشوائي $X$ هو:",
-  [O('7', 7), O(r'\frac{1}{7}', R(1, 7)), O(r'\frac{6}{7}', R(6, 7)), O(r'\frac{7}{6}', R(7, 6))],
-  r"$\dfrac{P(X=2)}{P(X=4)}=\dfrac{(1-p)p}{(1-p)^3p}=\dfrac{1}{(1-p)^2}=\dfrac{49}{36} \Rightarrow (1-p)^2=\dfrac{36}{49} \Rightarrow 1-p=\dfrac67 \Rightarrow p=\dfrac17$" "\n"
-  r"$E(X)=\dfrac1p=7$",
-  truth=lambda: 1/[s_ for s_ in solve(Eq(geo(pp11, 2)/geo(pp11, 4), R(49, 36)), pp11) if s_ < 1][0],
-  tag='التوزيع الهندسي: نسبة احتمالين والتوقع'),
+  r"يُلقي أحمد حجري نرد منتظمين معًا مرّة تلو الأخرى، ويتوقّف عندما يكون مجموع العددين الظاهرين $5$ أوّل مرّة. إذا دلّ المتغيّر العشوائي $X$ على عدد مرّات الإلقاء (بما فيها المرّة الأخيرة)، فإنّ التوقّع للمتغيّر العشوائي $X$ هو:",
+  [O('9', 9), O(r'\frac{1}{9}', R(1, 9)), O('8', 8), O(r'\frac{9}{8}', R(9, 8))],
+  r"النواتج التي مجموعها $5$: $(1,4),\ (2,3),\ (3,2),\ (4,1)$ من $36$ ناتجًا، فـ $p=\dfrac{4}{36}=\dfrac19$ ، و $X\sim Geo\left(\frac19\right)$" "\n"
+  r"$E(X)=\dfrac1p=9$",
+  truth=lambda: 1/R(sum(1 for i_ in range(1, 7) for j_ in range(1, 7) if i_ + j_ == 5), 36), tag='التوزيع الهندسي: التوقع والاحتمال'),
 # [B4] 2025s #22: E(X) and p given -> Var(X) (form 3, use 3 of 5); here B(n, 0.2) with E(X) = 8 (n = 40; published:
 # B(n, 0.4) with E = 10, B(n, 0.1) with E = 3); options = the grid of u7e5q2: E(1 - p) (right), E p (p used for 1 - p),
 # p(1 - p) (n forgotten), n(1 - p) (p forgotten)
@@ -255,22 +280,34 @@ Q('f11q48', U7[2], 'medium',
   r"المنطقة المُظلَّلة طرفان: $P(Z<-0.82)+P(Z>1.28)=\big(1-0.7939\big)+\big(1-0.8997\big)=0.2061+0.1003=0.3064$",
   truth=(1 - Ph(R(82, 100))) + (1 - Ph(R(128, 100))),
   figure=figure('f11q48', bell([(-3.6, -0.82), (1.28, 3.6)], [-0.82, 1.28]), 4.0, 2.4), tag='التوزيع الطبيعي: مساحة من الشكل'),
-# [N1] 2026 #48: P(X < a) with a below the mean (use 1 of 6), with the table shared by items 49-50: X ~ N(55, 25),
-# P(X < 48) = P(Z < -1.4) = 0.0808 (f3q49: N(65, 100), z = -1.8); options = complement or not x z right (-1.4) or the
-# variance used as sigma (-7/25 = -0.28)
-Q('f11q49', U7[2], 'medium',
-  r"إذا كان: $X\sim N(55,\,25)$ ، فإنّ $P(X<48)$ هو:",
-  [D('0.0808'), D('0.9192'), D('0.3897'), D('0.6103')],
-  r"$\sigma=\sqrt{25}=5$ ، $z=\dfrac{48-55}{5}=-1.4$ ، $P(Z<-1.4)=1-P(Z<1.4)=1-0.9192=0.0808$",
-  truth=Ph(R(48 - 55, 5)),
-  lead=ztable_note([49, 50], *ZS11), group=2, tag='التوزيع الطبيعي: حساب احتمال'),
-# [N5] 2025 #25: x from P(mu < X < x) with the table; use 3 (f7q49: P(48 < X < x) = 0.4332 for N(48, 25)): N(60, 16),
-# P(60 < X < x) = 0.3849 -> P(Z < z) = 0.8849, z = 1.2 -> x = 64.8; options = mu + z sigma, the z itself, z sigma (mu
-# forgotten), mu + z sigma^2 (the variance used)
-Q('f11q50', U7[2], 'medium',
-  r"إذا كان: $X\sim N(60,\,16)$ ، وكان: $P(60<X<x)=0.3849$ ، فإنّ قيمة $x$ هي:",
-  [D('64.8'), D('1.2'), D('4.8'), D('79.2')],
-  r"$P(60<X<x)=P(0<Z<z)=P(Z<z)-0.5=0.3849 \Rightarrow P(Z<z)=0.8849$ ، ومن الجدول $z=1.2$" "\n"
-  r"$\sigma=\sqrt{16}=4$ ، إذن $x=\mu+z\sigma=60+1.2(4)=64.8$",
-  truth=lambda: 60 + 4*zclosest(R(3849, 10000) + R(1, 2), ZS11), tag='التوزيع الطبيعي: إيجاد قيمة من احتمال'),
+# [n28-49] NEW idea (not in papers 1-10; first form f28q49): comparing two values from two different normal distributions by their standard (z) scores;
+# source: the 2008 book, the standard normal distribution (z-scores compare values of different distributions; old-curriculum essays), as f28q49;
+# template 2023s #25 / 2024 #24 (a z-score from N(mu, sigma^2) with the variance in the stem): here TIMES, where the lower value is the better one:
+# assembling a chair in 30.4 min in N(34, 9) (z = -1.2) and a wardrobe in 78 min in N(85, 25) (z = -1.4) -> the wardrobe's worker, the smaller z
+# (f28q49: two marks, the larger z is better); no table needed; options = 2x2 grid: the worker with the smaller z (right) or the larger z (the rule
+# for marks carried over) x z computed with sigma or with the variance sigma^2 (-0.4, -0.28)
+IndexQ('f11q49', U7[2], 'medium',
+  r"يعمل أحمد وسامر في أحد مصانع الأثاث؛ ركّب أحمد كرسيًّا في $30.4$ دقيقة، وركّب سامر خزانة في $78$ دقيقة. إذا كانت أزمنة تركيب الكراسي لدى عمّال المصنع تتبع التوزيع الطبيعي $N(34,\,9)$ ، وأزمنة تركيب الخزائن تتبع التوزيع الطبيعي $N(85,\,25)$ ، فإنّ العامل الذي كان أداؤه أفضل مقارنةً بزملائه، والقيمة المعيارية لزمنه، هما:",
+  [T(r'سامر ، $z=-1.4$', ('samer', -R(7, 5))), T(r'أحمد ، $z=-1.2$', ('ahmad', -R(6, 5))),
+   T(r'أحمد ، $z=-0.4$', ('ahmad', -R(2, 5))), T(r'سامر ، $z=-0.28$', ('samer', -R(7, 25)))],
+  r"أحمد: $\sigma=\sqrt9=3$ ، $z=\dfrac{30.4-34}{3}=-1.2$ ؛ سامر: $\sigma=\sqrt{25}=5$ ، $z=\dfrac{78-85}{5}=-1.4$" "\n"
+  r"الزمن الأقل يعني أداءً أفضل، فالأفضل نسبيًّا صاحب القيمة المعيارية الأصغر: $-1.4<-1.2$ ، إذن سامر، و $z=-1.4$",
+  truth=lambda vals: (lambda za_, zs_: only(vals, lambda v_: v_ == (('samer', zs_) if zs_ < za_ else ('ahmad', za_))))(
+      (R(304, 10) - 34)/sqrt(9), R(78 - 85)/sqrt(25)),
+  tag='التوزيع الطبيعي: المقارنة بالقيم المعيارية'),
+# [n22-50] NEW idea (not in papers 1-10; first form f22q50): mu and sigma from two given tail percentages, two equations mu + z sigma = x; source: the
+# essays of 2023-2025 ("mu and sigma from two tails", section 7 of the semester-2 analysis) and the unit bank's idea (u7e3q11), as f22q50; template 2026
+# #50 (a percentage read with the table): here typing speeds, 6.68 % below 42 and 15.87 % above 52 words a minute -> z = -1.5 and 1 -> mu - 1.5 sigma =
+# 42, mu + sigma = 52 -> sigma = 4, mu = 48, and the whole DISTRIBUTION is asked, N(48, 16) (f22q50: z = -0.5 and 1.5, mu asked); the only table item
+# of this paper, so the table is in the stem; options = 2x2 grid: the two z values matched to the right tails or swapped (mu - sigma = 42, mu + 1.5 sigma
+# = 52: mu = 46) x the second parameter sigma^2 or sigma
+IndexQ('f11q50', U7[2], 'hard',
+  r"يدلّ المتغيّر العشوائي الطبيعي $X$ على سرعة الطباعة (بعدد الكلمات في الدقيقة) لدى موظّفي إحدى الشركات. إذا كانت سرعة $6.68\%$ من الموظّفين تقلّ عن $42$ كلمة في الدقيقة، وسرعة $15.87\%$ منهم تزيد على $52$ كلمة في الدقيقة، فإنّ التوزيع الطبيعي الذي يتبعه $X$ هو:" + ztable(*ZS50_11),
+  [T(r'$X\sim N(48,\,16)$', (48, 16)), T(r'$X\sim N(46,\,16)$', (46, 16)), T(r'$X\sim N(48,\,4)$', (48, 4)), T(r'$X\sim N(46,\,4)$', (46, 4))],
+  r"$P(Z<z_1)=0.0668 \Rightarrow P(Z<-z_1)=0.9332 \Rightarrow z_1=-1.5$ ، و $P(Z<z_2)=1-0.1587=0.8413 \Rightarrow z_2=1$" "\n"
+  r"$\mu-1.5\sigma=42$ ، $\mu+\sigma=52$ ، وبالطرح: $2.5\sigma=10 \Rightarrow \sigma=4$ ، إذن $\mu=52-4=48$ ، و $\sigma^2=16$",
+  truth=lambda vals: (lambda z1_, z2_: (lambda s_: only(vals, lambda v_: v_ == (s_[mu11], s_[sg11]**2)))(
+      solve([mu11 + z1_*sg11 - 42, mu11 + z2_*sg11 - 52], [mu11, sg11], dict=True)[0]))(
+      -zclosest(1 - R(668, 10000), ZS50_11), zclosest(1 - R(1587, 10000), ZS50_11)),
+  tag='التوزيع الطبيعي: إيجاد الوسط والانحراف'),
 ]

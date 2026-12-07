@@ -10,15 +10,40 @@ from fy_helpers import *
 import numpy as np
 
 y19 = Symbol('y')
-k19 = Symbol('k', positive=True)
 a19 = Symbol('a')
-VT30_19 = [(0, -3), (2, 0), (4, 4), (6, 4), (7, 0)]          # item 30: 3 m below the t-axis, then 14 m above
-D30_19 = pw_integral(VT30_19, 0, 7)
 E38_19, F38_19 = V(1, -4, 5), V(7, 8, -1)                    # items 38-39 (shared stem), G(a, -2, 4)
 L41_19, M41_19, N41_19 = V(2, -5, 3), V(-1, 4, 6), V(5, 1, -2)
-P42_19, Q42_19 = V(-4, 3, 7), V(6, -2, -8)
+BX42_19 = (4, 6, 4)                                          # item 42: the box drawn (the answer is in a, b, c)
 DEG19 = {'circ': 1}
-ZS19 = (R(12, 10), R(125, 100), R(128, 100), R(129, 100), R(13, 10))  # the one table of items 49-50
+MU48_19, VR48_19 = {'A': 70, 'B': 62}, {'A': 36, 'B': 144}   # item 48: the two sections' N(mu, sigma^2)
+PAN48_19 = [((1, 0.6), (-1, 1.2)), ((1, 1.2), (-1, 0.6)),    # item 48: (mu, sigma) of A and of B as drawn in panels (1)-(4)
+            ((-1, 0.6), (1, 1.2)), ((-1, 1.2), (1, 0.6))]
+ZS19 = (R(12, 10), R(125, 100), R(128, 100), R(129, 100), R(13, 10))  # the table in the stem of item 49 (the only table item)
+
+
+def pan19(i_):
+    """item 48: (sign of mu_A - mu_B, sign of sigma_A - sigma_B) as drawn in panel i_ + 1"""
+    (ma_, sa_), (mb_, sb_) = PAN48_19[i_]
+    return (sign(ma_ - mb_), sign(sa_ - sb_))
+
+
+def fig_panels19(fig, ax):
+    """item 48: four panels (1)-(4), each with the curves of the sections A (blue, solid) and B (red, dashed) on one axis,
+    no numbers; panel (1) is the right one (A on the right, narrower and taller)"""
+    ax.remove()
+    axs = fig.subplots(2, 2)
+    xs = np.linspace(-4.2, 4.2, 400)
+    for i_, axp in enumerate(axs.flat):
+        for nm, (m_, s_), col, ls in zip('AB', PAN48_19[i_], ('#1f5fbf', '#d04a1a'), ('-', '--')):
+            top = 1/(s_*np.sqrt(2*np.pi))
+            axp.plot(xs, top*np.exp(-(xs - m_)**2/(2*s_**2)), color=col, lw=1.6, ls=ls)
+            axp.text(m_, top + 0.04, f'${nm}$', color=col, fontsize=11, ha='center', va='bottom')
+        axp.axhline(0, color='black', lw=0.8)
+        axp.set_xticks([]); axp.set_yticks([])
+        for side in ('top', 'right', 'left', 'bottom'):
+            axp.spines[side].set_visible(False)
+        axp.set_xlim(-4.2, 4.2); axp.set_ylim(-0.22, 0.86)
+        axp.text(0, -0.05, f'$({i_ + 1})$', fontsize=11, ha='center', va='top')
 
 B19 = [
 # ---------------- unit 5
@@ -62,29 +87,30 @@ Q('f19q29', U5[1], 'easy',
   [O('12', 12), O('8', 8), O('-8', -8), O('6', 6)],
   r"الإزاحة $=\displaystyle\int_0^6\left(t^2-6t+8\right)dt=\left[\frac{t^3}{3}-3t^2+8t\right]_0^6=72-108+48=12$",
   truth=ig(t**2 - 6*t + 8, (t, 0, 6)), tag='الحركة: الإزاحة من السرعة'),
-# [v3] 2025 #11: displacement from a v-t graph answered with its direction, the start x0 given but not needed; use 1
-# (paper 14 has the signed number): a graph that starts below the t-axis (v = -3, the body moves left first) and ends at
-# rest on [0, 7]: 3 m below the axis, then 14 m above, so the displacement is 11 m to the right (the published graphs of
-# papers 4 and 8 start at rest or above the axis); options = displacement 11 vs distance 17 x right/left
-IndexQ('f19q30', U5[1], 'medium',
-  r"يُبيّن الشكل الآتي منحنى السرعة – الزمن لجسم يتحرّك على المحور $x$ في الفترة $[0,\,7]$ ، إذا بدأ الجسم الحركة من $x=-2$ عندما $t=0$ ، فإنّ إزاحة الجسم في الفترة الزمنية المعطاة هي:",
-  [T(r"$11\ \text{m}$ إلى اليمين", (11, 1)), T(r"$11\ \text{m}$ إلى اليسار", (11, -1)),
-   T(r"$17\ \text{m}$ إلى اليمين", (17, 1)), T(r"$17\ \text{m}$ إلى اليسار", (17, -1))],
-  r"تحت محور $t$ في $[0,\,2]$: مثلث مساحته $\frac12(2)(3)=3$ ، وفوقه في $[2,\,7]$: شبه منحرف مساحته $\frac12(5+2)(4)=14$" "\n"
-  r"الإزاحة $=-3+14=11$ ، موجبة، إذن $11\ \text{m}$ إلى اليمين",
-  truth=lambda vals: only(vals, lambda v_: v_ == (abs(D30_19), sign(D30_19))),
-  figure=figure('f19q30', vt5(VT30_19, 7, -3, 4), 4.0, 3.0), tag='الحركة من منحنى السرعة–الزمن'),
-# [q4] 2024s #4: ((x + 1)^4 - 21)/(x^2 + 2x + 1)^2 = 1 - 21(x + 1)^(-4); here a plus sign in the numerator:
-# ((x + 4)^4 + 9)/(x^2 + 8x + 16)^2 = 1 + 9(x + 4)^(-4) (published: (x + 3) with -12, (x - 2) with -6); options = the model's
-# grid: the sign (the -3 of the power rule kept or lost) x the power rule on (x + 4)^(-4) or on the quadratic as a block
-# (its derivative ignored: 9/(x^2 + 8x + 16))
+# [n25-30] NEW idea (not in papers 1-10; first form f25q30): a hidden power, e^(k ln x) = e^(ln x^k) = x^k, before a definite
+# integral; source: as f25q30 (2008 book u5-l1 exercises: simplify with the laws of exponents and logarithms before
+# integrating); template 2023 #1 (a definite integral of an exponential on a short interval): here a NEGATIVE hidden power,
+# e^(-2 ln x) = x^(-2) on [1, 3] -> [-1/x] = 2/3 (f25q30 has the positive e^(3 ln x) = x^3 on [1, 2]); options = 2x2 grid,
+# all positive so the sign gives nothing away: the hidden power x^(-2) or its sign lost (-2 ln x read as ln x^2: x^2, 26/3)
+# x the power rule divided by the new exponent or by the old one (x^(-1)/(-2) = -1/(2x): 1/3; x^3/2: 13)
+Q('f19q30', U5[1], 'medium',
+  F(r"قيمة: $\displaystyle\int_{1}^{3}«0»\,dx$ هي:", (r'e^{-2\ln x}', exp(-2*log(x)))),
+  [O(r'\frac{2}{3}', R(2, 3)), O(r'\frac{26}{3}', R(26, 3)), O(r'\frac{1}{3}', R(1, 3)), O('13', 13)],
+  r"$e^{-2\ln x}=e^{\ln x^{-2}}=x^{-2}=\dfrac{1}{x^2}$ لكلّ $x>0$" "\n"
+  r"$\displaystyle\int_1^3x^{-2}\,dx=\left[-\frac{1}{x}\right]_1^3=-\frac13+1=\frac23$",
+  truth=ig(exp(-2*log(x)), (x, 1, 3)), tag='التكامل بعد التبسيط'),
+# [n23-32] NEW idea (not in papers 1-10; first form f23q32): f'(x) e^(f(x)) with a trig inner, definite; source: as f23q32
+# (2008 book u5-l2, substitution with f' e^f); template 2025s #6 (a definite integral with a trig inner -> a value): here
+# the SINE inner with a factor in the exponent, e^(2 sin x) cos x on [0, pi/6]: u = 2 sin x, du = 2 cos x dx (the 1/2), the
+# limits 0 -> 2 sin(pi/6) = 1 -> (e - 1)/2 (f23q32 has the minus of a cos inner, e^(cos x) sin x on [0, pi/2]; f29q32 the
+# other idea e^(tan x) sec^2 x); options = 2x2 grid: the 1/2 of du kept or lost x the lower value e^0 = 1 subtracted or
+# forgotten
 Q('f19q31', U5[2], 'medium',
-  F(r"ناتج: $\displaystyle\int «0»\,dx$ هو:", (r'\frac{(x+4)^{4}+9}{(x^{2}+8x+16)^{2}}', ((x + 4)**4 + 9)/(x**2 + 8*x + 16)**2)),
-  [A(r'x-\frac{3}{(x+4)^{3}}+C', x - 3/(x + 4)**3), A(r'x+\frac{3}{(x+4)^{3}}+C', x + 3/(x + 4)**3),
-   A(r'x-\frac{9}{x^{2}+8x+16}+C', x - 9/(x**2 + 8*x + 16)), A(r'x+\frac{9}{x^{2}+8x+16}+C', x + 9/(x**2 + 8*x + 16))],
-  r"$(x^2+8x+16)^2=\big((x+4)^2\big)^2=(x+4)^4$ ، إذن المقدار $=1+9(x+4)^{-4}$" "\n"
-  r"$\displaystyle\int\left(1+9(x+4)^{-4}\right)dx=x+\frac{9(x+4)^{-3}}{-3}+C=x-\frac{3}{(x+4)^3}+C$",
-  truth=((x + 4)**4 + 9)/(x**2 + 8*x + 16)**2, tag='التكامل بالتعويض بعد التبسيط'),
+  F(r"قيمة: $\displaystyle\int_{0}^{\frac{\pi}{6}}«0»\,dx$ هي:", (r'e^{2\sin x}\cos x', exp(2*sin(x))*cos(x))),
+  [O(r'\frac{e-1}{2}', (E - 1)/2), O(r'e-1', E - 1), O(r'\frac{e}{2}', E/2), O('e', E)],
+  r"$u=2\sin x \Rightarrow du=2\cos x\,dx$ ، أي $\cos x\,dx=\dfrac12\,du$ ، والحدود: $x=0\to u=0$ ، $x=\frac{\pi}{6}\to u=2\sin\frac{\pi}{6}=1$" "\n"
+  r"$\displaystyle\int_0^{\frac{\pi}{6}}e^{2\sin x}\cos x\,dx=\frac12\int_0^1e^u\,du=\frac12\big[e^u\big]_0^1=\frac{e-1}{2}$",
+  truth=num(Integral(exp(2*sin(x))*cos(x), (x, 0, pi/6))), tag='التكامل المحدود بالتعويض'),
 # [r5] 2025 #9: tan x sec^3 x on [0, pi/4] (u = sec x); the sec form is published with the powers 3, 4 and 5 (n10q7,
 # u5e17q6, f10q31), so here the directive's other form, tan^3 x sec^2 x on [0, pi/3] (u = tan x, tan(pi/3) = sqrt 3)
 # -> (sqrt 3)^4/4 = 9/4; options = 2x2 grid: the new power 4 divided or forgotten (9) x tan(pi/3) = sqrt 3 or 1/sqrt 3
@@ -106,31 +132,38 @@ Q('f19q33', U5[3], 'easy',
   r"عند $x=0$: $14=-7A \Rightarrow A=-2$ ، وعند $x=7$: $35=7B \Rightarrow B=5$" "\n"
   r"$\displaystyle\int\left(\frac{5}{x-7}-\frac{2}{x}\right)dx=5\ln|x-7|-2\ln|x|+C$",
   truth=(3*x + 14)/(x**2 - 7*x), tag='التكامل بالكسور الجزئية: عوامل خطية'),
-# [h1] 2026 #34: sec^2(sqrt x) by the substitution u = sqrt x, then parts; use 1 (a trig function; paper 14 has
-# e^(sqrt(x)/2)): cos sqrt x, sin sqrt x, cos 2 sqrt x, sin 2 sqrt x and cos(sqrt(x)/2) are all published, so here the root
-# of 2x: cos sqrt(2x), t = sqrt(2x), x = t^2/2, dx = t dt, then parts on t cos t; options = 2x2 grid: the sign of the second
-# term (the integral of sin t is -cos t) x dx = t dt or dx = 2t dt copied from t = sqrt x (both terms doubled)
+# [n22-34] NEW idea (not in papers 1-10; first form f22q34): by parts TWICE because of a polynomial factor of degree 2;
+# source: as f22q34 (2008 book u5-l4, repeated integration by parts); template 2026 #34 (an indefinite integral by parts
+# whose options differ in the signs of the terms): here a trig factor and a polynomial with a constant term, (x^2 + 1) sin x,
+# indefinite (f22q34 has the definite x^2 e^(-x), the unit bank x^2 e^x and x^2 cos x): u = x^2 + 1, v = -cos x, then
+# u = 2x, v = sin x, and the constant term merges with the second round: -(x^2 + 1) cos x + 2 cos x = (1 - x^2) cos x;
+# options = 2x2 grid: the minus of -(the integral of v du) with v = -cos x turned into + or lost (-(x^2 + 3) cos x - 2x sin x)
+# x the integral of sin x in the second round -cos x or slipped to +cos x (-(x^2 + 3) cos x + 2x sin x)
 Q('f19q34', U5[4], 'hard',
-  F(r"ناتج: $\displaystyle\int «0»\,dx$ هو:", (r'\cos\left(\sqrt{2x}\right)', cos(sqrt(2*x)))),
-  [A(r'\sqrt{2x}\,\sin\left(\sqrt{2x}\right)+\cos\left(\sqrt{2x}\right)+C', sqrt(2*x)*sin(sqrt(2*x)) + cos(sqrt(2*x))),
-   A(r'\sqrt{2x}\,\sin\left(\sqrt{2x}\right)-\cos\left(\sqrt{2x}\right)+C', sqrt(2*x)*sin(sqrt(2*x)) - cos(sqrt(2*x))),
-   A(r'2\sqrt{2x}\,\sin\left(\sqrt{2x}\right)+2\cos\left(\sqrt{2x}\right)+C', 2*sqrt(2*x)*sin(sqrt(2*x)) + 2*cos(sqrt(2*x))),
-   A(r'2\sqrt{2x}\,\sin\left(\sqrt{2x}\right)-2\cos\left(\sqrt{2x}\right)+C', 2*sqrt(2*x)*sin(sqrt(2*x)) - 2*cos(sqrt(2*x)))],
-  r"$t=\sqrt{2x} \Rightarrow x=\dfrac{t^2}{2} \Rightarrow dx=t\,dt$ ، فيصبح التكامل $\displaystyle\int t\cos t\,dt$" "\n"
-  r"بالأجزاء: $\displaystyle\int t\cos t\,dt=t\sin t-\int\sin t\,dt=t\sin t+\cos t+C=\sqrt{2x}\,\sin\sqrt{2x}+\cos\sqrt{2x}+C$",
-  truth=cos(sqrt(2*x)), tag='التكامل بالتعويض ثم بالأجزاء'),
-# [a2] 2024s #8: the area under k/(x + 3) on [0, 9] equals ln 16 -> k = 2 (the rule printed on the figure only); use 2:
-# k/(x + 6) on [0, 30] (the ratio 36 : 6 = 6) and ln 216 -> k ln 6 = 3 ln 6, k = 3 (published divisors x + 1, 2, 3, 4, 5,
-# 8, 9, and paper 18's x + 16 with the ratio 2); options = k and its reciprocal (the ratio of the logarithms inverted)
-# x the lower limit k ln 6 subtracted or forgotten (k ln 36 = ln 216: k = 3/2)
+  F(r"ناتج: $\displaystyle\int «0»\,dx$ هو:", (r'(x^{2}+1)\sin x', (x**2 + 1)*sin(x))),
+  [A(r'(1-x^{2})\cos x+2x\sin x+C', (1 - x**2)*cos(x) + 2*x*sin(x)),
+   A(r'-(x^{2}+3)\cos x-2x\sin x+C', -(x**2 + 3)*cos(x) - 2*x*sin(x)),
+   A(r'-(x^{2}+3)\cos x+2x\sin x+C', -(x**2 + 3)*cos(x) + 2*x*sin(x)),
+   A(r'(1-x^{2})\cos x-2x\sin x+C', (1 - x**2)*cos(x) - 2*x*sin(x))],
+  r"بالأجزاء: $u=x^2+1$ ، $dv=\sin x\,dx \Rightarrow v=-\cos x$: $\displaystyle\int(x^2+1)\sin x\,dx=-(x^2+1)\cos x+\int2x\cos x\,dx$" "\n"
+  r"ثم $u=2x$ ، $dv=\cos x\,dx$: $\displaystyle\int2x\cos x\,dx=2x\sin x-\int2\sin x\,dx=2x\sin x+2\cos x$" "\n"
+  r"الناتج: $-(x^2+1)\cos x+2x\sin x+2\cos x+C=(1-x^2)\cos x+2x\sin x+C$",
+  truth=(x**2 + 1)*sin(x), tag='التكامل بالأجزاء: تكرار التكامل'),
+# [n22-36] NEW idea (not in papers 1-10; first form f22q36): the volume of a SPHERE as a solid of revolution; source: as
+# f22q36 (2008 book u5-l5: the volume of a sphere found by revolution); template 2026 #36 (a figure, the limits are the
+# zeros of f, not printed): here a semicircle that is not centred at the origin, f(x) = sqrt(4x - x^2) = sqrt(4 - (x - 2)^2)
+# (centre (2, 0), radius 2; f22q36 has sqrt(9 - x^2) centred at the origin, no figure): the zeros 0 and 4, pi times the
+# integral of 4x - x^2 = 32 pi/3 (= (4/3) pi 2^3); options = 2x2 grid: the integral of 4x is 2x^2 or 4x^2 (the 1/2 of x^2/2
+# lost: 128 pi/3) x pi kept or forgotten
 Q('f19q35', U5[5], 'medium',
-  F(r"يُبيّن الشكل الآتي منحنى الاقتران $f(x)$ ، إذا كانت مساحة المنطقة المُظلَّلة تساوي $«0»$ وحدة مربعة، فإنّ قيمة الثابت $k$ هي:", (r'\ln 216', log(216))),
-  [O('3', 3), O(r'\frac{1}{3}', R(1, 3)), O(r'\frac{3}{2}', R(3, 2)), O(r'\frac{2}{3}', R(2, 3))],
-  r"$\displaystyle\int_0^{30}\frac{k}{x+6}dx=k\big[\ln(x+6)\big]_0^{30}=k(\ln36-\ln6)=k\ln6$" "\n"
-  r"$k\ln6=\ln216=3\ln6 \Rightarrow k=3$",
-  truth=lambda: solve(ig(k19/(x + 6), (x, 0, 30)) - log(216), k19)[0],
-  figure=figure('f19q35', shaded(3/(x + 6), 0, 30, (-1.2, 38), (-0.05, 0.7), {0: '$0$', 30: '$30$'}, (9, 0.45, r'$f(x)=\frac{k}{x+6}$')), 3.8, 2.8),
-  tag='المساحة: إيجاد ثابت'),
+  F(r"اعتمادًا على التمثيل البياني الآتي الذي يُبيّن منحنى الاقتران: $f(x)=«0»$ ، فإنّ حجم المُجسَّم الناتج من دوران المنطقة المُظلَّلة حول المحور $x$ (بالوحدات المكعبة) هو:", (r'\sqrt{4x-x^{2}}', sqrt(4*x - x**2))),
+  [O(r'\frac{32\pi}{3}', 32*pi/3), O(r'\frac{128\pi}{3}', 128*pi/3), O(r'\frac{32}{3}', R(32, 3)), O(r'\frac{128}{3}', R(128, 3))],
+  r"$\sqrt{4x-x^2}=0 \Rightarrow x(4-x)=0$ ، فالمنطقة على $[0,\,4]$ ، ودورانها يُعطي كرة نصف قطرها $2$" "\n"
+  r"$V=\pi\displaystyle\int_0^4\left(4x-x^2\right)dx=\pi\left[2x^2-\frac{x^3}{3}\right]_0^4=\pi\left(32-\frac{64}{3}\right)=\frac{32\pi}{3}$",
+  truth=(lambda r_: pi*ig(sqrt(4*x - x**2)**2, (x, min(r_), max(r_))))(solve(4*x - x**2, x)),
+  figure=figure('f19q35', bare_fill([(sqrt(4*x - x**2), '#1f5fbf')], (sqrt(4*x - x**2), 0*x, 0, 4), (-0.9, 5.3), (-0.6, 2.9),
+                                    [(3.55, 1.85, r'$f(x)$', '#1f5fbf')]), 3.8, 2.4),
+  tag='الحجوم الدورانية: حجم الكرة'),
 # [a8] E (expected: the area between two curves from their formulas, essays 2023s Q2b and 2025s Q2b), template 2026 #35;
 # use 2 (paper 15 has x^3 and 2x^2): a root and a line, 2 sqrt x and x, meeting at x = 0 and x = 4 (published pairs: a
 # line and 3/x, a parabola and a line, two parabolas, 3x^2 and 4 - x^4); options = list: the right area 8/3, the curves in
@@ -194,15 +227,21 @@ Q('f19q41', U6[1], 'medium',
   r"$S=M+\overrightarrow{LN}=\langle -1+3,\ 4+6,\ 6-5\rangle=\langle 2,\,10,\,1\rangle$",
   truth=lambda: (lambda s_: T3(s_.subs(solve(list((N41_19 - L41_19) - (s_ - M41_19)), list(s_), dict=True)[0])))(Matrix(symbols('s1:4'))),
   tag='المتجهات: نقطة ومتجه موقع'),
-# [v8] 2023 #17: F on PQ with PF = (2/3) PQ -> the position vector of F; use 1 (paper 12 has KQ = 3 PK); the ratios 3/4
-# (f9q40, n7q19) and 2/3 (u6e7q6) are published, so here PF = (3/5) PQ, the points given by coordinates and the position
-# vector asked; options = the model's grid: 3/5 of PQ or 2/5 (measured from Q) x P added or not
+# [n28-41] NEW idea (not in papers 1-10; first form f28q41): a vector between two points of the box drawing written in
+# terms of the three edge vectors a, b, c (no coordinates); source: as f28q41 (the 2008 book, vectors in space: a cuboid
+# with OE = a, OG = b, OD = c); template 2026 #41 (the box in the ministry's drawing and a MIDPOINT, there of a face
+# diagonal): here the midpoint M of the top edge BC and the vector EM = EF + FB + BM = b + c - a/2 (f28q41 has the space
+# diagonal FD = -a - b + c, vertices only); options = 2x2 grid: BM walked as -a/2 (BC runs against OE) or taken as +a/2 x
+# half the edge BC or the whole edge (EC = -a + b + c; both slips: a + b + c)
 Q('f19q42', U6[1], 'medium',
-  r"إذا كانت: $P(-4,\,3,\,7)$ ، $Q(6,\,-2,\,-8)$ ، وكانت $F$ نقطة على $\overline{PQ}$ بحيث $\overrightarrow{PF}=\frac{3}{5}\overrightarrow{PQ}$ ، فإنّ متجه الموقع للنقطة $F$ هو:",
-  [vec_opt(2, 0, -2), vec_opt(0, 1, 1), vec_opt(6, -3, -9), vec_opt(4, -2, -6)],
-  r"$\overrightarrow{PQ}=\langle 10,\,-5,\,-15\rangle$ ، و $\overrightarrow{PF}=\dfrac35\langle 10,\,-5,\,-15\rangle=\langle 6,\,-3,\,-9\rangle$" "\n"
-  r"$F=P+\overrightarrow{PF}=\langle -4+6,\ 3-3,\ 7-9\rangle=\langle 2,\,0,\,-2\rangle$",
-  truth=T3(P42_19 + R(3, 5)*(Q42_19 - P42_19)), tag='تقسيم قطعة مستقيمة بنسبة'),
+  r"في الشكل الآتي متوازي مستطيلات، أحد رؤوسه نقطة الأصل $O$ ، وأحرفه $\overline{OE}$ و $\overline{OG}$ و $\overline{OD}$ تقع على المحاور $x$ و $y$ و $z$ الموجبة على الترتيب. إذا كان: $\overrightarrow{OE}=\vec{\mathbf{a}}$ ، $\overrightarrow{OG}=\vec{\mathbf{b}}$ ، $\overrightarrow{OD}=\vec{\mathbf{c}}$ ، وكانت $M$ نقطة منتصف الحرف $\overline{BC}$ ، فإنّ $\overrightarrow{EM}$ يساوي:",
+  [vopt(vb + vc - va/2), vopt(va/2 + vb + vc), vopt(vb + vc - va), vopt(va + vb + vc)],
+  r"$\overrightarrow{EM}=\overrightarrow{EF}+\overrightarrow{FB}+\overrightarrow{BM}$ ، و $\overrightarrow{EF}=\overrightarrow{OG}=\vec{\mathbf{b}}$ ، $\overrightarrow{FB}=\overrightarrow{OD}=\vec{\mathbf{c}}$" "\n"
+  r"$\overrightarrow{BM}=\dfrac12\overrightarrow{BC}=-\dfrac12\overrightarrow{OE}=-\dfrac12\vec{\mathbf{a}}$ ، إذن $\overrightarrow{EM}=-\dfrac12\vec{\mathbf{a}}+\vec{\mathbf{b}}+\vec{\mathbf{c}}$",
+  truth=lambda: (lambda d_: d_[0]/BX42_19[0]*va + d_[1]/BX42_19[1]*vb + d_[2]/BX42_19[2]*vc)(
+      Matrix([R(BX42_19[0], 2), BX42_19[1], BX42_19[2]]) - Matrix([BX42_19[0], 0, 0])),
+  figure=figure('f19q42', iso_box(*BX42_19, marks=[('M', (R(BX42_19[0], 2), BX42_19[1], BX42_19[2]), (0.0, 0.075))]), 3.4, 3.4),
+  tag='المتجهات من شكل ثلاثي الأبعاد'),
 # [L7] E (expected: the relation between two lines, the book's lesson and the essays of 2023-2025), template 2024 #19; this
 # set: a pair that does not intersect, here parallel and distinct (published: intersecting f2q43, n5q21, skew n2q22,
 # coincident n3q22): the directions are multiples (<-3, 6, -6> = -3<1, -2, 2>) and the point (4, -5, 5) of the second line
@@ -224,15 +263,21 @@ Q('f19q44', U6[3], 'medium',
   r"$\overrightarrow{CA}\cdot\overrightarrow{CB}=24-24+0=0$ ، فالزاوية $C$ قائمة، و $CA$ و $CB$ ضلعا القائمة" "\n"
   r"$|\overrightarrow{CA}|=\sqrt{64+36}=10$ ، $|\overrightarrow{CB}|=\sqrt{9+16+144}=13$ ، والمساحة $\dfrac12\times10\times13=65$",
   truth=V(8, 6, 0).cross(V(3, -4, 12)).norm()/2, tag='مساحة مثلث باستعمال الضرب القياسي'),
-# [D7] 2025 #20: the angle between two vectors from their magnitudes and their dot product; use 1 (paper 15 has the obtuse
-# one): a positive dot product, cos = 12/(3 sqrt 2 x 4) = sqrt 2/2 -> 45 degrees (published: 60, 2pi/3, 135, 5pi/6, 120);
-# options in degrees = list (the option set of f10q45, 45/135/60/120, is not repeated): 45, sqrt 2 taken as 2 (|c| read as
-# 6: cos = 1/2, 60), sqrt 2 dropped (|c| read as 3: cos = 1, 0), the supplement of 45 (135: the obtuse angle of cos = -sqrt 2/2)
+# [n25-45] NEW idea (not in papers 1-10; first form f25q45): the angle between two face diagonals of a cube, the vertices
+# read from the figure; source: as f25q45 (the 2008 book, dot product, with the cube of 2026 #41); template 2025 #20 (the
+# angle, options in degrees) + 2026 #41 (the ministry's box drawing): here the diagonals placed HEAD TO TAIL, AC on the top
+# face and CF on the face y = 3 of a cube of edge 3: AC = <-3, 3, 0>, CF = <3, 0, -3>, AC . CF = -9, |AC| = |CF| = 3 sqrt 2
+# -> cos = -1/2, 120 degrees (f25q45 has OA and OF, both out of O: 60 degrees); options = 120, 60 (the angle ACF of the
+# triangle: CA taken for AC), 90 (diagonals of perpendicular faces taken as perpendicular), 150 (cos = -1/2 with the
+# reference angle of sin = 1/2)
 Q('f19q45', U6[3], 'medium',
-  r"إذا كان: $|\vec{\mathbf{c}}|=3\sqrt{2}$ ، $|\vec{\mathbf{d}}|=4$ ، $\vec{\mathbf{c}}\cdot\vec{\mathbf{d}}=12$ ، فإنّ قياس الزاوية بين المتجهين $\vec{\mathbf{c}}$ و $\vec{\mathbf{d}}$ هو:",
-  [O(r'45^{\circ}', 45, sym=DEG19), O(r'60^{\circ}', 60, sym=DEG19), O(r'0^{\circ}', 0, sym=DEG19), O(r'135^{\circ}', 135, sym=DEG19)],
-  r"$\cos\theta=\dfrac{12}{3\sqrt2\times4}=\dfrac{12}{12\sqrt2}=\dfrac{1}{\sqrt2}=\dfrac{\sqrt2}{2} \Rightarrow \theta=45^{\circ}$",
-  truth=acos(12/(3*sqrt(2)*4))*180/pi, tag='الزاوية بين متجهين'),
+  r"في الشكل الآتي مكعّب طول حرفه $3$ وحدات، أحد رؤوسه نقطة الأصل $O$ ، وأحرفه $\overline{OE}$ و $\overline{OG}$ و $\overline{OD}$ تقع على المحاور $x$ و $y$ و $z$ الموجبة على الترتيب. قياس الزاوية بين المتجهين $\overrightarrow{AC}$ و $\overrightarrow{CF}$ هو:",
+  [O(r'120^{\circ}', 120, sym=DEG19), O(r'60^{\circ}', 60, sym=DEG19), O(r'90^{\circ}', 90, sym=DEG19), O(r'150^{\circ}', 150, sym=DEG19)],
+  r"من الشكل: $A(3,\,0,\,3)$ ، $C(0,\,3,\,3)$ ، $F(3,\,3,\,0)$ ، و $\overrightarrow{AC}=\langle -3,\,3,\,0\rangle$ ، $\overrightarrow{CF}=\langle 3,\,0,\,-3\rangle$" "\n"
+  r"$\cos\theta=\dfrac{-9+0+0}{3\sqrt2\times3\sqrt2}=\dfrac{-9}{18}=-\dfrac12 \Rightarrow \theta=120^{\circ}$",
+  truth=ang(V(0, 3, 3) - V(3, 0, 3), V(3, 3, 0) - V(0, 3, 3))*180/pi,
+  figure=figure('f19q45', iso_box(3, 3, 3, segs=[((3, 0, 3), (0, 3, 3)), ((0, 3, 3), (3, 3, 0))]), 3.4, 3.4),
+  tag='الزاوية بين متجهين من شكل ثلاثي الأبعاد'),
 # ---------------- unit 7
 # [G5] 2025 #21: which experiment is geometric; options = geometric (two dice thrown until the first double), binomial (two
 # dice thrown 8 times, the number of doubles counted), balls drawn without replacement until the first white one (the
@@ -255,33 +300,40 @@ Q('f19q47', U7[1], 'easy',
   [D('0.4096'), D('0.1024'), D('0.0256'), D('0.0064')],
   r"$X\sim B(4,\,0.8)$: $P(X=3)=\binom43(0.8)^3(0.2)=4\times0.512\times0.2=0.4096$",
   truth=binom(4, R(8, 10), 3), tag='توزيع ذي الحدين: حساب احتمال'),
-# [N3] 2025 #24: symmetry of the normal curve without a table; use 1 (the first ask): P(X > mu + c) = a given -> P(X < mu - c),
-# with a numeric mean and BOTH the given and the ask written in words (the given as a percentage of the cups, the ask for a
-# cup chosen at random; f4q49 has both in P(...) symbols, n7q30 a symbolic mean): the coffee a machine pours,
-# X ~ N(200, sigma^2), 23 % of the cups above 212 mL, i.e. P(X > 212) = 0.23 (published contexts: watermelons, restaurant
-# orders, screws, phone calls, olive-oil tins); options = a, 1 - a, 1 - 2a, 2a
-Q('f19q48', U7[2], 'easy',
-  r"يدلّ المتغيّر العشوائي الطبيعي: $X\sim N(200,\,\sigma^2)$ على حجم القهوة (بالمللتر) الذي تصبّه آلة في الكوب الواحد. إذا كان حجم القهوة يزيد على $212\ \text{mL}$ في $23\%$ من الأكواب، فإنّ احتمال أن يقلّ حجم القهوة في كوب يُختار عشوائيًّا عن $188\ \text{mL}$ هو:",
-  [D('0.23'), D('0.77'), D('0.54'), D('0.46')],
-  r"$23\%$ من الأكواب تعني: $P(X>212)=0.23$ ؛ و $212=200+12$ و $188=200-12$ متماثلتان حول الوسط $200$ ، والمنحنى متماثل حول الوسط، إذن $P(X<188)=P(X>212)=0.23$",
-  truth=lambda: R(str(round(float((1 + erf(-erfinv(2*R(77, 100) - 1)))/2), 4))), tag='التوزيع الطبيعي: التماثل'),
-# [N1] 2025s #23: a probability in a context given in words (the mean and the SD), with the table shared by items 49-50;
+# [n21-48] NEW idea (not in papers 1-10; first form f21q48): two normal curves on one axis and their means and standard
+# deviations (the mean is where the curve peaks, the standard deviation its spread: the wider curve is the lower one);
+# source: as f21q48 (the 2008 book, the effect of mu and sigma on the normal curve); template 2024s #24 / 2026r #23 (an item
+# read from drawn normal curves) with the ministry's four figures as options (2023s #20): here the REVERSE ask, the two
+# distributions given, A ~ N(70, 36) and B ~ N(62, 144) (marks of two class sections), and the four panels (1)-(4) drawn
+# (f21q48 gives the curves and asks the inequalities; f13q49 has one mean, f27q48 three curves); options = 2x2 grid: A to
+# the right of B (70 > 62) or to its left x A the narrower, taller curve (sigma 6 < 12) or the wider one (36 and 144 read
+# the other way round: the larger number taken for the taller curve)
+IndexQ('f19q48', U7[2], 'easy',
+  r"تتبع علامات طلبة الشعبة $A$ في اختبار للرياضيات التوزيع الطبيعي: $X_A\sim N(70,\,36)$ ، وتتبع علامات طلبة الشعبة $B$ في الاختبار نفسه التوزيع الطبيعي: $X_B\sim N(62,\,144)$. أيُّ الأشكال الآتية يُمثّل منحنيي التوزيعين مرسومين على المحور نفسه؟",
+  [T('الشكل (1)', pan19(0)), T('الشكل (2)', pan19(1)), T('الشكل (3)', pan19(2)), T('الشكل (4)', pan19(3))],
+  r"قمّة المنحنى فوق الوسط: $\mu_A=70>\mu_B=62$ ، فقمّة $A$ على يمين قمّة $B$" "\n"
+  r"$\sigma_A=\sqrt{36}=6<\sigma_B=\sqrt{144}=12$ ، فالمنحنى $A$ أقلّ انتشارًا وأعلى (المساحة تحت كلّ منحنى $1$)، وهذا الشكل (1)",
+  truth=lambda vals: only(vals, lambda v_: v_ == (sign(MU48_19['A'] - MU48_19['B']), sign(sqrt(VR48_19['A']) - sqrt(VR48_19['B'])))),
+  figure=figure('f19q48', fig_panels19, 4.4, 3.0), tag='التوزيع الطبيعي: مقارنة منحنيين'),
+# [N1] 2025s #23: a probability in a context given in words (the mean and the SD), with the table in its stem (the paper's only table item);
 # use 5 (P(X > a) with a below the mean; paper 15 has it with N(30, 25) in symbols): the time shoppers spend in a shopping
 # centre, mu = 32 min, sigma = 8 min, P(X > 22) = P(Z > -1.25) = 0.8944; options = the grid of f6q49: P(Z < 1.25) (right),
 # its complement 0.1056, the area between 22 and the mean only (0.3944), 0.5 + the tail beyond 1.25 (0.6056)
 Q('f19q49', U7[2], 'medium',
-  r"تتوزّع الأزمنة التي يقضيها المتسوّقون في أحد المراكز التجارية توزيعًا طبيعيًّا وسطه الحسابي $32\ \text{min}$ وانحرافه المعياري $8\ \text{min}$. إذا اختير متسوّق عشوائيًّا، فإنّ احتمال أن يزيد الزمن الذي يقضيه في المركز على $22\ \text{min}$ هو:",
+  r"تتوزّع الأزمنة التي يقضيها المتسوّقون في أحد المراكز التجارية توزيعًا طبيعيًّا وسطه الحسابي $32\ \text{min}$ وانحرافه المعياري $8\ \text{min}$. إذا اختير متسوّق عشوائيًّا، فإنّ احتمال أن يزيد الزمن الذي يقضيه في المركز على $22\ \text{min}$ هو:" + ztable(*ZS19),
   [D('0.8944'), D('0.1056'), D('0.3944'), D('0.6056')],
   r"$z=\dfrac{22-32}{8}=-1.25$ ، و $P(X>22)=P(Z>-1.25)=P(Z<1.25)=0.8944$",
-  truth=lambda: 1 - Ph(R(22 - 32, 8)), lead=ztable_note([49, 50], *ZS19), group=2, tag='التوزيع الطبيعي: حساب احتمال'),
-# [N7] 2026 #50: sigma from the percentage above a value (closest table entry, two decimals); use 3: mu (papers 13 and 17
-# have sigma), from a percentage ABOVE a value with the variance in N(mu, 0.09) (f7q50 has a percentage below, n9q29 an
-# exact entry): a sprinter's 100 m times, 10 % above 12 s, P(Z < z) = 0.90 -> closest entry 0.8997 (z = 1.28); options =
-# 2x2 grid: the sign of z sigma right (12 - 0.384) or slipped (12 + 0.384) x sigma = 0.3 or the variance 0.09 used as sigma
-Q('f19q50', U7[2], 'hard',
-  r"يدلّ المتغيّر العشوائي الطبيعي: $X\sim N(\mu,\,0.09)$ على الأزمنة (بالثواني) التي يقطع فيها عدّاء مسافة $100\ \text{m}$ في تدريباته. إذا كانت $10\%$ من أزمنته تزيد على $12\ \text{s}$ ، فإنّ قيمة $\mu$ (مُقرَّبًا إلى أقرب منزلتين عشريتين) هي:",
-  [D('11.62', 's'), D('12.38', 's'), D('11.88', 's'), D('12.12', 's')],
-  r"$P(X>12)=0.10$ ، فالقيمة $12$ أكبر من الوسط، و $P(Z<z)=0.90$ أقرب قيمة لها في الجدول $0.8997$ عند $z=1.28$" "\n"
-  r"$\dfrac{12-\mu}{0.3}=1.28 \Rightarrow \mu=12-1.28\times0.3=11.616\approx11.62\ \text{s}$",
-  truth=lambda: R(str(round(float(12 - R(3, 10)*zclosest(R(90, 100), ZS19)), 2))), tag='التوزيع الطبيعي: إيجاد الوسط الحسابي'),
+  truth=lambda: 1 - Ph(R(22 - 32, 8)), tag='التوزيع الطبيعي: حساب احتمال'),
+# [n29-48] NEW idea (not in papers 1-10; first form f29q48): the mean from the symmetry of the normal curve, two equal tail
+# probabilities P(X < a) = P(X > b) -> mu = (a + b)/2, no table; source: as f29q48 (the book, u7-l2: the curve is symmetric
+# about mu); template 2025 #24 (the symmetry of the normal curve, a context given in words): here both tails given as
+# PERCENTAGES IN WORDS and a NEGATIVE value, a bus early by more than 3 min (X < -3) and late by more than 7 min (X > 7), 8 %
+# each -> mu = (-3 + 7)/2 = 2 (f29q48 has two tails in symbols, f23q49 the complement form P(X < a) = 1 - P(X < b));
+# options = 2x2 grid: the early value taken as -3 or as 3 (the sign of "early" dropped) x the midpoint halved or not
+Q('f19q50', U7[2], 'medium',
+  r"يدلّ المتغيّر العشوائي الطبيعي: $X\sim N(\mu,\,\sigma^2)$ على الفرق بالدقائق بين موعد وصول حافلة إلى إحدى المحطّات وموعد وصولها المُحدَّد، حيث تدلّ القيمة السالبة على وصولها مبكّرة. إذا كانت الحافلة تصل مبكّرة بأكثر من $3\ \text{min}$ في $8\%$ من الأيام، ومتأخّرة بأكثر من $7\ \text{min}$ في $8\%$ من الأيام، فإنّ قيمة $\mu$ هي:",
+  [O('2', 2, units='min'), O('4', 4, units='min'), O('5', 5, units='min'), O('10', 10, units='min')],
+  r"مبكّرة بأكثر من $3\ \text{min}$ تعني $X<-3$ ، ومتأخّرة بأكثر من $7\ \text{min}$ تعني $X>7$ ، و $P(X<-3)=P(X>7)=0.08$" "\n"
+  r"تساوي الاحتمالين في الطرفين يعني أنّ $-3$ و $7$ متماثلتان حول الوسط: $\mu=\dfrac{-3+7}{2}=2\ \text{min}$",
+  truth=lambda: (lambda m_: solve((-3 - m_) - (m_ - 7), m_)[0])(Symbol('m')), tag='التوزيع الطبيعي: إيجاد الوسط الحسابي'),
 ]

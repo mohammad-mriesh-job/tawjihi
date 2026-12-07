@@ -13,110 +13,6 @@ const mocks: MockSet = {
       "minutes": 90,
       "questions": [
         {
-          "id": "n1q1",
-          "lesson": "u5-l1",
-          "difficulty": "easy",
-          "tag": "تكامل الاقترانات الخاصة",
-          "text": "ناتج: $\\displaystyle\\int \\frac{1}{1-\\cos^{2}\\frac{x}{3}}\\,dx$ هو:",
-          "options": [
-            "$3\\cot\\frac{x}{3}+C$",
-            "$-\\frac{1}{3}\\cot\\frac{x}{3}+C$",
-            "$3\\tan\\frac{x}{3}+C$",
-            "$-3\\cot\\frac{x}{3}+C$"
-          ],
-          "answer": 3,
-          "solution": "$1-\\cos^2\\frac x3=\\sin^2\\frac x3$ ، إذن المقدار $=\\csc^2\\frac x3$ ، و $\\displaystyle\\int\\csc^2\\frac x3\\,dx=-3\\cot\\frac x3+C$",
-          "explain": {
-            "idea": "المقام $1-\\cos^2$ يذكّرنا بمتطابقة فيثاغورس ← يصبح $\\sin^2$ ، فالمقدار $\\csc^2$ ، وتكامله معروف.",
-            "steps": [
-              "## أولًا: تبسيط المقدار",
-              "من $\\sin^2u+\\cos^2u=1$: $1-\\cos^2\\frac x3=\\sin^2\\frac x3$",
-              "$\\dfrac{1}{\\sin^2\\frac x3}=\\csc^2\\frac x3$",
-              "## ثانيًا: التكامل",
-              "مشتقة $\\cot u$ هي $-\\csc^2u$ ، فتكامل $\\csc^2u$ هو $-\\cot u$",
-              "الزاوية $\\frac x3$ (معامل $x$ هو $\\frac13$) ، فنقسم على $\\frac13$ ، أي نضرب في $3$: $\\displaystyle\\int\\csc^2\\frac x3\\,dx=-3\\cot\\frac x3+C$",
-              "## تحقّق بالاشتقاق",
-              "$\\left(-3\\cot\\frac x3\\right)'=-3\\times\\left(-\\csc^2\\frac x3\\right)\\times\\frac13=\\csc^2\\frac x3$ ✔"
-            ],
-            "wrong": [
-              "تكامل $\\csc^2u$ هو $-\\cot u$ بإشارة سالبة (لأن مشتقة $\\cot u$ سالبة).",
-              "عند تكامل اقتران زاويته $ax$ نقسم على $a$؛ القسمة على $\\frac13$ تعني الضرب في $3$ لا في $\\frac13$.",
-              "$\\tan$ هو تكامل $\\sec^2$ ، أما المقدار هنا فهو $\\csc^2$ (من $\\sin^2$ في المقام).",
-              null
-            ],
-            "tip": "للتحقّق من أيّ تكامل غير محدود: اشتقّي الناتج، فيجب أن يعطي المقدار الذي داخل التكامل."
-          },
-          "pattern": "تكامل الاقترانات المثلثية"
-        },
-        {
-          "id": "n1q2",
-          "lesson": "u5-l1",
-          "difficulty": "medium",
-          "tag": "تكامل الاقترانات الخاصة",
-          "text": "ناتج: $\\displaystyle\\int 3^{x}\\cdot 9^{x}\\,dx$ هو:",
-          "options": [
-            "$27^{x}\\ln 27+C$",
-            "$\\frac{3^{x}\\cdot 9^{x}}{(\\ln 3)(\\ln 9)}+C$",
-            "$\\frac{27^{x}}{\\ln 27}+C$",
-            "$\\frac{27^{x+1}}{x+1}+C$"
-          ],
-          "answer": 2,
-          "solution": "$3^x\\cdot9^x=(3\\cdot9)^x=27^x$ ، و $\\displaystyle\\int27^xdx=\\frac{27^x}{\\ln27}+C$",
-          "explain": {
-            "idea": "حاصل ضرب أسّيين لهما الأس نفسه ← نجمعهما في أساس واحد: $a^x\\cdot b^x=(ab)^x$ ، ثم قاعدة تكامل $a^x$.",
-            "steps": [
-              "## أولًا: التبسيط",
-              "$3^x\\cdot9^x=(3\\times9)^x=27^x$",
-              "## ثانيًا: القاعدة",
-              "بما أن $(a^x)'=a^x\\ln a$ ، فإن $\\displaystyle\\int a^x\\,dx=\\frac{a^x}{\\ln a}+C$",
-              "$\\displaystyle\\int27^x\\,dx=\\frac{27^x}{\\ln27}+C$"
-            ],
-            "wrong": [
-              "هذه **مشتقة** $27^x$ (ضرب في $\\ln27$)؛ أما التكامل فيقسم على $\\ln27$.",
-              "تكامل حاصل الضرب ليس حاصل ضرب التكاملين. اشتقّي البديل لتري أنه لا يعطي $27^x$.",
-              null,
-              "قاعدة القوة $\\frac{x^{n+1}}{n+1}$ تصلح عندما يكون **الأساس** هو المتغيّر، وهنا المتغيّر في **الأس**."
-            ]
-          },
-          "pattern": "تكامل الاقتران الأسي"
-        },
-        {
-          "id": "n1q3",
-          "lesson": "u5-l1",
-          "difficulty": "medium",
-          "tag": "تكامل الاقترانات الخاصة",
-          "text": "إذا كان: $\\displaystyle\\int_{0}^{2\\pi}\\sin^{2}\\frac{x}{2}\\,dx=a\\pi$ ، فإنّ قيمة الثابت $a$ هي:",
-          "options": [
-            "$1$",
-            "$\\frac{1}{2}$",
-            "$2$",
-            "$\\frac{1}{4}$"
-          ],
-          "answer": 0,
-          "solution": "$\\sin^2\\frac x2=\\dfrac{1-\\cos x}{2}$ ، و $\\displaystyle\\int_0^{2\\pi}\\frac{1-\\cos x}{2}dx=\\left[\\frac x2-\\frac{\\sin x}{2}\\right]_0^{2\\pi}=\\pi$ ، إذن $a=1$",
-          "explain": {
-            "idea": "لا نكامل $\\sin^2$ مباشرة ← نستعمل متطابقة تقليص القوة لتحويله إلى $\\cos$ من الدرجة الأولى.",
-            "steps": [
-              "## أولًا: تقليص القوة",
-              "$\\sin^2u=\\dfrac{1-\\cos2u}{2}$ ، ومع $u=\\frac x2$ يكون $2u=x$: $\\sin^2\\frac x2=\\dfrac{1-\\cos x}{2}=\\frac12-\\frac12\\cos x$",
-              "## ثانيًا: التكامل",
-              "$\\displaystyle\\int\\left(\\frac12-\\frac12\\cos x\\right)dx=\\frac x2-\\frac12\\sin x$",
-              "## ثالثًا: التعويض بالحدّين",
-              "عند $2\\pi$: $\\frac{2\\pi}{2}-\\frac12\\sin2\\pi=\\pi-0=\\pi$",
-              "عند $0$: $0-\\frac12\\sin0=0$",
-              "التكامل يساوي $\\pi-0=\\pi=a\\pi$ ، إذن $a=1$"
-            ],
-            "quick": "متوسط $\\sin^2$ على دورة كاملة يساوي $\\frac12$ ، وطول الفترة $2\\pi$ ، فالتكامل $\\frac12\\times2\\pi=\\pi$.",
-            "wrong": [
-              null,
-              "التكامل يساوي $\\pi$ كاملة؛ $\\int_0^{2\\pi}\\frac12\\,dx=\\frac12\\times2\\pi=\\pi$.",
-              "تنتج من نسيان القسمة على $2$ في المتطابقة: $\\int_0^{2\\pi}(1-\\cos x)\\,dx=2\\pi$.",
-              "تحقّقي: الحدّ الثابت وحده يعطي $\\frac12\\times2\\pi=\\pi$ ، وحدّ $\\cos$ يعطي صفرًا."
-            ]
-          },
-          "pattern": "تكامل باستعمال تقليص القوة"
-        },
-        {
           "id": "n1q4",
           "lesson": "u5-l1",
           "difficulty": "medium",
@@ -150,6 +46,110 @@ const mocks: MockSet = {
             ]
           },
           "pattern": "إيجاد الاقتران بمعلومية مشتقته ونقطة"
+        },
+        {
+          "id": "n1q10",
+          "lesson": "u5-l3",
+          "difficulty": "easy",
+          "tag": "التكامل بالكسور الجزئية",
+          "text": "ناتج: $\\displaystyle\\int \\frac{5x-1}{x^{2}-x-2}\\,dx$ هو:",
+          "options": [
+            "$2\\ln|x-2|+3\\ln|x+1|+C$",
+            "$3\\ln|x-2|+2\\ln|x+1|+C$",
+            "$3\\ln|x-2|-2\\ln|x+1|+C$",
+            "$3\\ln|x+2|+2\\ln|x-1|+C$"
+          ],
+          "answer": 1,
+          "solution": "$x^2-x-2=(x-2)(x+1)$ ، و $\\dfrac{5x-1}{(x-2)(x+1)}=\\dfrac{A}{x-2}+\\dfrac{B}{x+1}$\nعند $x=2$: $9=3A \\Rightarrow A=3$ ، عند $x=-1$: $-6=-3B \\Rightarrow B=2$",
+          "explain": {
+            "idea": "كسر نسبي مقامه يتحلّل لعاملين خطيين ← نجزّئه إلى كسرين، وتكامل كلٍّ منهما $\\ln$.",
+            "steps": [
+              "## أولًا: تحليل المقام",
+              "$x^2-x-2=(x-2)(x+1)$ (عددان حاصل ضربهما $-2$ ومجموعهما $-1$)",
+              "## ثانيًا: التجزئة",
+              "$\\dfrac{5x-1}{(x-2)(x+1)}=\\dfrac{A}{x-2}+\\dfrac{B}{x+1}$ ، وبالضرب في المقام: $5x-1=A(x+1)+B(x-2)$",
+              "$x=2$: $10-1=3A$ ، أي $9=3A$ ، إذن $A=3$",
+              "$x=-1$: $-5-1=-3B$ ، أي $-6=-3B$ ، إذن $B=2$",
+              "## ثالثًا: التكامل",
+              "$\\displaystyle\\int\\frac{3}{x-2}\\,dx+\\int\\frac{2}{x+1}\\,dx=3\\ln|x-2|+2\\ln|x+1|+C$"
+            ],
+            "wrong": [
+              "الثابتان مبدّلان: $A=3$ فوق $(x-2)$ و $B=2$ فوق $(x+1)$.",
+              null,
+              "من $-6=-3B$ تكون $B=+2$.",
+              "خطأ في التحليل: $(x+2)(x-1)=x^2+x-2$ لا $x^2-x-2$."
+            ]
+          },
+          "pattern": "التكامل بالكسور الجزئية: عوامل خطية"
+        },
+        {
+          "id": "n1q7",
+          "lesson": "u5-l2",
+          "difficulty": "medium",
+          "tag": "التكامل بالتعويض",
+          "text": "ناتج: $\\displaystyle\\int \\frac{\\cos^{3}x}{\\sin^{2}x}\\,dx$ هو:",
+          "options": [
+            "$\\csc x+\\sin x+C$",
+            "$-\\csc x+\\sin x+C$",
+            "$-\\cot x-\\sin x+C$",
+            "$-\\csc x-\\sin x+C$"
+          ],
+          "answer": 3,
+          "solution": "$\\cos^3x=(1-\\sin^2x)\\cos x$ ، وبالتعويض $u=\\sin x \\Rightarrow du=\\cos x\\,dx$:\n$\\displaystyle\\int\\frac{1-u^2}{u^2}du=\\int(u^{-2}-1)du=-\\frac1u-u+C=-\\csc x-\\sin x+C$",
+          "explain": {
+            "idea": "قوة فردية لـ $\\cos$ ← نفصل $\\cos x$ واحدة لتكون مع $dx$ هي $du$ ، ونحوّل الباقي إلى $\\sin$ ، ثم $u=\\sin x$.",
+            "steps": [
+              "## أولًا: تجهيز المقدار",
+              "$\\cos^3x=\\cos^2x\\cdot\\cos x=(1-\\sin^2x)\\cos x$",
+              "## ثانيًا: التعويض",
+              "$u=\\sin x$ ، $du=\\cos x\\,dx$",
+              "$\\displaystyle\\int\\frac{(1-\\sin^2x)\\cos x}{\\sin^2x}\\,dx=\\int\\frac{1-u^2}{u^2}\\,du$",
+              "## ثالثًا: التكامل",
+              "نقسم كل حدّ على $u^2$: $\\dfrac{1-u^2}{u^2}=u^{-2}-1$",
+              "قاعدة القوة في التكامل: $\\displaystyle\\int x^n\\,dx=\\frac{x^{n+1}}{n+1}+C$ (نزيد الأس واحدًا ونقسم على الأس الجديد)، بشرط $n\\neq-1$",
+              "$\\displaystyle\\int(u^{-2}-1)\\,du=\\frac{u^{-1}}{-1}-u=-\\frac1u-u+C$",
+              "نرجع إلى $x$: $-\\dfrac{1}{\\sin x}-\\sin x=-\\csc x-\\sin x+C$"
+            ],
+            "wrong": [
+              "الإشارتان معكوستان: $\\int u^{-2}\\,du=-u^{-1}$ ، و $\\int-1\\,du=-u$.",
+              "تكامل $-1$ هو $-u=-\\sin x$ لا $+\\sin x$.",
+              "$-\\frac1u=-\\frac{1}{\\sin x}=-\\csc x$ لا $-\\cot x$.",
+              null
+            ]
+          },
+          "pattern": "التكامل بالتعويض: قوى الاقترانات المثلثية"
+        },
+        {
+          "id": "n1q2",
+          "lesson": "u5-l1",
+          "difficulty": "medium",
+          "tag": "تكامل الاقترانات الخاصة",
+          "text": "ناتج: $\\displaystyle\\int 3^{x}\\cdot 9^{x}\\,dx$ هو:",
+          "options": [
+            "$27^{x}\\ln 27+C$",
+            "$\\frac{3^{x}\\cdot 9^{x}}{(\\ln 3)(\\ln 9)}+C$",
+            "$\\frac{27^{x}}{\\ln 27}+C$",
+            "$\\frac{27^{x+1}}{x+1}+C$"
+          ],
+          "answer": 2,
+          "solution": "$3^x\\cdot9^x=(3\\cdot9)^x=27^x$ ، و $\\displaystyle\\int27^xdx=\\frac{27^x}{\\ln27}+C$",
+          "explain": {
+            "idea": "حاصل ضرب أسّيين لهما الأس نفسه ← نجمعهما في أساس واحد: $a^x\\cdot b^x=(ab)^x$ ، ثم قاعدة تكامل $a^x$.",
+            "steps": [
+              "## أولًا: التبسيط",
+              "$3^x\\cdot9^x=(3\\times9)^x=27^x$",
+              "## ثانيًا: القاعدة",
+              "بما أن $(a^x)'=a^x\\ln a$ ، فإن $\\displaystyle\\int a^x\\,dx=\\frac{a^x}{\\ln a}+C$",
+              "$\\displaystyle\\int27^x\\,dx=\\frac{27^x}{\\ln27}+C$"
+            ],
+            "wrong": [
+              "هذه **مشتقة** $27^x$ (ضرب في $\\ln27$)؛ أما التكامل فيقسم على $\\ln27$.",
+              "تكامل حاصل الضرب ليس حاصل ضرب التكاملين. اشتقّي البديل لتري أنه لا يعطي $27^x$.",
+              null,
+              "قاعدة القوة $\\frac{x^{n+1}}{n+1}$ تصلح عندما يكون **الأساس** هو المتغيّر، وهنا المتغيّر في **الأس**."
+            ]
+          },
+          "pattern": "تكامل الاقتران الأسي"
         },
         {
           "id": "n1q5",
@@ -190,75 +190,40 @@ const mocks: MockSet = {
           "pattern": "الحركة: المسافة الكلية من السرعة"
         },
         {
-          "id": "n1q6",
-          "lesson": "u5-l2",
-          "difficulty": "easy",
-          "tag": "التكامل بالتعويض",
-          "text": "ناتج: $\\displaystyle\\int \\frac{e^{\\frac{1}{x}}}{x^{2}}\\,dx$ هو:",
+          "id": "n1q13",
+          "lesson": "u5-l4",
+          "difficulty": "hard",
+          "tag": "التكامل بالأجزاء",
+          "text": "ناتج: $\\displaystyle\\int \\cos\\sqrt{x}\\,dx$ هو:",
           "options": [
-            "$e^{\\frac{1}{x}}+C$",
-            "$-e^{\\frac{1}{x}}+C$",
-            "$-\\frac{e^{\\frac{1}{x}}}{x}+C$",
-            "$\\frac{e^{\\frac{1}{x}}}{x^{3}}+C$"
+            "$2\\sqrt{x}\\sin\\sqrt{x}-2\\cos\\sqrt{x}+C$",
+            "$2\\sqrt{x}\\sin\\sqrt{x}+2\\cos\\sqrt{x}+C$",
+            "$-2\\sqrt{x}\\sin\\sqrt{x}+2\\cos\\sqrt{x}+C$",
+            "$\\sqrt{x}\\sin\\sqrt{x}+\\cos\\sqrt{x}+C$"
           ],
           "answer": 1,
-          "solution": "بالتعويض $u=\\dfrac1x \\Rightarrow du=-\\dfrac{1}{x^2}dx$: $\\displaystyle-\\int e^udu=-e^u+C=-e^{\\frac1x}+C$",
+          "solution": "بالتعويض $u=\\sqrt x \\Rightarrow x=u^2$ ، $dx=2u\\,du$: $\\displaystyle\\int2u\\cos u\\,du$\nثم بالأجزاء: $2(u\\sin u+\\cos u)+C=2\\sqrt x\\sin\\sqrt x+2\\cos\\sqrt x+C$",
           "explain": {
-            "idea": "في الأس $\\frac1x$ ، ومشتقته $-\\frac{1}{x^2}$ موجودة تقريبًا في التكامل ← تعويض $u=\\frac1x$.",
+            "idea": "$\\sqrt x$ داخل الاقتران المثلثي ← نعوّض $u=\\sqrt x$ أولًا، فيظهر $u\\cos u$ ، ثم نكامل بالأجزاء.",
             "steps": [
-              "خطوات التكامل بالتعويض: نختار $u$ (غالبًا ما داخل القوس أو الجذر أو الأس، بحيث تظهر مشتقته في التكامل)، نحسب $du$ ، نحوّل التكامل كله إلى $u$ ، نكامل، ثم نرجع إلى $x$",
-              "$u=\\frac1x=x^{-1}$ ، و $du=-x^{-2}\\,dx=-\\frac{1}{x^2}\\,dx$ ، إذن $\\frac{dx}{x^2}=-du$",
-              "$\\displaystyle\\int e^{\\frac1x}\\cdot\\frac{dx}{x^2}=\\int e^u(-du)=-e^u+C$",
-              "نرجع إلى $x$: $-e^{\\frac1x}+C$",
-              "## تحقّق",
-              "$\\left(-e^{\\frac1x}\\right)'=-e^{\\frac1x}\\times\\left(-\\frac{1}{x^2}\\right)=\\dfrac{e^{\\frac1x}}{x^2}$ ✔"
+              "## أولًا: التعويض",
+              "$u=\\sqrt x$ ، إذن $x=u^2$ ، و $dx=2u\\,du$",
+              "$\\displaystyle\\int\\cos\\sqrt x\\,dx=\\int\\cos u\\cdot2u\\,du=2\\int u\\cos u\\,du$",
+              "## ثانيًا: بالأجزاء",
+              "التكامل بالأجزاء: $\\displaystyle\\int u\\,dv=uv-\\int v\\,du$ ، ونختار $u$ الحدّ الذي يصبح أبسط بالاشتقاق ($\\ln x$ أولًا، ثم كثير الحدود، ثم المثلثي أو الأسّي)",
+              "نأخذ $p=u$ ، $dp=du$ ، و $dq=\\cos u\\,du$ ، $q=\\sin u$",
+              "$\\displaystyle\\int u\\cos u\\,du=u\\sin u-\\int\\sin u\\,du=u\\sin u-(-\\cos u)=u\\sin u+\\cos u$",
+              "## ثالثًا: الرجوع إلى x",
+              "$2(u\\sin u+\\cos u)+C=2\\sqrt x\\sin\\sqrt x+2\\cos\\sqrt x+C$"
             ],
             "wrong": [
-              "نُسيت الإشارة السالبة في $du=-\\frac{1}{x^2}dx$؛ اشتقاق هذا البديل يعطي $-\\frac{e^{1/x}}{x^2}$.",
+              "$-\\int\\sin u\\,du=-(-\\cos u)=+\\cos u$.",
               null,
-              "بعد التعويض لا يبقى $x$ في المقام؛ اشتقاق هذا البديل لا يعطي المقدار الأصلي.",
-              "هذا ليس تكاملًا؛ اشتقاقه يعطي مقدارًا آخر تمامًا."
-            ],
-            "tip": "للتحقّق من أيّ تكامل غير محدود: اشتقّي الناتج، فيجب أن يعطي المقدار الذي داخل التكامل."
-          },
-          "pattern": "التكامل بالتعويض"
-        },
-        {
-          "id": "n1q7",
-          "lesson": "u5-l2",
-          "difficulty": "medium",
-          "tag": "التكامل بالتعويض",
-          "text": "ناتج: $\\displaystyle\\int \\frac{\\cos^{3}x}{\\sin^{2}x}\\,dx$ هو:",
-          "options": [
-            "$\\csc x+\\sin x+C$",
-            "$-\\csc x+\\sin x+C$",
-            "$-\\cot x-\\sin x+C$",
-            "$-\\csc x-\\sin x+C$"
-          ],
-          "answer": 3,
-          "solution": "$\\cos^3x=(1-\\sin^2x)\\cos x$ ، وبالتعويض $u=\\sin x \\Rightarrow du=\\cos x\\,dx$:\n$\\displaystyle\\int\\frac{1-u^2}{u^2}du=\\int(u^{-2}-1)du=-\\frac1u-u+C=-\\csc x-\\sin x+C$",
-          "explain": {
-            "idea": "قوة فردية لـ $\\cos$ ← نفصل $\\cos x$ واحدة لتكون مع $dx$ هي $du$ ، ونحوّل الباقي إلى $\\sin$ ، ثم $u=\\sin x$.",
-            "steps": [
-              "## أولًا: تجهيز المقدار",
-              "$\\cos^3x=\\cos^2x\\cdot\\cos x=(1-\\sin^2x)\\cos x$",
-              "## ثانيًا: التعويض",
-              "$u=\\sin x$ ، $du=\\cos x\\,dx$",
-              "$\\displaystyle\\int\\frac{(1-\\sin^2x)\\cos x}{\\sin^2x}\\,dx=\\int\\frac{1-u^2}{u^2}\\,du$",
-              "## ثالثًا: التكامل",
-              "نقسم كل حدّ على $u^2$: $\\dfrac{1-u^2}{u^2}=u^{-2}-1$",
-              "قاعدة القوة في التكامل: $\\displaystyle\\int x^n\\,dx=\\frac{x^{n+1}}{n+1}+C$ (نزيد الأس واحدًا ونقسم على الأس الجديد)، بشرط $n\\neq-1$",
-              "$\\displaystyle\\int(u^{-2}-1)\\,du=\\frac{u^{-1}}{-1}-u=-\\frac1u-u+C$",
-              "نرجع إلى $x$: $-\\dfrac{1}{\\sin x}-\\sin x=-\\csc x-\\sin x+C$"
-            ],
-            "wrong": [
-              "الإشارتان معكوستان: $\\int u^{-2}\\,du=-u^{-1}$ ، و $\\int-1\\,du=-u$.",
-              "تكامل $-1$ هو $-u=-\\sin x$ لا $+\\sin x$.",
-              "$-\\frac1u=-\\frac{1}{\\sin x}=-\\csc x$ لا $-\\cot x$.",
-              null
+              "الحدّ $u\\sin u$ موجب (من $uv$ في قاعدة الأجزاء).",
+              "نُسي العامل $2$ القادم من $dx=2u\\,du$."
             ]
           },
-          "pattern": "التكامل بالتعويض: قوى الاقترانات المثلثية"
+          "pattern": "التكامل بالتعويض ثم بالأجزاء"
         },
         {
           "id": "n1q8",
@@ -295,181 +260,40 @@ const mocks: MockSet = {
           "pattern": "التكامل بالتعويض: قوى مقدار خطي"
         },
         {
-          "id": "n1q9",
-          "lesson": "u5-l2",
-          "difficulty": "medium",
-          "tag": "التكامل بالتعويض",
-          "text": "قيمة: $\\displaystyle\\int_{1}^{2}x(x-1)^{4}\\,dx$ هي:",
-          "options": [
-            "$\\frac{11}{30}$",
-            "$\\frac{1}{30}$",
-            "$\\frac{1}{5}$",
-            "$\\frac{7}{30}$"
-          ],
-          "answer": 0,
-          "solution": "بالتعويض $u=x-1$ ، $x=u+1$ ، والحدود: $x=1\\to u=0$ ، $x=2\\to u=1$\n$\\displaystyle\\int_0^1(u+1)u^4du=\\left[\\frac{u^6}{6}+\\frac{u^5}{5}\\right]_0^1=\\frac16+\\frac15=\\frac{11}{30}$",
-          "explain": {
-            "idea": "تكامل محدود بالتعويض ← نغيّر الحدود مع المتغيّر، فلا نحتاج الرجوع إلى $x$.",
-            "steps": [
-              "## أولًا: التعويض",
-              "$u=x-1$ ، إذن $x=u+1$ ، و $dx=du$",
-              "## ثانيًا: الحدود الجديدة",
-              "عند $x=1$: $u=0$ ، وعند $x=2$: $u=1$",
-              "$\\displaystyle\\int_1^2x(x-1)^4\\,dx=\\int_0^1(u+1)u^4\\,du=\\int_0^1(u^5+u^4)\\,du$",
-              "## ثالثًا: التكامل والتعويض",
-              "$\\left[\\frac{u^6}{6}+\\frac{u^5}{5}\\right]_0^1=\\left(\\frac16+\\frac15\\right)-0$",
-              "$\\frac16+\\frac15=\\frac{5}{30}+\\frac{6}{30}=\\frac{11}{30}$"
-            ],
-            "wrong": [
-              null,
-              "تنتج من طرح الحدّين بدل جمعهما (أخذ $x=u-1$)؛ لكن من $u=x-1$ تكون $x=u+1$.",
-              "هذا $\\int_0^1u^4\\,du$ فقط؛ نُسي العامل $x=u+1$.",
-              "تحقّقي من جمع الكسرين: $\\frac16+\\frac15=\\frac{11}{30}$."
-            ]
-          },
-          "pattern": "التكامل المحدود بالتعويض"
-        },
-        {
-          "id": "n1q10",
-          "lesson": "u5-l3",
+          "id": "n1q1",
+          "lesson": "u5-l1",
           "difficulty": "easy",
-          "tag": "التكامل بالكسور الجزئية",
-          "text": "ناتج: $\\displaystyle\\int \\frac{5x-1}{x^{2}-x-2}\\,dx$ هو:",
+          "tag": "تكامل الاقترانات الخاصة",
+          "text": "ناتج: $\\displaystyle\\int \\frac{1}{1-\\cos^{2}\\frac{x}{3}}\\,dx$ هو:",
           "options": [
-            "$2\\ln|x-2|+3\\ln|x+1|+C$",
-            "$3\\ln|x-2|+2\\ln|x+1|+C$",
-            "$3\\ln|x-2|-2\\ln|x+1|+C$",
-            "$3\\ln|x+2|+2\\ln|x-1|+C$"
+            "$3\\cot\\frac{x}{3}+C$",
+            "$-\\frac{1}{3}\\cot\\frac{x}{3}+C$",
+            "$3\\tan\\frac{x}{3}+C$",
+            "$-3\\cot\\frac{x}{3}+C$"
           ],
-          "answer": 1,
-          "solution": "$x^2-x-2=(x-2)(x+1)$ ، و $\\dfrac{5x-1}{(x-2)(x+1)}=\\dfrac{A}{x-2}+\\dfrac{B}{x+1}$\nعند $x=2$: $9=3A \\Rightarrow A=3$ ، عند $x=-1$: $-6=-3B \\Rightarrow B=2$",
+          "answer": 3,
+          "solution": "$1-\\cos^2\\frac x3=\\sin^2\\frac x3$ ، إذن المقدار $=\\csc^2\\frac x3$ ، و $\\displaystyle\\int\\csc^2\\frac x3\\,dx=-3\\cot\\frac x3+C$",
           "explain": {
-            "idea": "كسر نسبي مقامه يتحلّل لعاملين خطيين ← نجزّئه إلى كسرين، وتكامل كلٍّ منهما $\\ln$.",
+            "idea": "المقام $1-\\cos^2$ يذكّرنا بمتطابقة فيثاغورس ← يصبح $\\sin^2$ ، فالمقدار $\\csc^2$ ، وتكامله معروف.",
             "steps": [
-              "## أولًا: تحليل المقام",
-              "$x^2-x-2=(x-2)(x+1)$ (عددان حاصل ضربهما $-2$ ومجموعهما $-1$)",
-              "## ثانيًا: التجزئة",
-              "$\\dfrac{5x-1}{(x-2)(x+1)}=\\dfrac{A}{x-2}+\\dfrac{B}{x+1}$ ، وبالضرب في المقام: $5x-1=A(x+1)+B(x-2)$",
-              "$x=2$: $10-1=3A$ ، أي $9=3A$ ، إذن $A=3$",
-              "$x=-1$: $-5-1=-3B$ ، أي $-6=-3B$ ، إذن $B=2$",
-              "## ثالثًا: التكامل",
-              "$\\displaystyle\\int\\frac{3}{x-2}\\,dx+\\int\\frac{2}{x+1}\\,dx=3\\ln|x-2|+2\\ln|x+1|+C$"
-            ],
-            "wrong": [
-              "الثابتان مبدّلان: $A=3$ فوق $(x-2)$ و $B=2$ فوق $(x+1)$.",
-              null,
-              "من $-6=-3B$ تكون $B=+2$.",
-              "خطأ في التحليل: $(x+2)(x-1)=x^2+x-2$ لا $x^2-x-2$."
-            ]
-          },
-          "pattern": "التكامل بالكسور الجزئية: عوامل خطية"
-        },
-        {
-          "id": "n1q11",
-          "lesson": "u5-l3",
-          "difficulty": "hard",
-          "tag": "التكامل بالكسور الجزئية",
-          "text": "ناتج: $\\displaystyle\\int \\frac{x^{2}+8}{x^{3}+4x}\\,dx$ هو:",
-          "options": [
-            "$2\\ln|x|+\\frac{1}{2}\\ln(x^{2}+4)+C$",
-            "$2\\ln|x|-\\ln(x^{2}+4)+C$",
-            "$2\\ln|x|-\\frac{1}{2}\\ln(x^{2}+4)+C$",
-            "$8\\ln|x|-\\frac{7}{2}\\ln(x^{2}+4)+C$"
-          ],
-          "answer": 2,
-          "solution": "$\\dfrac{x^2+8}{x(x^2+4)}=\\dfrac{A}{x}+\\dfrac{Bx+D}{x^2+4}$ ، عند $x=0$: $8=4A \\Rightarrow A=2$ ، ومعامل $x^2$: $1=A+B \\Rightarrow B=-1$ ، و $D=0$\n$\\displaystyle\\int\\left(\\frac2x-\\frac{x}{x^2+4}\\right)dx=2\\ln|x|-\\frac12\\ln(x^2+4)+C$",
-          "explain": {
-            "idea": "المقام $x(x^2+4)$: عامل خطي وعامل تربيعي لا يتحلّل ← فوق التربيعي $Bx+D$ ، وتكامل $\\frac{x}{x^2+4}$ يكون بالتعويض.",
-            "steps": [
-              "## أولًا: التجزئة",
-              "$x^3+4x=x(x^2+4)$ ، و $\\dfrac{x^2+8}{x(x^2+4)}=\\dfrac{A}{x}+\\dfrac{Bx+D}{x^2+4}$",
-              "بالضرب في المقام: $x^2+8=A(x^2+4)+(Bx+D)x$",
-              "$x=0$: $8=4A$ ، إذن $A=2$",
-              "معامل $x^2$: $1=A+B=2+B$ ، إذن $B=-1$ ، ومعامل $x$: $0=D$",
-              "التجزئة: $\\dfrac2x-\\dfrac{x}{x^2+4}$",
+              "## أولًا: تبسيط المقدار",
+              "من $\\sin^2u+\\cos^2u=1$: $1-\\cos^2\\frac x3=\\sin^2\\frac x3$",
+              "$\\dfrac{1}{\\sin^2\\frac x3}=\\csc^2\\frac x3$",
               "## ثانيًا: التكامل",
-              "$\\displaystyle\\int\\frac2x\\,dx=2\\ln|x|$",
-              "$\\displaystyle\\int\\frac{x}{x^2+4}\\,dx$: نعوّض $u=x^2+4$ ، $du=2x\\,dx$ ، فيصبح $\\frac12\\displaystyle\\int\\frac{du}{u}=\\frac12\\ln(x^2+4)$",
-              "الناتج: $2\\ln|x|-\\frac12\\ln(x^2+4)+C$ (لا نحتاج قيمة مطلقة لأن $x^2+4>0$)"
+              "مشتقة $\\cot u$ هي $-\\csc^2u$ ، فتكامل $\\csc^2u$ هو $-\\cot u$",
+              "الزاوية $\\frac x3$ (معامل $x$ هو $\\frac13$) ، فنقسم على $\\frac13$ ، أي نضرب في $3$: $\\displaystyle\\int\\csc^2\\frac x3\\,dx=-3\\cot\\frac x3+C$",
+              "## تحقّق بالاشتقاق",
+              "$\\left(-3\\cot\\frac x3\\right)'=-3\\times\\left(-\\csc^2\\frac x3\\right)\\times\\frac13=\\csc^2\\frac x3$ ✔"
             ],
             "wrong": [
-              "$B=-1$ سالب، فالحدّ الثاني يُطرح.",
-              "نُسي العامل $\\frac12$ الناتج من $du=2x\\,dx$.",
-              null,
-              "تنتج من نسيان القسمة على $4$: من $8=4A$ تكون $A=2$ لا $8$."
-            ]
-          },
-          "pattern": "التكامل بالكسور الجزئية: عامل تربيعي"
-        },
-        {
-          "id": "n1q12",
-          "lesson": "u5-l4",
-          "difficulty": "medium",
-          "tag": "التكامل بالأجزاء",
-          "text": "ناتج: $\\displaystyle\\int x\\sin 3x\\,dx$ هو:",
-          "options": [
-            "$-\\frac{x}{3}\\cos 3x+\\frac{1}{9}\\sin 3x+C$",
-            "$-\\frac{x}{3}\\cos 3x-\\frac{1}{9}\\sin 3x+C$",
-            "$\\frac{x}{3}\\cos 3x+\\frac{1}{9}\\sin 3x+C$",
-            "$-3x\\cos 3x+9\\sin 3x+C$"
-          ],
-          "answer": 0,
-          "solution": "بالأجزاء: $u=x$ ، $dv=\\sin3x\\,dx \\Rightarrow v=-\\frac13\\cos3x$\n$\\displaystyle-\\frac x3\\cos3x+\\int\\frac13\\cos3x\\,dx=-\\frac x3\\cos3x+\\frac19\\sin3x+C$",
-          "explain": {
-            "idea": "حاصل ضرب $x$ في اقتران مثلثي ← التكامل بالأجزاء، مع $u=x$ لأنه يصبح أبسط بالاشتقاق.",
-            "steps": [
-              "التكامل بالأجزاء: $\\displaystyle\\int u\\,dv=uv-\\int v\\,du$ ، ونختار $u$ الحدّ الذي يصبح أبسط بالاشتقاق ($\\ln x$ أولًا، ثم كثير الحدود، ثم المثلثي أو الأسّي)",
-              "$u=x$ ، $du=dx$",
-              "$dv=\\sin3x\\,dx$ ، $v=-\\frac13\\cos3x$ (تكامل $\\sin$ هو $-\\cos$ ، ونقسم على $3$)",
-              "## التعويض في القاعدة",
-              "$\\displaystyle\\int x\\sin3x\\,dx=x\\left(-\\frac13\\cos3x\\right)-\\int\\left(-\\frac13\\cos3x\\right)dx$",
-              "ناقص في ناقص يصبح موجبًا: $-\\dfrac x3\\cos3x+\\dfrac13\\displaystyle\\int\\cos3x\\,dx$",
-              "$\\displaystyle\\int\\cos3x\\,dx=\\frac13\\sin3x$ ، فالناتج: $-\\frac x3\\cos3x+\\frac19\\sin3x+C$"
+              "تكامل $\\csc^2u$ هو $-\\cot u$ بإشارة سالبة (لأن مشتقة $\\cot u$ سالبة).",
+              "عند تكامل اقتران زاويته $ax$ نقسم على $a$؛ القسمة على $\\frac13$ تعني الضرب في $3$ لا في $\\frac13$.",
+              "$\\tan$ هو تكامل $\\sec^2$ ، أما المقدار هنا فهو $\\csc^2$ (من $\\sin^2$ في المقام).",
+              null
             ],
-            "wrong": [
-              null,
-              "ناقص في ناقص: $-\\int\\left(-\\frac13\\cos3x\\right)dx$ موجب.",
-              "$v=-\\frac13\\cos3x$ بإشارة سالبة.",
-              "عند التكامل نقسم على $3$ لا نضرب فيه."
-            ]
+            "tip": "للتحقّق من أيّ تكامل غير محدود: اشتقّي الناتج، فيجب أن يعطي المقدار الذي داخل التكامل."
           },
-          "pattern": "التكامل بالأجزاء"
-        },
-        {
-          "id": "n1q13",
-          "lesson": "u5-l4",
-          "difficulty": "hard",
-          "tag": "التكامل بالأجزاء",
-          "text": "ناتج: $\\displaystyle\\int \\cos\\sqrt{x}\\,dx$ هو:",
-          "options": [
-            "$2\\sqrt{x}\\sin\\sqrt{x}-2\\cos\\sqrt{x}+C$",
-            "$2\\sqrt{x}\\sin\\sqrt{x}+2\\cos\\sqrt{x}+C$",
-            "$-2\\sqrt{x}\\sin\\sqrt{x}+2\\cos\\sqrt{x}+C$",
-            "$\\sqrt{x}\\sin\\sqrt{x}+\\cos\\sqrt{x}+C$"
-          ],
-          "answer": 1,
-          "solution": "بالتعويض $u=\\sqrt x \\Rightarrow x=u^2$ ، $dx=2u\\,du$: $\\displaystyle\\int2u\\cos u\\,du$\nثم بالأجزاء: $2(u\\sin u+\\cos u)+C=2\\sqrt x\\sin\\sqrt x+2\\cos\\sqrt x+C$",
-          "explain": {
-            "idea": "$\\sqrt x$ داخل الاقتران المثلثي ← نعوّض $u=\\sqrt x$ أولًا، فيظهر $u\\cos u$ ، ثم نكامل بالأجزاء.",
-            "steps": [
-              "## أولًا: التعويض",
-              "$u=\\sqrt x$ ، إذن $x=u^2$ ، و $dx=2u\\,du$",
-              "$\\displaystyle\\int\\cos\\sqrt x\\,dx=\\int\\cos u\\cdot2u\\,du=2\\int u\\cos u\\,du$",
-              "## ثانيًا: بالأجزاء",
-              "التكامل بالأجزاء: $\\displaystyle\\int u\\,dv=uv-\\int v\\,du$ ، ونختار $u$ الحدّ الذي يصبح أبسط بالاشتقاق ($\\ln x$ أولًا، ثم كثير الحدود، ثم المثلثي أو الأسّي)",
-              "نأخذ $p=u$ ، $dp=du$ ، و $dq=\\cos u\\,du$ ، $q=\\sin u$",
-              "$\\displaystyle\\int u\\cos u\\,du=u\\sin u-\\int\\sin u\\,du=u\\sin u-(-\\cos u)=u\\sin u+\\cos u$",
-              "## ثالثًا: الرجوع إلى x",
-              "$2(u\\sin u+\\cos u)+C=2\\sqrt x\\sin\\sqrt x+2\\cos\\sqrt x+C$"
-            ],
-            "wrong": [
-              "$-\\int\\sin u\\,du=-(-\\cos u)=+\\cos u$.",
-              null,
-              "الحدّ $u\\sin u$ موجب (من $uv$ في قاعدة الأجزاء).",
-              "نُسي العامل $2$ القادم من $dx=2u\\,du$."
-            ]
-          },
-          "pattern": "التكامل بالتعويض ثم بالأجزاء"
+          "pattern": "تكامل الاقترانات المثلثية"
         },
         {
           "id": "n1q14",
@@ -578,171 +402,180 @@ const mocks: MockSet = {
           "pattern": "المعادلات التفاضلية: الحل العام"
         },
         {
-          "id": "n1q17",
-          "lesson": "u6-l2",
-          "difficulty": "easy",
-          "tag": "المستقيمات في الفضاء",
-          "text": "إذا كان المستقيم $l$ يوازي المتجه: $\\vec{\\mathbf{v}}=-\\hat{i}+4\\hat{j}+2\\hat{k}$ ، ويمرّ بالنقطة $A$ التي متجه موقعها: $3\\hat{i}-2\\hat{k}$ ، فإنّ للمستقيم $l$ معادلة متجهة هي:",
+          "id": "n1q3",
+          "lesson": "u5-l1",
+          "difficulty": "medium",
+          "tag": "تكامل الاقترانات الخاصة",
+          "text": "إذا كان: $\\displaystyle\\int_{0}^{2\\pi}\\sin^{2}\\frac{x}{2}\\,dx=a\\pi$ ، فإنّ قيمة الثابت $a$ هي:",
           "options": [
-            "$\\vec{\\mathbf{r}}=\\langle 3,\\,0,\\,-2\\rangle+t\\langle -1,\\,4,\\,2\\rangle$",
-            "$\\vec{\\mathbf{r}}=\\langle -1,\\,4,\\,2\\rangle+t\\langle 3,\\,0,\\,-2\\rangle$",
-            "$\\vec{\\mathbf{r}}=\\langle 3,\\,-2,\\,0\\rangle+t\\langle -1,\\,4,\\,2\\rangle$",
-            "$\\vec{\\mathbf{r}}=\\langle 0,\\,3,\\,-2\\rangle+t\\langle -1,\\,4,\\,2\\rangle$"
+            "$1$",
+            "$\\frac{1}{2}$",
+            "$2$",
+            "$\\frac{1}{4}$"
           ],
           "answer": 0,
-          "solution": "متجه موقع النقطة $A$ هو $\\langle 3,0,-2\\rangle$ (لا يوجد $\\hat j$ ، فمركبته الثانية صفر) ، ومتجه الاتجاه $\\langle -1,4,2\\rangle$\n$\\vec{\\mathbf{r}}=\\langle 3,0,-2\\rangle+t\\langle -1,4,2\\rangle$",
+          "solution": "$\\sin^2\\frac x2=\\dfrac{1-\\cos x}{2}$ ، و $\\displaystyle\\int_0^{2\\pi}\\frac{1-\\cos x}{2}dx=\\left[\\frac x2-\\frac{\\sin x}{2}\\right]_0^{2\\pi}=\\pi$ ، إذن $a=1$",
           "explain": {
-            "idea": "معادلة مستقيم ← متجه موقع نقطة عليه + $t$ × متجه الاتجاه. انتبهي للمركبة الناقصة في متجه الموقع.",
+            "idea": "لا نكامل $\\sin^2$ مباشرة ← نستعمل متطابقة تقليص القوة لتحويله إلى $\\cos$ من الدرجة الأولى.",
             "steps": [
-              "المعادلة المتجهة للمستقيم: $\\vec{\\mathbf{r}}=\\vec{\\mathbf{r}}_0+t\\vec{\\mathbf{v}}$ ، حيث $\\vec{\\mathbf{r}}_0$ متجه موقع نقطة على المستقيم، و $\\vec{\\mathbf{v}}$ متجه اتجاهه",
-              "## متجه الموقع",
-              "$3\\hat i-2\\hat k$ لا يحتوي $\\hat j$ ، فمركبته الثانية صفر: $\\langle 3,\\ 0,\\ -2\\rangle$",
-              "## متجه الاتجاه",
-              "المستقيم يوازي $\\vec{\\mathbf{v}}$ ، فمتجه اتجاهه $\\langle -1,\\ 4,\\ 2\\rangle$",
-              "المعادلة: $\\vec{\\mathbf{r}}=\\langle 3,0,-2\\rangle+t\\langle -1,4,2\\rangle$"
+              "## أولًا: تقليص القوة",
+              "$\\sin^2u=\\dfrac{1-\\cos2u}{2}$ ، ومع $u=\\frac x2$ يكون $2u=x$: $\\sin^2\\frac x2=\\dfrac{1-\\cos x}{2}=\\frac12-\\frac12\\cos x$",
+              "## ثانيًا: التكامل",
+              "$\\displaystyle\\int\\left(\\frac12-\\frac12\\cos x\\right)dx=\\frac x2-\\frac12\\sin x$",
+              "## ثالثًا: التعويض بالحدّين",
+              "عند $2\\pi$: $\\frac{2\\pi}{2}-\\frac12\\sin2\\pi=\\pi-0=\\pi$",
+              "عند $0$: $0-\\frac12\\sin0=0$",
+              "التكامل يساوي $\\pi-0=\\pi=a\\pi$ ، إذن $a=1$"
+            ],
+            "quick": "متوسط $\\sin^2$ على دورة كاملة يساوي $\\frac12$ ، وطول الفترة $2\\pi$ ، فالتكامل $\\frac12\\times2\\pi=\\pi$.",
+            "wrong": [
+              null,
+              "التكامل يساوي $\\pi$ كاملة؛ $\\int_0^{2\\pi}\\frac12\\,dx=\\frac12\\times2\\pi=\\pi$.",
+              "تنتج من نسيان القسمة على $2$ في المتطابقة: $\\int_0^{2\\pi}(1-\\cos x)\\,dx=2\\pi$.",
+              "تحقّقي: الحدّ الثابت وحده يعطي $\\frac12\\times2\\pi=\\pi$ ، وحدّ $\\cos$ يعطي صفرًا."
+            ]
+          },
+          "pattern": "تكامل باستعمال تقليص القوة"
+        },
+        {
+          "id": "n1q9",
+          "lesson": "u5-l2",
+          "difficulty": "medium",
+          "tag": "التكامل بالتعويض",
+          "text": "قيمة: $\\displaystyle\\int_{1}^{2}x(x-1)^{4}\\,dx$ هي:",
+          "options": [
+            "$\\frac{11}{30}$",
+            "$\\frac{1}{30}$",
+            "$\\frac{1}{5}$",
+            "$\\frac{7}{30}$"
+          ],
+          "answer": 0,
+          "solution": "بالتعويض $u=x-1$ ، $x=u+1$ ، والحدود: $x=1\\to u=0$ ، $x=2\\to u=1$\n$\\displaystyle\\int_0^1(u+1)u^4du=\\left[\\frac{u^6}{6}+\\frac{u^5}{5}\\right]_0^1=\\frac16+\\frac15=\\frac{11}{30}$",
+          "explain": {
+            "idea": "تكامل محدود بالتعويض ← نغيّر الحدود مع المتغيّر، فلا نحتاج الرجوع إلى $x$.",
+            "steps": [
+              "## أولًا: التعويض",
+              "$u=x-1$ ، إذن $x=u+1$ ، و $dx=du$",
+              "## ثانيًا: الحدود الجديدة",
+              "عند $x=1$: $u=0$ ، وعند $x=2$: $u=1$",
+              "$\\displaystyle\\int_1^2x(x-1)^4\\,dx=\\int_0^1(u+1)u^4\\,du=\\int_0^1(u^5+u^4)\\,du$",
+              "## ثالثًا: التكامل والتعويض",
+              "$\\left[\\frac{u^6}{6}+\\frac{u^5}{5}\\right]_0^1=\\left(\\frac16+\\frac15\\right)-0$",
+              "$\\frac16+\\frac15=\\frac{5}{30}+\\frac{6}{30}=\\frac{11}{30}$"
             ],
             "wrong": [
               null,
-              "النقطة ومتجه الاتجاه مبدّلان: الثابت هو النقطة، والمضروب في $t$ هو الاتجاه.",
-              "$-2$ معامل $\\hat k$ (المركبة الثالثة)، والمركبة الثانية صفر.",
-              "$3$ معامل $\\hat i$ (المركبة الأولى)."
+              "تنتج من طرح الحدّين بدل جمعهما (أخذ $x=u-1$)؛ لكن من $u=x-1$ تكون $x=u+1$.",
+              "هذا $\\int_0^1u^4\\,du$ فقط؛ نُسي العامل $x=u+1$.",
+              "تحقّقي من جمع الكسرين: $\\frac16+\\frac15=\\frac{11}{30}$."
             ]
           },
-          "pattern": "معادلة المستقيم في الفضاء"
+          "pattern": "التكامل المحدود بالتعويض"
         },
         {
-          "id": "n1q18",
-          "lesson": "u6-l1",
-          "difficulty": "medium",
-          "tag": "المتجهات: المقدار والوحدة والنقاط",
-          "text": "متجه الموقع للنقطة $D$ هو:",
+          "id": "n1q6",
+          "lesson": "u5-l2",
+          "difficulty": "easy",
+          "tag": "التكامل بالتعويض",
+          "text": "ناتج: $\\displaystyle\\int \\frac{e^{\\frac{1}{x}}}{x^{2}}\\,dx$ هو:",
           "options": [
-            "$\\langle -8,\\,-3,\\,5\\rangle$",
-            "$\\langle 3,\\,2,\\,-4\\rangle$",
-            "$\\langle \\frac{7}{2},\\,0,\\,1\\rangle$",
-            "$\\langle 8,\\,3,\\,-5\\rangle$"
-          ],
-          "answer": 3,
-          "solution": "$\\overrightarrow{AB}=\\overrightarrow{BD} \\Rightarrow D=2B-A=\\langle 10-2,\\ 2+1,\\ -2-3\\rangle=\\langle 8,\\,3,\\,-5\\rangle$",
-          "explain": {
-            "idea": "$\\overrightarrow{AB}=\\overrightarrow{BD}$ يعني أن الانتقال من $B$ إلى $D$ مثل الانتقال من $A$ إلى $B$ ، فتكون $B$ منتصف $\\overline{AD}$.",
-            "steps": [
-              "المتجه من النقطة $A$ إلى النقطة $B$: $\\overrightarrow{AB}=B-A$ (إحداثيات النهاية ناقص إحداثيات البداية)",
-              "$\\overrightarrow{AB}=B-A$ و $\\overrightarrow{BD}=D-B$",
-              "$B-A=D-B$ ، ننقل: $D=2B-A$",
-              "$2B=\\langle 10,\\ 2,\\ -2\\rangle$",
-              "$D=\\langle 10-2,\\ 2-(-1),\\ -2-3\\rangle=\\langle 8,\\ 3,\\ -5\\rangle$"
-            ],
-            "quick": "تحقّقي أن $B$ منتصف $\\overline{AD}$: $\\left(\\frac{2+8}{2},\\frac{-1+3}{2},\\frac{3-5}{2}\\right)=(5,1,-1)=B$ ✔",
-            "wrong": [
-              "الإشارات معكوسة؛ $D=2B-A$ لا $A-2B$.",
-              "هذا $\\overrightarrow{AB}=\\langle 3,2,-4\\rangle$ نفسه، لا متجه موقع $D$.",
-              "هذا منتصف $\\overline{AB}$ ، بينما $B$ هي منتصف $\\overline{AD}$.",
-              null
-            ]
-          },
-          "lead": "❖ إذا كانت: $A(2,-1,3),\\ B(5,1,-1),\\ C(a,0,1)$ ، وكانت $D$ نقطة في الفضاء، حيث: $\\overrightarrow{AB}=\\overrightarrow{BD}$ ، فاعتمد ذلك للإجابة عن الفقرتين (18) و (19) الآتيتين:",
-          "pattern": "المتجهات: نقطة ومتجه موقع (نص مشترك)"
-        },
-        {
-          "id": "n1q19",
-          "lesson": "u6-l1",
-          "difficulty": "medium",
-          "tag": "المتجهات: المقدار والوحدة والنقاط",
-          "text": "إذا كان: $|\\overrightarrow{AC}|=3$ ، حيث $a>2$ ، فإنّ قيمة الثابت $a$ هي:",
-          "options": [
-            "$0$",
-            "$2$",
-            "$6$",
-            "$4$"
-          ],
-          "answer": 3,
-          "solution": "$\\overrightarrow{AC}=\\langle a-2,\\ 1,\\ -2\\rangle$ ، و $(a-2)^2+1+4=9 \\Rightarrow (a-2)^2=4 \\Rightarrow a=4$ أو $a=0$ ، وبما أن $a>2$ فإن $a=4$",
-          "explain": {
-            "idea": "مقدار متجه فيه ثابت ← نكتب المتجه، نساوي مربّع مقداره بـ $9$ ، ونحلّ ونطبّق الشرط.",
-            "steps": [
-              "المتجه من النقطة $A$ إلى النقطة $B$: $\\overrightarrow{AB}=B-A$ (إحداثيات النهاية ناقص إحداثيات البداية)",
-              "$\\overrightarrow{AC}=C-A=\\langle a-2,\\ 0-(-1),\\ 1-3\\rangle=\\langle a-2,\\ 1,\\ -2\\rangle$",
-              "مقدار المتجه $\\langle a,b,c\\rangle$ هو $\\sqrt{a^2+b^2+c^2}$",
-              "$|\\overrightarrow{AC}|^2=(a-2)^2+1+4=9$ ، إذن $(a-2)^2=4$",
-              "$a-2=2$ أو $a-2=-2$ ، أي $a=4$ أو $a=0$",
-              "الشرط $a>2$ ، إذن $a=4$"
-            ],
-            "wrong": [
-              "$0$ حلّ للمعادلة لكنه مرفوض لأن $a>2$.",
-              "تحقّقي: $a=2$ يعطي $|\\overrightarrow{AC}|=\\sqrt{0+1+4}=\\sqrt5\\neq3$.",
-              "تحقّقي: $a=6$ يعطي $\\sqrt{16+1+4}=\\sqrt{21}\\neq3$.",
-              null
-            ]
-          },
-          "pattern": "المتجهات: المقدار وإيجاد ثابت (نص مشترك)"
-        },
-        {
-          "id": "n1q20",
-          "lesson": "u6-l1",
-          "difficulty": "medium",
-          "tag": "المتجهات في الأشكال",
-          "text": "في متوازي المستطيلات الآتي، أحد رؤوسه نقطة الأصل $O$ ، وأحرفه $\\overline{OP}$ و $\\overline{OR}$ و $\\overline{OS}$ على المحاور $x$ و $y$ و $z$ على الترتيب. إذا كانت إحداثيات الرأس $U$ هي $(2,\\,5,\\,4)$ ، فإنّ متجه الموقع لنقطة منتصف القطعة $\\overline{RT}$ هو:",
-          "options": [
-            "$\\langle 2,\\,5,\\,4\\rangle$",
-            "$\\langle 1,\\,\\frac{5}{2},\\,2\\rangle$",
-            "$\\langle 1,\\,\\frac{5}{2},\\,0\\rangle$",
-            "$\\langle -1,\\,\\frac{5}{2},\\,2\\rangle$"
+            "$e^{\\frac{1}{x}}+C$",
+            "$-e^{\\frac{1}{x}}+C$",
+            "$-\\frac{e^{\\frac{1}{x}}}{x}+C$",
+            "$\\frac{e^{\\frac{1}{x}}}{x^{3}}+C$"
           ],
           "answer": 1,
-          "solution": "من الشكل: $R(0,5,0)$ ، $T(2,0,4)$\nمنتصف $\\overline{RT}$: $\\left(\\dfrac{0+2}{2},\\ \\dfrac{5+0}{2},\\ \\dfrac{0+4}{2}\\right)=\\left(1,\\ \\frac52,\\ 2\\right)$",
+          "solution": "بالتعويض $u=\\dfrac1x \\Rightarrow du=-\\dfrac{1}{x^2}dx$: $\\displaystyle-\\int e^udu=-e^u+C=-e^{\\frac1x}+C$",
           "explain": {
-            "idea": "في متوازي المستطيلات الذي رأسه الأصل: إحداثيات الرأس المقابل $U$ تعطي الأبعاد الثلاثة، ومنها إحداثيات كل الرؤوس.",
+            "idea": "في الأس $\\frac1x$ ، ومشتقته $-\\frac{1}{x^2}$ موجودة تقريبًا في التكامل ← تعويض $u=\\frac1x$.",
             "steps": [
-              "## أولًا: الأبعاد",
-              "$U(2,5,4)$ ، فالطول على المحور $x$ يساوي $2$ ، وعلى $y$ يساوي $5$ ، وعلى $z$ يساوي $4$",
-              "## ثانيًا: الرأسان R و T",
-              "$R$ على المحور $y$: $R(0,5,0)$",
-              "$T$ فوق $P$ مباشرة ($P$ على المحور $x$)، فـ $x=2$ ، $y=0$ ، $z=4$: $T(2,0,4)$",
-              "## ثالثًا: المنتصف",
-              "منتصف قطعة = متوسط إحداثيات طرفيها: $\\left(\\dfrac{0+2}{2},\\ \\dfrac{5+0}{2},\\ \\dfrac{0+4}{2}\\right)=\\left(1,\\ \\frac52,\\ 2\\right)$"
+              "خطوات التكامل بالتعويض: نختار $u$ (غالبًا ما داخل القوس أو الجذر أو الأس، بحيث تظهر مشتقته في التكامل)، نحسب $du$ ، نحوّل التكامل كله إلى $u$ ، نكامل، ثم نرجع إلى $x$",
+              "$u=\\frac1x=x^{-1}$ ، و $du=-x^{-2}\\,dx=-\\frac{1}{x^2}\\,dx$ ، إذن $\\frac{dx}{x^2}=-du$",
+              "$\\displaystyle\\int e^{\\frac1x}\\cdot\\frac{dx}{x^2}=\\int e^u(-du)=-e^u+C$",
+              "نرجع إلى $x$: $-e^{\\frac1x}+C$",
+              "## تحقّق",
+              "$\\left(-e^{\\frac1x}\\right)'=-e^{\\frac1x}\\times\\left(-\\frac{1}{x^2}\\right)=\\dfrac{e^{\\frac1x}}{x^2}$ ✔"
             ],
             "wrong": [
-              "هذه إحداثيات الرأس $U$ نفسه، لا منتصف $\\overline{RT}$.",
+              "نُسيت الإشارة السالبة في $du=-\\frac{1}{x^2}dx$؛ اشتقاق هذا البديل يعطي $-\\frac{e^{1/x}}{x^2}$.",
               null,
-              "$T$ في الأعلى ($z=4$)، فالمركبة الثالثة للمنتصف $\\frac{0+4}{2}=2$ لا $0$.",
-              "كل الإحداثيات موجبة في الشكل؛ $x$ للمنتصف $\\frac{0+2}{2}=1$."
-            ]
+              "بعد التعويض لا يبقى $x$ في المقام؛ اشتقاق هذا البديل لا يعطي المقدار الأصلي.",
+              "هذا ليس تكاملًا؛ اشتقاقه يعطي مقدارًا آخر تمامًا."
+            ],
+            "tip": "للتحقّق من أيّ تكامل غير محدود: اشتقّي الناتج، فيجب أن يعطي المقدار الذي داخل التكامل."
           },
-          "figure": "fig/n1q20.svg",
-          "pattern": "المتجهات من شكل ثلاثي الأبعاد"
+          "pattern": "التكامل بالتعويض"
         },
         {
-          "id": "n1q21",
-          "lesson": "u6-l1",
+          "id": "n1q12",
+          "lesson": "u5-l4",
           "difficulty": "medium",
-          "tag": "التوازي والاستقامة",
-          "text": "إذا كانت $A,\\ B,\\ C$ ثلاث نقاط في الفضاء، وكان: $\\overrightarrow{AB}=\\langle 2,\\,3,\\,b+1\\rangle$ ، $\\overrightarrow{AC}=\\langle -4,\\,-6,\\,10\\rangle$ ، فإنّ قيمة $b$ التي تجعل النقاط $A,\\ B,\\ C$ تقع على استقامة واحدة هي:",
+          "tag": "التكامل بالأجزاء",
+          "text": "ناتج: $\\displaystyle\\int x\\sin 3x\\,dx$ هو:",
           "options": [
-            "$4$",
-            "$-4$",
-            "$6$",
-            "$-6$"
+            "$-\\frac{x}{3}\\cos 3x+\\frac{1}{9}\\sin 3x+C$",
+            "$-\\frac{x}{3}\\cos 3x-\\frac{1}{9}\\sin 3x+C$",
+            "$\\frac{x}{3}\\cos 3x+\\frac{1}{9}\\sin 3x+C$",
+            "$-3x\\cos 3x+9\\sin 3x+C$"
           ],
-          "answer": 3,
-          "solution": "يجب أن يكون $\\overrightarrow{AB}=k\\,\\overrightarrow{AC}$: من المركبة الأولى $k=-\\frac12$ (وتحقق الثانية: $3=-\\frac12(-6)$ ✔)\n$b+1=-\\frac12(10)=-5 \\Rightarrow b=-6$",
+          "answer": 0,
+          "solution": "بالأجزاء: $u=x$ ، $dv=\\sin3x\\,dx \\Rightarrow v=-\\frac13\\cos3x$\n$\\displaystyle-\\frac x3\\cos3x+\\int\\frac13\\cos3x\\,dx=-\\frac x3\\cos3x+\\frac19\\sin3x+C$",
           "explain": {
-            "idea": "ثلاث نقاط على استقامة واحدة ⟺ المتجهان $\\overrightarrow{AB}$ و $\\overrightarrow{AC}$ متوازيان (لهما نقطة مشتركة $A$).",
+            "idea": "حاصل ضرب $x$ في اقتران مثلثي ← التكامل بالأجزاء، مع $u=x$ لأنه يصبح أبسط بالاشتقاق.",
             "steps": [
-              "المتجهان متوازيان إذا كان أحدهما مضاعفًا للآخر: $\\vec{\\mathbf{u}}=k\\vec{\\mathbf{v}}$ لعدد حقيقي $k$",
-              "$\\langle 2,\\ 3,\\ b+1\\rangle=k\\langle -4,\\ -6,\\ 10\\rangle$",
-              "من المركبة الأولى: $2=-4k$ ، إذن $k=-\\frac12$",
-              "تحقّق من الثانية: $-\\frac12\\times(-6)=3$ ✔",
-              "من الثالثة: $b+1=-\\frac12\\times10=-5$ ، إذن $b=-6$"
+              "التكامل بالأجزاء: $\\displaystyle\\int u\\,dv=uv-\\int v\\,du$ ، ونختار $u$ الحدّ الذي يصبح أبسط بالاشتقاق ($\\ln x$ أولًا، ثم كثير الحدود، ثم المثلثي أو الأسّي)",
+              "$u=x$ ، $du=dx$",
+              "$dv=\\sin3x\\,dx$ ، $v=-\\frac13\\cos3x$ (تكامل $\\sin$ هو $-\\cos$ ، ونقسم على $3$)",
+              "## التعويض في القاعدة",
+              "$\\displaystyle\\int x\\sin3x\\,dx=x\\left(-\\frac13\\cos3x\\right)-\\int\\left(-\\frac13\\cos3x\\right)dx$",
+              "ناقص في ناقص يصبح موجبًا: $-\\dfrac x3\\cos3x+\\dfrac13\\displaystyle\\int\\cos3x\\,dx$",
+              "$\\displaystyle\\int\\cos3x\\,dx=\\frac13\\sin3x$ ، فالناتج: $-\\frac x3\\cos3x+\\frac19\\sin3x+C$"
             ],
             "wrong": [
-              "تنتج من أخذ $k=+\\frac12$؛ لكن $2=-4k$ تعطي $k$ سالبة.",
-              "خطأ في نقل $1$: من $b+1=-5$ تكون $b=-5-1=-6$.",
-              "إشارة معكوسة: $b=-6$.",
-              null
+              null,
+              "ناقص في ناقص: $-\\int\\left(-\\frac13\\cos3x\\right)dx$ موجب.",
+              "$v=-\\frac13\\cos3x$ بإشارة سالبة.",
+              "عند التكامل نقسم على $3$ لا نضرب فيه."
             ]
           },
-          "pattern": "النقاط على استقامة واحدة"
+          "pattern": "التكامل بالأجزاء"
+        },
+        {
+          "id": "n1q11",
+          "lesson": "u5-l3",
+          "difficulty": "hard",
+          "tag": "التكامل بالكسور الجزئية",
+          "text": "ناتج: $\\displaystyle\\int \\frac{x^{2}+8}{x^{3}+4x}\\,dx$ هو:",
+          "options": [
+            "$2\\ln|x|+\\frac{1}{2}\\ln(x^{2}+4)+C$",
+            "$2\\ln|x|-\\ln(x^{2}+4)+C$",
+            "$2\\ln|x|-\\frac{1}{2}\\ln(x^{2}+4)+C$",
+            "$8\\ln|x|-\\frac{7}{2}\\ln(x^{2}+4)+C$"
+          ],
+          "answer": 2,
+          "solution": "$\\dfrac{x^2+8}{x(x^2+4)}=\\dfrac{A}{x}+\\dfrac{Bx+D}{x^2+4}$ ، عند $x=0$: $8=4A \\Rightarrow A=2$ ، ومعامل $x^2$: $1=A+B \\Rightarrow B=-1$ ، و $D=0$\n$\\displaystyle\\int\\left(\\frac2x-\\frac{x}{x^2+4}\\right)dx=2\\ln|x|-\\frac12\\ln(x^2+4)+C$",
+          "explain": {
+            "idea": "المقام $x(x^2+4)$: عامل خطي وعامل تربيعي لا يتحلّل ← فوق التربيعي $Bx+D$ ، وتكامل $\\frac{x}{x^2+4}$ يكون بالتعويض.",
+            "steps": [
+              "## أولًا: التجزئة",
+              "$x^3+4x=x(x^2+4)$ ، و $\\dfrac{x^2+8}{x(x^2+4)}=\\dfrac{A}{x}+\\dfrac{Bx+D}{x^2+4}$",
+              "بالضرب في المقام: $x^2+8=A(x^2+4)+(Bx+D)x$",
+              "$x=0$: $8=4A$ ، إذن $A=2$",
+              "معامل $x^2$: $1=A+B=2+B$ ، إذن $B=-1$ ، ومعامل $x$: $0=D$",
+              "التجزئة: $\\dfrac2x-\\dfrac{x}{x^2+4}$",
+              "## ثانيًا: التكامل",
+              "$\\displaystyle\\int\\frac2x\\,dx=2\\ln|x|$",
+              "$\\displaystyle\\int\\frac{x}{x^2+4}\\,dx$: نعوّض $u=x^2+4$ ، $du=2x\\,dx$ ، فيصبح $\\frac12\\displaystyle\\int\\frac{du}{u}=\\frac12\\ln(x^2+4)$",
+              "الناتج: $2\\ln|x|-\\frac12\\ln(x^2+4)+C$ (لا نحتاج قيمة مطلقة لأن $x^2+4>0$)"
+            ],
+            "wrong": [
+              "$B=-1$ سالب، فالحدّ الثاني يُطرح.",
+              "نُسي العامل $\\frac12$ الناتج من $du=2x\\,dx$.",
+              null,
+              "تنتج من نسيان القسمة على $4$: من $8=4A$ تكون $A=2$ لا $8$."
+            ]
+          },
+          "pattern": "التكامل بالكسور الجزئية: عامل تربيعي"
         },
         {
           "id": "n1q22",
@@ -878,6 +711,173 @@ const mocks: MockSet = {
             ]
           },
           "pattern": "مساحة مثلث باستعمال الضرب القياسي"
+        },
+        {
+          "id": "n1q20",
+          "lesson": "u6-l1",
+          "difficulty": "medium",
+          "tag": "المتجهات في الأشكال",
+          "text": "في متوازي المستطيلات الآتي، أحد رؤوسه نقطة الأصل $O$ ، وأحرفه $\\overline{OP}$ و $\\overline{OR}$ و $\\overline{OS}$ على المحاور $x$ و $y$ و $z$ على الترتيب. إذا كانت إحداثيات الرأس $U$ هي $(2,\\,5,\\,4)$ ، فإنّ متجه الموقع لنقطة منتصف القطعة $\\overline{RT}$ هو:",
+          "options": [
+            "$\\langle 2,\\,5,\\,4\\rangle$",
+            "$\\langle 1,\\,\\frac{5}{2},\\,2\\rangle$",
+            "$\\langle 1,\\,\\frac{5}{2},\\,0\\rangle$",
+            "$\\langle -1,\\,\\frac{5}{2},\\,2\\rangle$"
+          ],
+          "answer": 1,
+          "solution": "من الشكل: $R(0,5,0)$ ، $T(2,0,4)$\nمنتصف $\\overline{RT}$: $\\left(\\dfrac{0+2}{2},\\ \\dfrac{5+0}{2},\\ \\dfrac{0+4}{2}\\right)=\\left(1,\\ \\frac52,\\ 2\\right)$",
+          "explain": {
+            "idea": "في متوازي المستطيلات الذي رأسه الأصل: إحداثيات الرأس المقابل $U$ تعطي الأبعاد الثلاثة، ومنها إحداثيات كل الرؤوس.",
+            "steps": [
+              "## أولًا: الأبعاد",
+              "$U(2,5,4)$ ، فالطول على المحور $x$ يساوي $2$ ، وعلى $y$ يساوي $5$ ، وعلى $z$ يساوي $4$",
+              "## ثانيًا: الرأسان R و T",
+              "$R$ على المحور $y$: $R(0,5,0)$",
+              "$T$ فوق $P$ مباشرة ($P$ على المحور $x$)، فـ $x=2$ ، $y=0$ ، $z=4$: $T(2,0,4)$",
+              "## ثالثًا: المنتصف",
+              "منتصف قطعة = متوسط إحداثيات طرفيها: $\\left(\\dfrac{0+2}{2},\\ \\dfrac{5+0}{2},\\ \\dfrac{0+4}{2}\\right)=\\left(1,\\ \\frac52,\\ 2\\right)$"
+            ],
+            "wrong": [
+              "هذه إحداثيات الرأس $U$ نفسه، لا منتصف $\\overline{RT}$.",
+              null,
+              "$T$ في الأعلى ($z=4$)، فالمركبة الثالثة للمنتصف $\\frac{0+4}{2}=2$ لا $0$.",
+              "كل الإحداثيات موجبة في الشكل؛ $x$ للمنتصف $\\frac{0+2}{2}=1$."
+            ]
+          },
+          "figure": "fig/n1q20.svg",
+          "pattern": "المتجهات من شكل ثلاثي الأبعاد"
+        },
+        {
+          "id": "n1q21",
+          "lesson": "u6-l1",
+          "difficulty": "medium",
+          "tag": "التوازي والاستقامة",
+          "text": "إذا كانت $A,\\ B,\\ C$ ثلاث نقاط في الفضاء، وكان: $\\overrightarrow{AB}=\\langle 2,\\,3,\\,b+1\\rangle$ ، $\\overrightarrow{AC}=\\langle -4,\\,-6,\\,10\\rangle$ ، فإنّ قيمة $b$ التي تجعل النقاط $A,\\ B,\\ C$ تقع على استقامة واحدة هي:",
+          "options": [
+            "$4$",
+            "$-4$",
+            "$6$",
+            "$-6$"
+          ],
+          "answer": 3,
+          "solution": "يجب أن يكون $\\overrightarrow{AB}=k\\,\\overrightarrow{AC}$: من المركبة الأولى $k=-\\frac12$ (وتحقق الثانية: $3=-\\frac12(-6)$ ✔)\n$b+1=-\\frac12(10)=-5 \\Rightarrow b=-6$",
+          "explain": {
+            "idea": "ثلاث نقاط على استقامة واحدة ⟺ المتجهان $\\overrightarrow{AB}$ و $\\overrightarrow{AC}$ متوازيان (لهما نقطة مشتركة $A$).",
+            "steps": [
+              "المتجهان متوازيان إذا كان أحدهما مضاعفًا للآخر: $\\vec{\\mathbf{u}}=k\\vec{\\mathbf{v}}$ لعدد حقيقي $k$",
+              "$\\langle 2,\\ 3,\\ b+1\\rangle=k\\langle -4,\\ -6,\\ 10\\rangle$",
+              "من المركبة الأولى: $2=-4k$ ، إذن $k=-\\frac12$",
+              "تحقّق من الثانية: $-\\frac12\\times(-6)=3$ ✔",
+              "من الثالثة: $b+1=-\\frac12\\times10=-5$ ، إذن $b=-6$"
+            ],
+            "wrong": [
+              "تنتج من أخذ $k=+\\frac12$؛ لكن $2=-4k$ تعطي $k$ سالبة.",
+              "خطأ في نقل $1$: من $b+1=-5$ تكون $b=-5-1=-6$.",
+              "إشارة معكوسة: $b=-6$.",
+              null
+            ]
+          },
+          "pattern": "النقاط على استقامة واحدة"
+        },
+        {
+          "id": "n1q17",
+          "lesson": "u6-l2",
+          "difficulty": "easy",
+          "tag": "المستقيمات في الفضاء",
+          "text": "إذا كان المستقيم $l$ يوازي المتجه: $\\vec{\\mathbf{v}}=-\\hat{i}+4\\hat{j}+2\\hat{k}$ ، ويمرّ بالنقطة $A$ التي متجه موقعها: $3\\hat{i}-2\\hat{k}$ ، فإنّ للمستقيم $l$ معادلة متجهة هي:",
+          "options": [
+            "$\\vec{\\mathbf{r}}=\\langle 3,\\,0,\\,-2\\rangle+t\\langle -1,\\,4,\\,2\\rangle$",
+            "$\\vec{\\mathbf{r}}=\\langle -1,\\,4,\\,2\\rangle+t\\langle 3,\\,0,\\,-2\\rangle$",
+            "$\\vec{\\mathbf{r}}=\\langle 3,\\,-2,\\,0\\rangle+t\\langle -1,\\,4,\\,2\\rangle$",
+            "$\\vec{\\mathbf{r}}=\\langle 0,\\,3,\\,-2\\rangle+t\\langle -1,\\,4,\\,2\\rangle$"
+          ],
+          "answer": 0,
+          "solution": "متجه موقع النقطة $A$ هو $\\langle 3,0,-2\\rangle$ (لا يوجد $\\hat j$ ، فمركبته الثانية صفر) ، ومتجه الاتجاه $\\langle -1,4,2\\rangle$\n$\\vec{\\mathbf{r}}=\\langle 3,0,-2\\rangle+t\\langle -1,4,2\\rangle$",
+          "explain": {
+            "idea": "معادلة مستقيم ← متجه موقع نقطة عليه + $t$ × متجه الاتجاه. انتبهي للمركبة الناقصة في متجه الموقع.",
+            "steps": [
+              "المعادلة المتجهة للمستقيم: $\\vec{\\mathbf{r}}=\\vec{\\mathbf{r}}_0+t\\vec{\\mathbf{v}}$ ، حيث $\\vec{\\mathbf{r}}_0$ متجه موقع نقطة على المستقيم، و $\\vec{\\mathbf{v}}$ متجه اتجاهه",
+              "## متجه الموقع",
+              "$3\\hat i-2\\hat k$ لا يحتوي $\\hat j$ ، فمركبته الثانية صفر: $\\langle 3,\\ 0,\\ -2\\rangle$",
+              "## متجه الاتجاه",
+              "المستقيم يوازي $\\vec{\\mathbf{v}}$ ، فمتجه اتجاهه $\\langle -1,\\ 4,\\ 2\\rangle$",
+              "المعادلة: $\\vec{\\mathbf{r}}=\\langle 3,0,-2\\rangle+t\\langle -1,4,2\\rangle$"
+            ],
+            "wrong": [
+              null,
+              "النقطة ومتجه الاتجاه مبدّلان: الثابت هو النقطة، والمضروب في $t$ هو الاتجاه.",
+              "$-2$ معامل $\\hat k$ (المركبة الثالثة)، والمركبة الثانية صفر.",
+              "$3$ معامل $\\hat i$ (المركبة الأولى)."
+            ]
+          },
+          "pattern": "معادلة المستقيم في الفضاء"
+        },
+        {
+          "id": "n1q18",
+          "lesson": "u6-l1",
+          "difficulty": "medium",
+          "tag": "المتجهات: المقدار والوحدة والنقاط",
+          "text": "متجه الموقع للنقطة $D$ هو:",
+          "options": [
+            "$\\langle -8,\\,-3,\\,5\\rangle$",
+            "$\\langle 3,\\,2,\\,-4\\rangle$",
+            "$\\langle \\frac{7}{2},\\,0,\\,1\\rangle$",
+            "$\\langle 8,\\,3,\\,-5\\rangle$"
+          ],
+          "answer": 3,
+          "solution": "$\\overrightarrow{AB}=\\overrightarrow{BD} \\Rightarrow D=2B-A=\\langle 10-2,\\ 2+1,\\ -2-3\\rangle=\\langle 8,\\,3,\\,-5\\rangle$",
+          "explain": {
+            "idea": "$\\overrightarrow{AB}=\\overrightarrow{BD}$ يعني أن الانتقال من $B$ إلى $D$ مثل الانتقال من $A$ إلى $B$ ، فتكون $B$ منتصف $\\overline{AD}$.",
+            "steps": [
+              "المتجه من النقطة $A$ إلى النقطة $B$: $\\overrightarrow{AB}=B-A$ (إحداثيات النهاية ناقص إحداثيات البداية)",
+              "$\\overrightarrow{AB}=B-A$ و $\\overrightarrow{BD}=D-B$",
+              "$B-A=D-B$ ، ننقل: $D=2B-A$",
+              "$2B=\\langle 10,\\ 2,\\ -2\\rangle$",
+              "$D=\\langle 10-2,\\ 2-(-1),\\ -2-3\\rangle=\\langle 8,\\ 3,\\ -5\\rangle$"
+            ],
+            "quick": "تحقّقي أن $B$ منتصف $\\overline{AD}$: $\\left(\\frac{2+8}{2},\\frac{-1+3}{2},\\frac{3-5}{2}\\right)=(5,1,-1)=B$ ✔",
+            "wrong": [
+              "الإشارات معكوسة؛ $D=2B-A$ لا $A-2B$.",
+              "هذا $\\overrightarrow{AB}=\\langle 3,2,-4\\rangle$ نفسه، لا متجه موقع $D$.",
+              "هذا منتصف $\\overline{AB}$ ، بينما $B$ هي منتصف $\\overline{AD}$.",
+              null
+            ]
+          },
+          "lead": "❖ إذا كانت: $A(2,-1,3),\\ B(5,1,-1),\\ C(a,0,1)$ ، وكانت $D$ نقطة في الفضاء، حيث: $\\overrightarrow{AB}=\\overrightarrow{BD}$ ، فاعتمد ذلك للإجابة عن الفقرتين (24) و (25) الآتيتين:",
+          "pattern": "المتجهات: نقطة ومتجه موقع (نص مشترك)"
+        },
+        {
+          "id": "n1q19",
+          "lesson": "u6-l1",
+          "difficulty": "medium",
+          "tag": "المتجهات: المقدار والوحدة والنقاط",
+          "text": "إذا كان: $|\\overrightarrow{AC}|=3$ ، حيث $a>2$ ، فإنّ قيمة الثابت $a$ هي:",
+          "options": [
+            "$0$",
+            "$2$",
+            "$6$",
+            "$4$"
+          ],
+          "answer": 3,
+          "solution": "$\\overrightarrow{AC}=\\langle a-2,\\ 1,\\ -2\\rangle$ ، و $(a-2)^2+1+4=9 \\Rightarrow (a-2)^2=4 \\Rightarrow a=4$ أو $a=0$ ، وبما أن $a>2$ فإن $a=4$",
+          "explain": {
+            "idea": "مقدار متجه فيه ثابت ← نكتب المتجه، نساوي مربّع مقداره بـ $9$ ، ونحلّ ونطبّق الشرط.",
+            "steps": [
+              "المتجه من النقطة $A$ إلى النقطة $B$: $\\overrightarrow{AB}=B-A$ (إحداثيات النهاية ناقص إحداثيات البداية)",
+              "$\\overrightarrow{AC}=C-A=\\langle a-2,\\ 0-(-1),\\ 1-3\\rangle=\\langle a-2,\\ 1,\\ -2\\rangle$",
+              "مقدار المتجه $\\langle a,b,c\\rangle$ هو $\\sqrt{a^2+b^2+c^2}$",
+              "$|\\overrightarrow{AC}|^2=(a-2)^2+1+4=9$ ، إذن $(a-2)^2=4$",
+              "$a-2=2$ أو $a-2=-2$ ، أي $a=4$ أو $a=0$",
+              "الشرط $a>2$ ، إذن $a=4$"
+            ],
+            "wrong": [
+              "$0$ حلّ للمعادلة لكنه مرفوض لأن $a>2$.",
+              "تحقّقي: $a=2$ يعطي $|\\overrightarrow{AC}|=\\sqrt{0+1+4}=\\sqrt5\\neq3$.",
+              "تحقّقي: $a=6$ يعطي $\\sqrt{16+1+4}=\\sqrt{21}\\neq3$.",
+              null
+            ]
+          },
+          "pattern": "المتجهات: المقدار وإيجاد ثابت (نص مشترك)"
         },
         {
           "id": "n1q26",
@@ -1049,6 +1049,38 @@ const mocks: MockSet = {
         8,
         7,
         7
+      ],
+      "sourceOrder": [
+        3,
+        9,
+        6,
+        1,
+        4,
+        12,
+        7,
+        0,
+        13,
+        14,
+        15,
+        2,
+        8,
+        5,
+        11,
+        10,
+        21,
+        22,
+        23,
+        24,
+        19,
+        20,
+        16,
+        17,
+        18,
+        25,
+        26,
+        27,
+        28,
+        29
       ]
     },
     {
@@ -1057,72 +1089,6 @@ const mocks: MockSet = {
       "title": "النموذج (2)",
       "minutes": 90,
       "questions": [
-        {
-          "id": "n2q1",
-          "lesson": "u5-l1",
-          "difficulty": "easy",
-          "tag": "تكامل الاقترانات الخاصة",
-          "text": "ناتج: $\\displaystyle\\int\\left(e^{x}-\\sec x\\tan x+\\frac{1}{x^{2}}\\right)dx$ هو:",
-          "options": [
-            "$e^{x}-\\sec x-\\frac{1}{x}+C$",
-            "$e^{x}+\\sec x-\\frac{1}{x}+C$",
-            "$e^{x}-\\sec x+\\frac{1}{x}+C$",
-            "$e^{x}-\\tan x-\\frac{1}{x}+C$"
-          ],
-          "answer": 0,
-          "solution": "$\\displaystyle\\int\\sec x\\tan x\\,dx=\\sec x$ ، و $\\displaystyle\\int x^{-2}dx=-x^{-1}$ ، إذن الناتج $e^x-\\sec x-\\dfrac1x+C$",
-          "explain": {
-            "idea": "تكامل مجموع ← نكامل كل حدّ وحده. كل حدّ هنا مشتقة اقتران معروف.",
-            "steps": [
-              "## حدًّا حدًّا",
-              "$\\displaystyle\\int e^x\\,dx=e^x$",
-              "مشتقة $\\sec x$ هي $\\sec x\\tan x$ ، إذن $\\displaystyle\\int-\\sec x\\tan x\\,dx=-\\sec x$",
-              "قاعدة القوة في التكامل: $\\displaystyle\\int x^n\\,dx=\\frac{x^{n+1}}{n+1}+C$ (نزيد الأس واحدًا ونقسم على الأس الجديد)، بشرط $n\\neq-1$",
-              "$\\dfrac{1}{x^2}=x^{-2}$ ، و $\\displaystyle\\int x^{-2}\\,dx=\\frac{x^{-1}}{-1}=-\\frac1x$",
-              "الناتج: $e^x-\\sec x-\\dfrac1x+C$"
-            ],
-            "wrong": [
-              null,
-              "الحدّ $-\\sec x\\tan x$ سالب، فتكامله $-\\sec x$.",
-              "$\\int x^{-2}\\,dx=\\frac{x^{-1}}{-1}=-\\frac1x$ (القسمة على الأس الجديد $-1$ تعطي إشارة سالبة).",
-              "$\\tan x$ هو تكامل $\\sec^2x$ ، أما تكامل $\\sec x\\tan x$ فهو $\\sec x$."
-            ],
-            "tip": "للتحقّق من أيّ تكامل غير محدود: اشتقّي الناتج، فيجب أن يعطي المقدار الذي داخل التكامل."
-          },
-          "pattern": "تكامل الاقترانات المثلثية"
-        },
-        {
-          "id": "n2q2",
-          "lesson": "u5-l1",
-          "difficulty": "medium",
-          "tag": "التكامل المحدود وإيجاد الثوابت",
-          "text": "إذا كان: $\\displaystyle\\int_{0}^{a}\\sec^{2}x\\,dx=\\sqrt{3}$ ، حيث $0<a<\\dfrac{\\pi}{2}$ ، فإنّ قيمة الثابت $a$ هي:",
-          "options": [
-            "$\\frac{\\pi}{6}$",
-            "$\\frac{\\pi}{3}$",
-            "$\\frac{\\pi}{4}$",
-            "$\\frac{5\\pi}{12}$"
-          ],
-          "answer": 1,
-          "solution": "$\\displaystyle\\int_0^a\\sec^2x\\,dx=\\big[\\tan x\\big]_0^a=\\tan a=\\sqrt3$ ، وبما أن $0<a<\\frac{\\pi}{2}$ فإن $a=\\dfrac{\\pi}{3}$",
-          "explain": {
-            "idea": "نكامل ونعوّض الحدّين فتنتج معادلة مثلثية بسيطة في $a$ ، ونختار الحلّ داخل الفترة المعطاة.",
-            "steps": [
-              "التكامل المحدود: نجد الاقتران الأصلي $F$ ، ثم $\\displaystyle\\int_a^bf(x)\\,dx=F(b)-F(a)$ (نعوّض الحدّ العلوي ثم نطرح تعويض الحدّ السفلي)",
-              "$\\displaystyle\\int\\sec^2x\\,dx=\\tan x$ (لأن مشتقة $\\tan x$ هي $\\sec^2x$)",
-              "$\\big[\\tan x\\big]_0^a=\\tan a-\\tan0=\\tan a$",
-              "$\\tan a=\\sqrt3$ ، وفي الربع الأول ($0<a<\\frac{\\pi}{2}$) الزاوية التي ظلّها $\\sqrt3$ هي $\\frac{\\pi}{3}$"
-            ],
-            "wrong": [
-              "$\\tan\\frac{\\pi}{6}=\\frac{1}{\\sqrt3}\\neq\\sqrt3$.",
-              null,
-              "$\\tan\\frac{\\pi}{4}=1\\neq\\sqrt3$.",
-              "$\\tan\\frac{5\\pi}{12}=2+\\sqrt3\\neq\\sqrt3$."
-            ],
-            "tip": "احفظي: $\\tan\\frac{\\pi}{6}=\\frac{1}{\\sqrt3}$ ، $\\tan\\frac{\\pi}{4}=1$ ، $\\tan\\frac{\\pi}{3}=\\sqrt3$."
-          },
-          "pattern": "التكامل المحدود: إيجاد ثابت"
-        },
         {
           "id": "n2q3",
           "lesson": "u5-l1",
@@ -1154,341 +1120,6 @@ const mocks: MockSet = {
             ]
           },
           "pattern": "تكامل باستعمال متطابقات ضعف الزاوية"
-        },
-        {
-          "id": "n2q4",
-          "lesson": "u5-l1",
-          "difficulty": "hard",
-          "tag": "تطبيقات الحركة",
-          "text": "يتحرّك جسم في مسار مستقيم، وتُعطى سرعته بالاقتران: $v(t)=\\begin{cases}2t+1, & 0\\le t\\le3\\\\ 10-t, & t>3\\end{cases}$ ، حيث $t$ الزمن بالثواني، و $v$ سرعته بالمتر لكل ثانية. إذا انطلق الجسم من نقطة الأصل، فإنّ موقعه بعد $6$ ثوانٍ من بدء الحركة هو:",
-          "options": [
-            "$12\\ \\text{m}$",
-            "$16.5\\ \\text{m}$",
-            "$30\\ \\text{m}$",
-            "$28.5\\ \\text{m}$"
-          ],
-          "answer": 3,
-          "solution": "$s(6)=\\displaystyle\\int_0^3(2t+1)dt+\\int_3^6(10-t)dt=\\big[t^2+t\\big]_0^3+\\left[10t-\\frac{t^2}{2}\\right]_3^6$\n$=12+(42-25.5)=12+16.5=28.5\\ \\text{m}$",
-          "explain": {
-            "idea": "الموقع = الموقع الابتدائي + تكامل السرعة. السرعة متعددة القاعدة ← نقسم التكامل عند $t=3$.",
-            "steps": [
-              "## أولًا: الإعداد",
-              "انطلق من الأصل: $s(0)=0$ ، إذن $s(6)=0+\\displaystyle\\int_0^6v(t)\\,dt$",
-              "نقسم الفترة حسب القاعدة: $\\displaystyle\\int_0^3(2t+1)\\,dt+\\int_3^6(10-t)\\,dt$",
-              "## ثانيًا: الجزء الأول",
-              "$\\big[t^2+t\\big]_0^3=(9+3)-0=12$",
-              "## ثالثًا: الجزء الثاني",
-              "$\\left[10t-\\dfrac{t^2}{2}\\right]_3^6=\\left(60-18\\right)-\\left(30-4.5\\right)=42-25.5=16.5$",
-              "## رابعًا: المجموع",
-              "$s(6)=12+16.5=28.5\\ \\text{m}$"
-            ],
-            "wrong": [
-              "هذا الجزء الأول فقط (من $0$ إلى $3$).",
-              "هذا الجزء الثاني فقط (من $3$ إلى $6$).",
-              "تحقّقي من الجزء الثاني: $42-25.5=16.5$ ، والمجموع $28.5$.",
-              null
-            ]
-          },
-          "pattern": "الحركة: الموقع من سرعة متعددة القاعدة"
-        },
-        {
-          "id": "n2q5",
-          "lesson": "u5-l1",
-          "difficulty": "easy",
-          "tag": "الاقتران من مشتقته (الشروط الأولية)",
-          "text": "منحنى يمرّ بالنقطة $(1,\\,3)$ ، وميل المماس له عند أيّ نقطة $(x,y)$ يُعطى بالعلاقة: $\\dfrac{dy}{dx}=6x^{2}-4x+1$. معادلة المنحنى هي:",
-          "options": [
-            "$y=2x^{3}-2x^{2}+x+3$",
-            "$y=6x^{3}-4x^{2}+x$",
-            "$y=2x^{3}-2x^{2}+x+2$",
-            "$y=12x-4$"
-          ],
-          "answer": 2,
-          "solution": "$y=\\displaystyle\\int(6x^2-4x+1)dx=2x^3-2x^2+x+C$ ، وبالتعويض بالنقطة $(1,3)$: $3=2-2+1+C \\Rightarrow C=2$",
-          "explain": {
-            "idea": "الميل هو $\\frac{dy}{dx}$ ← نكامل لنحصل على $y$ مع ثابت، ثم النقطة تحدّد الثابت.",
-            "steps": [
-              "قاعدة القوة في التكامل: $\\displaystyle\\int x^n\\,dx=\\frac{x^{n+1}}{n+1}+C$ (نزيد الأس واحدًا ونقسم على الأس الجديد)، بشرط $n\\neq-1$",
-              "$y=\\displaystyle\\int(6x^2-4x+1)\\,dx=\\frac{6x^3}{3}-\\frac{4x^2}{2}+x+C=2x^3-2x^2+x+C$",
-              "## إيجاد C",
-              "النقطة $(1,3)$: $3=2(1)^3-2(1)^2+1+C=1+C$ ، إذن $C=2$",
-              "$y=2x^3-2x^2+x+2$"
-            ],
-            "wrong": [
-              "$C$ ليست $y$ النقطة؛ عند $x=1$ هذا البديل يعطي $1+3=4\\neq3$.",
-              "نُسيت القسمة على الأس الجديد، ونُسي الثابت $C$.",
-              null,
-              "هذه مشتقة الميل (المشتقة الثانية) لا التكامل."
-            ]
-          },
-          "pattern": "إيجاد الاقتران بمعلومية مشتقته ونقطة"
-        },
-        {
-          "id": "n2q6",
-          "lesson": "u5-l2",
-          "difficulty": "easy",
-          "tag": "التكامل بالتعويض",
-          "text": "ناتج: $\\displaystyle\\int x\\,2^{x^{2}}\\,dx$ هو:",
-          "options": [
-            "$\\frac{2^{x^{2}}}{2\\ln 2}+C$",
-            "$\\frac{2^{x^{2}}}{\\ln 2}+C$",
-            "$2^{x^{2}}\\ln 2+C$",
-            "$\\frac{x^{2}}{2}2^{x^{2}}+C$"
-          ],
-          "answer": 0,
-          "solution": "بالتعويض $u=x^2 \\Rightarrow du=2x\\,dx$: $\\displaystyle\\frac12\\int2^udu=\\frac{2^u}{2\\ln2}+C=\\frac{2^{x^2}}{2\\ln2}+C$",
-          "explain": {
-            "idea": "في الأس $x^2$ ، ومشتقته $2x$ موجودة تقريبًا (لدينا $x$) ← تعويض $u=x^2$.",
-            "steps": [
-              "خطوات التكامل بالتعويض: نختار $u$ (غالبًا ما داخل القوس أو الجذر أو الأس، بحيث تظهر مشتقته في التكامل)، نحسب $du$ ، نحوّل التكامل كله إلى $u$ ، نكامل، ثم نرجع إلى $x$",
-              "$u=x^2$ ، $du=2x\\,dx$ ، إذن $x\\,dx=\\frac12du$",
-              "$\\displaystyle\\int2^{x^2}\\,x\\,dx=\\frac12\\int2^u\\,du$",
-              "$\\displaystyle\\int a^u\\,du=\\frac{a^u}{\\ln a}$ ، فالناتج $\\frac12\\cdot\\dfrac{2^u}{\\ln2}=\\dfrac{2^{x^2}}{2\\ln2}+C$"
-            ],
-            "wrong": [
-              null,
-              "نُسي العامل $\\frac12$ من $x\\,dx=\\frac12du$.",
-              "الضرب في $\\ln2$ للاشتقاق؛ التكامل يقسم عليه.",
-              "اشتقاق هذا البديل لا يعطي $x\\,2^{x^2}$ (لا يُعامل الأس كأنه قوة لـ $x$)."
-            ],
-            "tip": "للتحقّق من أيّ تكامل غير محدود: اشتقّي الناتج، فيجب أن يعطي المقدار الذي داخل التكامل."
-          },
-          "pattern": "التكامل بالتعويض"
-        },
-        {
-          "id": "n2q7",
-          "lesson": "u5-l2",
-          "difficulty": "easy",
-          "tag": "التكامل بالتعويض",
-          "text": "ناتج: $\\displaystyle\\int \\cos^{4}x\\sin x\\,dx$ هو:",
-          "options": [
-            "$\\frac{\\cos^{5}x}{5}+C$",
-            "$-\\frac{\\sin^{5}x}{5}+C$",
-            "$-\\frac{\\cos^{5}x}{5}+C$",
-            "$-4\\cos^{3}x\\sin^{2}x+C$"
-          ],
-          "answer": 2,
-          "solution": "بالتعويض $u=\\cos x \\Rightarrow du=-\\sin x\\,dx$: $\\displaystyle-\\int u^4du=-\\frac{u^5}{5}+C=-\\frac{\\cos^5x}{5}+C$",
-          "explain": {
-            "idea": "قوة لـ $\\cos$ مضروبة في $\\sin x$ (مشتقة $\\cos$ تقريبًا) ← تعويض $u=\\cos x$.",
-            "steps": [
-              "خطوات التكامل بالتعويض: نختار $u$ (غالبًا ما داخل القوس أو الجذر أو الأس، بحيث تظهر مشتقته في التكامل)، نحسب $du$ ، نحوّل التكامل كله إلى $u$ ، نكامل، ثم نرجع إلى $x$",
-              "$u=\\cos x$ ، $du=-\\sin x\\,dx$ ، إذن $\\sin x\\,dx=-du$",
-              "$\\displaystyle\\int\\cos^4x\\sin x\\,dx=\\int u^4(-du)=-\\frac{u^5}{5}+C$",
-              "$-\\dfrac{\\cos^5x}{5}+C$",
-              "## تحقّق",
-              "$\\left(-\\frac{\\cos^5x}{5}\\right)'=-\\frac{5\\cos^4x\\cdot(-\\sin x)}{5}=\\cos^4x\\sin x$ ✔"
-            ],
-            "wrong": [
-              "نُسيت الإشارة السالبة من $du=-\\sin x\\,dx$.",
-              "المتغيّر الذي نعوّضه $\\cos x$ (المرفوع للقوة) لا $\\sin x$.",
-              null,
-              "هذا ليس تكاملًا؛ يبدو اشتقاقًا خاطئًا."
-            ]
-          },
-          "pattern": "التكامل بالتعويض: اقترانات مثلثية"
-        },
-        {
-          "id": "n2q8",
-          "lesson": "u5-l2",
-          "difficulty": "medium",
-          "tag": "التكامل بالتعويض",
-          "text": "ناتج: $\\displaystyle\\int \\frac{1}{x\\ln x}\\,dx$ ، حيث $x>1$ ، هو:",
-          "options": [
-            "$\\frac{(\\ln x)^{2}}{2}+C$",
-            "$\\ln(\\ln x)+C$",
-            "$\\frac{1}{\\ln x}+C$",
-            "$(\\ln x)^{2}+C$"
-          ],
-          "answer": 1,
-          "solution": "بالتعويض $u=\\ln x \\Rightarrow du=\\frac1xdx$: $\\displaystyle\\int\\frac{du}{u}=\\ln|u|+C=\\ln(\\ln x)+C$ (لأن $\\ln x>0$)",
-          "explain": {
-            "idea": "في المقام $\\ln x$ ، ومشتقته $\\frac1x$ موجودة ← تعويض $u=\\ln x$ ، فيصبح $\\int\\frac{du}{u}$.",
-            "steps": [
-              "خطوات التكامل بالتعويض: نختار $u$ (غالبًا ما داخل القوس أو الجذر أو الأس، بحيث تظهر مشتقته في التكامل)، نحسب $du$ ، نحوّل التكامل كله إلى $u$ ، نكامل، ثم نرجع إلى $x$",
-              "$u=\\ln x$ ، $du=\\frac1x\\,dx$",
-              "$\\displaystyle\\int\\frac{1}{\\ln x}\\cdot\\frac{dx}{x}=\\int\\frac{du}{u}=\\ln|u|+C$",
-              "$x>1$ يعني $\\ln x>0$ ، فلا حاجة للقيمة المطلقة: $\\ln(\\ln x)+C$"
-            ],
-            "wrong": [
-              "هذا تكامل $\\frac{\\ln x}{x}$ ($\\int u\\,du$)، أما هنا فـ $u$ في المقام.",
-              null,
-              "اشتقاق $\\frac{1}{\\ln x}$ يعطي $-\\frac{1}{x(\\ln x)^2}$ لا $\\frac{1}{x\\ln x}$.",
-              "اشتقاق $(\\ln x)^2$ يعطي $\\frac{2\\ln x}{x}$."
-            ]
-          },
-          "pattern": "التكامل بالتعويض: لوغاريتمات"
-        },
-        {
-          "id": "n2q9",
-          "lesson": "u5-l2",
-          "difficulty": "medium",
-          "tag": "التكامل بالتعويض",
-          "text": "قيمة: $\\displaystyle\\int_{0}^{1}\\frac{x^{2}}{(x^{3}+1)^{2}}\\,dx$ هي:",
-          "options": [
-            "$\\frac{1}{6}$",
-            "$\\frac{1}{3}$",
-            "$-\\frac{1}{6}$",
-            "$\\frac{1}{2}$"
-          ],
-          "answer": 0,
-          "solution": "بالتعويض $u=x^3+1 \\Rightarrow du=3x^2dx$ ، والحدود $1\\to2$:\n$\\displaystyle\\frac13\\int_1^2u^{-2}du=\\frac13\\left[-\\frac1u\\right]_1^2=\\frac13\\left(-\\frac12+1\\right)=\\frac16$",
-          "explain": {
-            "idea": "في المقام $(x^3+1)$ ، ومشتقته $3x^2$ موجودة تقريبًا في البسط ← تعويض مع تغيير الحدود.",
-            "steps": [
-              "$u=x^3+1$ ، $du=3x^2\\,dx$ ، إذن $x^2\\,dx=\\frac13du$",
-              "الحدود: $x=0$ ← $u=1$ ، و $x=1$ ← $u=2$",
-              "$\\displaystyle\\int_0^1\\frac{x^2}{(x^3+1)^2}\\,dx=\\frac13\\int_1^2u^{-2}\\,du$",
-              "$\\displaystyle\\int u^{-2}\\,du=-\\frac1u$",
-              "$\\frac13\\left[-\\frac1u\\right]_1^2=\\frac13\\left(-\\frac12-(-1)\\right)=\\frac13\\times\\frac12=\\frac16$"
-            ],
-            "wrong": [
-              null,
-              "تحقّقي: $\\frac13\\times\\left(1-\\frac12\\right)=\\frac16$.",
-              "خطأ إشارة: نطرح قيمة الحدّ السفلي من العلوي: $-\\frac12-(-1)=+\\frac12$.",
-              "نُسي العامل $\\frac13$."
-            ]
-          },
-          "pattern": "التكامل المحدود بالتعويض"
-        },
-        {
-          "id": "n2q10",
-          "lesson": "u5-l3",
-          "difficulty": "medium",
-          "tag": "التكامل بالكسور الجزئية",
-          "text": "قيمة: $\\displaystyle\\int_{3}^{4}\\frac{5}{(x-2)(x+3)}\\,dx$ هي:",
-          "options": [
-            "$\\ln\\frac{12}{7}$",
-            "$\\ln\\frac{7}{12}$",
-            "$\\ln 12$",
-            "$\\ln\\frac{2}{7}$"
-          ],
-          "answer": 0,
-          "solution": "$\\dfrac{5}{(x-2)(x+3)}=\\dfrac{1}{x-2}-\\dfrac{1}{x+3}$\n$\\big[\\ln|x-2|-\\ln|x+3|\\big]_3^4=(\\ln2-\\ln7)-(0-\\ln6)=\\ln\\dfrac{2\\cdot6}{7}=\\ln\\dfrac{12}{7}$",
-          "explain": {
-            "idea": "كسر بعاملين خطيين ← نجزّئ، نكامل إلى $\\ln$ ، ونعوّض الحدّين ثم نجمع اللوغاريتمات.",
-            "steps": [
-              "## أولًا: التجزئة",
-              "$\\dfrac{5}{(x-2)(x+3)}=\\dfrac{A}{x-2}+\\dfrac{B}{x+3}$ ، و $5=A(x+3)+B(x-2)$",
-              "$x=2$: $5=5A$ ، إذن $A=1$ ، و $x=-3$: $5=-5B$ ، إذن $B=-1$",
-              "## ثانيًا: التكامل",
-              "$\\big[\\ln|x-2|-\\ln|x+3|\\big]_3^4$",
-              "عند $4$: $\\ln2-\\ln7$ ، وعند $3$: $\\ln1-\\ln6=0-\\ln6$",
-              "الفرق: $\\ln2-\\ln7+\\ln6$",
-              "## ثالثًا: التجميع",
-              "$\\ln2+\\ln6-\\ln7=\\ln\\dfrac{2\\times6}{7}=\\ln\\dfrac{12}{7}$"
-            ],
-            "wrong": [
-              null,
-              "مقلوب الناتج (إشارة معكوسة)؛ تأكّدي من طرح قيمة الحدّ السفلي من العلوي.",
-              "نُسي الحدّ $-\\ln7$.",
-              "نُسي التعويض بالحدّ السفلي ($+\\ln6$)."
-            ]
-          },
-          "pattern": "التكامل المحدود بالكسور الجزئية"
-        },
-        {
-          "id": "n2q11",
-          "lesson": "u5-l3",
-          "difficulty": "hard",
-          "tag": "التكامل بالكسور الجزئية",
-          "text": "ناتج: $\\displaystyle\\int \\frac{x^{3}+2x^{2}+3}{x^{2}+2x}\\,dx$ هو:",
-          "options": [
-            "$\\frac{x^{2}}{2}-\\frac{3}{2}\\ln|x|+\\frac{3}{2}\\ln|x+2|+C$",
-            "$\\frac{x^{2}}{2}+3\\ln|x|-3\\ln|x+2|+C$",
-            "$\\frac{3}{2}\\ln|x|-\\frac{3}{2}\\ln|x+2|+C$",
-            "$\\frac{x^{2}}{2}+\\frac{3}{2}\\ln|x|-\\frac{3}{2}\\ln|x+2|+C$"
-          ],
-          "answer": 3,
-          "solution": "الكسر غير فعلي: $x^3+2x^2+3=x(x^2+2x)+3$ ، إذن المقدار $=x+\\dfrac{3}{x(x+2)}=x+\\dfrac{3/2}{x}-\\dfrac{3/2}{x+2}$\nبالتكامل: $\\dfrac{x^2}{2}+\\frac32\\ln|x|-\\frac32\\ln|x+2|+C$",
-          "explain": {
-            "idea": "درجة البسط $3$ أكبر من درجة المقام $2$ ← نقسم أولًا، ثم نجزّئ الباقي.",
-            "steps": [
-              "## أولًا: القسمة",
-              "$x(x^2+2x)=x^3+2x^2$ ، فالبسط $x^3+2x^2+3=x(x^2+2x)+3$",
-              "$\\dfrac{x^3+2x^2+3}{x^2+2x}=x+\\dfrac{3}{x(x+2)}$",
-              "## ثانيًا: التجزئة",
-              "$\\dfrac{3}{x(x+2)}=\\dfrac Ax+\\dfrac{B}{x+2}$ ، و $3=A(x+2)+Bx$",
-              "$x=0$: $3=2A$ ، إذن $A=\\frac32$ ، و $x=-2$: $3=-2B$ ، إذن $B=-\\frac32$",
-              "## ثالثًا: التكامل",
-              "$\\displaystyle\\int x\\,dx+\\frac32\\int\\frac{dx}{x}-\\frac32\\int\\frac{dx}{x+2}=\\frac{x^2}{2}+\\frac32\\ln|x|-\\frac32\\ln|x+2|+C$"
-            ],
-            "wrong": [
-              "الإشارتان معكوستان: $A=+\\frac32$ و $B=-\\frac32$.",
-              "نُسيت القسمة على $2$: من $3=2A$ تكون $A=\\frac32$.",
-              "نُسي ناتج القسمة $x$ وتكامله $\\frac{x^2}{2}$.",
-              null
-            ]
-          },
-          "pattern": "التكامل بالكسور الجزئية: كسر غير فعلي"
-        },
-        {
-          "id": "n2q12",
-          "lesson": "u5-l4",
-          "difficulty": "easy",
-          "tag": "التكامل بالأجزاء",
-          "text": "ناتج: $\\displaystyle\\int (2x+1)e^{x}\\,dx$ هو:",
-          "options": [
-            "$(2x-1)e^{x}+C$",
-            "$(2x+1)e^{x}+C$",
-            "$(2x+3)e^{x}+C$",
-            "$(x^{2}+x)e^{x}+C$"
-          ],
-          "answer": 0,
-          "solution": "بالأجزاء: $u=2x+1 \\Rightarrow du=2\\,dx$ ، $dv=e^xdx \\Rightarrow v=e^x$\n$(2x+1)e^x-\\displaystyle\\int2e^xdx=(2x+1)e^x-2e^x+C=(2x-1)e^x+C$",
-          "explain": {
-            "idea": "كثير حدود × أسّي ← بالأجزاء، مع $u=2x+1$ (يصبح ثابتًا بالاشتقاق).",
-            "steps": [
-              "التكامل بالأجزاء: $\\displaystyle\\int u\\,dv=uv-\\int v\\,du$ ، ونختار $u$ الحدّ الذي يصبح أبسط بالاشتقاق ($\\ln x$ أولًا، ثم كثير الحدود، ثم المثلثي أو الأسّي)",
-              "$u=2x+1$ ، $du=2\\,dx$ ، $dv=e^x\\,dx$ ، $v=e^x$",
-              "$(2x+1)e^x-\\displaystyle\\int2e^x\\,dx=(2x+1)e^x-2e^x$",
-              "نُخرج $e^x$: $(2x+1-2)e^x=(2x-1)e^x+C$",
-              "## تحقّق",
-              "$\\left((2x-1)e^x\\right)'=2e^x+(2x-1)e^x=(2x+1)e^x$ ✔"
-            ],
-            "wrong": [
-              null,
-              "نُسي الحدّ $-\\int v\\,du=-2e^x$. اشتقاق هذا البديل يعطي $(2x+3)e^x$.",
-              "الحدّ $-\\int2e^x\\,dx$ سالب.",
-              "لا يجوز تكامل كل عامل وحده ثم ضربهما."
-            ]
-          },
-          "pattern": "التكامل بالأجزاء"
-        },
-        {
-          "id": "n2q13",
-          "lesson": "u5-l4",
-          "difficulty": "hard",
-          "tag": "التكامل بالأجزاء",
-          "text": "ناتج: $\\displaystyle\\int x^{3}\\sin(x^{2})\\,dx$ هو:",
-          "options": [
-            "$-\\frac{1}{2}x^{2}\\cos(x^{2})+\\frac{1}{2}\\sin(x^{2})+C$",
-            "$\\frac{1}{2}x^{2}\\cos(x^{2})+\\frac{1}{2}\\sin(x^{2})+C$",
-            "$-x^{2}\\cos(x^{2})+\\sin(x^{2})+C$",
-            "$-\\frac{1}{2}x^{2}\\cos(x^{2})-\\frac{1}{2}\\sin(x^{2})+C$"
-          ],
-          "answer": 0,
-          "solution": "بالتعويض $u=x^2 \\Rightarrow du=2x\\,dx$: $\\displaystyle\\int x^2\\sin(x^2)\\,x\\,dx=\\frac12\\int u\\sin u\\,du$\nوبالأجزاء: $\\displaystyle\\frac12\\left(-u\\cos u+\\int\\cos u\\,du\\right)=\\frac12(-u\\cos u+\\sin u)+C=-\\frac12x^2\\cos(x^2)+\\frac12\\sin(x^2)+C$",
-          "explain": {
-            "idea": "$x^2$ داخل $\\sin$ ، ونفصل $x^3=x^2\\cdot x$ ← تعويض $u=x^2$ يعطي $u\\sin u$ ، ثم بالأجزاء.",
-            "steps": [
-              "## أولًا: التعويض",
-              "$u=x^2$ ، $du=2x\\,dx$ ، إذن $x\\,dx=\\frac12du$",
-              "$\\displaystyle\\int x^2\\sin(x^2)\\cdot x\\,dx=\\frac12\\int u\\sin u\\,du$",
-              "## ثانيًا: بالأجزاء",
-              "نأخذ $p=u$ ، $dq=\\sin u\\,du$ ، فـ $q=-\\cos u$",
-              "$\\displaystyle\\int u\\sin u\\,du=-u\\cos u-\\int(-\\cos u)\\,du=-u\\cos u+\\sin u$",
-              "## ثالثًا: النتيجة",
-              "$\\frac12(-u\\cos u+\\sin u)+C=-\\frac12x^2\\cos(x^2)+\\frac12\\sin(x^2)+C$"
-            ],
-            "wrong": [
-              null,
-              "$q=-\\cos u$ سالب، فالحدّ الأول سالب.",
-              "نُسي العامل $\\frac12$ من $x\\,dx=\\frac12du$.",
-              "$-\\int(-\\cos u)\\,du=+\\sin u$."
-            ]
-          },
-          "pattern": "التكامل بالتعويض ثم بالأجزاء"
         },
         {
           "id": "n2q14",
@@ -1530,41 +1161,208 @@ const mocks: MockSet = {
           "pattern": "الحركة من منحنى السرعة–الزمن"
         },
         {
-          "id": "n2q15",
-          "lesson": "u5-l5",
-          "difficulty": "medium",
-          "tag": "المساحات والحجوم",
-          "text": "مساحة المنطقة المحصورة بين منحنيي الاقترانين: $f(x)=x^{2}$ و $g(x)=6-x$ (بالوحدات المربعة) هي:",
+          "id": "n2q1",
+          "lesson": "u5-l1",
+          "difficulty": "easy",
+          "tag": "تكامل الاقترانات الخاصة",
+          "text": "ناتج: $\\displaystyle\\int\\left(e^{x}-\\sec x\\tan x+\\frac{1}{x^{2}}\\right)dx$ هو:",
           "options": [
-            "$\\frac{125}{3}$",
-            "$\\frac{125}{6}$",
-            "$\\frac{61}{6}$",
-            "$\\frac{64}{3}$"
+            "$e^{x}-\\sec x-\\frac{1}{x}+C$",
+            "$e^{x}+\\sec x-\\frac{1}{x}+C$",
+            "$e^{x}-\\sec x+\\frac{1}{x}+C$",
+            "$e^{x}-\\tan x-\\frac{1}{x}+C$"
           ],
-          "answer": 1,
-          "solution": "نقاط التقاطع: $x^2=6-x \\Rightarrow x^2+x-6=0 \\Rightarrow x=-3,\\ x=2$ ، وفي الفترة $6-x\\ge x^2$\n$\\displaystyle\\int_{-3}^{2}(6-x-x^2)dx=\\left[6x-\\frac{x^2}{2}-\\frac{x^3}{3}\\right]_{-3}^{2}=\\frac{22}{3}+\\frac{27}{2}=\\frac{125}{6}$",
+          "answer": 0,
+          "solution": "$\\displaystyle\\int\\sec x\\tan x\\,dx=\\sec x$ ، و $\\displaystyle\\int x^{-2}dx=-x^{-1}$ ، إذن الناتج $e^x-\\sec x-\\dfrac1x+C$",
           "explain": {
-            "idea": "مساحة بين منحنيين ← نجد نقاط التقاطع (حدود التكامل)، ونحدّد أيّهما في الأعلى، ونكامل (الأعلى − الأسفل).",
+            "idea": "تكامل مجموع ← نكامل كل حدّ وحده. كل حدّ هنا مشتقة اقتران معروف.",
             "steps": [
-              "## أولًا: نقاط التقاطع",
-              "$x^2=6-x \\Rightarrow x^2+x-6=0 \\Rightarrow (x+3)(x-2)=0$ ، إذن $x=-3$ و $x=2$",
-              "## ثانيًا: أيّهما في الأعلى؟",
-              "نجرّب نقطة بينهما، $x=0$: $g(0)=6$ و $f(0)=0$ ، فالمستقيم $g$ هو الأعلى",
-              "## ثالثًا: التكامل",
-              "$\\displaystyle\\int_{-3}^2(6-x-x^2)\\,dx=\\left[6x-\\frac{x^2}{2}-\\frac{x^3}{3}\\right]_{-3}^2$",
-              "عند $2$: $12-2-\\frac83=\\frac{22}{3}$",
-              "عند $-3$: $-18-\\frac92+9=-\\frac{27}{2}$",
-              "المساحة: $\\frac{22}{3}-\\left(-\\frac{27}{2}\\right)=\\frac{44}{6}+\\frac{81}{6}=\\frac{125}{6}$"
+              "## حدًّا حدًّا",
+              "$\\displaystyle\\int e^x\\,dx=e^x$",
+              "مشتقة $\\sec x$ هي $\\sec x\\tan x$ ، إذن $\\displaystyle\\int-\\sec x\\tan x\\,dx=-\\sec x$",
+              "قاعدة القوة في التكامل: $\\displaystyle\\int x^n\\,dx=\\frac{x^{n+1}}{n+1}+C$ (نزيد الأس واحدًا ونقسم على الأس الجديد)، بشرط $n\\neq-1$",
+              "$\\dfrac{1}{x^2}=x^{-2}$ ، و $\\displaystyle\\int x^{-2}\\,dx=\\frac{x^{-1}}{-1}=-\\frac1x$",
+              "الناتج: $e^x-\\sec x-\\dfrac1x+C$"
             ],
-            "quick": "للتحقّق: مساحة المنطقة بين قطع مكافئ معامله $1$ ومستقيم تساوي مكعّب المسافة بين نقطتي التقاطع مقسومًا على $6$: $\\frac{(2-(-3))^3}{6}=\\frac{5^3}{6}=\\frac{125}{6}$.",
             "wrong": [
-              "ضعف الناتج الصحيح؛ تحقّقي من التعويض بالحدّين.",
               null,
-              "تحقّقي من التعويض بالحدّ السفلي: $6(-3)-\\frac{(-3)^2}{2}-\\frac{(-3)^3}{3}=-18-4.5+9=-13.5$ ، فالمساحة $\\frac{22}{3}+13.5=\\frac{125}{6}$.",
-              "تحقّقي: $\\frac{22}{3}+\\frac{27}{2}=\\frac{125}{6}$."
+              "الحدّ $-\\sec x\\tan x$ سالب، فتكامله $-\\sec x$.",
+              "$\\int x^{-2}\\,dx=\\frac{x^{-1}}{-1}=-\\frac1x$ (القسمة على الأس الجديد $-1$ تعطي إشارة سالبة).",
+              "$\\tan x$ هو تكامل $\\sec^2x$ ، أما تكامل $\\sec x\\tan x$ فهو $\\sec x$."
+            ],
+            "tip": "للتحقّق من أيّ تكامل غير محدود: اشتقّي الناتج، فيجب أن يعطي المقدار الذي داخل التكامل."
+          },
+          "pattern": "تكامل الاقترانات المثلثية"
+        },
+        {
+          "id": "n2q13",
+          "lesson": "u5-l4",
+          "difficulty": "hard",
+          "tag": "التكامل بالأجزاء",
+          "text": "ناتج: $\\displaystyle\\int x^{3}\\sin(x^{2})\\,dx$ هو:",
+          "options": [
+            "$-\\frac{1}{2}x^{2}\\cos(x^{2})+\\frac{1}{2}\\sin(x^{2})+C$",
+            "$\\frac{1}{2}x^{2}\\cos(x^{2})+\\frac{1}{2}\\sin(x^{2})+C$",
+            "$-x^{2}\\cos(x^{2})+\\sin(x^{2})+C$",
+            "$-\\frac{1}{2}x^{2}\\cos(x^{2})-\\frac{1}{2}\\sin(x^{2})+C$"
+          ],
+          "answer": 0,
+          "solution": "بالتعويض $u=x^2 \\Rightarrow du=2x\\,dx$: $\\displaystyle\\int x^2\\sin(x^2)\\,x\\,dx=\\frac12\\int u\\sin u\\,du$\nوبالأجزاء: $\\displaystyle\\frac12\\left(-u\\cos u+\\int\\cos u\\,du\\right)=\\frac12(-u\\cos u+\\sin u)+C=-\\frac12x^2\\cos(x^2)+\\frac12\\sin(x^2)+C$",
+          "explain": {
+            "idea": "$x^2$ داخل $\\sin$ ، ونفصل $x^3=x^2\\cdot x$ ← تعويض $u=x^2$ يعطي $u\\sin u$ ، ثم بالأجزاء.",
+            "steps": [
+              "## أولًا: التعويض",
+              "$u=x^2$ ، $du=2x\\,dx$ ، إذن $x\\,dx=\\frac12du$",
+              "$\\displaystyle\\int x^2\\sin(x^2)\\cdot x\\,dx=\\frac12\\int u\\sin u\\,du$",
+              "## ثانيًا: بالأجزاء",
+              "نأخذ $p=u$ ، $dq=\\sin u\\,du$ ، فـ $q=-\\cos u$",
+              "$\\displaystyle\\int u\\sin u\\,du=-u\\cos u-\\int(-\\cos u)\\,du=-u\\cos u+\\sin u$",
+              "## ثالثًا: النتيجة",
+              "$\\frac12(-u\\cos u+\\sin u)+C=-\\frac12x^2\\cos(x^2)+\\frac12\\sin(x^2)+C$"
+            ],
+            "wrong": [
+              null,
+              "$q=-\\cos u$ سالب، فالحدّ الأول سالب.",
+              "نُسي العامل $\\frac12$ من $x\\,dx=\\frac12du$.",
+              "$-\\int(-\\cos u)\\,du=+\\sin u$."
             ]
           },
-          "pattern": "المساحة بين منحنيين"
+          "pattern": "التكامل بالتعويض ثم بالأجزاء"
+        },
+        {
+          "id": "n2q4",
+          "lesson": "u5-l1",
+          "difficulty": "hard",
+          "tag": "تطبيقات الحركة",
+          "text": "يتحرّك جسم في مسار مستقيم، وتُعطى سرعته بالاقتران: $v(t)=\\begin{cases}2t+1, & 0\\le t\\le3\\\\ 10-t, & t>3\\end{cases}$ ، حيث $t$ الزمن بالثواني، و $v$ سرعته بالمتر لكل ثانية. إذا انطلق الجسم من نقطة الأصل، فإنّ موقعه بعد $6$ ثوانٍ من بدء الحركة هو:",
+          "options": [
+            "$12\\ \\text{m}$",
+            "$16.5\\ \\text{m}$",
+            "$30\\ \\text{m}$",
+            "$28.5\\ \\text{m}$"
+          ],
+          "answer": 3,
+          "solution": "$s(6)=\\displaystyle\\int_0^3(2t+1)dt+\\int_3^6(10-t)dt=\\big[t^2+t\\big]_0^3+\\left[10t-\\frac{t^2}{2}\\right]_3^6$\n$=12+(42-25.5)=12+16.5=28.5\\ \\text{m}$",
+          "explain": {
+            "idea": "الموقع = الموقع الابتدائي + تكامل السرعة. السرعة متعددة القاعدة ← نقسم التكامل عند $t=3$.",
+            "steps": [
+              "## أولًا: الإعداد",
+              "انطلق من الأصل: $s(0)=0$ ، إذن $s(6)=0+\\displaystyle\\int_0^6v(t)\\,dt$",
+              "نقسم الفترة حسب القاعدة: $\\displaystyle\\int_0^3(2t+1)\\,dt+\\int_3^6(10-t)\\,dt$",
+              "## ثانيًا: الجزء الأول",
+              "$\\big[t^2+t\\big]_0^3=(9+3)-0=12$",
+              "## ثالثًا: الجزء الثاني",
+              "$\\left[10t-\\dfrac{t^2}{2}\\right]_3^6=\\left(60-18\\right)-\\left(30-4.5\\right)=42-25.5=16.5$",
+              "## رابعًا: المجموع",
+              "$s(6)=12+16.5=28.5\\ \\text{m}$"
+            ],
+            "wrong": [
+              "هذا الجزء الأول فقط (من $0$ إلى $3$).",
+              "هذا الجزء الثاني فقط (من $3$ إلى $6$).",
+              "تحقّقي من الجزء الثاني: $42-25.5=16.5$ ، والمجموع $28.5$.",
+              null
+            ]
+          },
+          "pattern": "الحركة: الموقع من سرعة متعددة القاعدة"
+        },
+        {
+          "id": "n2q9",
+          "lesson": "u5-l2",
+          "difficulty": "medium",
+          "tag": "التكامل بالتعويض",
+          "text": "قيمة: $\\displaystyle\\int_{0}^{1}\\frac{x^{2}}{(x^{3}+1)^{2}}\\,dx$ هي:",
+          "options": [
+            "$\\frac{1}{6}$",
+            "$\\frac{1}{3}$",
+            "$-\\frac{1}{6}$",
+            "$\\frac{1}{2}$"
+          ],
+          "answer": 0,
+          "solution": "بالتعويض $u=x^3+1 \\Rightarrow du=3x^2dx$ ، والحدود $1\\to2$:\n$\\displaystyle\\frac13\\int_1^2u^{-2}du=\\frac13\\left[-\\frac1u\\right]_1^2=\\frac13\\left(-\\frac12+1\\right)=\\frac16$",
+          "explain": {
+            "idea": "في المقام $(x^3+1)$ ، ومشتقته $3x^2$ موجودة تقريبًا في البسط ← تعويض مع تغيير الحدود.",
+            "steps": [
+              "$u=x^3+1$ ، $du=3x^2\\,dx$ ، إذن $x^2\\,dx=\\frac13du$",
+              "الحدود: $x=0$ ← $u=1$ ، و $x=1$ ← $u=2$",
+              "$\\displaystyle\\int_0^1\\frac{x^2}{(x^3+1)^2}\\,dx=\\frac13\\int_1^2u^{-2}\\,du$",
+              "$\\displaystyle\\int u^{-2}\\,du=-\\frac1u$",
+              "$\\frac13\\left[-\\frac1u\\right]_1^2=\\frac13\\left(-\\frac12-(-1)\\right)=\\frac13\\times\\frac12=\\frac16$"
+            ],
+            "wrong": [
+              null,
+              "تحقّقي: $\\frac13\\times\\left(1-\\frac12\\right)=\\frac16$.",
+              "خطأ إشارة: نطرح قيمة الحدّ السفلي من العلوي: $-\\frac12-(-1)=+\\frac12$.",
+              "نُسي العامل $\\frac13$."
+            ]
+          },
+          "pattern": "التكامل المحدود بالتعويض"
+        },
+        {
+          "id": "n2q11",
+          "lesson": "u5-l3",
+          "difficulty": "hard",
+          "tag": "التكامل بالكسور الجزئية",
+          "text": "ناتج: $\\displaystyle\\int \\frac{x^{3}+2x^{2}+3}{x^{2}+2x}\\,dx$ هو:",
+          "options": [
+            "$\\frac{x^{2}}{2}-\\frac{3}{2}\\ln|x|+\\frac{3}{2}\\ln|x+2|+C$",
+            "$\\frac{x^{2}}{2}+3\\ln|x|-3\\ln|x+2|+C$",
+            "$\\frac{3}{2}\\ln|x|-\\frac{3}{2}\\ln|x+2|+C$",
+            "$\\frac{x^{2}}{2}+\\frac{3}{2}\\ln|x|-\\frac{3}{2}\\ln|x+2|+C$"
+          ],
+          "answer": 3,
+          "solution": "الكسر غير فعلي: $x^3+2x^2+3=x(x^2+2x)+3$ ، إذن المقدار $=x+\\dfrac{3}{x(x+2)}=x+\\dfrac{3/2}{x}-\\dfrac{3/2}{x+2}$\nبالتكامل: $\\dfrac{x^2}{2}+\\frac32\\ln|x|-\\frac32\\ln|x+2|+C$",
+          "explain": {
+            "idea": "درجة البسط $3$ أكبر من درجة المقام $2$ ← نقسم أولًا، ثم نجزّئ الباقي.",
+            "steps": [
+              "## أولًا: القسمة",
+              "$x(x^2+2x)=x^3+2x^2$ ، فالبسط $x^3+2x^2+3=x(x^2+2x)+3$",
+              "$\\dfrac{x^3+2x^2+3}{x^2+2x}=x+\\dfrac{3}{x(x+2)}$",
+              "## ثانيًا: التجزئة",
+              "$\\dfrac{3}{x(x+2)}=\\dfrac Ax+\\dfrac{B}{x+2}$ ، و $3=A(x+2)+Bx$",
+              "$x=0$: $3=2A$ ، إذن $A=\\frac32$ ، و $x=-2$: $3=-2B$ ، إذن $B=-\\frac32$",
+              "## ثالثًا: التكامل",
+              "$\\displaystyle\\int x\\,dx+\\frac32\\int\\frac{dx}{x}-\\frac32\\int\\frac{dx}{x+2}=\\frac{x^2}{2}+\\frac32\\ln|x|-\\frac32\\ln|x+2|+C$"
+            ],
+            "wrong": [
+              "الإشارتان معكوستان: $A=+\\frac32$ و $B=-\\frac32$.",
+              "نُسيت القسمة على $2$: من $3=2A$ تكون $A=\\frac32$.",
+              "نُسي ناتج القسمة $x$ وتكامله $\\frac{x^2}{2}$.",
+              null
+            ]
+          },
+          "pattern": "التكامل بالكسور الجزئية: كسر غير فعلي"
+        },
+        {
+          "id": "n2q5",
+          "lesson": "u5-l1",
+          "difficulty": "easy",
+          "tag": "الاقتران من مشتقته (الشروط الأولية)",
+          "text": "منحنى يمرّ بالنقطة $(1,\\,3)$ ، وميل المماس له عند أيّ نقطة $(x,y)$ يُعطى بالعلاقة: $\\dfrac{dy}{dx}=6x^{2}-4x+1$. معادلة المنحنى هي:",
+          "options": [
+            "$y=2x^{3}-2x^{2}+x+3$",
+            "$y=6x^{3}-4x^{2}+x$",
+            "$y=2x^{3}-2x^{2}+x+2$",
+            "$y=12x-4$"
+          ],
+          "answer": 2,
+          "solution": "$y=\\displaystyle\\int(6x^2-4x+1)dx=2x^3-2x^2+x+C$ ، وبالتعويض بالنقطة $(1,3)$: $3=2-2+1+C \\Rightarrow C=2$",
+          "explain": {
+            "idea": "الميل هو $\\frac{dy}{dx}$ ← نكامل لنحصل على $y$ مع ثابت، ثم النقطة تحدّد الثابت.",
+            "steps": [
+              "قاعدة القوة في التكامل: $\\displaystyle\\int x^n\\,dx=\\frac{x^{n+1}}{n+1}+C$ (نزيد الأس واحدًا ونقسم على الأس الجديد)، بشرط $n\\neq-1$",
+              "$y=\\displaystyle\\int(6x^2-4x+1)\\,dx=\\frac{6x^3}{3}-\\frac{4x^2}{2}+x+C=2x^3-2x^2+x+C$",
+              "## إيجاد C",
+              "النقطة $(1,3)$: $3=2(1)^3-2(1)^2+1+C=1+C$ ، إذن $C=2$",
+              "$y=2x^3-2x^2+x+2$"
+            ],
+            "wrong": [
+              "$C$ ليست $y$ النقطة؛ عند $x=1$ هذا البديل يعطي $1+3=4\\neq3$.",
+              "نُسيت القسمة على الأس الجديد، ونُسي الثابت $C$.",
+              null,
+              "هذه مشتقة الميل (المشتقة الثانية) لا التكامل."
+            ]
+          },
+          "pattern": "إيجاد الاقتران بمعلومية مشتقته ونقطة"
         },
         {
           "id": "n2q16",
@@ -1602,6 +1400,272 @@ const mocks: MockSet = {
           "pattern": "المعادلات التفاضلية: الحل الخاص"
         },
         {
+          "id": "n2q15",
+          "lesson": "u5-l5",
+          "difficulty": "medium",
+          "tag": "المساحات والحجوم",
+          "text": "مساحة المنطقة المحصورة بين منحنيي الاقترانين: $f(x)=x^{2}$ و $g(x)=6-x$ (بالوحدات المربعة) هي:",
+          "options": [
+            "$\\frac{125}{3}$",
+            "$\\frac{125}{6}$",
+            "$\\frac{61}{6}$",
+            "$\\frac{64}{3}$"
+          ],
+          "answer": 1,
+          "solution": "نقاط التقاطع: $x^2=6-x \\Rightarrow x^2+x-6=0 \\Rightarrow x=-3,\\ x=2$ ، وفي الفترة $6-x\\ge x^2$\n$\\displaystyle\\int_{-3}^{2}(6-x-x^2)dx=\\left[6x-\\frac{x^2}{2}-\\frac{x^3}{3}\\right]_{-3}^{2}=\\frac{22}{3}+\\frac{27}{2}=\\frac{125}{6}$",
+          "explain": {
+            "idea": "مساحة بين منحنيين ← نجد نقاط التقاطع (حدود التكامل)، ونحدّد أيّهما في الأعلى، ونكامل (الأعلى − الأسفل).",
+            "steps": [
+              "## أولًا: نقاط التقاطع",
+              "$x^2=6-x \\Rightarrow x^2+x-6=0 \\Rightarrow (x+3)(x-2)=0$ ، إذن $x=-3$ و $x=2$",
+              "## ثانيًا: أيّهما في الأعلى؟",
+              "نجرّب نقطة بينهما، $x=0$: $g(0)=6$ و $f(0)=0$ ، فالمستقيم $g$ هو الأعلى",
+              "## ثالثًا: التكامل",
+              "$\\displaystyle\\int_{-3}^2(6-x-x^2)\\,dx=\\left[6x-\\frac{x^2}{2}-\\frac{x^3}{3}\\right]_{-3}^2$",
+              "عند $2$: $12-2-\\frac83=\\frac{22}{3}$",
+              "عند $-3$: $-18-\\frac92+9=-\\frac{27}{2}$",
+              "المساحة: $\\frac{22}{3}-\\left(-\\frac{27}{2}\\right)=\\frac{44}{6}+\\frac{81}{6}=\\frac{125}{6}$"
+            ],
+            "quick": "للتحقّق: مساحة المنطقة بين قطع مكافئ معامله $1$ ومستقيم تساوي مكعّب المسافة بين نقطتي التقاطع مقسومًا على $6$: $\\frac{(2-(-3))^3}{6}=\\frac{5^3}{6}=\\frac{125}{6}$.",
+            "wrong": [
+              "ضعف الناتج الصحيح؛ تحقّقي من التعويض بالحدّين.",
+              null,
+              "تحقّقي من التعويض بالحدّ السفلي: $6(-3)-\\frac{(-3)^2}{2}-\\frac{(-3)^3}{3}=-18-4.5+9=-13.5$ ، فالمساحة $\\frac{22}{3}+13.5=\\frac{125}{6}$.",
+              "تحقّقي: $\\frac{22}{3}+\\frac{27}{2}=\\frac{125}{6}$."
+            ]
+          },
+          "pattern": "المساحة بين منحنيين"
+        },
+        {
+          "id": "n2q7",
+          "lesson": "u5-l2",
+          "difficulty": "easy",
+          "tag": "التكامل بالتعويض",
+          "text": "ناتج: $\\displaystyle\\int \\cos^{4}x\\sin x\\,dx$ هو:",
+          "options": [
+            "$\\frac{\\cos^{5}x}{5}+C$",
+            "$-\\frac{\\sin^{5}x}{5}+C$",
+            "$-\\frac{\\cos^{5}x}{5}+C$",
+            "$-4\\cos^{3}x\\sin^{2}x+C$"
+          ],
+          "answer": 2,
+          "solution": "بالتعويض $u=\\cos x \\Rightarrow du=-\\sin x\\,dx$: $\\displaystyle-\\int u^4du=-\\frac{u^5}{5}+C=-\\frac{\\cos^5x}{5}+C$",
+          "explain": {
+            "idea": "قوة لـ $\\cos$ مضروبة في $\\sin x$ (مشتقة $\\cos$ تقريبًا) ← تعويض $u=\\cos x$.",
+            "steps": [
+              "خطوات التكامل بالتعويض: نختار $u$ (غالبًا ما داخل القوس أو الجذر أو الأس، بحيث تظهر مشتقته في التكامل)، نحسب $du$ ، نحوّل التكامل كله إلى $u$ ، نكامل، ثم نرجع إلى $x$",
+              "$u=\\cos x$ ، $du=-\\sin x\\,dx$ ، إذن $\\sin x\\,dx=-du$",
+              "$\\displaystyle\\int\\cos^4x\\sin x\\,dx=\\int u^4(-du)=-\\frac{u^5}{5}+C$",
+              "$-\\dfrac{\\cos^5x}{5}+C$",
+              "## تحقّق",
+              "$\\left(-\\frac{\\cos^5x}{5}\\right)'=-\\frac{5\\cos^4x\\cdot(-\\sin x)}{5}=\\cos^4x\\sin x$ ✔"
+            ],
+            "wrong": [
+              "نُسيت الإشارة السالبة من $du=-\\sin x\\,dx$.",
+              "المتغيّر الذي نعوّضه $\\cos x$ (المرفوع للقوة) لا $\\sin x$.",
+              null,
+              "هذا ليس تكاملًا؛ يبدو اشتقاقًا خاطئًا."
+            ]
+          },
+          "pattern": "التكامل بالتعويض: اقترانات مثلثية"
+        },
+        {
+          "id": "n2q12",
+          "lesson": "u5-l4",
+          "difficulty": "easy",
+          "tag": "التكامل بالأجزاء",
+          "text": "ناتج: $\\displaystyle\\int (2x+1)e^{x}\\,dx$ هو:",
+          "options": [
+            "$(2x-1)e^{x}+C$",
+            "$(2x+1)e^{x}+C$",
+            "$(2x+3)e^{x}+C$",
+            "$(x^{2}+x)e^{x}+C$"
+          ],
+          "answer": 0,
+          "solution": "بالأجزاء: $u=2x+1 \\Rightarrow du=2\\,dx$ ، $dv=e^xdx \\Rightarrow v=e^x$\n$(2x+1)e^x-\\displaystyle\\int2e^xdx=(2x+1)e^x-2e^x+C=(2x-1)e^x+C$",
+          "explain": {
+            "idea": "كثير حدود × أسّي ← بالأجزاء، مع $u=2x+1$ (يصبح ثابتًا بالاشتقاق).",
+            "steps": [
+              "التكامل بالأجزاء: $\\displaystyle\\int u\\,dv=uv-\\int v\\,du$ ، ونختار $u$ الحدّ الذي يصبح أبسط بالاشتقاق ($\\ln x$ أولًا، ثم كثير الحدود، ثم المثلثي أو الأسّي)",
+              "$u=2x+1$ ، $du=2\\,dx$ ، $dv=e^x\\,dx$ ، $v=e^x$",
+              "$(2x+1)e^x-\\displaystyle\\int2e^x\\,dx=(2x+1)e^x-2e^x$",
+              "نُخرج $e^x$: $(2x+1-2)e^x=(2x-1)e^x+C$",
+              "## تحقّق",
+              "$\\left((2x-1)e^x\\right)'=2e^x+(2x-1)e^x=(2x+1)e^x$ ✔"
+            ],
+            "wrong": [
+              null,
+              "نُسي الحدّ $-\\int v\\,du=-2e^x$. اشتقاق هذا البديل يعطي $(2x+3)e^x$.",
+              "الحدّ $-\\int2e^x\\,dx$ سالب.",
+              "لا يجوز تكامل كل عامل وحده ثم ضربهما."
+            ]
+          },
+          "pattern": "التكامل بالأجزاء"
+        },
+        {
+          "id": "n2q10",
+          "lesson": "u5-l3",
+          "difficulty": "medium",
+          "tag": "التكامل بالكسور الجزئية",
+          "text": "قيمة: $\\displaystyle\\int_{3}^{4}\\frac{5}{(x-2)(x+3)}\\,dx$ هي:",
+          "options": [
+            "$\\ln\\frac{12}{7}$",
+            "$\\ln\\frac{7}{12}$",
+            "$\\ln 12$",
+            "$\\ln\\frac{2}{7}$"
+          ],
+          "answer": 0,
+          "solution": "$\\dfrac{5}{(x-2)(x+3)}=\\dfrac{1}{x-2}-\\dfrac{1}{x+3}$\n$\\big[\\ln|x-2|-\\ln|x+3|\\big]_3^4=(\\ln2-\\ln7)-(0-\\ln6)=\\ln\\dfrac{2\\cdot6}{7}=\\ln\\dfrac{12}{7}$",
+          "explain": {
+            "idea": "كسر بعاملين خطيين ← نجزّئ، نكامل إلى $\\ln$ ، ونعوّض الحدّين ثم نجمع اللوغاريتمات.",
+            "steps": [
+              "## أولًا: التجزئة",
+              "$\\dfrac{5}{(x-2)(x+3)}=\\dfrac{A}{x-2}+\\dfrac{B}{x+3}$ ، و $5=A(x+3)+B(x-2)$",
+              "$x=2$: $5=5A$ ، إذن $A=1$ ، و $x=-3$: $5=-5B$ ، إذن $B=-1$",
+              "## ثانيًا: التكامل",
+              "$\\big[\\ln|x-2|-\\ln|x+3|\\big]_3^4$",
+              "عند $4$: $\\ln2-\\ln7$ ، وعند $3$: $\\ln1-\\ln6=0-\\ln6$",
+              "الفرق: $\\ln2-\\ln7+\\ln6$",
+              "## ثالثًا: التجميع",
+              "$\\ln2+\\ln6-\\ln7=\\ln\\dfrac{2\\times6}{7}=\\ln\\dfrac{12}{7}$"
+            ],
+            "wrong": [
+              null,
+              "مقلوب الناتج (إشارة معكوسة)؛ تأكّدي من طرح قيمة الحدّ السفلي من العلوي.",
+              "نُسي الحدّ $-\\ln7$.",
+              "نُسي التعويض بالحدّ السفلي ($+\\ln6$)."
+            ]
+          },
+          "pattern": "التكامل المحدود بالكسور الجزئية"
+        },
+        {
+          "id": "n2q2",
+          "lesson": "u5-l1",
+          "difficulty": "medium",
+          "tag": "التكامل المحدود وإيجاد الثوابت",
+          "text": "إذا كان: $\\displaystyle\\int_{0}^{a}\\sec^{2}x\\,dx=\\sqrt{3}$ ، حيث $0<a<\\dfrac{\\pi}{2}$ ، فإنّ قيمة الثابت $a$ هي:",
+          "options": [
+            "$\\frac{\\pi}{6}$",
+            "$\\frac{\\pi}{3}$",
+            "$\\frac{\\pi}{4}$",
+            "$\\frac{5\\pi}{12}$"
+          ],
+          "answer": 1,
+          "solution": "$\\displaystyle\\int_0^a\\sec^2x\\,dx=\\big[\\tan x\\big]_0^a=\\tan a=\\sqrt3$ ، وبما أن $0<a<\\frac{\\pi}{2}$ فإن $a=\\dfrac{\\pi}{3}$",
+          "explain": {
+            "idea": "نكامل ونعوّض الحدّين فتنتج معادلة مثلثية بسيطة في $a$ ، ونختار الحلّ داخل الفترة المعطاة.",
+            "steps": [
+              "التكامل المحدود: نجد الاقتران الأصلي $F$ ، ثم $\\displaystyle\\int_a^bf(x)\\,dx=F(b)-F(a)$ (نعوّض الحدّ العلوي ثم نطرح تعويض الحدّ السفلي)",
+              "$\\displaystyle\\int\\sec^2x\\,dx=\\tan x$ (لأن مشتقة $\\tan x$ هي $\\sec^2x$)",
+              "$\\big[\\tan x\\big]_0^a=\\tan a-\\tan0=\\tan a$",
+              "$\\tan a=\\sqrt3$ ، وفي الربع الأول ($0<a<\\frac{\\pi}{2}$) الزاوية التي ظلّها $\\sqrt3$ هي $\\frac{\\pi}{3}$"
+            ],
+            "wrong": [
+              "$\\tan\\frac{\\pi}{6}=\\frac{1}{\\sqrt3}\\neq\\sqrt3$.",
+              null,
+              "$\\tan\\frac{\\pi}{4}=1\\neq\\sqrt3$.",
+              "$\\tan\\frac{5\\pi}{12}=2+\\sqrt3\\neq\\sqrt3$."
+            ],
+            "tip": "احفظي: $\\tan\\frac{\\pi}{6}=\\frac{1}{\\sqrt3}$ ، $\\tan\\frac{\\pi}{4}=1$ ، $\\tan\\frac{\\pi}{3}=\\sqrt3$."
+          },
+          "pattern": "التكامل المحدود: إيجاد ثابت"
+        },
+        {
+          "id": "n2q8",
+          "lesson": "u5-l2",
+          "difficulty": "medium",
+          "tag": "التكامل بالتعويض",
+          "text": "ناتج: $\\displaystyle\\int \\frac{1}{x\\ln x}\\,dx$ ، حيث $x>1$ ، هو:",
+          "options": [
+            "$\\frac{(\\ln x)^{2}}{2}+C$",
+            "$\\ln(\\ln x)+C$",
+            "$\\frac{1}{\\ln x}+C$",
+            "$(\\ln x)^{2}+C$"
+          ],
+          "answer": 1,
+          "solution": "بالتعويض $u=\\ln x \\Rightarrow du=\\frac1xdx$: $\\displaystyle\\int\\frac{du}{u}=\\ln|u|+C=\\ln(\\ln x)+C$ (لأن $\\ln x>0$)",
+          "explain": {
+            "idea": "في المقام $\\ln x$ ، ومشتقته $\\frac1x$ موجودة ← تعويض $u=\\ln x$ ، فيصبح $\\int\\frac{du}{u}$.",
+            "steps": [
+              "خطوات التكامل بالتعويض: نختار $u$ (غالبًا ما داخل القوس أو الجذر أو الأس، بحيث تظهر مشتقته في التكامل)، نحسب $du$ ، نحوّل التكامل كله إلى $u$ ، نكامل، ثم نرجع إلى $x$",
+              "$u=\\ln x$ ، $du=\\frac1x\\,dx$",
+              "$\\displaystyle\\int\\frac{1}{\\ln x}\\cdot\\frac{dx}{x}=\\int\\frac{du}{u}=\\ln|u|+C$",
+              "$x>1$ يعني $\\ln x>0$ ، فلا حاجة للقيمة المطلقة: $\\ln(\\ln x)+C$"
+            ],
+            "wrong": [
+              "هذا تكامل $\\frac{\\ln x}{x}$ ($\\int u\\,du$)، أما هنا فـ $u$ في المقام.",
+              null,
+              "اشتقاق $\\frac{1}{\\ln x}$ يعطي $-\\frac{1}{x(\\ln x)^2}$ لا $\\frac{1}{x\\ln x}$.",
+              "اشتقاق $(\\ln x)^2$ يعطي $\\frac{2\\ln x}{x}$."
+            ]
+          },
+          "pattern": "التكامل بالتعويض: لوغاريتمات"
+        },
+        {
+          "id": "n2q6",
+          "lesson": "u5-l2",
+          "difficulty": "easy",
+          "tag": "التكامل بالتعويض",
+          "text": "ناتج: $\\displaystyle\\int x\\,2^{x^{2}}\\,dx$ هو:",
+          "options": [
+            "$\\frac{2^{x^{2}}}{2\\ln 2}+C$",
+            "$\\frac{2^{x^{2}}}{\\ln 2}+C$",
+            "$2^{x^{2}}\\ln 2+C$",
+            "$\\frac{x^{2}}{2}2^{x^{2}}+C$"
+          ],
+          "answer": 0,
+          "solution": "بالتعويض $u=x^2 \\Rightarrow du=2x\\,dx$: $\\displaystyle\\frac12\\int2^udu=\\frac{2^u}{2\\ln2}+C=\\frac{2^{x^2}}{2\\ln2}+C$",
+          "explain": {
+            "idea": "في الأس $x^2$ ، ومشتقته $2x$ موجودة تقريبًا (لدينا $x$) ← تعويض $u=x^2$.",
+            "steps": [
+              "خطوات التكامل بالتعويض: نختار $u$ (غالبًا ما داخل القوس أو الجذر أو الأس، بحيث تظهر مشتقته في التكامل)، نحسب $du$ ، نحوّل التكامل كله إلى $u$ ، نكامل، ثم نرجع إلى $x$",
+              "$u=x^2$ ، $du=2x\\,dx$ ، إذن $x\\,dx=\\frac12du$",
+              "$\\displaystyle\\int2^{x^2}\\,x\\,dx=\\frac12\\int2^u\\,du$",
+              "$\\displaystyle\\int a^u\\,du=\\frac{a^u}{\\ln a}$ ، فالناتج $\\frac12\\cdot\\dfrac{2^u}{\\ln2}=\\dfrac{2^{x^2}}{2\\ln2}+C$"
+            ],
+            "wrong": [
+              null,
+              "نُسي العامل $\\frac12$ من $x\\,dx=\\frac12du$.",
+              "الضرب في $\\ln2$ للاشتقاق؛ التكامل يقسم عليه.",
+              "اشتقاق هذا البديل لا يعطي $x\\,2^{x^2}$ (لا يُعامل الأس كأنه قوة لـ $x$)."
+            ],
+            "tip": "للتحقّق من أيّ تكامل غير محدود: اشتقّي الناتج، فيجب أن يعطي المقدار الذي داخل التكامل."
+          },
+          "pattern": "التكامل بالتعويض"
+        },
+        {
+          "id": "n2q19",
+          "lesson": "u6-l1",
+          "difficulty": "medium",
+          "tag": "التوازي والاستقامة",
+          "text": "إذا كان: $\\vec{\\mathbf{s}}=\\langle 1,\\,-2,\\,4\\rangle$ ، $\\vec{\\mathbf{k}}=\\langle 2,\\,b,\\,-1\\rangle$ ، وكان المتجه $3\\vec{\\mathbf{s}}-\\vec{\\mathbf{k}}$ يوازي المتجه $\\langle -1,\\,2,\\,-13\\rangle$ ، فإنّ قيمة الثابت $b$ هي:",
+          "options": [
+            "$4$",
+            "$-4$",
+            "$-8$",
+            "$8$"
+          ],
+          "answer": 1,
+          "solution": "$3\\vec{\\mathbf{s}}-\\vec{\\mathbf{k}}=\\langle 1,\\ -6-b,\\ 13\\rangle$ ، ومن المركبتين الأولى والثالثة: $3\\vec{\\mathbf{s}}-\\vec{\\mathbf{k}}=-1\\times\\langle -1,2,-13\\rangle$\nإذن المركبة الثانية: $-6-b=-1(2)=-2 \\Rightarrow b=-4$",
+          "explain": {
+            "idea": "نحسب $3\\vec{\\mathbf{s}}-\\vec{\\mathbf{k}}$ ، ثم التوازي يعني أنه مضاعف للمتجه المعطى؛ نجد المضاعف من المركبات المعلومة.",
+            "steps": [
+              "$3\\vec{\\mathbf{s}}=\\langle 3,-6,12\\rangle$",
+              "$3\\vec{\\mathbf{s}}-\\vec{\\mathbf{k}}=\\langle 3-2,\\ -6-b,\\ 12-(-1)\\rangle=\\langle 1,\\ -6-b,\\ 13\\rangle$",
+              "المتجهان متوازيان إذا كان أحدهما مضاعفًا للآخر: $\\vec{\\mathbf{u}}=k\\vec{\\mathbf{v}}$ لعدد حقيقي $k$",
+              "$\\langle 1,\\ -6-b,\\ 13\\rangle=k\\langle -1,2,-13\\rangle$: من الأولى $k=-1$ ، والثالثة تؤكّد: $13=-1\\times(-13)$ ✔",
+              "الثانية: $-6-b=-1\\times2=-2$ ، إذن $b=-4$"
+            ],
+            "wrong": [
+              "خطأ إشارة: $-6-b=-2$ تعطي $-b=4$ ، أي $b=-4$.",
+              null,
+              "تنتج من أخذ $k=+1$؛ لكن المركبة الأولى $1=k(-1)$ تعطي $k=-1$.",
+              "تحقّقي: $b=8$ يعطي مركبة ثانية $-14$ ، وليست $-1\\times2$."
+            ]
+          },
+          "pattern": "توازي المتجهات وإيجاد ثابت"
+        },
+        {
           "id": "n2q17",
           "lesson": "u6-l1",
           "difficulty": "easy",
@@ -1631,6 +1695,38 @@ const mocks: MockSet = {
             ]
           },
           "pattern": "متجه الوحدة"
+        },
+        {
+          "id": "n2q20",
+          "lesson": "u6-l1",
+          "difficulty": "medium",
+          "tag": "المتجهات: المقدار والوحدة والنقاط",
+          "text": "$ABCD$ متوازي أضلاع، فيه: $A(1,\\,-2,\\,3)$ ، $B(4,\\,0,\\,1)$ ، $C(6,\\,3,\\,2)$. إحداثيات الرأس $D$ هي:",
+          "options": [
+            "$(9,\\,5,\\,0)$",
+            "$(-1,\\,-5,\\,2)$",
+            "$(3,\\,1,\\,4)$",
+            "$(3,\\,1,\\,-4)$"
+          ],
+          "answer": 2,
+          "solution": "$\\overrightarrow{AD}=\\overrightarrow{BC}=\\langle 2,3,1\\rangle$ ، إذن $D=A+\\langle 2,3,1\\rangle=(3,\\,1,\\,4)$",
+          "explain": {
+            "idea": "في متوازي الأضلاع $ABCD$ (الرؤوس بالترتيب) الضلعان المتقابلان $\\overline{AD}$ و $\\overline{BC}$ متساويان ومتوازيان: $\\overrightarrow{AD}=\\overrightarrow{BC}$.",
+            "steps": [
+              "المتجه من النقطة $A$ إلى النقطة $B$: $\\overrightarrow{AB}=B-A$ (إحداثيات النهاية ناقص إحداثيات البداية)",
+              "$\\overrightarrow{BC}=C-B=\\langle 6-4,\\ 3-0,\\ 2-1\\rangle=\\langle 2,3,1\\rangle$",
+              "$D=A+\\overrightarrow{BC}=(1+2,\\ -2+3,\\ 3+1)=(3,1,4)$",
+              "## تحقّق",
+              "قطرا متوازي الأضلاع ينصّف كلٌّ منهما الآخر: منتصف $\\overline{AC}$ هو $(3.5,0.5,2.5)$ ، ومنتصف $\\overline{BD}$ هو $\\left(\\frac{4+3}{2},\\frac{0+1}{2},\\frac{1+4}{2}\\right)=(3.5,0.5,2.5)$ ✔"
+            ],
+            "wrong": [
+              "هذا $B+C-A$ ، أي الرأس المقابل لـ $A$؛ لكن في $ABCD$ الرأس المقابل لـ $A$ هو $C$.",
+              "هذا $A+B-C$ ، يجعل $C$ مقابلًا لـ $D$ ، وهو ترتيب آخر للرؤوس.",
+              null,
+              "المركبة الثالثة: $3+1=4$ لا $-4$."
+            ]
+          },
+          "pattern": "متوازي الأضلاع في الفضاء"
         },
         {
           "id": "n2q18",
@@ -1668,70 +1764,6 @@ const mocks: MockSet = {
           "pattern": "المتجهات في الأشكال الهندسية والنسبة"
         },
         {
-          "id": "n2q19",
-          "lesson": "u6-l1",
-          "difficulty": "medium",
-          "tag": "التوازي والاستقامة",
-          "text": "إذا كان: $\\vec{\\mathbf{s}}=\\langle 1,\\,-2,\\,4\\rangle$ ، $\\vec{\\mathbf{k}}=\\langle 2,\\,b,\\,-1\\rangle$ ، وكان المتجه $3\\vec{\\mathbf{s}}-\\vec{\\mathbf{k}}$ يوازي المتجه $\\langle -1,\\,2,\\,-13\\rangle$ ، فإنّ قيمة الثابت $b$ هي:",
-          "options": [
-            "$4$",
-            "$-4$",
-            "$-8$",
-            "$8$"
-          ],
-          "answer": 1,
-          "solution": "$3\\vec{\\mathbf{s}}-\\vec{\\mathbf{k}}=\\langle 1,\\ -6-b,\\ 13\\rangle$ ، ومن المركبتين الأولى والثالثة: $3\\vec{\\mathbf{s}}-\\vec{\\mathbf{k}}=-1\\times\\langle -1,2,-13\\rangle$\nإذن المركبة الثانية: $-6-b=-1(2)=-2 \\Rightarrow b=-4$",
-          "explain": {
-            "idea": "نحسب $3\\vec{\\mathbf{s}}-\\vec{\\mathbf{k}}$ ، ثم التوازي يعني أنه مضاعف للمتجه المعطى؛ نجد المضاعف من المركبات المعلومة.",
-            "steps": [
-              "$3\\vec{\\mathbf{s}}=\\langle 3,-6,12\\rangle$",
-              "$3\\vec{\\mathbf{s}}-\\vec{\\mathbf{k}}=\\langle 3-2,\\ -6-b,\\ 12-(-1)\\rangle=\\langle 1,\\ -6-b,\\ 13\\rangle$",
-              "المتجهان متوازيان إذا كان أحدهما مضاعفًا للآخر: $\\vec{\\mathbf{u}}=k\\vec{\\mathbf{v}}$ لعدد حقيقي $k$",
-              "$\\langle 1,\\ -6-b,\\ 13\\rangle=k\\langle -1,2,-13\\rangle$: من الأولى $k=-1$ ، والثالثة تؤكّد: $13=-1\\times(-13)$ ✔",
-              "الثانية: $-6-b=-1\\times2=-2$ ، إذن $b=-4$"
-            ],
-            "wrong": [
-              "خطأ إشارة: $-6-b=-2$ تعطي $-b=4$ ، أي $b=-4$.",
-              null,
-              "تنتج من أخذ $k=+1$؛ لكن المركبة الأولى $1=k(-1)$ تعطي $k=-1$.",
-              "تحقّقي: $b=8$ يعطي مركبة ثانية $-14$ ، وليست $-1\\times2$."
-            ]
-          },
-          "pattern": "توازي المتجهات وإيجاد ثابت"
-        },
-        {
-          "id": "n2q20",
-          "lesson": "u6-l1",
-          "difficulty": "medium",
-          "tag": "المتجهات: المقدار والوحدة والنقاط",
-          "text": "$ABCD$ متوازي أضلاع، فيه: $A(1,\\,-2,\\,3)$ ، $B(4,\\,0,\\,1)$ ، $C(6,\\,3,\\,2)$. إحداثيات الرأس $D$ هي:",
-          "options": [
-            "$(9,\\,5,\\,0)$",
-            "$(-1,\\,-5,\\,2)$",
-            "$(3,\\,1,\\,4)$",
-            "$(3,\\,1,\\,-4)$"
-          ],
-          "answer": 2,
-          "solution": "$\\overrightarrow{AD}=\\overrightarrow{BC}=\\langle 2,3,1\\rangle$ ، إذن $D=A+\\langle 2,3,1\\rangle=(3,\\,1,\\,4)$",
-          "explain": {
-            "idea": "في متوازي الأضلاع $ABCD$ (الرؤوس بالترتيب) الضلعان المتقابلان $\\overline{AD}$ و $\\overline{BC}$ متساويان ومتوازيان: $\\overrightarrow{AD}=\\overrightarrow{BC}$.",
-            "steps": [
-              "المتجه من النقطة $A$ إلى النقطة $B$: $\\overrightarrow{AB}=B-A$ (إحداثيات النهاية ناقص إحداثيات البداية)",
-              "$\\overrightarrow{BC}=C-B=\\langle 6-4,\\ 3-0,\\ 2-1\\rangle=\\langle 2,3,1\\rangle$",
-              "$D=A+\\overrightarrow{BC}=(1+2,\\ -2+3,\\ 3+1)=(3,1,4)$",
-              "## تحقّق",
-              "قطرا متوازي الأضلاع ينصّف كلٌّ منهما الآخر: منتصف $\\overline{AC}$ هو $(3.5,0.5,2.5)$ ، ومنتصف $\\overline{BD}$ هو $\\left(\\frac{4+3}{2},\\frac{0+1}{2},\\frac{1+4}{2}\\right)=(3.5,0.5,2.5)$ ✔"
-            ],
-            "wrong": [
-              "هذا $B+C-A$ ، أي الرأس المقابل لـ $A$؛ لكن في $ABCD$ الرأس المقابل لـ $A$ هو $C$.",
-              "هذا $A+B-C$ ، يجعل $C$ مقابلًا لـ $D$ ، وهو ترتيب آخر للرؤوس.",
-              null,
-              "المركبة الثالثة: $3+1=4$ لا $-4$."
-            ]
-          },
-          "pattern": "متوازي الأضلاع في الفضاء"
-        },
-        {
           "id": "n2q21",
           "lesson": "u6-l2",
           "difficulty": "medium",
@@ -1762,39 +1794,35 @@ const mocks: MockSet = {
           "pattern": "تقاطع مستقيم مع مستوى إحداثي"
         },
         {
-          "id": "n2q22",
-          "lesson": "u6-l2",
-          "difficulty": "hard",
-          "tag": "المستقيمات في الفضاء",
-          "text": "العلاقة بين المستقيمين: $\\vec{\\mathbf{r}}_1=\\langle 1,1,2\\rangle+t\\langle 1,0,-1\\rangle$ و $\\vec{\\mathbf{r}}_2=\\langle 2,3,0\\rangle+s\\langle 0,1,1\\rangle$ هي أنّهما:",
+          "id": "n2q25",
+          "lesson": "u6-l3",
+          "difficulty": "medium",
+          "tag": "الضرب القياسي والزوايا",
+          "text": "إذا كانت $M,\\ N,\\ P$ ثلاث نقاط في الفضاء، وكان: $\\overrightarrow{MN}=\\langle 2,\\,-1,\\,3\\rangle$ ، $\\overrightarrow{NP}=\\langle 0,\\,3,\\,-1\\rangle$ ، فإنّ $\\overrightarrow{NM}\\cdot\\overrightarrow{MP}$ يساوي:",
           "options": [
-            "متخالفان",
-            "متوازيان",
-            "متقاطعان",
-            "منطبقان"
+            "$8$",
+            "$-6$",
+            "$12$",
+            "$-8$"
           ],
-          "answer": 0,
-          "solution": "متجها الاتجاه غير متوازيين. نساوي الإحداثيات: $1+t=2$ ، $1=3+s$ ، $2-t=s$\nمن الأولى $t=1$ ، ومن الثانية $s=-2$ ، وبالتعويض في الثالثة: $1\\ne-2$ ، إذن المستقيمان متخالفان",
+          "answer": 3,
+          "solution": "$\\overrightarrow{MP}=\\overrightarrow{MN}+\\overrightarrow{NP}=\\langle 2,2,2\\rangle$ ، و $\\overrightarrow{NM}=-\\overrightarrow{MN}=\\langle -2,1,-3\\rangle$\n$\\overrightarrow{NM}\\cdot\\overrightarrow{MP}=-4+2-6=-8$",
           "explain": {
-            "idea": "نفحص التوازي أولًا (من متجهي الاتجاه)، ثم نبحث عن نقطة مشتركة بحلّ معادلات الإحداثيات.",
+            "idea": "نعبّر عن المتجهين المطلوبين بالمعطيين: $\\overrightarrow{NM}=-\\overrightarrow{MN}$ ، و $\\overrightarrow{MP}=\\overrightarrow{MN}+\\overrightarrow{NP}$ (من $M$ إلى $N$ ثم إلى $P$).",
             "steps": [
-              "العلاقة بين مستقيمين: إذا توازى متجها الاتجاه فهما متوازيان أو منطبقان (نختبر نقطة من أحدهما على الآخر)، وإلّا فهما متقاطعان أو متخالفان (نحلّ معادلات تساوي الإحداثيات)",
-              "## أولًا: التوازي",
-              "$\\langle 1,0,-1\\rangle$ و $\\langle 0,1,1\\rangle$: المركبة الأولى في الثاني صفر وفي الأول $1$ ، فلا يوجد $k$ يجعل أحدهما مضاعفًا للآخر ← غير متوازيين",
-              "## ثانيًا: هل يتقاطعان؟",
-              "$x$: $1+t=2$ ، إذن $t=1$",
-              "$y$: $1=3+s$ ، إذن $s=-2$",
-              "$z$: $2-t=s$؟ الطرف الأيسر $2-1=1$ والأيمن $-2$ ، و $1\\neq-2$",
-              "لا توجد نقطة مشتركة، وهما غير متوازيين، إذن متخالفان"
+              "$\\overrightarrow{MP}=\\langle 2+0,\\ -1+3,\\ 3-1\\rangle=\\langle 2,2,2\\rangle$",
+              "$\\overrightarrow{NM}=\\langle -2,\\ 1,\\ -3\\rangle$ (عكس $\\overrightarrow{MN}$)",
+              "الضرب القياسي: $\\langle a_1,a_2,a_3\\rangle\\cdot\\langle b_1,b_2,b_3\\rangle=a_1b_1+a_2b_2+a_3b_3$ ، وأيضًا $\\vec{\\mathbf{u}}\\cdot\\vec{\\mathbf{v}}=|\\vec{\\mathbf{u}}||\\vec{\\mathbf{v}}|\\cos\\theta$ ، والمتجهان متعامدان إذا كان ضربهما القياسي صفرًا",
+              "$\\overrightarrow{NM}\\cdot\\overrightarrow{MP}=(-2)(2)+(1)(2)+(-3)(2)=-4+2-6=-8$"
             ],
             "wrong": [
-              null,
-              "متجها الاتجاه ليسا مضاعفين، فالمستقيمان غير متوازيين.",
-              "قيم $t$ و $s$ من معادلتين لا تحقّق الثالثة، فلا نقطة مشتركة.",
-              "المنطبقان متوازيان أصلًا، وهذان غير متوازيين."
+              "هذا $\\overrightarrow{MN}\\cdot\\overrightarrow{MP}$؛ المطلوب $\\overrightarrow{NM}$ وهو عكسه.",
+              "هذا $\\overrightarrow{MN}\\cdot\\overrightarrow{NP}$؛ المطلوب مع $\\overrightarrow{MP}$.",
+              "هذا $|\\overrightarrow{MP}|^2=4+4+4$.",
+              null
             ]
           },
-          "pattern": "العلاقة بين مستقيمين"
+          "pattern": "الضرب القياسي ومتجهات بين نقاط"
         },
         {
           "id": "n2q23",
@@ -1832,6 +1860,41 @@ const mocks: MockSet = {
           "pattern": "مسقط العمود من نقطة على مستقيم"
         },
         {
+          "id": "n2q22",
+          "lesson": "u6-l2",
+          "difficulty": "hard",
+          "tag": "المستقيمات في الفضاء",
+          "text": "العلاقة بين المستقيمين: $\\vec{\\mathbf{r}}_1=\\langle 1,1,2\\rangle+t\\langle 1,0,-1\\rangle$ و $\\vec{\\mathbf{r}}_2=\\langle 2,3,0\\rangle+s\\langle 0,1,1\\rangle$ هي أنّهما:",
+          "options": [
+            "متخالفان",
+            "متوازيان",
+            "متقاطعان",
+            "منطبقان"
+          ],
+          "answer": 0,
+          "solution": "متجها الاتجاه غير متوازيين. نساوي الإحداثيات: $1+t=2$ ، $1=3+s$ ، $2-t=s$\nمن الأولى $t=1$ ، ومن الثانية $s=-2$ ، وبالتعويض في الثالثة: $1\\ne-2$ ، إذن المستقيمان متخالفان",
+          "explain": {
+            "idea": "نفحص التوازي أولًا (من متجهي الاتجاه)، ثم نبحث عن نقطة مشتركة بحلّ معادلات الإحداثيات.",
+            "steps": [
+              "العلاقة بين مستقيمين: إذا توازى متجها الاتجاه فهما متوازيان أو منطبقان (نختبر نقطة من أحدهما على الآخر)، وإلّا فهما متقاطعان أو متخالفان (نحلّ معادلات تساوي الإحداثيات)",
+              "## أولًا: التوازي",
+              "$\\langle 1,0,-1\\rangle$ و $\\langle 0,1,1\\rangle$: المركبة الأولى في الثاني صفر وفي الأول $1$ ، فلا يوجد $k$ يجعل أحدهما مضاعفًا للآخر ← غير متوازيين",
+              "## ثانيًا: هل يتقاطعان؟",
+              "$x$: $1+t=2$ ، إذن $t=1$",
+              "$y$: $1=3+s$ ، إذن $s=-2$",
+              "$z$: $2-t=s$؟ الطرف الأيسر $2-1=1$ والأيمن $-2$ ، و $1\\neq-2$",
+              "لا توجد نقطة مشتركة، وهما غير متوازيين، إذن متخالفان"
+            ],
+            "wrong": [
+              null,
+              "متجها الاتجاه ليسا مضاعفين، فالمستقيمان غير متوازيين.",
+              "قيم $t$ و $s$ من معادلتين لا تحقّق الثالثة، فلا نقطة مشتركة.",
+              "المنطبقان متوازيان أصلًا، وهذان غير متوازيين."
+            ]
+          },
+          "pattern": "العلاقة بين مستقيمين"
+        },
+        {
           "id": "n2q24",
           "lesson": "u6-l3",
           "difficulty": "easy",
@@ -1861,37 +1924,6 @@ const mocks: MockSet = {
             ]
           },
           "pattern": "الزاوية بين متجهين"
-        },
-        {
-          "id": "n2q25",
-          "lesson": "u6-l3",
-          "difficulty": "medium",
-          "tag": "الضرب القياسي والزوايا",
-          "text": "إذا كانت $M,\\ N,\\ P$ ثلاث نقاط في الفضاء، وكان: $\\overrightarrow{MN}=\\langle 2,\\,-1,\\,3\\rangle$ ، $\\overrightarrow{NP}=\\langle 0,\\,3,\\,-1\\rangle$ ، فإنّ $\\overrightarrow{NM}\\cdot\\overrightarrow{MP}$ يساوي:",
-          "options": [
-            "$8$",
-            "$-6$",
-            "$12$",
-            "$-8$"
-          ],
-          "answer": 3,
-          "solution": "$\\overrightarrow{MP}=\\overrightarrow{MN}+\\overrightarrow{NP}=\\langle 2,2,2\\rangle$ ، و $\\overrightarrow{NM}=-\\overrightarrow{MN}=\\langle -2,1,-3\\rangle$\n$\\overrightarrow{NM}\\cdot\\overrightarrow{MP}=-4+2-6=-8$",
-          "explain": {
-            "idea": "نعبّر عن المتجهين المطلوبين بالمعطيين: $\\overrightarrow{NM}=-\\overrightarrow{MN}$ ، و $\\overrightarrow{MP}=\\overrightarrow{MN}+\\overrightarrow{NP}$ (من $M$ إلى $N$ ثم إلى $P$).",
-            "steps": [
-              "$\\overrightarrow{MP}=\\langle 2+0,\\ -1+3,\\ 3-1\\rangle=\\langle 2,2,2\\rangle$",
-              "$\\overrightarrow{NM}=\\langle -2,\\ 1,\\ -3\\rangle$ (عكس $\\overrightarrow{MN}$)",
-              "الضرب القياسي: $\\langle a_1,a_2,a_3\\rangle\\cdot\\langle b_1,b_2,b_3\\rangle=a_1b_1+a_2b_2+a_3b_3$ ، وأيضًا $\\vec{\\mathbf{u}}\\cdot\\vec{\\mathbf{v}}=|\\vec{\\mathbf{u}}||\\vec{\\mathbf{v}}|\\cos\\theta$ ، والمتجهان متعامدان إذا كان ضربهما القياسي صفرًا",
-              "$\\overrightarrow{NM}\\cdot\\overrightarrow{MP}=(-2)(2)+(1)(2)+(-3)(2)=-4+2-6=-8$"
-            ],
-            "wrong": [
-              "هذا $\\overrightarrow{MN}\\cdot\\overrightarrow{MP}$؛ المطلوب $\\overrightarrow{NM}$ وهو عكسه.",
-              "هذا $\\overrightarrow{MN}\\cdot\\overrightarrow{NP}$؛ المطلوب مع $\\overrightarrow{MP}$.",
-              "هذا $|\\overrightarrow{MP}|^2=4+4+4$.",
-              null
-            ]
-          },
-          "pattern": "الضرب القياسي ومتجهات بين نقاط"
         },
         {
           "id": "n2q26",
@@ -2057,6 +2089,38 @@ const mocks: MockSet = {
         8,
         7,
         7
+      ],
+      "sourceOrder": [
+        2,
+        13,
+        0,
+        12,
+        3,
+        8,
+        10,
+        4,
+        15,
+        14,
+        6,
+        11,
+        9,
+        1,
+        7,
+        5,
+        18,
+        16,
+        19,
+        17,
+        20,
+        24,
+        22,
+        21,
+        23,
+        25,
+        26,
+        27,
+        28,
+        29
       ]
     },
     {
@@ -2065,6 +2129,69 @@ const mocks: MockSet = {
       "title": "النموذج (3)",
       "minutes": 90,
       "questions": [
+        {
+          "id": "n3q7",
+          "lesson": "u5-l2",
+          "difficulty": "medium",
+          "tag": "التكامل بالتعويض",
+          "text": "ناتج: $\\displaystyle\\int \\frac{\\sec^{2}x}{\\sqrt{\\tan x}}\\,dx$ هو:",
+          "options": [
+            "$\\frac{1}{2}\\sqrt{\\tan x}+C$",
+            "$\\frac{2}{3}\\sqrt{\\tan^{3}x}+C$",
+            "$2\\sqrt{\\tan x}+C$",
+            "$2\\sqrt{\\sec x}+C$"
+          ],
+          "answer": 2,
+          "solution": "بالتعويض $u=\\tan x \\Rightarrow du=\\sec^2x\\,dx$: $\\displaystyle\\int u^{-\\frac12}du=2u^{\\frac12}+C=2\\sqrt{\\tan x}+C$",
+          "explain": {
+            "idea": "تحت الجذر $\\tan x$ ، ومشتقته $\\sec^2x$ في البسط ← تعويض $u=\\tan x$.",
+            "steps": [
+              "خطوات التكامل بالتعويض: نختار $u$ (غالبًا ما داخل القوس أو الجذر أو الأس، بحيث تظهر مشتقته في التكامل)، نحسب $du$ ، نحوّل التكامل كله إلى $u$ ، نكامل، ثم نرجع إلى $x$",
+              "$u=\\tan x$ ، $du=\\sec^2x\\,dx$",
+              "$\\displaystyle\\int\\frac{du}{\\sqrt u}=\\int u^{-\\frac12}\\,du$",
+              "قاعدة القوة في التكامل: $\\displaystyle\\int x^n\\,dx=\\frac{x^{n+1}}{n+1}+C$ (نزيد الأس واحدًا ونقسم على الأس الجديد)، بشرط $n\\neq-1$",
+              "$\\dfrac{u^{\\frac12}}{\\frac12}=2u^{\\frac12}=2\\sqrt u$ ، والناتج $2\\sqrt{\\tan x}+C$"
+            ],
+            "wrong": [
+              "القسمة على $\\frac12$ تعني الضرب في $2$.",
+              "هذا تكامل $u^{\\frac12}$؛ لكن الجذر في المقام فالأس $-\\frac12$.",
+              null,
+              "بعد التعويض نرجع إلى $u=\\tan x$ لا $\\sec x$."
+            ]
+          },
+          "pattern": "التكامل بالتعويض: اقترانات مثلثية"
+        },
+        {
+          "id": "n3q14",
+          "lesson": "u5-l5",
+          "difficulty": "medium",
+          "tag": "المساحات والحجوم",
+          "text": "يُبيّن الشكل الآتي منحنى الاقتران: $f(x)=\\dfrac{2x}{x^{2}+1}$. مساحة المنطقة المُظلَّلة المحصورة بين منحنى الاقتران $f(x)$ والمحور $x$ والمستقيم $x=2$ (بالوحدات المربعة) هي:",
+          "options": [
+            "$2\\ln 5$",
+            "$\\ln 5$",
+            "$\\frac{1}{2}\\ln 5$",
+            "$\\ln 3$"
+          ],
+          "answer": 1,
+          "solution": "المنحنى يمرّ بنقطة الأصل، و $f(x)\\ge0$ في $[0,2]$:\n$\\displaystyle\\int_0^2\\frac{2x}{x^2+1}dx=\\big[\\ln(x^2+1)\\big]_0^2=\\ln5-\\ln1=\\ln5$",
+          "explain": {
+            "idea": "البسط $2x$ مشتقة المقام $x^2+1$ ← التكامل $\\ln$ المقام مباشرة.",
+            "steps": [
+              "من الشكل: المنطقة من $x=0$ (المنحنى يمرّ بالأصل) إلى $x=2$ ، والمنحنى فوق المحور",
+              "قاعدة: $\\displaystyle\\int\\frac{g'(x)}{g(x)}\\,dx=\\ln|g(x)|$ ، وهنا $g(x)=x^2+1$ و $g'(x)=2x$",
+              "$\\big[\\ln(x^2+1)\\big]_0^2=\\ln5-\\ln1=\\ln5-0=\\ln5$"
+            ],
+            "wrong": [
+              "البسط $2x$ هو المشتقة بالضبط، فلا حاجة لضرب إضافي في $2$.",
+              null,
+              "لا نقسم على $2$ لأن البسط $2x$ (لا $x$).",
+              "عند $x=2$: $x^2+1=5$ لا $3$."
+            ]
+          },
+          "figure": "fig/n3q14.svg",
+          "pattern": "المساحة تحت منحنى من الشكل"
+        },
         {
           "id": "n3q1",
           "lesson": "u5-l1",
@@ -2095,70 +2222,6 @@ const mocks: MockSet = {
             "tip": "للتحقّق من أيّ تكامل غير محدود: اشتقّي الناتج، فيجب أن يعطي المقدار الذي داخل التكامل."
           },
           "pattern": "تكامل الاقترانات المثلثية"
-        },
-        {
-          "id": "n3q2",
-          "lesson": "u5-l1",
-          "difficulty": "easy",
-          "tag": "تكامل الاقترانات الخاصة",
-          "text": "ناتج: $\\displaystyle\\int 2^{5x}\\,dx$ هو:",
-          "options": [
-            "$\\frac{2^{5x}}{\\ln 2}+C$",
-            "$5\\cdot 2^{5x}\\ln 2+C$",
-            "$\\frac{2^{5x}}{5\\ln 2}+C$",
-            "$\\frac{2^{5x+1}}{5x+1}+C$"
-          ],
-          "answer": 2,
-          "solution": "$\\displaystyle\\int a^{kx}dx=\\frac{a^{kx}}{k\\ln a}+C$ ، إذن $\\displaystyle\\int2^{5x}dx=\\frac{2^{5x}}{5\\ln2}+C$",
-          "explain": {
-            "idea": "أسّي أساسه عدد غير $e$ ، والأس $5x$ ← نقسم على $\\ln2$ (لأساس 2) وعلى $5$ (معامل $x$).",
-            "steps": [
-              "اشتقاق $2^{5x}$ بالسلسلة: $(2^{5x})'=2^{5x}\\ln2\\times5$",
-              "التكامل عكس ذلك، فنقسم على $5\\ln2$: $\\displaystyle\\int2^{5x}\\,dx=\\frac{2^{5x}}{5\\ln2}+C$",
-              "## تحقّق",
-              "$\\left(\\dfrac{2^{5x}}{5\\ln2}\\right)'=\\dfrac{2^{5x}\\times5\\ln2}{5\\ln2}=2^{5x}$ ✔"
-            ],
-            "wrong": [
-              "نُسيت القسمة على معامل $x$ وهو $5$.",
-              "هذه مشتقة $2^{5x}$ لا تكاملها.",
-              null,
-              "قاعدة القوة لا تصلح عندما يكون المتغيّر في الأس."
-            ]
-          },
-          "pattern": "تكامل الاقتران الأسي"
-        },
-        {
-          "id": "n3q3",
-          "lesson": "u5-l1",
-          "difficulty": "medium",
-          "tag": "تكامل الاقترانات الخاصة",
-          "text": "قيمة: $\\displaystyle\\int_{0}^{\\frac{\\pi}{4}}(1-2\\sin^{2}x)\\,dx$ هي:",
-          "options": [
-            "$\\frac{1}{2}$",
-            "$1$",
-            "$\\frac{\\pi}{4}-\\frac{1}{2}$",
-            "$-\\frac{1}{2}$"
-          ],
-          "answer": 0,
-          "solution": "$1-2\\sin^2x=\\cos2x$ ، إذن $\\displaystyle\\int_0^{\\pi/4}\\cos2x\\,dx=\\left[\\frac12\\sin2x\\right]_0^{\\pi/4}=\\frac12\\sin\\frac{\\pi}{2}-0=\\frac12$",
-          "explain": {
-            "idea": "$1-2\\sin^2x=\\cos2x$ (إحدى صور $\\cos2x$) ← نكامل $\\cos2x$ بدل مربع الجيب.",
-            "steps": [
-              "## أولًا: المتطابقة",
-              "صور $\\cos2x$: $\\cos^2x-\\sin^2x$ ، $2\\cos^2x-1$ ، $1-2\\sin^2x$",
-              "إذن $1-2\\sin^2x=\\cos2x$",
-              "## ثانيًا: التكامل",
-              "$\\displaystyle\\int\\cos2x\\,dx=\\frac12\\sin2x$",
-              "$\\left[\\frac12\\sin2x\\right]_0^{\\pi/4}=\\frac12\\sin\\frac{\\pi}{2}-\\frac12\\sin0=\\frac12(1)-0=\\frac12$"
-            ],
-            "wrong": [
-              null,
-              "نُسي العامل $\\frac12$ الناتج عن معامل $x$ في $\\cos2x$.",
-              "هذا قيمة $\\int_0^{\\pi/4}2\\sin^2x\\,dx$ (الحدّ المطروح) لا المقدار كله.",
-              "$\\cos2x$ موجب في $\\left[0,\\frac{\\pi}{4}\\right]$ ، فالتكامل موجب."
-            ]
-          },
-          "pattern": "تكامل باستعمال متطابقات ضعف الزاوية"
         },
         {
           "id": "n3q4",
@@ -2195,135 +2258,6 @@ const mocks: MockSet = {
           "pattern": "إيجاد الاقتران بمعلومية مشتقته ونقطة"
         },
         {
-          "id": "n3q5",
-          "lesson": "u5-l1",
-          "difficulty": "hard",
-          "tag": "تطبيقات الحركة",
-          "text": "يتحرّك جسم في مسار مستقيم، وتُعطى سرعته بالاقتران: $v(t)=3t^{2}-12$ ، حيث $t$ الزمن بالثواني، و $v$ سرعته بالمتر لكل ثانية. المسافة الكلية التي قطعها الجسم في الفترة الزمنية $[0,\\,3]$ هي:",
-          "options": [
-            "$9\\ \\text{m}$",
-            "$23\\ \\text{m}$",
-            "$16\\ \\text{m}$",
-            "$7\\ \\text{m}$"
-          ],
-          "answer": 1,
-          "solution": "$v(t)=0 \\Rightarrow t=2$ ، والسرعة سالبة في $[0,2)$ وموجبة في $(2,3]$\n$\\displaystyle\\int_0^2(3t^2-12)dt=\\big[t^3-12t\\big]_0^2=-16$ ، $\\displaystyle\\int_2^3(3t^2-12)dt=-9-(-16)=7$\nالمسافة $=|-16|+7=23\\ \\text{m}$",
-          "explain": {
-            "idea": "المسافة الكلية = $\\int|v|\\,dt$ ← نجد متى تغيّر السرعة إشارتها، ونقسم الفترة عندها.",
-            "steps": [
-              "## أولًا: تغيّر الإشارة",
-              "$3t^2-12=0 \\Rightarrow t^2=4 \\Rightarrow t=2$ (الزمن موجب)",
-              "عند $t=1$: $v=-9<0$ ، وعند $t=3$: $v=15>0$ ، فالسرعة سالبة قبل $2$ وموجبة بعدها",
-              "## ثانيًا: التكامل على كل جزء",
-              "الاقتران الأصلي: $t^3-12t$",
-              "$[0,2]$: $(8-24)-0=-16$ ، والمسافة $16$",
-              "$[2,3]$: $(27-36)-(8-24)=-9+16=7$",
-              "المسافة الكلية: $16+7=23\\ \\text{m}$"
-            ],
-            "wrong": [
-              "$9$ هي القيمة المطلقة للإزاحة $-16+7=-9$ ، لا المسافة.",
-              null,
-              "هذه مسافة الجزء الأول فقط.",
-              "هذه مسافة الجزء الثاني فقط."
-            ]
-          },
-          "pattern": "الحركة: المسافة الكلية من السرعة"
-        },
-        {
-          "id": "n3q6",
-          "lesson": "u5-l2",
-          "difficulty": "easy",
-          "tag": "التكامل بالتعويض",
-          "text": "ناتج: $\\displaystyle\\int \\frac{e^{x}}{(1+e^{x})^{2}}\\,dx$ هو:",
-          "options": [
-            "$\\frac{1}{1+e^{x}}+C$",
-            "$\\ln(1+e^{x})+C$",
-            "$-\\frac{1}{(1+e^{x})^{2}}+C$",
-            "$-\\frac{1}{1+e^{x}}+C$"
-          ],
-          "answer": 3,
-          "solution": "بالتعويض $u=1+e^x \\Rightarrow du=e^xdx$: $\\displaystyle\\int u^{-2}du=-u^{-1}+C=-\\frac{1}{1+e^x}+C$",
-          "explain": {
-            "idea": "المقام $(1+e^x)^2$ ، ومشتقة ما داخله $e^x$ موجودة في البسط ← تعويض $u=1+e^x$.",
-            "steps": [
-              "خطوات التكامل بالتعويض: نختار $u$ (غالبًا ما داخل القوس أو الجذر أو الأس، بحيث تظهر مشتقته في التكامل)، نحسب $du$ ، نحوّل التكامل كله إلى $u$ ، نكامل، ثم نرجع إلى $x$",
-              "$u=1+e^x$ ، $du=e^x\\,dx$",
-              "$\\displaystyle\\int\\frac{e^x\\,dx}{(1+e^x)^2}=\\int u^{-2}\\,du=\\frac{u^{-1}}{-1}=-\\frac1u+C$",
-              "$-\\dfrac{1}{1+e^x}+C$"
-            ],
-            "wrong": [
-              "تكامل $u^{-2}$ هو $-u^{-1}$ (القسمة على الأس الجديد $-1$).",
-              "$\\ln u$ هو تكامل $u^{-1}$ ، والقوة هنا $-2$.",
-              "لم يُرفع الأس واحدًا: $u^{-2}$ يصبح $u^{-1}$.",
-              null
-            ]
-          },
-          "pattern": "التكامل بالتعويض"
-        },
-        {
-          "id": "n3q7",
-          "lesson": "u5-l2",
-          "difficulty": "medium",
-          "tag": "التكامل بالتعويض",
-          "text": "ناتج: $\\displaystyle\\int \\frac{\\sec^{2}x}{\\sqrt{\\tan x}}\\,dx$ هو:",
-          "options": [
-            "$\\frac{1}{2}\\sqrt{\\tan x}+C$",
-            "$\\frac{2}{3}\\sqrt{\\tan^{3}x}+C$",
-            "$2\\sqrt{\\tan x}+C$",
-            "$2\\sqrt{\\sec x}+C$"
-          ],
-          "answer": 2,
-          "solution": "بالتعويض $u=\\tan x \\Rightarrow du=\\sec^2x\\,dx$: $\\displaystyle\\int u^{-\\frac12}du=2u^{\\frac12}+C=2\\sqrt{\\tan x}+C$",
-          "explain": {
-            "idea": "تحت الجذر $\\tan x$ ، ومشتقته $\\sec^2x$ في البسط ← تعويض $u=\\tan x$.",
-            "steps": [
-              "خطوات التكامل بالتعويض: نختار $u$ (غالبًا ما داخل القوس أو الجذر أو الأس، بحيث تظهر مشتقته في التكامل)، نحسب $du$ ، نحوّل التكامل كله إلى $u$ ، نكامل، ثم نرجع إلى $x$",
-              "$u=\\tan x$ ، $du=\\sec^2x\\,dx$",
-              "$\\displaystyle\\int\\frac{du}{\\sqrt u}=\\int u^{-\\frac12}\\,du$",
-              "قاعدة القوة في التكامل: $\\displaystyle\\int x^n\\,dx=\\frac{x^{n+1}}{n+1}+C$ (نزيد الأس واحدًا ونقسم على الأس الجديد)، بشرط $n\\neq-1$",
-              "$\\dfrac{u^{\\frac12}}{\\frac12}=2u^{\\frac12}=2\\sqrt u$ ، والناتج $2\\sqrt{\\tan x}+C$"
-            ],
-            "wrong": [
-              "القسمة على $\\frac12$ تعني الضرب في $2$.",
-              "هذا تكامل $u^{\\frac12}$؛ لكن الجذر في المقام فالأس $-\\frac12$.",
-              null,
-              "بعد التعويض نرجع إلى $u=\\tan x$ لا $\\sec x$."
-            ]
-          },
-          "pattern": "التكامل بالتعويض: اقترانات مثلثية"
-        },
-        {
-          "id": "n3q8",
-          "lesson": "u5-l2",
-          "difficulty": "hard",
-          "tag": "التكامل بالتعويض",
-          "text": "ناتج: $\\displaystyle\\int \\frac{1}{x^{2}}\\left(1+\\frac{1}{x}\\right)^{3}\\,dx$ هو:",
-          "options": [
-            "$-\\frac{(1+\\frac{1}{x})^{4}}{4}+C$",
-            "$\\frac{(1+\\frac{1}{x})^{4}}{4}+C$",
-            "$-\\frac{(1+\\frac{1}{x})^{3}}{3}+C$",
-            "$-\\frac{(x+1)^{4}}{4x^{2}}+C$"
-          ],
-          "answer": 0,
-          "solution": "بالتعويض $u=1+\\dfrac1x \\Rightarrow du=-\\dfrac{1}{x^2}dx$: $\\displaystyle-\\int u^3du=-\\frac{u^4}{4}+C=-\\frac14\\left(1+\\frac1x\\right)^4+C$",
-          "explain": {
-            "idea": "داخل القوس $1+\\frac1x$ ، ومشتقته $-\\frac{1}{x^2}$ موجودة تقريبًا ← تعويض $u=1+\\frac1x$.",
-            "steps": [
-              "خطوات التكامل بالتعويض: نختار $u$ (غالبًا ما داخل القوس أو الجذر أو الأس، بحيث تظهر مشتقته في التكامل)، نحسب $du$ ، نحوّل التكامل كله إلى $u$ ، نكامل، ثم نرجع إلى $x$",
-              "$u=1+\\frac1x$ ، $du=-\\frac{1}{x^2}\\,dx$ ، إذن $\\frac{dx}{x^2}=-du$",
-              "$\\displaystyle\\int u^3(-du)=-\\frac{u^4}{4}+C$",
-              "$-\\dfrac{\\left(1+\\frac1x\\right)^4}{4}+C$"
-            ],
-            "wrong": [
-              null,
-              "نُسيت الإشارة السالبة في $du=-\\frac{1}{x^2}dx$.",
-              "لم يُرفع الأس: تكامل $u^3$ هو $\\frac{u^4}{4}$.",
-              "$\\left(1+\\frac1x\\right)^4=\\frac{(x+1)^4}{x^4}$ لا $\\frac{(x+1)^4}{x^2}$."
-            ]
-          },
-          "pattern": "التكامل بالتعويض"
-        },
-        {
           "id": "n3q9",
           "lesson": "u5-l2",
           "difficulty": "medium",
@@ -2352,73 +2286,6 @@ const mocks: MockSet = {
             ]
           },
           "pattern": "التكامل المحدود بالتعويض"
-        },
-        {
-          "id": "n3q10",
-          "lesson": "u5-l3",
-          "difficulty": "easy",
-          "tag": "التكامل بالكسور الجزئية",
-          "text": "ناتج: $\\displaystyle\\int \\frac{4x-2}{x^{2}-1}\\,dx$ هو:",
-          "options": [
-            "$3\\ln|x-1|+\\ln|x+1|+C$",
-            "$\\ln|x-1|-3\\ln|x+1|+C$",
-            "$\\ln|x-1|+3\\ln|x+1|+C$",
-            "$2\\ln|x^{2}-1|+C$"
-          ],
-          "answer": 2,
-          "solution": "$\\dfrac{4x-2}{(x-1)(x+1)}=\\dfrac{A}{x-1}+\\dfrac{B}{x+1}$: عند $x=1$: $2=2A \\Rightarrow A=1$ ، وعند $x=-1$: $-6=-2B \\Rightarrow B=3$\nالناتج: $\\ln|x-1|+3\\ln|x+1|+C$",
-          "explain": {
-            "idea": "$x^2-1$ فرق بين مربعين ← عاملان خطيان، فكسران جزئيان، وتكامل كلٍّ منهما $\\ln$.",
-            "steps": [
-              "$x^2-1=(x-1)(x+1)$ ، و $4x-2=A(x+1)+B(x-1)$",
-              "$x=1$: $2=2A$ ، إذن $A=1$",
-              "$x=-1$: $-6=-2B$ ، إذن $B=3$",
-              "$\\displaystyle\\int\\left(\\frac{1}{x-1}+\\frac{3}{x+1}\\right)dx=\\ln|x-1|+3\\ln|x+1|+C$"
-            ],
-            "wrong": [
-              "الثابتان مبدّلان: $A=1$ فوق $(x-1)$.",
-              "من $-6=-2B$ تكون $B=+3$.",
-              null,
-              "اشتقاق $2\\ln|x^2-1|$ يعطي $\\frac{4x}{x^2-1}$ لا $\\frac{4x-2}{x^2-1}$."
-            ]
-          },
-          "pattern": "التكامل بالكسور الجزئية: عوامل خطية"
-        },
-        {
-          "id": "n3q11",
-          "lesson": "u5-l3",
-          "difficulty": "hard",
-          "tag": "التكامل بالكسور الجزئية",
-          "text": "قيمة: $\\displaystyle\\int_{0}^{1}\\frac{2x+3}{(x+1)^{2}}\\,dx$ هي:",
-          "options": [
-            "$2\\ln 2+\\frac{1}{2}$",
-            "$2\\ln 2-\\frac{1}{2}$",
-            "$\\ln 2+\\frac{1}{2}$",
-            "$2\\ln 2+1$"
-          ],
-          "answer": 0,
-          "solution": "$\\dfrac{2x+3}{(x+1)^2}=\\dfrac{A}{x+1}+\\dfrac{B}{(x+1)^2}$: $2x+3=A(x+1)+B \\Rightarrow A=2,\\ B=1$\n$\\displaystyle\\int_0^1\\left(\\frac{2}{x+1}+\\frac{1}{(x+1)^2}\\right)dx=\\left[2\\ln|x+1|-\\frac{1}{x+1}\\right]_0^1=2\\ln2-\\frac12+1=2\\ln2+\\frac12$",
-          "explain": {
-            "idea": "عامل مكرّر $(x+1)^2$ ← كسر فوق $(x+1)$ وكسر فوق $(x+1)^2$. الأول تكامله $\\ln$ ، والثاني قاعدة القوة.",
-            "steps": [
-              "## أولًا: التجزئة",
-              "$2x+3=A(x+1)+B$",
-              "$x=-1$: $1=B$ ، ومعامل $x$: $A=2$",
-              "## ثانيًا: التكامل",
-              "$\\displaystyle\\int\\frac{2}{x+1}\\,dx=2\\ln|x+1|$",
-              "$\\displaystyle\\int(x+1)^{-2}\\,dx=-(x+1)^{-1}=-\\frac{1}{x+1}$",
-              "## ثالثًا: الحدود",
-              "عند $1$: $2\\ln2-\\frac12$ ، وعند $0$: $2\\ln1-1=-1$",
-              "$\\left(2\\ln2-\\frac12\\right)-(-1)=2\\ln2+\\frac12$"
-            ],
-            "wrong": [
-              null,
-              "نُسي طرح قيمة الحدّ السفلي $-1$ (ناقص سالب يصبح موجبًا).",
-              "$A=2$ ، فالحدّ $2\\ln2$.",
-              "نُسي الحدّ $-\\frac12$ عند الحدّ العلوي."
-            ]
-          },
-          "pattern": "التكامل بالكسور الجزئية: عامل مكرر"
         },
         {
           "id": "n3q12",
@@ -2451,6 +2318,37 @@ const mocks: MockSet = {
             ]
           },
           "pattern": "التكامل بالأجزاء"
+        },
+        {
+          "id": "n3q6",
+          "lesson": "u5-l2",
+          "difficulty": "easy",
+          "tag": "التكامل بالتعويض",
+          "text": "ناتج: $\\displaystyle\\int \\frac{e^{x}}{(1+e^{x})^{2}}\\,dx$ هو:",
+          "options": [
+            "$\\frac{1}{1+e^{x}}+C$",
+            "$\\ln(1+e^{x})+C$",
+            "$-\\frac{1}{(1+e^{x})^{2}}+C$",
+            "$-\\frac{1}{1+e^{x}}+C$"
+          ],
+          "answer": 3,
+          "solution": "بالتعويض $u=1+e^x \\Rightarrow du=e^xdx$: $\\displaystyle\\int u^{-2}du=-u^{-1}+C=-\\frac{1}{1+e^x}+C$",
+          "explain": {
+            "idea": "المقام $(1+e^x)^2$ ، ومشتقة ما داخله $e^x$ موجودة في البسط ← تعويض $u=1+e^x$.",
+            "steps": [
+              "خطوات التكامل بالتعويض: نختار $u$ (غالبًا ما داخل القوس أو الجذر أو الأس، بحيث تظهر مشتقته في التكامل)، نحسب $du$ ، نحوّل التكامل كله إلى $u$ ، نكامل، ثم نرجع إلى $x$",
+              "$u=1+e^x$ ، $du=e^x\\,dx$",
+              "$\\displaystyle\\int\\frac{e^x\\,dx}{(1+e^x)^2}=\\int u^{-2}\\,du=\\frac{u^{-1}}{-1}=-\\frac1u+C$",
+              "$-\\dfrac{1}{1+e^x}+C$"
+            ],
+            "wrong": [
+              "تكامل $u^{-2}$ هو $-u^{-1}$ (القسمة على الأس الجديد $-1$).",
+              "$\\ln u$ هو تكامل $u^{-1}$ ، والقوة هنا $-2$.",
+              "لم يُرفع الأس واحدًا: $u^{-2}$ يصبح $u^{-1}$.",
+              null
+            ]
+          },
+          "pattern": "التكامل بالتعويض"
         },
         {
           "id": "n3q13",
@@ -2491,35 +2389,165 @@ const mocks: MockSet = {
           "pattern": "التكامل بالأجزاء: تكرار التكامل"
         },
         {
-          "id": "n3q14",
-          "lesson": "u5-l5",
-          "difficulty": "medium",
-          "tag": "المساحات والحجوم",
-          "text": "يُبيّن الشكل الآتي منحنى الاقتران: $f(x)=\\dfrac{2x}{x^{2}+1}$. مساحة المنطقة المُظلَّلة المحصورة بين منحنى الاقتران $f(x)$ والمحور $x$ والمستقيم $x=2$ (بالوحدات المربعة) هي:",
+          "id": "n3q8",
+          "lesson": "u5-l2",
+          "difficulty": "hard",
+          "tag": "التكامل بالتعويض",
+          "text": "ناتج: $\\displaystyle\\int \\frac{1}{x^{2}}\\left(1+\\frac{1}{x}\\right)^{3}\\,dx$ هو:",
           "options": [
-            "$2\\ln 5$",
-            "$\\ln 5$",
-            "$\\frac{1}{2}\\ln 5$",
-            "$\\ln 3$"
+            "$-\\frac{(1+\\frac{1}{x})^{4}}{4}+C$",
+            "$\\frac{(1+\\frac{1}{x})^{4}}{4}+C$",
+            "$-\\frac{(1+\\frac{1}{x})^{3}}{3}+C$",
+            "$-\\frac{(x+1)^{4}}{4x^{2}}+C$"
           ],
-          "answer": 1,
-          "solution": "المنحنى يمرّ بنقطة الأصل، و $f(x)\\ge0$ في $[0,2]$:\n$\\displaystyle\\int_0^2\\frac{2x}{x^2+1}dx=\\big[\\ln(x^2+1)\\big]_0^2=\\ln5-\\ln1=\\ln5$",
+          "answer": 0,
+          "solution": "بالتعويض $u=1+\\dfrac1x \\Rightarrow du=-\\dfrac{1}{x^2}dx$: $\\displaystyle-\\int u^3du=-\\frac{u^4}{4}+C=-\\frac14\\left(1+\\frac1x\\right)^4+C$",
           "explain": {
-            "idea": "البسط $2x$ مشتقة المقام $x^2+1$ ← التكامل $\\ln$ المقام مباشرة.",
+            "idea": "داخل القوس $1+\\frac1x$ ، ومشتقته $-\\frac{1}{x^2}$ موجودة تقريبًا ← تعويض $u=1+\\frac1x$.",
             "steps": [
-              "من الشكل: المنطقة من $x=0$ (المنحنى يمرّ بالأصل) إلى $x=2$ ، والمنحنى فوق المحور",
-              "قاعدة: $\\displaystyle\\int\\frac{g'(x)}{g(x)}\\,dx=\\ln|g(x)|$ ، وهنا $g(x)=x^2+1$ و $g'(x)=2x$",
-              "$\\big[\\ln(x^2+1)\\big]_0^2=\\ln5-\\ln1=\\ln5-0=\\ln5$"
+              "خطوات التكامل بالتعويض: نختار $u$ (غالبًا ما داخل القوس أو الجذر أو الأس، بحيث تظهر مشتقته في التكامل)، نحسب $du$ ، نحوّل التكامل كله إلى $u$ ، نكامل، ثم نرجع إلى $x$",
+              "$u=1+\\frac1x$ ، $du=-\\frac{1}{x^2}\\,dx$ ، إذن $\\frac{dx}{x^2}=-du$",
+              "$\\displaystyle\\int u^3(-du)=-\\frac{u^4}{4}+C$",
+              "$-\\dfrac{\\left(1+\\frac1x\\right)^4}{4}+C$"
             ],
             "wrong": [
-              "البسط $2x$ هو المشتقة بالضبط، فلا حاجة لضرب إضافي في $2$.",
               null,
-              "لا نقسم على $2$ لأن البسط $2x$ (لا $x$).",
-              "عند $x=2$: $x^2+1=5$ لا $3$."
+              "نُسيت الإشارة السالبة في $du=-\\frac{1}{x^2}dx$.",
+              "لم يُرفع الأس: تكامل $u^3$ هو $\\frac{u^4}{4}$.",
+              "$\\left(1+\\frac1x\\right)^4=\\frac{(x+1)^4}{x^4}$ لا $\\frac{(x+1)^4}{x^2}$."
             ]
           },
-          "figure": "fig/n3q14.svg",
-          "pattern": "المساحة تحت منحنى من الشكل"
+          "pattern": "التكامل بالتعويض"
+        },
+        {
+          "id": "n3q16",
+          "lesson": "u5-l6",
+          "difficulty": "medium",
+          "tag": "المعادلات التفاضلية",
+          "text": "الحلّ الخاص للمعادلة التفاضلية: $\\dfrac{dy}{dx}=\\frac{\\sec^{2}x}{2y}$ ، حيث $y>0$ ، الذي يُحقّق الشرط الأوّلي $y(0)=1$ هو:",
+          "options": [
+            "$y=\\tan x+1$",
+            "$y=\\sqrt{\\tan x}+1$",
+            "$y=\\sqrt{2\\tan x+1}$",
+            "$y=\\sqrt{\\tan x+1}$"
+          ],
+          "answer": 3,
+          "solution": "بفصل المتغيرات: $2y\\,dy=\\sec^2x\\,dx \\Rightarrow y^2=\\tan x+C$ ، و $y(0)=1 \\Rightarrow C=1$\n$y^2=\\tan x+1$ ، وبما أن $y>0$: $y=\\sqrt{\\tan x+1}$",
+          "explain": {
+            "idea": "فصل المتغيرات: $2y$ مع $dy$ و $\\sec^2x$ مع $dx$ ، ثم الشرط، ثم نجد $y$ بالجذر الموجب.",
+            "steps": [
+              "المعادلة التفاضلية القابلة للفصل: نضع كل ما فيه $y$ مع $dy$ في طرف، وكل ما فيه $x$ مع $dx$ في الطرف الآخر، ثم نكامل الطرفين ونضيف ثابتًا واحدًا $C$",
+              "$2y\\,dy=\\sec^2x\\,dx$",
+              "$\\displaystyle\\int2y\\,dy=y^2$ ، و $\\displaystyle\\int\\sec^2x\\,dx=\\tan x$: $y^2=\\tan x+C$",
+              "$y(0)=1$: $1=\\tan0+C=C$ ، إذن $C=1$",
+              "$y^2=\\tan x+1$ ، و $y>0$ ، إذن $y=\\sqrt{\\tan x+1}$"
+            ],
+            "wrong": [
+              "هذا $y^2$ لا $y$؛ نُسي أخذ الجذر.",
+              "الثابت داخل الجذر: $y=\\sqrt{\\tan x+C}$.",
+              "$\\int2y\\,dy=y^2$ (لا $\\frac{y^2}{2}$)، فلا يظهر $2$ مع $\\tan x$.",
+              null
+            ]
+          },
+          "pattern": "المعادلات التفاضلية: الحل الخاص"
+        },
+        {
+          "id": "n3q11",
+          "lesson": "u5-l3",
+          "difficulty": "hard",
+          "tag": "التكامل بالكسور الجزئية",
+          "text": "قيمة: $\\displaystyle\\int_{0}^{1}\\frac{2x+3}{(x+1)^{2}}\\,dx$ هي:",
+          "options": [
+            "$2\\ln 2+\\frac{1}{2}$",
+            "$2\\ln 2-\\frac{1}{2}$",
+            "$\\ln 2+\\frac{1}{2}$",
+            "$2\\ln 2+1$"
+          ],
+          "answer": 0,
+          "solution": "$\\dfrac{2x+3}{(x+1)^2}=\\dfrac{A}{x+1}+\\dfrac{B}{(x+1)^2}$: $2x+3=A(x+1)+B \\Rightarrow A=2,\\ B=1$\n$\\displaystyle\\int_0^1\\left(\\frac{2}{x+1}+\\frac{1}{(x+1)^2}\\right)dx=\\left[2\\ln|x+1|-\\frac{1}{x+1}\\right]_0^1=2\\ln2-\\frac12+1=2\\ln2+\\frac12$",
+          "explain": {
+            "idea": "عامل مكرّر $(x+1)^2$ ← كسر فوق $(x+1)$ وكسر فوق $(x+1)^2$. الأول تكامله $\\ln$ ، والثاني قاعدة القوة.",
+            "steps": [
+              "## أولًا: التجزئة",
+              "$2x+3=A(x+1)+B$",
+              "$x=-1$: $1=B$ ، ومعامل $x$: $A=2$",
+              "## ثانيًا: التكامل",
+              "$\\displaystyle\\int\\frac{2}{x+1}\\,dx=2\\ln|x+1|$",
+              "$\\displaystyle\\int(x+1)^{-2}\\,dx=-(x+1)^{-1}=-\\frac{1}{x+1}$",
+              "## ثالثًا: الحدود",
+              "عند $1$: $2\\ln2-\\frac12$ ، وعند $0$: $2\\ln1-1=-1$",
+              "$\\left(2\\ln2-\\frac12\\right)-(-1)=2\\ln2+\\frac12$"
+            ],
+            "wrong": [
+              null,
+              "نُسي طرح قيمة الحدّ السفلي $-1$ (ناقص سالب يصبح موجبًا).",
+              "$A=2$ ، فالحدّ $2\\ln2$.",
+              "نُسي الحدّ $-\\frac12$ عند الحدّ العلوي."
+            ]
+          },
+          "pattern": "التكامل بالكسور الجزئية: عامل مكرر"
+        },
+        {
+          "id": "n3q2",
+          "lesson": "u5-l1",
+          "difficulty": "easy",
+          "tag": "تكامل الاقترانات الخاصة",
+          "text": "ناتج: $\\displaystyle\\int 2^{5x}\\,dx$ هو:",
+          "options": [
+            "$\\frac{2^{5x}}{\\ln 2}+C$",
+            "$5\\cdot 2^{5x}\\ln 2+C$",
+            "$\\frac{2^{5x}}{5\\ln 2}+C$",
+            "$\\frac{2^{5x+1}}{5x+1}+C$"
+          ],
+          "answer": 2,
+          "solution": "$\\displaystyle\\int a^{kx}dx=\\frac{a^{kx}}{k\\ln a}+C$ ، إذن $\\displaystyle\\int2^{5x}dx=\\frac{2^{5x}}{5\\ln2}+C$",
+          "explain": {
+            "idea": "أسّي أساسه عدد غير $e$ ، والأس $5x$ ← نقسم على $\\ln2$ (لأساس 2) وعلى $5$ (معامل $x$).",
+            "steps": [
+              "اشتقاق $2^{5x}$ بالسلسلة: $(2^{5x})'=2^{5x}\\ln2\\times5$",
+              "التكامل عكس ذلك، فنقسم على $5\\ln2$: $\\displaystyle\\int2^{5x}\\,dx=\\frac{2^{5x}}{5\\ln2}+C$",
+              "## تحقّق",
+              "$\\left(\\dfrac{2^{5x}}{5\\ln2}\\right)'=\\dfrac{2^{5x}\\times5\\ln2}{5\\ln2}=2^{5x}$ ✔"
+            ],
+            "wrong": [
+              "نُسيت القسمة على معامل $x$ وهو $5$.",
+              "هذه مشتقة $2^{5x}$ لا تكاملها.",
+              null,
+              "قاعدة القوة لا تصلح عندما يكون المتغيّر في الأس."
+            ]
+          },
+          "pattern": "تكامل الاقتران الأسي"
+        },
+        {
+          "id": "n3q10",
+          "lesson": "u5-l3",
+          "difficulty": "easy",
+          "tag": "التكامل بالكسور الجزئية",
+          "text": "ناتج: $\\displaystyle\\int \\frac{4x-2}{x^{2}-1}\\,dx$ هو:",
+          "options": [
+            "$3\\ln|x-1|+\\ln|x+1|+C$",
+            "$\\ln|x-1|-3\\ln|x+1|+C$",
+            "$\\ln|x-1|+3\\ln|x+1|+C$",
+            "$2\\ln|x^{2}-1|+C$"
+          ],
+          "answer": 2,
+          "solution": "$\\dfrac{4x-2}{(x-1)(x+1)}=\\dfrac{A}{x-1}+\\dfrac{B}{x+1}$: عند $x=1$: $2=2A \\Rightarrow A=1$ ، وعند $x=-1$: $-6=-2B \\Rightarrow B=3$\nالناتج: $\\ln|x-1|+3\\ln|x+1|+C$",
+          "explain": {
+            "idea": "$x^2-1$ فرق بين مربعين ← عاملان خطيان، فكسران جزئيان، وتكامل كلٍّ منهما $\\ln$.",
+            "steps": [
+              "$x^2-1=(x-1)(x+1)$ ، و $4x-2=A(x+1)+B(x-1)$",
+              "$x=1$: $2=2A$ ، إذن $A=1$",
+              "$x=-1$: $-6=-2B$ ، إذن $B=3$",
+              "$\\displaystyle\\int\\left(\\frac{1}{x-1}+\\frac{3}{x+1}\\right)dx=\\ln|x-1|+3\\ln|x+1|+C$"
+            ],
+            "wrong": [
+              "الثابتان مبدّلان: $A=1$ فوق $(x-1)$.",
+              "من $-6=-2B$ تكون $B=+3$.",
+              null,
+              "اشتقاق $2\\ln|x^2-1|$ يعطي $\\frac{4x}{x^2-1}$ لا $\\frac{4x-2}{x^2-1}$."
+            ]
+          },
+          "pattern": "التكامل بالكسور الجزئية: عوامل خطية"
         },
         {
           "id": "n3q15",
@@ -2557,36 +2585,72 @@ const mocks: MockSet = {
           "pattern": "الحجوم الدورانية: طريقة الحلقات"
         },
         {
-          "id": "n3q16",
-          "lesson": "u5-l6",
+          "id": "n3q3",
+          "lesson": "u5-l1",
           "difficulty": "medium",
-          "tag": "المعادلات التفاضلية",
-          "text": "الحلّ الخاص للمعادلة التفاضلية: $\\dfrac{dy}{dx}=\\frac{\\sec^{2}x}{2y}$ ، حيث $y>0$ ، الذي يُحقّق الشرط الأوّلي $y(0)=1$ هو:",
+          "tag": "تكامل الاقترانات الخاصة",
+          "text": "قيمة: $\\displaystyle\\int_{0}^{\\frac{\\pi}{4}}(1-2\\sin^{2}x)\\,dx$ هي:",
           "options": [
-            "$y=\\tan x+1$",
-            "$y=\\sqrt{\\tan x}+1$",
-            "$y=\\sqrt{2\\tan x+1}$",
-            "$y=\\sqrt{\\tan x+1}$"
+            "$\\frac{1}{2}$",
+            "$1$",
+            "$\\frac{\\pi}{4}-\\frac{1}{2}$",
+            "$-\\frac{1}{2}$"
           ],
-          "answer": 3,
-          "solution": "بفصل المتغيرات: $2y\\,dy=\\sec^2x\\,dx \\Rightarrow y^2=\\tan x+C$ ، و $y(0)=1 \\Rightarrow C=1$\n$y^2=\\tan x+1$ ، وبما أن $y>0$: $y=\\sqrt{\\tan x+1}$",
+          "answer": 0,
+          "solution": "$1-2\\sin^2x=\\cos2x$ ، إذن $\\displaystyle\\int_0^{\\pi/4}\\cos2x\\,dx=\\left[\\frac12\\sin2x\\right]_0^{\\pi/4}=\\frac12\\sin\\frac{\\pi}{2}-0=\\frac12$",
           "explain": {
-            "idea": "فصل المتغيرات: $2y$ مع $dy$ و $\\sec^2x$ مع $dx$ ، ثم الشرط، ثم نجد $y$ بالجذر الموجب.",
+            "idea": "$1-2\\sin^2x=\\cos2x$ (إحدى صور $\\cos2x$) ← نكامل $\\cos2x$ بدل مربع الجيب.",
             "steps": [
-              "المعادلة التفاضلية القابلة للفصل: نضع كل ما فيه $y$ مع $dy$ في طرف، وكل ما فيه $x$ مع $dx$ في الطرف الآخر، ثم نكامل الطرفين ونضيف ثابتًا واحدًا $C$",
-              "$2y\\,dy=\\sec^2x\\,dx$",
-              "$\\displaystyle\\int2y\\,dy=y^2$ ، و $\\displaystyle\\int\\sec^2x\\,dx=\\tan x$: $y^2=\\tan x+C$",
-              "$y(0)=1$: $1=\\tan0+C=C$ ، إذن $C=1$",
-              "$y^2=\\tan x+1$ ، و $y>0$ ، إذن $y=\\sqrt{\\tan x+1}$"
+              "## أولًا: المتطابقة",
+              "صور $\\cos2x$: $\\cos^2x-\\sin^2x$ ، $2\\cos^2x-1$ ، $1-2\\sin^2x$",
+              "إذن $1-2\\sin^2x=\\cos2x$",
+              "## ثانيًا: التكامل",
+              "$\\displaystyle\\int\\cos2x\\,dx=\\frac12\\sin2x$",
+              "$\\left[\\frac12\\sin2x\\right]_0^{\\pi/4}=\\frac12\\sin\\frac{\\pi}{2}-\\frac12\\sin0=\\frac12(1)-0=\\frac12$"
             ],
             "wrong": [
-              "هذا $y^2$ لا $y$؛ نُسي أخذ الجذر.",
-              "الثابت داخل الجذر: $y=\\sqrt{\\tan x+C}$.",
-              "$\\int2y\\,dy=y^2$ (لا $\\frac{y^2}{2}$)، فلا يظهر $2$ مع $\\tan x$.",
-              null
+              null,
+              "نُسي العامل $\\frac12$ الناتج عن معامل $x$ في $\\cos2x$.",
+              "هذا قيمة $\\int_0^{\\pi/4}2\\sin^2x\\,dx$ (الحدّ المطروح) لا المقدار كله.",
+              "$\\cos2x$ موجب في $\\left[0,\\frac{\\pi}{4}\\right]$ ، فالتكامل موجب."
             ]
           },
-          "pattern": "المعادلات التفاضلية: الحل الخاص"
+          "pattern": "تكامل باستعمال متطابقات ضعف الزاوية"
+        },
+        {
+          "id": "n3q5",
+          "lesson": "u5-l1",
+          "difficulty": "hard",
+          "tag": "تطبيقات الحركة",
+          "text": "يتحرّك جسم في مسار مستقيم، وتُعطى سرعته بالاقتران: $v(t)=3t^{2}-12$ ، حيث $t$ الزمن بالثواني، و $v$ سرعته بالمتر لكل ثانية. المسافة الكلية التي قطعها الجسم في الفترة الزمنية $[0,\\,3]$ هي:",
+          "options": [
+            "$9\\ \\text{m}$",
+            "$23\\ \\text{m}$",
+            "$16\\ \\text{m}$",
+            "$7\\ \\text{m}$"
+          ],
+          "answer": 1,
+          "solution": "$v(t)=0 \\Rightarrow t=2$ ، والسرعة سالبة في $[0,2)$ وموجبة في $(2,3]$\n$\\displaystyle\\int_0^2(3t^2-12)dt=\\big[t^3-12t\\big]_0^2=-16$ ، $\\displaystyle\\int_2^3(3t^2-12)dt=-9-(-16)=7$\nالمسافة $=|-16|+7=23\\ \\text{m}$",
+          "explain": {
+            "idea": "المسافة الكلية = $\\int|v|\\,dt$ ← نجد متى تغيّر السرعة إشارتها، ونقسم الفترة عندها.",
+            "steps": [
+              "## أولًا: تغيّر الإشارة",
+              "$3t^2-12=0 \\Rightarrow t^2=4 \\Rightarrow t=2$ (الزمن موجب)",
+              "عند $t=1$: $v=-9<0$ ، وعند $t=3$: $v=15>0$ ، فالسرعة سالبة قبل $2$ وموجبة بعدها",
+              "## ثانيًا: التكامل على كل جزء",
+              "الاقتران الأصلي: $t^3-12t$",
+              "$[0,2]$: $(8-24)-0=-16$ ، والمسافة $16$",
+              "$[2,3]$: $(27-36)-(8-24)=-9+16=7$",
+              "المسافة الكلية: $16+7=23\\ \\text{m}$"
+            ],
+            "wrong": [
+              "$9$ هي القيمة المطلقة للإزاحة $-16+7=-9$ ، لا المسافة.",
+              null,
+              "هذه مسافة الجزء الأول فقط.",
+              "هذه مسافة الجزء الثاني فقط."
+            ]
+          },
+          "pattern": "الحركة: المسافة الكلية من السرعة"
         },
         {
           "id": "n3q17",
@@ -2618,6 +2682,130 @@ const mocks: MockSet = {
             ]
           },
           "pattern": "المتجهات: نقطة ومتجه موقع"
+        },
+        {
+          "id": "n3q25",
+          "lesson": "u6-l3",
+          "difficulty": "easy",
+          "tag": "التعامد والمسقط والبعد",
+          "text": "إذا كان المتجه: $\\vec{\\mathbf{v}}=\\langle a,\\,1,\\,2\\rangle$ عموديًّا على المتجه: $\\langle 1,\\,2,\\,-2\\rangle$ ، فإنّ $|\\vec{\\mathbf{v}}|$ يساوي:",
+          "options": [
+            "$\\sqrt{5}$",
+            "$9$",
+            "$\\sqrt{21}$",
+            "$3$"
+          ],
+          "answer": 3,
+          "solution": "$a+2-4=0 \\Rightarrow a=2$ ، إذن $|\\vec{\\mathbf{v}}|=\\sqrt{4+1+4}=3$",
+          "explain": {
+            "idea": "التعامد يعطي $a$ ، ثم نحسب المقدار.",
+            "steps": [
+              "الضرب القياسي: $\\langle a_1,a_2,a_3\\rangle\\cdot\\langle b_1,b_2,b_3\\rangle=a_1b_1+a_2b_2+a_3b_3$ ، وأيضًا $\\vec{\\mathbf{u}}\\cdot\\vec{\\mathbf{v}}=|\\vec{\\mathbf{u}}||\\vec{\\mathbf{v}}|\\cos\\theta$ ، والمتجهان متعامدان إذا كان ضربهما القياسي صفرًا",
+              "$\\langle a,1,2\\rangle\\cdot\\langle 1,2,-2\\rangle=a+2-4=a-2=0$ ، إذن $a=2$",
+              "$|\\vec{\\mathbf{v}}|=\\sqrt{2^2+1^2+2^2}=\\sqrt9=3$"
+            ],
+            "wrong": [
+              "هذا بأخذ $a=0$؛ لكن $a=2$.",
+              "هذا مربّع المقدار.",
+              "هذا بأخذ $a=4$؛ تحقّقي: $4+2-4=2\\neq0$.",
+              null
+            ]
+          },
+          "pattern": "التعامد وإيجاد ثوابت"
+        },
+        {
+          "id": "n3q23",
+          "lesson": "u6-l2",
+          "difficulty": "medium",
+          "tag": "المستقيمات في الفضاء",
+          "text": "إذا كانت النقطة $(k,\\,-1,\\,7)$ تقع على المستقيم: $\\vec{\\mathbf{r}}=\\langle 1,\\,3,\\,-1\\rangle+t\\langle 2,\\,-2,\\,4\\rangle$ ، فإنّ قيمة الثابت $k$ هي:",
+          "options": [
+            "$5$",
+            "$3$",
+            "$-3$",
+            "$9$"
+          ],
+          "answer": 0,
+          "solution": "من المركبة الثانية: $3-2t=-1 \\Rightarrow t=2$ ، وتتحقق الثالثة: $-1+4(2)=7$ ✔\n$k=1+2(2)=5$",
+          "explain": {
+            "idea": "النقطة على المستقيم ← توجد قيمة $t$ واحدة تحقّق المركبات الثلاث. نجدها من المركبة المعلومة.",
+            "steps": [
+              "نقاط المستقيم: $(1+2t,\\ 3-2t,\\ -1+4t)$",
+              "$y$: $3-2t=-1$ ، إذن $t=2$",
+              "تحقّق $z$: $-1+4(2)=7$ ✔",
+              "$x$: $k=1+2(2)=5$"
+            ],
+            "wrong": [
+              null,
+              "هذه قيمة $x$ عند $t=1$.",
+              "هذه قيمة $x$ عند $t=-2$.",
+              "هذه قيمة $x$ عند $t=4$."
+            ]
+          },
+          "pattern": "نقطة على مستقيم وإيجاد ثابت"
+        },
+        {
+          "id": "n3q19",
+          "lesson": "u6-l1",
+          "difficulty": "easy",
+          "tag": "المتجهات: المقدار والوحدة والنقاط",
+          "text": "إذا كان: $\\vec{\\mathbf{u}}=\\langle c,\\,2c,\\,-2\\rangle$ ، وكان $|\\vec{\\mathbf{u}}|=3$ ، حيث $c<0$ ، فإنّ قيمة الثابت $c$ هي:",
+          "options": [
+            "$1$",
+            "$-\\sqrt{\\frac{5}{3}}$",
+            "$-\\sqrt{5}$",
+            "$-1$"
+          ],
+          "answer": 3,
+          "solution": "$c^2+4c^2+4=9 \\Rightarrow 5c^2=5 \\Rightarrow c=\\pm1$ ، وبما أن $c<0$ فإن $c=-1$",
+          "explain": {
+            "idea": "نكتب مربّع المقدار ونساويه بـ $9$. انتبهي: مربّع $2c$ هو $4c^2$.",
+            "steps": [
+              "مقدار المتجه $\\langle a,b,c\\rangle$ هو $\\sqrt{a^2+b^2+c^2}$",
+              "$c^2+(2c)^2+(-2)^2=9 \\Rightarrow c^2+4c^2+4=9$",
+              "$5c^2=5 \\Rightarrow c^2=1 \\Rightarrow c=\\pm1$",
+              "الشرط $c<0$ ، إذن $c=-1$"
+            ],
+            "wrong": [
+              "$1$ مرفوض لأن $c<0$.",
+              "تنتج من أخذ $(2c)^2=2c^2$؛ الصحيح $4c^2$.",
+              "تحقّقي: $5+20+4=29\\neq9$.",
+              null
+            ]
+          },
+          "pattern": "المتجهات: المقدار وإيجاد ثابت"
+        },
+        {
+          "id": "n3q21",
+          "lesson": "u6-l2",
+          "difficulty": "medium",
+          "tag": "المستقيمات في الفضاء",
+          "text": "معادلة متجهة للمستقيم المارّ بالنقطتين: $A(2,\\,-3,\\,1)$ و $B(-1,\\,0,\\,4)$ هي:",
+          "options": [
+            "$\\vec{\\mathbf{r}}=\\langle 2,\\,-3,\\,1\\rangle+t\\langle 1,\\,-3,\\,5\\rangle$",
+            "$\\vec{\\mathbf{r}}=\\langle -1,\\,0,\\,4\\rangle+t\\langle 1,\\,-1,\\,-1\\rangle$",
+            "$\\vec{\\mathbf{r}}=\\langle -1,\\,0,\\,4\\rangle+t\\langle 2,\\,-3,\\,1\\rangle$",
+            "$\\vec{\\mathbf{r}}=\\langle 2,\\,-3,\\,1\\rangle+t\\langle -1,\\,-1,\\,1\\rangle$"
+          ],
+          "answer": 1,
+          "solution": "$\\overrightarrow{AB}=\\langle -3,3,3\\rangle=-3\\langle 1,-1,-1\\rangle$ ، فيمكن أخذ متجه الاتجاه $\\langle 1,-1,-1\\rangle$ والنقطة $B$:\n$\\vec{\\mathbf{r}}=\\langle -1,0,4\\rangle+t\\langle 1,-1,-1\\rangle$ (وتتحقق: عند $t=3$ نحصل على $A$)",
+          "explain": {
+            "idea": "مستقيم يمرّ بنقطتين ← متجه الاتجاه $\\overrightarrow{AB}$ (أو أيّ مضاعف له)، والنقطة $A$ أو $B$.",
+            "steps": [
+              "المعادلة المتجهة للمستقيم: $\\vec{\\mathbf{r}}=\\vec{\\mathbf{r}}_0+t\\vec{\\mathbf{v}}$ ، حيث $\\vec{\\mathbf{r}}_0$ متجه موقع نقطة على المستقيم، و $\\vec{\\mathbf{v}}$ متجه اتجاهه",
+              "$\\overrightarrow{AB}=\\langle -1-2,\\ 0-(-3),\\ 4-1\\rangle=\\langle -3,3,3\\rangle=-3\\langle 1,-1,-1\\rangle$",
+              "أيّ مضاعف لمتجه الاتجاه يصلح، فنأخذ $\\langle 1,-1,-1\\rangle$ ، والنقطة $B$",
+              "$\\vec{\\mathbf{r}}=\\langle -1,0,4\\rangle+t\\langle 1,-1,-1\\rangle$",
+              "تحقّق: عند $t=3$: $(-1+3,\\ 0-3,\\ 4-3)=(2,-3,1)=A$ ✔"
+            ],
+            "wrong": [
+              "متجه الاتجاه هنا $A+B$ لا $B-A$.",
+              null,
+              "متجه الاتجاه هنا متجه موقع $A$ ، وليس متجهًا بين النقطتين.",
+              "$\\langle -1,-1,1\\rangle$ ليس مضاعفًا لـ $\\langle -3,3,3\\rangle$."
+            ]
+          },
+          "pattern": "معادلة المستقيم في الفضاء"
         },
         {
           "id": "n3q18",
@@ -2652,35 +2840,36 @@ const mocks: MockSet = {
           "pattern": "المتجهات من شكل ثلاثي الأبعاد"
         },
         {
-          "id": "n3q19",
-          "lesson": "u6-l1",
-          "difficulty": "easy",
-          "tag": "المتجهات: المقدار والوحدة والنقاط",
-          "text": "إذا كان: $\\vec{\\mathbf{u}}=\\langle c,\\,2c,\\,-2\\rangle$ ، وكان $|\\vec{\\mathbf{u}}|=3$ ، حيث $c<0$ ، فإنّ قيمة الثابت $c$ هي:",
+          "id": "n3q22",
+          "lesson": "u6-l2",
+          "difficulty": "hard",
+          "tag": "المستقيمات في الفضاء",
+          "text": "العلاقة بين المستقيمين: $\\vec{\\mathbf{r}}_1=\\langle 0,1,2\\rangle+t\\langle 2,-2,1\\rangle$ و $\\vec{\\mathbf{r}}_2=\\langle 4,-3,4\\rangle+s\\langle -4,4,-2\\rangle$ هي أنّهما:",
           "options": [
-            "$1$",
-            "$-\\sqrt{\\frac{5}{3}}$",
-            "$-\\sqrt{5}$",
-            "$-1$"
+            "متوازيان",
+            "منطبقان",
+            "متقاطعان",
+            "متخالفان"
           ],
-          "answer": 3,
-          "solution": "$c^2+4c^2+4=9 \\Rightarrow 5c^2=5 \\Rightarrow c=\\pm1$ ، وبما أن $c<0$ فإن $c=-1$",
+          "answer": 1,
+          "solution": "$\\langle -4,4,-2\\rangle=-2\\langle 2,-2,1\\rangle$ ، فالمستقيمان متوازيان أو منطبقان\nالنقطة $(4,-3,4)$ من $l_2$ تقع على $l_1$ عند $t=2$: $(0+4,\\ 1-4,\\ 2+2)=(4,-3,4)$ ✔ ، إذن المستقيمان منطبقان",
           "explain": {
-            "idea": "نكتب مربّع المقدار ونساويه بـ $9$. انتبهي: مربّع $2c$ هو $4c^2$.",
+            "idea": "متجها الاتجاه متوازيان ← المستقيمان متوازيان أو منطبقان؛ نختبر نقطة من أحدهما على الآخر.",
             "steps": [
-              "مقدار المتجه $\\langle a,b,c\\rangle$ هو $\\sqrt{a^2+b^2+c^2}$",
-              "$c^2+(2c)^2+(-2)^2=9 \\Rightarrow c^2+4c^2+4=9$",
-              "$5c^2=5 \\Rightarrow c^2=1 \\Rightarrow c=\\pm1$",
-              "الشرط $c<0$ ، إذن $c=-1$"
+              "العلاقة بين مستقيمين: إذا توازى متجها الاتجاه فهما متوازيان أو منطبقان (نختبر نقطة من أحدهما على الآخر)، وإلّا فهما متقاطعان أو متخالفان (نحلّ معادلات تساوي الإحداثيات)",
+              "$\\langle -4,4,-2\\rangle=-2\\langle 2,-2,1\\rangle$ ، فالاتجاهان متوازيان",
+              "نختبر $(4,-3,4)$ (من $l_2$) على $l_1$: $2t=4$ تعطي $t=2$",
+              "$y$: $1-2(2)=-3$ ✔ ، $z$: $2+2=4$ ✔",
+              "النقطة على المستقيمين، فهما منطبقان"
             ],
             "wrong": [
-              "$1$ مرفوض لأن $c<0$.",
-              "تنتج من أخذ $(2c)^2=2c^2$؛ الصحيح $4c^2$.",
-              "تحقّقي: $5+20+4=29\\neq9$.",
-              null
+              "المتوازيان لا يشتركان في أيّ نقطة، وهنا $(4,-3,4)$ على الاثنين.",
+              null,
+              "المتقاطعان اتجاهاهما غير متوازيين.",
+              "المتخالفان اتجاهاهما غير متوازيين."
             ]
           },
-          "pattern": "المتجهات: المقدار وإيجاد ثابت"
+          "pattern": "العلاقة بين مستقيمين"
         },
         {
           "id": "n3q20",
@@ -2720,101 +2909,6 @@ const mocks: MockSet = {
           "pattern": "المتجهات في الأشكال الهندسية والنسبة"
         },
         {
-          "id": "n3q21",
-          "lesson": "u6-l2",
-          "difficulty": "medium",
-          "tag": "المستقيمات في الفضاء",
-          "text": "معادلة متجهة للمستقيم المارّ بالنقطتين: $A(2,\\,-3,\\,1)$ و $B(-1,\\,0,\\,4)$ هي:",
-          "options": [
-            "$\\vec{\\mathbf{r}}=\\langle 2,\\,-3,\\,1\\rangle+t\\langle 1,\\,-3,\\,5\\rangle$",
-            "$\\vec{\\mathbf{r}}=\\langle -1,\\,0,\\,4\\rangle+t\\langle 1,\\,-1,\\,-1\\rangle$",
-            "$\\vec{\\mathbf{r}}=\\langle -1,\\,0,\\,4\\rangle+t\\langle 2,\\,-3,\\,1\\rangle$",
-            "$\\vec{\\mathbf{r}}=\\langle 2,\\,-3,\\,1\\rangle+t\\langle -1,\\,-1,\\,1\\rangle$"
-          ],
-          "answer": 1,
-          "solution": "$\\overrightarrow{AB}=\\langle -3,3,3\\rangle=-3\\langle 1,-1,-1\\rangle$ ، فيمكن أخذ متجه الاتجاه $\\langle 1,-1,-1\\rangle$ والنقطة $B$:\n$\\vec{\\mathbf{r}}=\\langle -1,0,4\\rangle+t\\langle 1,-1,-1\\rangle$ (وتتحقق: عند $t=3$ نحصل على $A$)",
-          "explain": {
-            "idea": "مستقيم يمرّ بنقطتين ← متجه الاتجاه $\\overrightarrow{AB}$ (أو أيّ مضاعف له)، والنقطة $A$ أو $B$.",
-            "steps": [
-              "المعادلة المتجهة للمستقيم: $\\vec{\\mathbf{r}}=\\vec{\\mathbf{r}}_0+t\\vec{\\mathbf{v}}$ ، حيث $\\vec{\\mathbf{r}}_0$ متجه موقع نقطة على المستقيم، و $\\vec{\\mathbf{v}}$ متجه اتجاهه",
-              "$\\overrightarrow{AB}=\\langle -1-2,\\ 0-(-3),\\ 4-1\\rangle=\\langle -3,3,3\\rangle=-3\\langle 1,-1,-1\\rangle$",
-              "أيّ مضاعف لمتجه الاتجاه يصلح، فنأخذ $\\langle 1,-1,-1\\rangle$ ، والنقطة $B$",
-              "$\\vec{\\mathbf{r}}=\\langle -1,0,4\\rangle+t\\langle 1,-1,-1\\rangle$",
-              "تحقّق: عند $t=3$: $(-1+3,\\ 0-3,\\ 4-3)=(2,-3,1)=A$ ✔"
-            ],
-            "wrong": [
-              "متجه الاتجاه هنا $A+B$ لا $B-A$.",
-              null,
-              "متجه الاتجاه هنا متجه موقع $A$ ، وليس متجهًا بين النقطتين.",
-              "$\\langle -1,-1,1\\rangle$ ليس مضاعفًا لـ $\\langle -3,3,3\\rangle$."
-            ]
-          },
-          "pattern": "معادلة المستقيم في الفضاء"
-        },
-        {
-          "id": "n3q22",
-          "lesson": "u6-l2",
-          "difficulty": "hard",
-          "tag": "المستقيمات في الفضاء",
-          "text": "العلاقة بين المستقيمين: $\\vec{\\mathbf{r}}_1=\\langle 0,1,2\\rangle+t\\langle 2,-2,1\\rangle$ و $\\vec{\\mathbf{r}}_2=\\langle 4,-3,4\\rangle+s\\langle -4,4,-2\\rangle$ هي أنّهما:",
-          "options": [
-            "متوازيان",
-            "منطبقان",
-            "متقاطعان",
-            "متخالفان"
-          ],
-          "answer": 1,
-          "solution": "$\\langle -4,4,-2\\rangle=-2\\langle 2,-2,1\\rangle$ ، فالمستقيمان متوازيان أو منطبقان\nالنقطة $(4,-3,4)$ من $l_2$ تقع على $l_1$ عند $t=2$: $(0+4,\\ 1-4,\\ 2+2)=(4,-3,4)$ ✔ ، إذن المستقيمان منطبقان",
-          "explain": {
-            "idea": "متجها الاتجاه متوازيان ← المستقيمان متوازيان أو منطبقان؛ نختبر نقطة من أحدهما على الآخر.",
-            "steps": [
-              "العلاقة بين مستقيمين: إذا توازى متجها الاتجاه فهما متوازيان أو منطبقان (نختبر نقطة من أحدهما على الآخر)، وإلّا فهما متقاطعان أو متخالفان (نحلّ معادلات تساوي الإحداثيات)",
-              "$\\langle -4,4,-2\\rangle=-2\\langle 2,-2,1\\rangle$ ، فالاتجاهان متوازيان",
-              "نختبر $(4,-3,4)$ (من $l_2$) على $l_1$: $2t=4$ تعطي $t=2$",
-              "$y$: $1-2(2)=-3$ ✔ ، $z$: $2+2=4$ ✔",
-              "النقطة على المستقيمين، فهما منطبقان"
-            ],
-            "wrong": [
-              "المتوازيان لا يشتركان في أيّ نقطة، وهنا $(4,-3,4)$ على الاثنين.",
-              null,
-              "المتقاطعان اتجاهاهما غير متوازيين.",
-              "المتخالفان اتجاهاهما غير متوازيين."
-            ]
-          },
-          "pattern": "العلاقة بين مستقيمين"
-        },
-        {
-          "id": "n3q23",
-          "lesson": "u6-l2",
-          "difficulty": "medium",
-          "tag": "المستقيمات في الفضاء",
-          "text": "إذا كانت النقطة $(k,\\,-1,\\,7)$ تقع على المستقيم: $\\vec{\\mathbf{r}}=\\langle 1,\\,3,\\,-1\\rangle+t\\langle 2,\\,-2,\\,4\\rangle$ ، فإنّ قيمة الثابت $k$ هي:",
-          "options": [
-            "$5$",
-            "$3$",
-            "$-3$",
-            "$9$"
-          ],
-          "answer": 0,
-          "solution": "من المركبة الثانية: $3-2t=-1 \\Rightarrow t=2$ ، وتتحقق الثالثة: $-1+4(2)=7$ ✔\n$k=1+2(2)=5$",
-          "explain": {
-            "idea": "النقطة على المستقيم ← توجد قيمة $t$ واحدة تحقّق المركبات الثلاث. نجدها من المركبة المعلومة.",
-            "steps": [
-              "نقاط المستقيم: $(1+2t,\\ 3-2t,\\ -1+4t)$",
-              "$y$: $3-2t=-1$ ، إذن $t=2$",
-              "تحقّق $z$: $-1+4(2)=7$ ✔",
-              "$x$: $k=1+2(2)=5$"
-            ],
-            "wrong": [
-              null,
-              "هذه قيمة $x$ عند $t=1$.",
-              "هذه قيمة $x$ عند $t=-2$.",
-              "هذه قيمة $x$ عند $t=4$."
-            ]
-          },
-          "pattern": "نقطة على مستقيم وإيجاد ثابت"
-        },
-        {
           "id": "n3q24",
           "lesson": "u6-l3",
           "difficulty": "medium",
@@ -2843,36 +2937,6 @@ const mocks: MockSet = {
             ]
           },
           "pattern": "الزاوية بين مستقيمين"
-        },
-        {
-          "id": "n3q25",
-          "lesson": "u6-l3",
-          "difficulty": "easy",
-          "tag": "التعامد والمسقط والبعد",
-          "text": "إذا كان المتجه: $\\vec{\\mathbf{v}}=\\langle a,\\,1,\\,2\\rangle$ عموديًّا على المتجه: $\\langle 1,\\,2,\\,-2\\rangle$ ، فإنّ $|\\vec{\\mathbf{v}}|$ يساوي:",
-          "options": [
-            "$\\sqrt{5}$",
-            "$9$",
-            "$\\sqrt{21}$",
-            "$3$"
-          ],
-          "answer": 3,
-          "solution": "$a+2-4=0 \\Rightarrow a=2$ ، إذن $|\\vec{\\mathbf{v}}|=\\sqrt{4+1+4}=3$",
-          "explain": {
-            "idea": "التعامد يعطي $a$ ، ثم نحسب المقدار.",
-            "steps": [
-              "الضرب القياسي: $\\langle a_1,a_2,a_3\\rangle\\cdot\\langle b_1,b_2,b_3\\rangle=a_1b_1+a_2b_2+a_3b_3$ ، وأيضًا $\\vec{\\mathbf{u}}\\cdot\\vec{\\mathbf{v}}=|\\vec{\\mathbf{u}}||\\vec{\\mathbf{v}}|\\cos\\theta$ ، والمتجهان متعامدان إذا كان ضربهما القياسي صفرًا",
-              "$\\langle a,1,2\\rangle\\cdot\\langle 1,2,-2\\rangle=a+2-4=a-2=0$ ، إذن $a=2$",
-              "$|\\vec{\\mathbf{v}}|=\\sqrt{2^2+1^2+2^2}=\\sqrt9=3$"
-            ],
-            "wrong": [
-              "هذا بأخذ $a=0$؛ لكن $a=2$.",
-              "هذا مربّع المقدار.",
-              "هذا بأخذ $a=4$؛ تحقّقي: $4+2-4=2\\neq0$.",
-              null
-            ]
-          },
-          "pattern": "التعامد وإيجاد ثوابت"
         },
         {
           "id": "n3q26",
@@ -3036,6 +3100,38 @@ const mocks: MockSet = {
         8,
         7,
         7
+      ],
+      "sourceOrder": [
+        6,
+        13,
+        0,
+        3,
+        8,
+        11,
+        5,
+        12,
+        7,
+        15,
+        10,
+        1,
+        9,
+        14,
+        2,
+        4,
+        16,
+        24,
+        22,
+        18,
+        20,
+        17,
+        21,
+        19,
+        23,
+        25,
+        26,
+        27,
+        28,
+        29
       ]
     },
     {
@@ -3044,39 +3140,6 @@ const mocks: MockSet = {
       "title": "النموذج (4)",
       "minutes": 90,
       "questions": [
-        {
-          "id": "n4q1",
-          "lesson": "u5-l1",
-          "difficulty": "easy",
-          "tag": "تكامل الاقترانات الخاصة",
-          "text": "ناتج: $\\displaystyle\\int \\tan 2x\\,dx$ هو:",
-          "options": [
-            "$\\frac{1}{2}\\ln|\\cos 2x|+C$",
-            "$-\\frac{1}{2}\\ln|\\cos 2x|+C$",
-            "$-2\\ln|\\cos 2x|+C$",
-            "$\\frac{1}{2}\\ln|\\sin 2x|+C$"
-          ],
-          "answer": 1,
-          "solution": "$\\displaystyle\\int\\tan2x\\,dx=\\int\\frac{\\sin2x}{\\cos2x}dx=-\\frac12\\ln|\\cos2x|+C$",
-          "explain": {
-            "idea": "$\\tan=\\frac{\\sin}{\\cos}$ ، والبسط $\\sin2x$ قريب من مشتقة المقام $\\cos2x$ ← تعويض $u=\\cos2x$ فينتج $\\ln$.",
-            "steps": [
-              "$\\tan2x=\\dfrac{\\sin2x}{\\cos2x}$",
-              "خطوات التكامل بالتعويض: نختار $u$ (غالبًا ما داخل القوس أو الجذر أو الأس، بحيث تظهر مشتقته في التكامل)، نحسب $du$ ، نحوّل التكامل كله إلى $u$ ، نكامل، ثم نرجع إلى $x$",
-              "$u=\\cos2x$ ، $du=-2\\sin2x\\,dx$ ، إذن $\\sin2x\\,dx=-\\frac12du$",
-              "$\\displaystyle\\int\\frac{\\sin2x}{\\cos2x}\\,dx=-\\frac12\\int\\frac{du}{u}=-\\frac12\\ln|u|+C$",
-              "$-\\frac12\\ln|\\cos2x|+C$"
-            ],
-            "wrong": [
-              "نُسيت الإشارة السالبة من $du=-2\\sin2x\\,dx$.",
-              null,
-              "نقسم على $2$ لا نضرب فيه.",
-              "$\\ln|\\sin2x|$ يأتي من تكامل $\\cot2x$ لا $\\tan2x$."
-            ],
-            "tip": "للتحقّق من أيّ تكامل غير محدود: اشتقّي الناتج، فيجب أن يعطي المقدار الذي داخل التكامل."
-          },
-          "pattern": "تكامل الاقترانات المثلثية"
-        },
         {
           "id": "n4q2",
           "lesson": "u5-l1",
@@ -3113,133 +3176,36 @@ const mocks: MockSet = {
           "pattern": "تكامل الاقتران الأسي"
         },
         {
-          "id": "n4q3",
-          "lesson": "u5-l1",
-          "difficulty": "easy",
-          "tag": "التكامل المحدود وإيجاد الثوابت",
-          "text": "قيمة: $\\displaystyle\\int_{0}^{\\frac{\\pi}{2}}(\\cos x+\\sin 2x)\\,dx$ هي:",
+          "id": "n4q16",
+          "lesson": "u5-l6",
+          "difficulty": "medium",
+          "tag": "المعادلات التفاضلية",
+          "text": "حلّ المعادلة التفاضلية: $\\dfrac{dy}{dx}=e^{y}\\cos x$ هو:",
           "options": [
-            "$1$",
-            "$3$",
-            "$2$",
-            "$0$"
+            "$e^{-y}=\\sin x+C$",
+            "$e^{y}=\\sin x+C$",
+            "$-e^{-y}=\\sin x+C$",
+            "$-e^{-y}=-\\sin x+C$"
           ],
           "answer": 2,
-          "solution": "$\\left[\\sin x-\\frac12\\cos2x\\right]_0^{\\pi/2}=\\left(1-\\frac12(-1)\\right)-\\left(0-\\frac12\\right)=\\frac32+\\frac12=2$",
+          "solution": "بفصل المتغيرات: $e^{-y}dy=\\cos x\\,dx \\Rightarrow \\displaystyle\\int e^{-y}dy=\\int\\cos x\\,dx \\Rightarrow -e^{-y}=\\sin x+C$",
           "explain": {
-            "idea": "تكامل محدود لمجموع حدّين ← نكامل كلًّا منهما، ونعوّض بعناية في $\\cos2x$.",
+            "idea": "فصل المتغيرات: نقسم على $e^y$ ، أي نضرب في $e^{-y}$.",
             "steps": [
-              "$\\displaystyle\\int\\cos x\\,dx=\\sin x$ ، و $\\displaystyle\\int\\sin2x\\,dx=-\\frac12\\cos2x$",
-              "التكامل المحدود: نجد الاقتران الأصلي $F$ ، ثم $\\displaystyle\\int_a^bf(x)\\,dx=F(b)-F(a)$ (نعوّض الحدّ العلوي ثم نطرح تعويض الحدّ السفلي)",
-              "عند $\\frac{\\pi}{2}$: $\\sin\\frac{\\pi}{2}-\\frac12\\cos\\pi=1-\\frac12(-1)=\\frac32$",
-              "عند $0$: $\\sin0-\\frac12\\cos0=0-\\frac12=-\\frac12$",
-              "الفرق: $\\frac32-\\left(-\\frac12\\right)=2$"
+              "المعادلة التفاضلية القابلة للفصل: نضع كل ما فيه $y$ مع $dy$ في طرف، وكل ما فيه $x$ مع $dx$ في الطرف الآخر، ثم نكامل الطرفين ونضيف ثابتًا واحدًا $C$",
+              "$\\dfrac{dy}{e^y}=\\cos x\\,dx$ ، أي $e^{-y}\\,dy=\\cos x\\,dx$",
+              "$\\displaystyle\\int e^{-y}\\,dy=-e^{-y}$ (معامل $y$ في الأس $-1$)",
+              "$\\displaystyle\\int\\cos x\\,dx=\\sin x$",
+              "$-e^{-y}=\\sin x+C$"
             ],
             "wrong": [
-              "هذا $\\int_0^{\\pi/2}\\cos x\\,dx$ فقط؛ نُسي الحدّ $\\sin2x$ (وتكامله يساوي $1$ أيضًا).",
-              "تنتج من نسيان $\\frac12$ في تكامل $\\sin2x$.",
+              "تكامل $e^{-y}$ سالب: $-e^{-y}$.",
+              "$e^y$ في الطرف الأيمن يُنقل بالقسمة فيصبح $e^{-y}$.",
               null,
-              "الاقترانان موجبان في الفترة، فالتكامل موجب."
+              "تكامل $\\cos x$ هو $+\\sin x$."
             ]
           },
-          "pattern": "التكامل المحدود لاقترانات مثلثية"
-        },
-        {
-          "id": "n4q4",
-          "lesson": "u5-l1",
-          "difficulty": "easy",
-          "tag": "الاقتران من مشتقته (الشروط الأولية)",
-          "text": "إذا كان: $f'(x)=2\\cos 2x-3x^{2}$ ، وكان منحنى الاقتران $f(x)$ يمرّ بالنقطة $(0,\\,5)$ ، فإنّ قاعدة الاقتران $f(x)$ هي:",
-          "options": [
-            "$f(x)=\\sin 2x-x^{3}+5$",
-            "$f(x)=4\\sin 2x-x^{3}+5$",
-            "$f(x)=-\\sin 2x-x^{3}+5$",
-            "$f(x)=\\sin 2x-x^{3}+4$"
-          ],
-          "answer": 0,
-          "solution": "$f(x)=\\displaystyle\\int(2\\cos2x-3x^2)dx=\\sin2x-x^3+C$\n$f(0)=0-0+C=5 \\Rightarrow C=5$",
-          "explain": {
-            "idea": "نكامل المشتقة، ثم النقطة $(0,5)$ تحدّد الثابت.",
-            "steps": [
-              "$\\displaystyle\\int2\\cos2x\\,dx=2\\times\\frac{\\sin2x}{2}=\\sin2x$",
-              "$\\displaystyle\\int3x^2\\,dx=x^3$",
-              "$f(x)=\\sin2x-x^3+C$",
-              "$f(0)=\\sin0-0+C=C=5$",
-              "$f(x)=\\sin2x-x^3+5$"
-            ],
-            "wrong": [
-              null,
-              "عند التكامل نقسم على $2$: $2\\cos2x$ تكامله $\\sin2x$ لا $4\\sin2x$.",
-              "تكامل $\\cos$ هو $+\\sin$.",
-              "تحقّقي: $f(0)=4\\neq5$."
-            ]
-          },
-          "pattern": "إيجاد الاقتران بمعلومية مشتقته ونقطة"
-        },
-        {
-          "id": "n4q5",
-          "lesson": "u5-l1",
-          "difficulty": "hard",
-          "tag": "تطبيقات الحركة",
-          "text": "يتحرّك جسم في مسار مستقيم، وتُعطى سرعته بالاقتران: $v(t)=2\\sin t$ ، حيث $t$ الزمن بالثواني، و $v$ سرعته بالمتر لكل ثانية. المسافة الكلية التي قطعها الجسم في الفترة الزمنية $\\left[0,\\,\\dfrac{3\\pi}{2}\\right]$ هي:",
-          "options": [
-            "$2\\ \\text{m}$",
-            "$4\\ \\text{m}$",
-            "$8\\ \\text{m}$",
-            "$6\\ \\text{m}$"
-          ],
-          "answer": 3,
-          "solution": "$v(t)\\ge0$ في $[0,\\pi]$ و $v(t)<0$ في $\\left(\\pi,\\frac{3\\pi}{2}\\right]$\n$\\displaystyle\\int_0^{\\pi}2\\sin t\\,dt=\\big[-2\\cos t\\big]_0^{\\pi}=4$ ، $\\displaystyle\\int_{\\pi}^{3\\pi/2}2\\sin t\\,dt=0-2=-2$\nالمسافة $=4+|-2|=6\\ \\text{m}$",
-          "explain": {
-            "idea": "المسافة = $\\int|v|$ ← نقسم الفترة حيث $\\sin t$ يغيّر إشارته ($t=\\pi$).",
-            "steps": [
-              "## أولًا: إشارة السرعة",
-              "$\\sin t\\ge0$ في $[0,\\pi]$ (الربعان الأول والثاني) ، و $\\sin t<0$ في $\\left(\\pi,\\frac{3\\pi}{2}\\right]$ (الربع الثالث)",
-              "## ثانيًا: كل جزء",
-              "الاقتران الأصلي: $-2\\cos t$",
-              "$[0,\\pi]$: $-2\\cos\\pi-(-2\\cos0)=2+2=4$",
-              "$\\left[\\pi,\\frac{3\\pi}{2}\\right]$: $-2\\cos\\frac{3\\pi}{2}-(-2\\cos\\pi)=0-2=-2$ ، والمسافة $2$",
-              "المسافة الكلية: $4+2=6\\ \\text{m}$"
-            ],
-            "wrong": [
-              "$2$ هي الإزاحة ($4-2$)، لا المسافة.",
-              "هذه مسافة الجزء الأول فقط.",
-              "الجزء الثاني ربع دورة فقط، ومسافته $2$ لا $4$.",
-              null
-            ]
-          },
-          "pattern": "الحركة: المسافة الكلية من السرعة"
-        },
-        {
-          "id": "n4q6",
-          "lesson": "u5-l2",
-          "difficulty": "easy",
-          "tag": "التكامل بالتعويض",
-          "text": "ناتج: $\\displaystyle\\int \\frac{2x+1}{(x^{2}+x+3)^{2}}\\,dx$ هو:",
-          "options": [
-            "$\\frac{1}{x^{2}+x+3}+C$",
-            "$\\ln(x^{2}+x+3)+C$",
-            "$-\\frac{1}{x^{2}+x+3}+C$",
-            "$-\\frac{1}{3(x^{2}+x+3)^{3}}+C$"
-          ],
-          "answer": 2,
-          "solution": "بالتعويض $u=x^2+x+3 \\Rightarrow du=(2x+1)dx$: $\\displaystyle\\int u^{-2}du=-\\frac1u+C=-\\frac{1}{x^2+x+3}+C$",
-          "explain": {
-            "idea": "البسط $2x+1$ هو بالضبط مشتقة ما داخل القوس ← تعويض $u=x^2+x+3$.",
-            "steps": [
-              "خطوات التكامل بالتعويض: نختار $u$ (غالبًا ما داخل القوس أو الجذر أو الأس، بحيث تظهر مشتقته في التكامل)، نحسب $du$ ، نحوّل التكامل كله إلى $u$ ، نكامل، ثم نرجع إلى $x$",
-              "$u=x^2+x+3$ ، $du=(2x+1)\\,dx$",
-              "$\\displaystyle\\int u^{-2}\\,du=\\frac{u^{-1}}{-1}=-\\frac1u+C$",
-              "$-\\dfrac{1}{x^2+x+3}+C$"
-            ],
-            "wrong": [
-              "القسمة على الأس الجديد $-1$ تعطي إشارة سالبة.",
-              "$\\ln$ لتكامل $u^{-1}$ ، والقوة هنا $-2$.",
-              null,
-              "الأس يُرفع ($-2+1=-1$) لا يُخفض."
-            ]
-          },
-          "pattern": "التكامل بالتعويض"
+          "pattern": "المعادلات التفاضلية: الحل العام"
         },
         {
           "id": "n4q7",
@@ -3273,39 +3239,6 @@ const mocks: MockSet = {
           "pattern": "التكامل بالتعويض: اقترانات مثلثية"
         },
         {
-          "id": "n4q8",
-          "lesson": "u5-l2",
-          "difficulty": "hard",
-          "tag": "التكامل بالتعويض",
-          "text": "ناتج: $\\displaystyle\\int \\frac{x}{\\sqrt{x+4}}\\,dx$ هو:",
-          "options": [
-            "$\\frac{2}{3}(x+4)^{\\frac{3}{2}}+8\\sqrt{x+4}+C$",
-            "$\\frac{2}{3}(x+4)^{\\frac{3}{2}}-4\\sqrt{x+4}+C$",
-            "$2x\\sqrt{x+4}+C$",
-            "$\\frac{2}{3}(x+4)^{\\frac{3}{2}}-8\\sqrt{x+4}+C$"
-          ],
-          "answer": 3,
-          "solution": "بالتعويض $u=x+4 \\Rightarrow x=u-4,\\ dx=du$:\n$\\displaystyle\\int\\frac{u-4}{\\sqrt u}du=\\int\\left(u^{\\frac12}-4u^{-\\frac12}\\right)du=\\frac23u^{\\frac32}-8u^{\\frac12}+C=\\frac23(x+4)^{\\frac32}-8\\sqrt{x+4}+C$",
-          "explain": {
-            "idea": "جذر لمقدار خطي و $x$ في البسط ← $u=x+4$ ، ونكتب $x=u-4$ ، ثم نقسم كل حدّ على $\\sqrt u$.",
-            "steps": [
-              "$u=x+4$ ، $x=u-4$ ، $dx=du$",
-              "$\\displaystyle\\int\\frac{u-4}{\\sqrt u}\\,du=\\int\\left(u^{\\frac12}-4u^{-\\frac12}\\right)du$",
-              "قاعدة القوة في التكامل: $\\displaystyle\\int x^n\\,dx=\\frac{x^{n+1}}{n+1}+C$ (نزيد الأس واحدًا ونقسم على الأس الجديد)، بشرط $n\\neq-1$",
-              "$\\displaystyle\\int u^{\\frac12}\\,du=\\frac{u^{\\frac32}}{\\frac32}=\\frac23u^{\\frac32}$",
-              "$\\displaystyle\\int4u^{-\\frac12}\\,du=4\\times\\frac{u^{\\frac12}}{\\frac12}=8u^{\\frac12}$",
-              "الناتج: $\\frac23(x+4)^{\\frac32}-8\\sqrt{x+4}+C$"
-            ],
-            "wrong": [
-              "الحدّ الثاني سالب لأن $x=u-4$.",
-              "القسمة على $\\frac12$ تضاعف: $4\\times2=8$.",
-              "اشتقاق هذا البديل لا يعطي $\\frac{x}{\\sqrt{x+4}}$.",
-              null
-            ]
-          },
-          "pattern": "التكامل بالتعويض: جذور"
-        },
-        {
           "id": "n4q9",
           "lesson": "u5-l2",
           "difficulty": "medium",
@@ -3334,37 +3267,6 @@ const mocks: MockSet = {
             ]
           },
           "pattern": "التكامل المحدود بالتعويض"
-        },
-        {
-          "id": "n4q10",
-          "lesson": "u5-l3",
-          "difficulty": "easy",
-          "tag": "التكامل بالكسور الجزئية",
-          "text": "ناتج: $\\displaystyle\\int \\frac{x+9}{(x-3)(x+1)}\\,dx$ هو:",
-          "options": [
-            "$-2\\ln|x-3|+3\\ln|x+1|+C$",
-            "$3\\ln|x-3|+2\\ln|x+1|+C$",
-            "$3\\ln|x-3|-2\\ln|x+1|+C$",
-            "$3\\ln|x+3|-2\\ln|x-1|+C$"
-          ],
-          "answer": 2,
-          "solution": "$\\dfrac{x+9}{(x-3)(x+1)}=\\dfrac{A}{x-3}+\\dfrac{B}{x+1}$: عند $x=3$: $12=4A \\Rightarrow A=3$ ، وعند $x=-1$: $8=-4B \\Rightarrow B=-2$\nالناتج: $3\\ln|x-3|-2\\ln|x+1|+C$",
-          "explain": {
-            "idea": "عاملان خطيان ← كسران جزئيان، نجد الثابتين بالتعويض بصفري العاملين.",
-            "steps": [
-              "$x+9=A(x+1)+B(x-3)$",
-              "$x=3$: $12=4A$ ، إذن $A=3$",
-              "$x=-1$: $8=-4B$ ، إذن $B=-2$",
-              "$\\displaystyle\\int\\left(\\frac{3}{x-3}-\\frac{2}{x+1}\\right)dx=3\\ln|x-3|-2\\ln|x+1|+C$"
-            ],
-            "wrong": [
-              "الثابتان مبدّلان.",
-              "من $8=-4B$ تكون $B=-2$ سالبة.",
-              null,
-              "العاملان $(x-3)$ و $(x+1)$ لا $(x+3)$ و $(x-1)$."
-            ]
-          },
-          "pattern": "التكامل بالكسور الجزئية: عوامل خطية"
         },
         {
           "id": "n4q11",
@@ -3403,6 +3305,37 @@ const mocks: MockSet = {
           "pattern": "التكامل بالكسور الجزئية: عامل مكرر"
         },
         {
+          "id": "n4q10",
+          "lesson": "u5-l3",
+          "difficulty": "easy",
+          "tag": "التكامل بالكسور الجزئية",
+          "text": "ناتج: $\\displaystyle\\int \\frac{x+9}{(x-3)(x+1)}\\,dx$ هو:",
+          "options": [
+            "$-2\\ln|x-3|+3\\ln|x+1|+C$",
+            "$3\\ln|x-3|+2\\ln|x+1|+C$",
+            "$3\\ln|x-3|-2\\ln|x+1|+C$",
+            "$3\\ln|x+3|-2\\ln|x-1|+C$"
+          ],
+          "answer": 2,
+          "solution": "$\\dfrac{x+9}{(x-3)(x+1)}=\\dfrac{A}{x-3}+\\dfrac{B}{x+1}$: عند $x=3$: $12=4A \\Rightarrow A=3$ ، وعند $x=-1$: $8=-4B \\Rightarrow B=-2$\nالناتج: $3\\ln|x-3|-2\\ln|x+1|+C$",
+          "explain": {
+            "idea": "عاملان خطيان ← كسران جزئيان، نجد الثابتين بالتعويض بصفري العاملين.",
+            "steps": [
+              "$x+9=A(x+1)+B(x-3)$",
+              "$x=3$: $12=4A$ ، إذن $A=3$",
+              "$x=-1$: $8=-4B$ ، إذن $B=-2$",
+              "$\\displaystyle\\int\\left(\\frac{3}{x-3}-\\frac{2}{x+1}\\right)dx=3\\ln|x-3|-2\\ln|x+1|+C$"
+            ],
+            "wrong": [
+              "الثابتان مبدّلان.",
+              "من $8=-4B$ تكون $B=-2$ سالبة.",
+              null,
+              "العاملان $(x-3)$ و $(x+1)$ لا $(x+3)$ و $(x-1)$."
+            ]
+          },
+          "pattern": "التكامل بالكسور الجزئية: عوامل خطية"
+        },
+        {
           "id": "n4q12",
           "lesson": "u5-l4",
           "difficulty": "easy",
@@ -3434,6 +3367,201 @@ const mocks: MockSet = {
             ]
           },
           "pattern": "التكامل بالأجزاء"
+        },
+        {
+          "id": "n4q6",
+          "lesson": "u5-l2",
+          "difficulty": "easy",
+          "tag": "التكامل بالتعويض",
+          "text": "ناتج: $\\displaystyle\\int \\frac{2x+1}{(x^{2}+x+3)^{2}}\\,dx$ هو:",
+          "options": [
+            "$\\frac{1}{x^{2}+x+3}+C$",
+            "$\\ln(x^{2}+x+3)+C$",
+            "$-\\frac{1}{x^{2}+x+3}+C$",
+            "$-\\frac{1}{3(x^{2}+x+3)^{3}}+C$"
+          ],
+          "answer": 2,
+          "solution": "بالتعويض $u=x^2+x+3 \\Rightarrow du=(2x+1)dx$: $\\displaystyle\\int u^{-2}du=-\\frac1u+C=-\\frac{1}{x^2+x+3}+C$",
+          "explain": {
+            "idea": "البسط $2x+1$ هو بالضبط مشتقة ما داخل القوس ← تعويض $u=x^2+x+3$.",
+            "steps": [
+              "خطوات التكامل بالتعويض: نختار $u$ (غالبًا ما داخل القوس أو الجذر أو الأس، بحيث تظهر مشتقته في التكامل)، نحسب $du$ ، نحوّل التكامل كله إلى $u$ ، نكامل، ثم نرجع إلى $x$",
+              "$u=x^2+x+3$ ، $du=(2x+1)\\,dx$",
+              "$\\displaystyle\\int u^{-2}\\,du=\\frac{u^{-1}}{-1}=-\\frac1u+C$",
+              "$-\\dfrac{1}{x^2+x+3}+C$"
+            ],
+            "wrong": [
+              "القسمة على الأس الجديد $-1$ تعطي إشارة سالبة.",
+              "$\\ln$ لتكامل $u^{-1}$ ، والقوة هنا $-2$.",
+              null,
+              "الأس يُرفع ($-2+1=-1$) لا يُخفض."
+            ]
+          },
+          "pattern": "التكامل بالتعويض"
+        },
+        {
+          "id": "n4q14",
+          "lesson": "u5-l5",
+          "difficulty": "medium",
+          "tag": "تطبيقات الحركة",
+          "text": "يُبيّن الشكل الآتي منحنى السرعة–الزمن لجسم يتحرّك في مسار مستقيم في الفترة الزمنية $[0,\\,7]$. المسافة الكلية التي قطعها الجسم في هذه الفترة هي:",
+          "options": [
+            "$3\\ \\text{m}$",
+            "$-3\\ \\text{m}$",
+            "$7\\ \\text{m}$",
+            "$11\\ \\text{m}$"
+          ],
+          "answer": 3,
+          "solution": "المسافة = مجموع المساحات (كلها موجبة):\n$[0,2]$: $\\frac12(2)(4)=4$ ، $[2,4]$: $\\frac12(2)(2)=2$ ، $[4,6]$: $2\\times2=4$ ، $[6,7]$: $\\frac12(1)(2)=1$\nالمسافة $=4+2+4+1=11\\ \\text{m}$ (أما الإزاحة فهي $4-7=-3$)",
+          "explain": {
+            "idea": "المسافة = مجموع المساحات بين المنحنى ومحور $t$ ، **كلها موجبة** (فوق المحور أو تحته).",
+            "steps": [
+              "$[0,2]$ (فوق): مثلث $\\frac12\\times2\\times4=4$",
+              "$[2,4]$ (تحت): مثلث $\\frac12\\times2\\times2=2$",
+              "$[4,6]$ (تحت): مستطيل $2\\times2=4$",
+              "$[6,7]$ (تحت): مثلث $\\frac12\\times1\\times2=1$",
+              "المسافة: $4+2+4+1=11\\ \\text{m}$",
+              "(للمقارنة: الإزاحة $4-(2+4+1)=-3$)"
+            ],
+            "wrong": [
+              "$3$ هي القيمة المطلقة للإزاحة.",
+              "$-3$ هي الإزاحة؛ والمسافة لا تكون سالبة.",
+              "هذه المساحة تحت المحور فقط.",
+              null
+            ]
+          },
+          "figure": "fig/n4q14.svg",
+          "pattern": "الحركة من منحنى السرعة–الزمن"
+        },
+        {
+          "id": "n4q1",
+          "lesson": "u5-l1",
+          "difficulty": "easy",
+          "tag": "تكامل الاقترانات الخاصة",
+          "text": "ناتج: $\\displaystyle\\int \\tan 2x\\,dx$ هو:",
+          "options": [
+            "$\\frac{1}{2}\\ln|\\cos 2x|+C$",
+            "$-\\frac{1}{2}\\ln|\\cos 2x|+C$",
+            "$-2\\ln|\\cos 2x|+C$",
+            "$\\frac{1}{2}\\ln|\\sin 2x|+C$"
+          ],
+          "answer": 1,
+          "solution": "$\\displaystyle\\int\\tan2x\\,dx=\\int\\frac{\\sin2x}{\\cos2x}dx=-\\frac12\\ln|\\cos2x|+C$",
+          "explain": {
+            "idea": "$\\tan=\\frac{\\sin}{\\cos}$ ، والبسط $\\sin2x$ قريب من مشتقة المقام $\\cos2x$ ← تعويض $u=\\cos2x$ فينتج $\\ln$.",
+            "steps": [
+              "$\\tan2x=\\dfrac{\\sin2x}{\\cos2x}$",
+              "خطوات التكامل بالتعويض: نختار $u$ (غالبًا ما داخل القوس أو الجذر أو الأس، بحيث تظهر مشتقته في التكامل)، نحسب $du$ ، نحوّل التكامل كله إلى $u$ ، نكامل، ثم نرجع إلى $x$",
+              "$u=\\cos2x$ ، $du=-2\\sin2x\\,dx$ ، إذن $\\sin2x\\,dx=-\\frac12du$",
+              "$\\displaystyle\\int\\frac{\\sin2x}{\\cos2x}\\,dx=-\\frac12\\int\\frac{du}{u}=-\\frac12\\ln|u|+C$",
+              "$-\\frac12\\ln|\\cos2x|+C$"
+            ],
+            "wrong": [
+              "نُسيت الإشارة السالبة من $du=-2\\sin2x\\,dx$.",
+              null,
+              "نقسم على $2$ لا نضرب فيه.",
+              "$\\ln|\\sin2x|$ يأتي من تكامل $\\cot2x$ لا $\\tan2x$."
+            ],
+            "tip": "للتحقّق من أيّ تكامل غير محدود: اشتقّي الناتج، فيجب أن يعطي المقدار الذي داخل التكامل."
+          },
+          "pattern": "تكامل الاقترانات المثلثية"
+        },
+        {
+          "id": "n4q3",
+          "lesson": "u5-l1",
+          "difficulty": "easy",
+          "tag": "التكامل المحدود وإيجاد الثوابت",
+          "text": "قيمة: $\\displaystyle\\int_{0}^{\\frac{\\pi}{2}}(\\cos x+\\sin 2x)\\,dx$ هي:",
+          "options": [
+            "$1$",
+            "$3$",
+            "$2$",
+            "$0$"
+          ],
+          "answer": 2,
+          "solution": "$\\left[\\sin x-\\frac12\\cos2x\\right]_0^{\\pi/2}=\\left(1-\\frac12(-1)\\right)-\\left(0-\\frac12\\right)=\\frac32+\\frac12=2$",
+          "explain": {
+            "idea": "تكامل محدود لمجموع حدّين ← نكامل كلًّا منهما، ونعوّض بعناية في $\\cos2x$.",
+            "steps": [
+              "$\\displaystyle\\int\\cos x\\,dx=\\sin x$ ، و $\\displaystyle\\int\\sin2x\\,dx=-\\frac12\\cos2x$",
+              "التكامل المحدود: نجد الاقتران الأصلي $F$ ، ثم $\\displaystyle\\int_a^bf(x)\\,dx=F(b)-F(a)$ (نعوّض الحدّ العلوي ثم نطرح تعويض الحدّ السفلي)",
+              "عند $\\frac{\\pi}{2}$: $\\sin\\frac{\\pi}{2}-\\frac12\\cos\\pi=1-\\frac12(-1)=\\frac32$",
+              "عند $0$: $\\sin0-\\frac12\\cos0=0-\\frac12=-\\frac12$",
+              "الفرق: $\\frac32-\\left(-\\frac12\\right)=2$"
+            ],
+            "wrong": [
+              "هذا $\\int_0^{\\pi/2}\\cos x\\,dx$ فقط؛ نُسي الحدّ $\\sin2x$ (وتكامله يساوي $1$ أيضًا).",
+              "تنتج من نسيان $\\frac12$ في تكامل $\\sin2x$.",
+              null,
+              "الاقترانان موجبان في الفترة، فالتكامل موجب."
+            ]
+          },
+          "pattern": "التكامل المحدود لاقترانات مثلثية"
+        },
+        {
+          "id": "n4q8",
+          "lesson": "u5-l2",
+          "difficulty": "hard",
+          "tag": "التكامل بالتعويض",
+          "text": "ناتج: $\\displaystyle\\int \\frac{x}{\\sqrt{x+4}}\\,dx$ هو:",
+          "options": [
+            "$\\frac{2}{3}(x+4)^{\\frac{3}{2}}+8\\sqrt{x+4}+C$",
+            "$\\frac{2}{3}(x+4)^{\\frac{3}{2}}-4\\sqrt{x+4}+C$",
+            "$2x\\sqrt{x+4}+C$",
+            "$\\frac{2}{3}(x+4)^{\\frac{3}{2}}-8\\sqrt{x+4}+C$"
+          ],
+          "answer": 3,
+          "solution": "بالتعويض $u=x+4 \\Rightarrow x=u-4,\\ dx=du$:\n$\\displaystyle\\int\\frac{u-4}{\\sqrt u}du=\\int\\left(u^{\\frac12}-4u^{-\\frac12}\\right)du=\\frac23u^{\\frac32}-8u^{\\frac12}+C=\\frac23(x+4)^{\\frac32}-8\\sqrt{x+4}+C$",
+          "explain": {
+            "idea": "جذر لمقدار خطي و $x$ في البسط ← $u=x+4$ ، ونكتب $x=u-4$ ، ثم نقسم كل حدّ على $\\sqrt u$.",
+            "steps": [
+              "$u=x+4$ ، $x=u-4$ ، $dx=du$",
+              "$\\displaystyle\\int\\frac{u-4}{\\sqrt u}\\,du=\\int\\left(u^{\\frac12}-4u^{-\\frac12}\\right)du$",
+              "قاعدة القوة في التكامل: $\\displaystyle\\int x^n\\,dx=\\frac{x^{n+1}}{n+1}+C$ (نزيد الأس واحدًا ونقسم على الأس الجديد)، بشرط $n\\neq-1$",
+              "$\\displaystyle\\int u^{\\frac12}\\,du=\\frac{u^{\\frac32}}{\\frac32}=\\frac23u^{\\frac32}$",
+              "$\\displaystyle\\int4u^{-\\frac12}\\,du=4\\times\\frac{u^{\\frac12}}{\\frac12}=8u^{\\frac12}$",
+              "الناتج: $\\frac23(x+4)^{\\frac32}-8\\sqrt{x+4}+C$"
+            ],
+            "wrong": [
+              "الحدّ الثاني سالب لأن $x=u-4$.",
+              "القسمة على $\\frac12$ تضاعف: $4\\times2=8$.",
+              "اشتقاق هذا البديل لا يعطي $\\frac{x}{\\sqrt{x+4}}$.",
+              null
+            ]
+          },
+          "pattern": "التكامل بالتعويض: جذور"
+        },
+        {
+          "id": "n4q4",
+          "lesson": "u5-l1",
+          "difficulty": "easy",
+          "tag": "الاقتران من مشتقته (الشروط الأولية)",
+          "text": "إذا كان: $f'(x)=2\\cos 2x-3x^{2}$ ، وكان منحنى الاقتران $f(x)$ يمرّ بالنقطة $(0,\\,5)$ ، فإنّ قاعدة الاقتران $f(x)$ هي:",
+          "options": [
+            "$f(x)=\\sin 2x-x^{3}+5$",
+            "$f(x)=4\\sin 2x-x^{3}+5$",
+            "$f(x)=-\\sin 2x-x^{3}+5$",
+            "$f(x)=\\sin 2x-x^{3}+4$"
+          ],
+          "answer": 0,
+          "solution": "$f(x)=\\displaystyle\\int(2\\cos2x-3x^2)dx=\\sin2x-x^3+C$\n$f(0)=0-0+C=5 \\Rightarrow C=5$",
+          "explain": {
+            "idea": "نكامل المشتقة، ثم النقطة $(0,5)$ تحدّد الثابت.",
+            "steps": [
+              "$\\displaystyle\\int2\\cos2x\\,dx=2\\times\\frac{\\sin2x}{2}=\\sin2x$",
+              "$\\displaystyle\\int3x^2\\,dx=x^3$",
+              "$f(x)=\\sin2x-x^3+C$",
+              "$f(0)=\\sin0-0+C=C=5$",
+              "$f(x)=\\sin2x-x^3+5$"
+            ],
+            "wrong": [
+              null,
+              "عند التكامل نقسم على $2$: $2\\cos2x$ تكامله $\\sin2x$ لا $4\\sin2x$.",
+              "تكامل $\\cos$ هو $+\\sin$.",
+              "تحقّقي: $f(0)=4\\neq5$."
+            ]
+          },
+          "pattern": "إيجاد الاقتران بمعلومية مشتقته ونقطة"
         },
         {
           "id": "n4q13",
@@ -3473,40 +3601,6 @@ const mocks: MockSet = {
           "pattern": "التكامل بالأجزاء: تكرار التكامل"
         },
         {
-          "id": "n4q14",
-          "lesson": "u5-l5",
-          "difficulty": "medium",
-          "tag": "تطبيقات الحركة",
-          "text": "يُبيّن الشكل الآتي منحنى السرعة–الزمن لجسم يتحرّك في مسار مستقيم في الفترة الزمنية $[0,\\,7]$. المسافة الكلية التي قطعها الجسم في هذه الفترة هي:",
-          "options": [
-            "$3\\ \\text{m}$",
-            "$-3\\ \\text{m}$",
-            "$7\\ \\text{m}$",
-            "$11\\ \\text{m}$"
-          ],
-          "answer": 3,
-          "solution": "المسافة = مجموع المساحات (كلها موجبة):\n$[0,2]$: $\\frac12(2)(4)=4$ ، $[2,4]$: $\\frac12(2)(2)=2$ ، $[4,6]$: $2\\times2=4$ ، $[6,7]$: $\\frac12(1)(2)=1$\nالمسافة $=4+2+4+1=11\\ \\text{m}$ (أما الإزاحة فهي $4-7=-3$)",
-          "explain": {
-            "idea": "المسافة = مجموع المساحات بين المنحنى ومحور $t$ ، **كلها موجبة** (فوق المحور أو تحته).",
-            "steps": [
-              "$[0,2]$ (فوق): مثلث $\\frac12\\times2\\times4=4$",
-              "$[2,4]$ (تحت): مثلث $\\frac12\\times2\\times2=2$",
-              "$[4,6]$ (تحت): مستطيل $2\\times2=4$",
-              "$[6,7]$ (تحت): مثلث $\\frac12\\times1\\times2=1$",
-              "المسافة: $4+2+4+1=11\\ \\text{m}$",
-              "(للمقارنة: الإزاحة $4-(2+4+1)=-3$)"
-            ],
-            "wrong": [
-              "$3$ هي القيمة المطلقة للإزاحة.",
-              "$-3$ هي الإزاحة؛ والمسافة لا تكون سالبة.",
-              "هذه المساحة تحت المحور فقط.",
-              null
-            ]
-          },
-          "figure": "fig/n4q14.svg",
-          "pattern": "الحركة من منحنى السرعة–الزمن"
-        },
-        {
           "id": "n4q15",
           "lesson": "u5-l5",
           "difficulty": "hard",
@@ -3542,67 +3636,70 @@ const mocks: MockSet = {
           "pattern": "المساحة بين منحنيين متقاطعين"
         },
         {
-          "id": "n4q16",
-          "lesson": "u5-l6",
-          "difficulty": "medium",
-          "tag": "المعادلات التفاضلية",
-          "text": "حلّ المعادلة التفاضلية: $\\dfrac{dy}{dx}=e^{y}\\cos x$ هو:",
+          "id": "n4q5",
+          "lesson": "u5-l1",
+          "difficulty": "hard",
+          "tag": "تطبيقات الحركة",
+          "text": "يتحرّك جسم في مسار مستقيم، وتُعطى سرعته بالاقتران: $v(t)=2\\sin t$ ، حيث $t$ الزمن بالثواني، و $v$ سرعته بالمتر لكل ثانية. المسافة الكلية التي قطعها الجسم في الفترة الزمنية $\\left[0,\\,\\dfrac{3\\pi}{2}\\right]$ هي:",
           "options": [
-            "$e^{-y}=\\sin x+C$",
-            "$e^{y}=\\sin x+C$",
-            "$-e^{-y}=\\sin x+C$",
-            "$-e^{-y}=-\\sin x+C$"
+            "$2\\ \\text{m}$",
+            "$4\\ \\text{m}$",
+            "$8\\ \\text{m}$",
+            "$6\\ \\text{m}$"
           ],
-          "answer": 2,
-          "solution": "بفصل المتغيرات: $e^{-y}dy=\\cos x\\,dx \\Rightarrow \\displaystyle\\int e^{-y}dy=\\int\\cos x\\,dx \\Rightarrow -e^{-y}=\\sin x+C$",
+          "answer": 3,
+          "solution": "$v(t)\\ge0$ في $[0,\\pi]$ و $v(t)<0$ في $\\left(\\pi,\\frac{3\\pi}{2}\\right]$\n$\\displaystyle\\int_0^{\\pi}2\\sin t\\,dt=\\big[-2\\cos t\\big]_0^{\\pi}=4$ ، $\\displaystyle\\int_{\\pi}^{3\\pi/2}2\\sin t\\,dt=0-2=-2$\nالمسافة $=4+|-2|=6\\ \\text{m}$",
           "explain": {
-            "idea": "فصل المتغيرات: نقسم على $e^y$ ، أي نضرب في $e^{-y}$.",
+            "idea": "المسافة = $\\int|v|$ ← نقسم الفترة حيث $\\sin t$ يغيّر إشارته ($t=\\pi$).",
             "steps": [
-              "المعادلة التفاضلية القابلة للفصل: نضع كل ما فيه $y$ مع $dy$ في طرف، وكل ما فيه $x$ مع $dx$ في الطرف الآخر، ثم نكامل الطرفين ونضيف ثابتًا واحدًا $C$",
-              "$\\dfrac{dy}{e^y}=\\cos x\\,dx$ ، أي $e^{-y}\\,dy=\\cos x\\,dx$",
-              "$\\displaystyle\\int e^{-y}\\,dy=-e^{-y}$ (معامل $y$ في الأس $-1$)",
-              "$\\displaystyle\\int\\cos x\\,dx=\\sin x$",
-              "$-e^{-y}=\\sin x+C$"
+              "## أولًا: إشارة السرعة",
+              "$\\sin t\\ge0$ في $[0,\\pi]$ (الربعان الأول والثاني) ، و $\\sin t<0$ في $\\left(\\pi,\\frac{3\\pi}{2}\\right]$ (الربع الثالث)",
+              "## ثانيًا: كل جزء",
+              "الاقتران الأصلي: $-2\\cos t$",
+              "$[0,\\pi]$: $-2\\cos\\pi-(-2\\cos0)=2+2=4$",
+              "$\\left[\\pi,\\frac{3\\pi}{2}\\right]$: $-2\\cos\\frac{3\\pi}{2}-(-2\\cos\\pi)=0-2=-2$ ، والمسافة $2$",
+              "المسافة الكلية: $4+2=6\\ \\text{m}$"
             ],
             "wrong": [
-              "تكامل $e^{-y}$ سالب: $-e^{-y}$.",
-              "$e^y$ في الطرف الأيمن يُنقل بالقسمة فيصبح $e^{-y}$.",
-              null,
-              "تكامل $\\cos x$ هو $+\\sin x$."
+              "$2$ هي الإزاحة ($4-2$)، لا المسافة.",
+              "هذه مسافة الجزء الأول فقط.",
+              "الجزء الثاني ربع دورة فقط، ومسافته $2$ لا $4$.",
+              null
             ]
           },
-          "pattern": "المعادلات التفاضلية: الحل العام"
+          "pattern": "الحركة: المسافة الكلية من السرعة"
         },
         {
-          "id": "n4q17",
+          "id": "n4q22",
           "lesson": "u6-l2",
-          "difficulty": "easy",
+          "difficulty": "hard",
           "tag": "المستقيمات في الفضاء",
-          "text": "معادلة متجهة للمستقيم المارّ بالنقطة $(-1,\\,0,\\,2)$ ويوازي المستقيم: $\\vec{\\mathbf{r}}=\\langle 3,\\,1,\\,-4\\rangle+s\\langle 2,\\,-1,\\,0\\rangle$ هي:",
+          "text": "إذا كانت: $\\vec{\\mathbf{r}}=\\langle 3,-1,4\\rangle+t\\langle 1,1,-2\\rangle$ معادلة متجهة للمستقيم $l_1$ ، وكانت: $\\vec{\\mathbf{r}}=\\langle -4,-2,3\\rangle+s\\langle 2,0,1\\rangle$ معادلة متجهة للمستقيم $l_2$ ، فإنّ إحداثيات نقطة تقاطع المستقيمين هي:",
           "options": [
-            "$\\vec{\\mathbf{r}}=\\langle -1,\\,0,\\,2\\rangle+t\\langle 3,\\,1,\\,-4\\rangle$",
-            "$\\vec{\\mathbf{r}}=\\langle 3,\\,1,\\,-4\\rangle+t\\langle -1,\\,0,\\,2\\rangle$",
-            "$\\vec{\\mathbf{r}}=\\langle -1,\\,0,\\,2\\rangle+t\\langle -4,\\,2,\\,0\\rangle$",
-            "$\\vec{\\mathbf{r}}=\\langle 2,\\,-1,\\,0\\rangle+t\\langle -1,\\,0,\\,2\\rangle$"
+            "$(2,\\,-2,\\,6)$",
+            "$(4,\\,0,\\,2)$",
+            "$(-2,\\,-2,\\,5)$",
+            "$(2,\\,-2,\\,2)$"
           ],
-          "answer": 2,
-          "solution": "المستقيمان متوازيان، فمتجه الاتجاه $\\langle 2,-1,0\\rangle$ أو أيّ مضاعف له مثل $\\langle -4,2,0\\rangle$ ، والنقطة $(-1,0,2)$:\n$\\vec{\\mathbf{r}}=\\langle -1,0,2\\rangle+t\\langle -4,2,0\\rangle$",
+          "answer": 0,
+          "solution": "$3+t=-4+2s$ ، $-1+t=-2$ ، $4-2t=3+s$\nمن الثانية: $t=-1$ ، ومن الأولى: $s=3$ ، وتتحقق الثالثة: $6=6$ ✔\nنقطة التقاطع: $\\langle 3,-1,4\\rangle-\\langle 1,1,-2\\rangle=(2,-2,6)$",
           "explain": {
-            "idea": "مستقيمان متوازيان ← لهما متجه الاتجاه نفسه (أو أيّ مضاعف له). النقطة من المعطى.",
+            "idea": "نساوي الإحداثيات. المركبة $y$ في $l_2$ ثابتة ($-2$) ، فتعطي $t$ مباشرة.",
             "steps": [
-              "المعادلة المتجهة للمستقيم: $\\vec{\\mathbf{r}}=\\vec{\\mathbf{r}}_0+t\\vec{\\mathbf{v}}$ ، حيث $\\vec{\\mathbf{r}}_0$ متجه موقع نقطة على المستقيم، و $\\vec{\\mathbf{v}}$ متجه اتجاهه",
-              "اتجاه المستقيم المعطى $\\langle 2,-1,0\\rangle$ ، وأيّ مضاعف يصلح، مثل $-2\\langle 2,-1,0\\rangle=\\langle -4,2,0\\rangle$",
-              "النقطة $(-1,0,2)$",
-              "$\\vec{\\mathbf{r}}=\\langle -1,0,2\\rangle+t\\langle -4,2,0\\rangle$"
+              "$x$: $3+t=-4+2s$ ، $y$: $-1+t=-2$ ، $z$: $4-2t=3+s$",
+              "من $y$: $t=-1$",
+              "من $x$: $3-1=-4+2s$ ، إذن $2s=6$ و $s=3$",
+              "تحقّق $z$: $4-2(-1)=6$ و $3+3=6$ ✔",
+              "النقطة: $(3-1,\\ -1-1,\\ 4+2)=(2,-2,6)$"
             ],
             "wrong": [
-              "$\\langle 3,1,-4\\rangle$ نقطة على المستقيم المعطى، لا اتجاهه.",
-              "النقطة والاتجاه خاطئان: المستقيم المطلوب يمرّ بـ $(-1,0,2)$ واتجاهه $\\langle 2,-1,0\\rangle$.",
               null,
-              "النقطة والاتجاه مبدّلان."
+              "هذه نقطة على $l_1$ عند $t=1$ ، لكنها ليست على $l_2$ (مركبة $y$ فيه دائمًا $-2$).",
+              "هذه نقطة على $l_2$ عند $s=1$ ، لكنها ليست على $l_1$.",
+              "المركبة الثالثة: $4-2(-1)=6$ لا $2$."
             ]
           },
-          "pattern": "معادلة مستقيم يوازي مستقيمًا معلومًا"
+          "pattern": "نقطة تقاطع مستقيمين"
         },
         {
           "id": "n4q18",
@@ -3668,6 +3765,69 @@ const mocks: MockSet = {
           "pattern": "التعامد وإيجاد ثوابت (نص مشترك)"
         },
         {
+          "id": "n4q25",
+          "lesson": "u6-l3",
+          "difficulty": "medium",
+          "tag": "الضرب القياسي والزوايا",
+          "text": "إذا كانت: $A(3,\\,1,\\,0)$ ، $B(2,\\,1,\\,-1)$ ، $C(2,\\,0,\\,-2)$ رؤوس المثلث $ABC$ ، فإنّ قياس الزاوية $ABC$ هو:",
+          "options": [
+            "$\\frac{\\pi}{3}$",
+            "$\\frac{5\\pi}{6}$",
+            "$\\frac{2\\pi}{3}$",
+            "$\\frac{\\pi}{6}$"
+          ],
+          "answer": 2,
+          "solution": "الزاوية $ABC$ بين المتجهين $\\overrightarrow{BA}=\\langle 1,0,1\\rangle$ و $\\overrightarrow{BC}=\\langle 0,-1,-1\\rangle$\n$\\cos\\theta=\\dfrac{0+0-1}{\\sqrt2\\cdot\\sqrt2}=-\\dfrac12 \\Rightarrow \\theta=\\dfrac{2\\pi}{3}$",
+          "explain": {
+            "idea": "الزاوية $ABC$ رأسها $B$ ← نستعمل المتجهين **الخارجين من $B$**: $\\overrightarrow{BA}$ و $\\overrightarrow{BC}$.",
+            "steps": [
+              "$\\overrightarrow{BA}=A-B=\\langle 1,0,1\\rangle$ ، $\\overrightarrow{BC}=C-B=\\langle 0,-1,-1\\rangle$",
+              "الضرب القياسي: $0+0-1=-1$",
+              "المقداران: $\\sqrt2$ و $\\sqrt2$",
+              "$\\cos\\theta=\\dfrac{-1}{\\sqrt2\\times\\sqrt2}=-\\dfrac12$",
+              "جيب التمام سالب، فالزاوية منفرجة: $\\theta=\\pi-\\frac{\\pi}{3}=\\frac{2\\pi}{3}$"
+            ],
+            "wrong": [
+              "تنتج من استعمال $\\overrightarrow{AB}$ بدل $\\overrightarrow{BA}$ (أو إهمال الإشارة)؛ زاوية المثلث هنا منفرجة.",
+              "$\\cos\\frac{5\\pi}{6}=-\\frac{\\sqrt3}{2}\\neq-\\frac12$.",
+              null,
+              "$\\cos\\frac{\\pi}{6}=\\frac{\\sqrt3}{2}$ ، وجيب التمام هنا سالب."
+            ]
+          },
+          "pattern": "الزاوية بين متجهين: زاوية في مثلث"
+        },
+        {
+          "id": "n4q17",
+          "lesson": "u6-l2",
+          "difficulty": "easy",
+          "tag": "المستقيمات في الفضاء",
+          "text": "معادلة متجهة للمستقيم المارّ بالنقطة $(-1,\\,0,\\,2)$ ويوازي المستقيم: $\\vec{\\mathbf{r}}=\\langle 3,\\,1,\\,-4\\rangle+s\\langle 2,\\,-1,\\,0\\rangle$ هي:",
+          "options": [
+            "$\\vec{\\mathbf{r}}=\\langle -1,\\,0,\\,2\\rangle+t\\langle 3,\\,1,\\,-4\\rangle$",
+            "$\\vec{\\mathbf{r}}=\\langle 3,\\,1,\\,-4\\rangle+t\\langle -1,\\,0,\\,2\\rangle$",
+            "$\\vec{\\mathbf{r}}=\\langle -1,\\,0,\\,2\\rangle+t\\langle -4,\\,2,\\,0\\rangle$",
+            "$\\vec{\\mathbf{r}}=\\langle 2,\\,-1,\\,0\\rangle+t\\langle -1,\\,0,\\,2\\rangle$"
+          ],
+          "answer": 2,
+          "solution": "المستقيمان متوازيان، فمتجه الاتجاه $\\langle 2,-1,0\\rangle$ أو أيّ مضاعف له مثل $\\langle -4,2,0\\rangle$ ، والنقطة $(-1,0,2)$:\n$\\vec{\\mathbf{r}}=\\langle -1,0,2\\rangle+t\\langle -4,2,0\\rangle$",
+          "explain": {
+            "idea": "مستقيمان متوازيان ← لهما متجه الاتجاه نفسه (أو أيّ مضاعف له). النقطة من المعطى.",
+            "steps": [
+              "المعادلة المتجهة للمستقيم: $\\vec{\\mathbf{r}}=\\vec{\\mathbf{r}}_0+t\\vec{\\mathbf{v}}$ ، حيث $\\vec{\\mathbf{r}}_0$ متجه موقع نقطة على المستقيم، و $\\vec{\\mathbf{v}}$ متجه اتجاهه",
+              "اتجاه المستقيم المعطى $\\langle 2,-1,0\\rangle$ ، وأيّ مضاعف يصلح، مثل $-2\\langle 2,-1,0\\rangle=\\langle -4,2,0\\rangle$",
+              "النقطة $(-1,0,2)$",
+              "$\\vec{\\mathbf{r}}=\\langle -1,0,2\\rangle+t\\langle -4,2,0\\rangle$"
+            ],
+            "wrong": [
+              "$\\langle 3,1,-4\\rangle$ نقطة على المستقيم المعطى، لا اتجاهه.",
+              "النقطة والاتجاه خاطئان: المستقيم المطلوب يمرّ بـ $(-1,0,2)$ واتجاهه $\\langle 2,-1,0\\rangle$.",
+              null,
+              "النقطة والاتجاه مبدّلان."
+            ]
+          },
+          "pattern": "معادلة مستقيم يوازي مستقيمًا معلومًا"
+        },
+        {
           "id": "n4q20",
           "lesson": "u6-l1",
           "difficulty": "hard",
@@ -3700,69 +3860,6 @@ const mocks: MockSet = {
           },
           "figure": "fig/n4q20.svg",
           "pattern": "المتجهات في الأشكال الهندسية والنسبة"
-        },
-        {
-          "id": "n4q21",
-          "lesson": "u6-l1",
-          "difficulty": "medium",
-          "tag": "المتجهات: المقدار والوحدة والنقاط",
-          "text": "المتجه الذي مقداره $6$ وحدات ، واتجاهه عكس اتجاه المتجه $\\langle 2,\\,-1,\\,2\\rangle$ هو:",
-          "options": [
-            "$\\langle 4,\\,-2,\\,4\\rangle$",
-            "$\\langle -4,\\,2,\\,-4\\rangle$",
-            "$\\langle -12,\\,6,\\,-12\\rangle$",
-            "$\\langle -2,\\,1,\\,-2\\rangle$"
-          ],
-          "answer": 1,
-          "solution": "$|\\langle 2,-1,2\\rangle|=3$ ، ومتجه الوحدة في عكس اتجاهه $\\left\\langle -\\frac23,\\frac13,-\\frac23\\right\\rangle$\nالمتجه المطلوب $=6\\left\\langle -\\frac23,\\frac13,-\\frac23\\right\\rangle=\\langle -4,2,-4\\rangle$",
-          "explain": {
-            "idea": "متجه بمقدار معلوم واتجاه معلوم = المقدار × متجه الوحدة في ذلك الاتجاه.",
-            "steps": [
-              "مقدار المتجه $\\langle a,b,c\\rangle$ هو $\\sqrt{a^2+b^2+c^2}$",
-              "$|\\langle 2,-1,2\\rangle|=\\sqrt{4+1+4}=3$",
-              "متجه الوحدة في عكس الاتجاه: $-\\frac13\\langle 2,-1,2\\rangle=\\left\\langle -\\frac23,\\frac13,-\\frac23\\right\\rangle$",
-              "نضرب في $6$: $\\langle -4,2,-4\\rangle$"
-            ],
-            "wrong": [
-              "هذا في اتجاه المتجه نفسه، والمطلوب عكسه.",
-              null,
-              "لم يُقسم على المقدار $3$ أولًا؛ مقدار هذا المتجه $18$.",
-              "مقدار هذا المتجه $3$ لا $6$."
-            ]
-          },
-          "pattern": "متجه بمقدار معلوم في اتجاه معلوم"
-        },
-        {
-          "id": "n4q22",
-          "lesson": "u6-l2",
-          "difficulty": "hard",
-          "tag": "المستقيمات في الفضاء",
-          "text": "إذا كانت: $\\vec{\\mathbf{r}}=\\langle 3,-1,4\\rangle+t\\langle 1,1,-2\\rangle$ معادلة متجهة للمستقيم $l_1$ ، وكانت: $\\vec{\\mathbf{r}}=\\langle -4,-2,3\\rangle+s\\langle 2,0,1\\rangle$ معادلة متجهة للمستقيم $l_2$ ، فإنّ إحداثيات نقطة تقاطع المستقيمين هي:",
-          "options": [
-            "$(2,\\,-2,\\,6)$",
-            "$(4,\\,0,\\,2)$",
-            "$(-2,\\,-2,\\,5)$",
-            "$(2,\\,-2,\\,2)$"
-          ],
-          "answer": 0,
-          "solution": "$3+t=-4+2s$ ، $-1+t=-2$ ، $4-2t=3+s$\nمن الثانية: $t=-1$ ، ومن الأولى: $s=3$ ، وتتحقق الثالثة: $6=6$ ✔\nنقطة التقاطع: $\\langle 3,-1,4\\rangle-\\langle 1,1,-2\\rangle=(2,-2,6)$",
-          "explain": {
-            "idea": "نساوي الإحداثيات. المركبة $y$ في $l_2$ ثابتة ($-2$) ، فتعطي $t$ مباشرة.",
-            "steps": [
-              "$x$: $3+t=-4+2s$ ، $y$: $-1+t=-2$ ، $z$: $4-2t=3+s$",
-              "من $y$: $t=-1$",
-              "من $x$: $3-1=-4+2s$ ، إذن $2s=6$ و $s=3$",
-              "تحقّق $z$: $4-2(-1)=6$ و $3+3=6$ ✔",
-              "النقطة: $(3-1,\\ -1-1,\\ 4+2)=(2,-2,6)$"
-            ],
-            "wrong": [
-              null,
-              "هذه نقطة على $l_1$ عند $t=1$ ، لكنها ليست على $l_2$ (مركبة $y$ فيه دائمًا $-2$).",
-              "هذه نقطة على $l_2$ عند $s=1$ ، لكنها ليست على $l_1$.",
-              "المركبة الثالثة: $4-2(-1)=6$ لا $2$."
-            ]
-          },
-          "pattern": "نقطة تقاطع مستقيمين"
         },
         {
           "id": "n4q23",
@@ -3798,6 +3895,37 @@ const mocks: MockSet = {
           "pattern": "توازي مستقيمين وإيجاد ثوابت"
         },
         {
+          "id": "n4q21",
+          "lesson": "u6-l1",
+          "difficulty": "medium",
+          "tag": "المتجهات: المقدار والوحدة والنقاط",
+          "text": "المتجه الذي مقداره $6$ وحدات ، واتجاهه عكس اتجاه المتجه $\\langle 2,\\,-1,\\,2\\rangle$ هو:",
+          "options": [
+            "$\\langle 4,\\,-2,\\,4\\rangle$",
+            "$\\langle -4,\\,2,\\,-4\\rangle$",
+            "$\\langle -12,\\,6,\\,-12\\rangle$",
+            "$\\langle -2,\\,1,\\,-2\\rangle$"
+          ],
+          "answer": 1,
+          "solution": "$|\\langle 2,-1,2\\rangle|=3$ ، ومتجه الوحدة في عكس اتجاهه $\\left\\langle -\\frac23,\\frac13,-\\frac23\\right\\rangle$\nالمتجه المطلوب $=6\\left\\langle -\\frac23,\\frac13,-\\frac23\\right\\rangle=\\langle -4,2,-4\\rangle$",
+          "explain": {
+            "idea": "متجه بمقدار معلوم واتجاه معلوم = المقدار × متجه الوحدة في ذلك الاتجاه.",
+            "steps": [
+              "مقدار المتجه $\\langle a,b,c\\rangle$ هو $\\sqrt{a^2+b^2+c^2}$",
+              "$|\\langle 2,-1,2\\rangle|=\\sqrt{4+1+4}=3$",
+              "متجه الوحدة في عكس الاتجاه: $-\\frac13\\langle 2,-1,2\\rangle=\\left\\langle -\\frac23,\\frac13,-\\frac23\\right\\rangle$",
+              "نضرب في $6$: $\\langle -4,2,-4\\rangle$"
+            ],
+            "wrong": [
+              "هذا في اتجاه المتجه نفسه، والمطلوب عكسه.",
+              null,
+              "لم يُقسم على المقدار $3$ أولًا؛ مقدار هذا المتجه $18$.",
+              "مقدار هذا المتجه $3$ لا $6$."
+            ]
+          },
+          "pattern": "متجه بمقدار معلوم في اتجاه معلوم"
+        },
+        {
           "id": "n4q24",
           "lesson": "u6-l3",
           "difficulty": "hard",
@@ -3827,38 +3955,6 @@ const mocks: MockSet = {
             ]
           },
           "pattern": "خصائص الضرب القياسي"
-        },
-        {
-          "id": "n4q25",
-          "lesson": "u6-l3",
-          "difficulty": "medium",
-          "tag": "الضرب القياسي والزوايا",
-          "text": "إذا كانت: $A(3,\\,1,\\,0)$ ، $B(2,\\,1,\\,-1)$ ، $C(2,\\,0,\\,-2)$ رؤوس المثلث $ABC$ ، فإنّ قياس الزاوية $ABC$ هو:",
-          "options": [
-            "$\\frac{\\pi}{3}$",
-            "$\\frac{5\\pi}{6}$",
-            "$\\frac{2\\pi}{3}$",
-            "$\\frac{\\pi}{6}$"
-          ],
-          "answer": 2,
-          "solution": "الزاوية $ABC$ بين المتجهين $\\overrightarrow{BA}=\\langle 1,0,1\\rangle$ و $\\overrightarrow{BC}=\\langle 0,-1,-1\\rangle$\n$\\cos\\theta=\\dfrac{0+0-1}{\\sqrt2\\cdot\\sqrt2}=-\\dfrac12 \\Rightarrow \\theta=\\dfrac{2\\pi}{3}$",
-          "explain": {
-            "idea": "الزاوية $ABC$ رأسها $B$ ← نستعمل المتجهين **الخارجين من $B$**: $\\overrightarrow{BA}$ و $\\overrightarrow{BC}$.",
-            "steps": [
-              "$\\overrightarrow{BA}=A-B=\\langle 1,0,1\\rangle$ ، $\\overrightarrow{BC}=C-B=\\langle 0,-1,-1\\rangle$",
-              "الضرب القياسي: $0+0-1=-1$",
-              "المقداران: $\\sqrt2$ و $\\sqrt2$",
-              "$\\cos\\theta=\\dfrac{-1}{\\sqrt2\\times\\sqrt2}=-\\dfrac12$",
-              "جيب التمام سالب، فالزاوية منفرجة: $\\theta=\\pi-\\frac{\\pi}{3}=\\frac{2\\pi}{3}$"
-            ],
-            "wrong": [
-              "تنتج من استعمال $\\overrightarrow{AB}$ بدل $\\overrightarrow{BA}$ (أو إهمال الإشارة)؛ زاوية المثلث هنا منفرجة.",
-              "$\\cos\\frac{5\\pi}{6}=-\\frac{\\sqrt3}{2}\\neq-\\frac12$.",
-              null,
-              "$\\cos\\frac{\\pi}{6}=\\frac{\\sqrt3}{2}$ ، وجيب التمام هنا سالب."
-            ]
-          },
-          "pattern": "الزاوية بين متجهين: زاوية في مثلث"
         },
         {
           "id": "n4q26",
@@ -4028,6 +4124,38 @@ const mocks: MockSet = {
         8,
         7,
         7
+      ],
+      "sourceOrder": [
+        1,
+        15,
+        6,
+        8,
+        10,
+        9,
+        11,
+        5,
+        13,
+        0,
+        2,
+        7,
+        3,
+        12,
+        14,
+        4,
+        21,
+        17,
+        18,
+        24,
+        16,
+        19,
+        22,
+        20,
+        23,
+        25,
+        26,
+        27,
+        28,
+        29
       ]
     },
     {
@@ -4037,35 +4165,396 @@ const mocks: MockSet = {
       "minutes": 90,
       "questions": [
         {
-          "id": "n5q1",
-          "lesson": "u5-l1",
-          "difficulty": "easy",
-          "tag": "تكامل الاقترانات الخاصة",
-          "text": "ناتج: $\\displaystyle\\int (1+\\tan^{2}3x)\\,dx$ هو:",
+          "id": "n5q7",
+          "lesson": "u5-l2",
+          "difficulty": "medium",
+          "tag": "التكامل بالتعويض",
+          "text": "ناتج: $\\displaystyle\\int \\frac{\\sin 2x}{\\sqrt{1+\\sin^{2}x}}\\,dx$ هو:",
           "options": [
-            "$\\tan 3x+C$",
-            "$\\frac{1}{3}\\tan 3x+C$",
-            "$3\\tan 3x+C$",
-            "$x+\\frac{1}{3}\\tan 3x+C$"
+            "$2\\sqrt{1+\\sin^{2}x}+C$",
+            "$\\sqrt{1+\\sin^{2}x}+C$",
+            "$\\frac{1}{2}\\sqrt{1+\\sin^{2}x}+C$",
+            "$\\ln(1+\\sin^{2}x)+C$"
           ],
-          "answer": 1,
-          "solution": "$1+\\tan^23x=\\sec^23x$ ، إذن $\\displaystyle\\int\\sec^23x\\,dx=\\frac13\\tan3x+C$",
+          "answer": 0,
+          "solution": "بالتعويض $u=1+\\sin^2x \\Rightarrow du=2\\sin x\\cos x\\,dx=\\sin2x\\,dx$: $\\displaystyle\\int u^{-\\frac12}du=2\\sqrt u+C=2\\sqrt{1+\\sin^2x}+C$",
           "explain": {
-            "idea": "$1+\\tan^2u=\\sec^2u$ (متطابقة فيثاغورس) ← المقدار كله $\\sec^23x$ ، وتكامله $\\tan$ مقسومًا على $3$.",
+            "idea": "$\\sin2x=2\\sin x\\cos x$ هو بالضبط مشتقة $1+\\sin^2x$ ← تعويض.",
             "steps": [
-              "$1+\\tan^23x=\\sec^23x$",
-              "مشتقة $\\tan3x$ هي $3\\sec^23x$ ، فتكامل $\\sec^23x$ هو $\\frac13\\tan3x$",
-              "$\\displaystyle\\int\\sec^23x\\,dx=\\frac13\\tan3x+C$"
+              "$u=1+\\sin^2x$ ، $du=2\\sin x\\cos x\\,dx=\\sin2x\\,dx$",
+              "$\\displaystyle\\int\\frac{du}{\\sqrt u}=\\int u^{-\\frac12}\\,du=2u^{\\frac12}+C$",
+              "$2\\sqrt{1+\\sin^2x}+C$"
             ],
             "wrong": [
-              "نُسيت القسمة على معامل $x$ وهو $3$.",
               null,
-              "الضرب في $3$ يحدث في الاشتقاق، أما التكامل فيقسم.",
-              "$1+\\tan^23x$ مقدار واحد يساوي $\\sec^23x$؛ لا نكامل $1$ وحده ثم $\\tan^2$ كأنه $\\sec^2$."
-            ],
-            "tip": "للتحقّق من أيّ تكامل غير محدود: اشتقّي الناتج، فيجب أن يعطي المقدار الذي داخل التكامل."
+              "نُسي العامل $2$ الناتج من القسمة على $\\frac12$.",
+              "القسمة على $\\frac12$ ضرب في $2$ لا في $\\frac12$.",
+              "$\\ln$ لتكامل $u^{-1}$ ، وهنا $u^{-\\frac12}$."
+            ]
           },
-          "pattern": "تكامل الاقترانات المثلثية"
+          "pattern": "التكامل بالتعويض: اقترانات مثلثية"
+        },
+        {
+          "id": "n5q9",
+          "lesson": "u5-l2",
+          "difficulty": "hard",
+          "tag": "التكامل بالتعويض",
+          "text": "ناتج: $\\displaystyle\\int \\tan^{3}x\\,dx$ هو:",
+          "options": [
+            "$\\frac{\\tan^{2}x}{2}-\\ln|\\cos x|+C$",
+            "$\\frac{\\tan^{4}x}{4}+C$",
+            "$\\frac{\\tan^{2}x}{2}+\\ln|\\sin x|+C$",
+            "$\\frac{\\tan^{2}x}{2}+\\ln|\\cos x|+C$"
+          ],
+          "answer": 3,
+          "solution": "$\\tan^3x=\\tan x(\\sec^2x-1)=\\tan x\\sec^2x-\\tan x$\n$\\displaystyle\\int\\tan x\\sec^2x\\,dx=\\frac{\\tan^2x}{2}$ (بالتعويض $u=\\tan x$) ، و $\\displaystyle\\int\\tan x\\,dx=-\\ln|\\cos x|$\nالناتج: $\\dfrac{\\tan^2x}{2}+\\ln|\\cos x|+C$",
+          "explain": {
+            "idea": "$\\tan^3x=\\tan x\\cdot\\tan^2x$ ، و $\\tan^2x=\\sec^2x-1$ ← حدّ يُكامل بالتعويض، وحدّ $\\tan x$ المعروف.",
+            "steps": [
+              "$\\tan^3x=\\tan x(\\sec^2x-1)=\\tan x\\sec^2x-\\tan x$",
+              "## الحدّ الأول",
+              "$u=\\tan x$ ، $du=\\sec^2x\\,dx$: $\\displaystyle\\int u\\,du=\\frac{u^2}{2}=\\frac{\\tan^2x}{2}$",
+              "## الحدّ الثاني",
+              "$\\displaystyle\\int\\tan x\\,dx=\\int\\frac{\\sin x}{\\cos x}\\,dx=-\\ln|\\cos x|$",
+              "الناتج: $\\dfrac{\\tan^2x}{2}-(-\\ln|\\cos x|)=\\dfrac{\\tan^2x}{2}+\\ln|\\cos x|+C$"
+            ],
+            "wrong": [
+              "نطرح $\\int\\tan x\\,dx=-\\ln|\\cos x|$ ، فتصبح الإشارة موجبة.",
+              "قاعدة القوة لا تصلح لـ $\\tan^3x$ دون وجود $\\sec^2x$.",
+              "$\\ln|\\sin x|$ هو تكامل $\\cot x$.",
+              null
+            ]
+          },
+          "pattern": "التكامل بالتعويض: قوى الاقترانات المثلثية"
+        },
+        {
+          "id": "n5q15",
+          "lesson": "u5-l5",
+          "difficulty": "hard",
+          "tag": "المساحات والحجوم",
+          "text": "حجم المُجسَّم الناتج من دوران المنطقة المحصورة بين منحنيي الاقترانين: $f(x)=\\sqrt{x}$ و $g(x)=x^{2}$ حول المحور $x$ (بالوحدات المكعبة) هو:",
+          "options": [
+            "$\\frac{3\\pi}{10}$",
+            "$\\frac{9\\pi}{70}$",
+            "$\\frac{\\pi}{3}$",
+            "$\\frac{7\\pi}{10}$"
+          ],
+          "answer": 0,
+          "solution": "التقاطع: $\\sqrt x=x^2 \\Rightarrow x=0,\\ x=1$ ، و $\\sqrt x\\ge x^2$ في $[0,1]$ ، فبطريقة الحلقات:\n$V=\\pi\\displaystyle\\int_0^1\\big((\\sqrt x)^2-(x^2)^2\\big)dx=\\pi\\left[\\frac{x^2}{2}-\\frac{x^5}{5}\\right]_0^1=\\frac{3\\pi}{10}$",
+          "explain": {
+            "idea": "المنطقة بين منحنيين ← طريقة الحلقات: $\\pi\\int(R^2-r^2)\\,dx$ ، والحدود من التقاطع.",
+            "steps": [
+              "التقاطع: $\\sqrt x=x^2$ عند $x=0$ و $x=1$",
+              "في $[0,1]$: $\\sqrt x\\ge x^2$ (عند $\\frac14$: $\\frac12>\\frac{1}{16}$) ، فـ $R=\\sqrt x$ و $r=x^2$",
+              "$V=\\pi\\displaystyle\\int_0^1\\left(x-x^4\\right)dx=\\pi\\left[\\frac{x^2}{2}-\\frac{x^5}{5}\\right]_0^1=\\pi\\left(\\frac12-\\frac15\\right)=\\frac{3\\pi}{10}$"
+            ],
+            "wrong": [
+              null,
+              "هذا $\\pi\\int(R-r)^2\\,dx$؛ لكن $(R-r)^2\\neq R^2-r^2$.",
+              "هذا $\\pi\\times$ المساحة بين المنحنيين.",
+              "$R^2$ و $r^2$ يُطرحان لا يُجمعان."
+            ]
+          },
+          "pattern": "الحجوم الدورانية: طريقة الحلقات"
+        },
+        {
+          "id": "n5q16",
+          "lesson": "u5-l6",
+          "difficulty": "hard",
+          "tag": "المعادلات التفاضلية",
+          "text": "حلّ المعادلة التفاضلية: $\\dfrac{dy}{dx}=\\frac{\\sin^{2}x}{\\cos^{2}y}$ هو:",
+          "options": [
+            "$\\frac{y}{2}-\\frac{\\sin 2y}{4}=\\frac{x}{2}+\\frac{\\sin 2x}{4}+C$",
+            "$\\tan y=\\frac{x}{2}-\\frac{\\sin 2x}{4}+C$",
+            "$\\frac{y}{2}+\\frac{\\sin 2y}{4}=\\frac{x}{2}-\\frac{\\sin 2x}{4}+C$",
+            "$\\frac{y}{2}+\\frac{\\sin 2y}{4}=\\frac{x}{2}+\\frac{\\sin 2x}{4}+C$"
+          ],
+          "answer": 2,
+          "solution": "بفصل المتغيرات: $\\cos^2y\\,dy=\\sin^2x\\,dx$ ، وباستعمال $\\cos^2y=\\dfrac{1+\\cos2y}{2}$ و $\\sin^2x=\\dfrac{1-\\cos2x}{2}$:\n$\\dfrac y2+\\dfrac{\\sin2y}{4}=\\dfrac x2-\\dfrac{\\sin2x}{4}+C$",
+          "explain": {
+            "idea": "نفصل المتغيرات فيصبح $\\cos^2y\\,dy=\\sin^2x\\,dx$ ، ونكامل كلًّا منهما بتقليص القوة.",
+            "steps": [
+              "المعادلة التفاضلية القابلة للفصل: نضع كل ما فيه $y$ مع $dy$ في طرف، وكل ما فيه $x$ مع $dx$ في الطرف الآخر، ثم نكامل الطرفين ونضيف ثابتًا واحدًا $C$",
+              "$\\cos^2y\\,dy=\\sin^2x\\,dx$",
+              "$\\cos^2y=\\dfrac{1+\\cos2y}{2}$ ، فتكامله $\\dfrac y2+\\dfrac{\\sin2y}{4}$",
+              "$\\sin^2x=\\dfrac{1-\\cos2x}{2}$ ، فتكامله $\\dfrac x2-\\dfrac{\\sin2x}{4}$",
+              "$\\dfrac y2+\\dfrac{\\sin2y}{4}=\\dfrac x2-\\dfrac{\\sin2x}{4}+C$"
+            ],
+            "wrong": [
+              "الصيغتان مبدّلتان: $\\cos^2$ معه $+$ ، و $\\sin^2$ معه $-$.",
+              "بعد الفصل $\\cos^2y$ في البسط مع $dy$ ، وتكامله ليس $\\tan y$.",
+              null,
+              "تكامل $\\sin^2x$ فيه $-\\frac{\\sin2x}{4}$."
+            ]
+          },
+          "pattern": "المعادلات التفاضلية: الحل العام"
+        },
+        {
+          "id": "n5q8",
+          "lesson": "u5-l2",
+          "difficulty": "hard",
+          "tag": "التكامل بالتعويض",
+          "text": "قيمة: $\\displaystyle\\int_{1}^{5}\\frac{x}{\\sqrt{2x-1}}\\,dx$ هي:",
+          "options": [
+            "$\\frac{32}{3}$",
+            "$\\frac{8}{3}$",
+            "$\\frac{14}{3}$",
+            "$\\frac{16}{3}$"
+          ],
+          "answer": 3,
+          "solution": "بالتعويض $u=2x-1 \\Rightarrow x=\\frac{u+1}{2}$ ، $dx=\\frac{du}{2}$ ، والحدود $1\\to9$:\n$\\displaystyle\\frac14\\int_1^9\\frac{u+1}{\\sqrt u}du=\\frac14\\left[\\frac23u^{\\frac32}+2u^{\\frac12}\\right]_1^9=\\frac14\\left(24-\\frac83\\right)=\\frac{16}{3}$",
+          "explain": {
+            "idea": "تعويض $u=2x-1$ مع كتابة $x$ بدلالة $u$ وتغيير الحدود.",
+            "steps": [
+              "## التعويض",
+              "$u=2x-1$ ، $x=\\frac{u+1}{2}$ ، $dx=\\frac{du}{2}$",
+              "الحدود: $x=1$ ← $u=1$ ، و $x=5$ ← $u=9$",
+              "$\\displaystyle\\int_1^9\\frac{\\frac{u+1}{2}}{\\sqrt u}\\cdot\\frac{du}{2}=\\frac14\\int_1^9\\left(u^{\\frac12}+u^{-\\frac12}\\right)du$",
+              "## التكامل",
+              "$\\frac14\\left[\\frac23u^{\\frac32}+2u^{\\frac12}\\right]_1^9$",
+              "عند $9$: $\\frac23(27)+2(3)=18+6=24$ ، وعند $1$: $\\frac23+2=\\frac83$",
+              "$\\frac14\\left(24-\\frac83\\right)=\\frac14\\times\\frac{64}{3}=\\frac{16}{3}$"
+            ],
+            "wrong": [
+              "العامل $\\frac14$ (نصف من $x$ ونصف من $dx$)؛ هنا استُعمل $\\frac12$ فقط.",
+              "تحقّقي من التعويض بالحدّين: $24-\\frac83=\\frac{64}{3}$.",
+              "تحقّقي: $\\frac14\\times\\frac{64}{3}=\\frac{16}{3}$.",
+              null
+            ]
+          },
+          "pattern": "التكامل المحدود بالتعويض"
+        },
+        {
+          "id": "n5q4",
+          "lesson": "u5-l1",
+          "difficulty": "hard",
+          "tag": "الاقتران من مشتقته (الشروط الأولية)",
+          "text": "إذا كان: $f''(x)=6x+e^{x}$ ، وكان: $f'(0)=2$ ، $f(0)=3$ ، فإنّ قاعدة الاقتران $f(x)$ هي:",
+          "options": [
+            "$f(x)=x^{3}+e^{x}+x+2$",
+            "$f(x)=x^{3}+e^{x}+2x+2$",
+            "$f(x)=x^{3}+e^{x}+x+3$",
+            "$f(x)=x^{3}+e^{x}+2$"
+          ],
+          "answer": 0,
+          "solution": "$f'(x)=3x^2+e^x+C_1$ ، و $f'(0)=1+C_1=2 \\Rightarrow C_1=1$\n$f(x)=x^3+e^x+x+C_2$ ، و $f(0)=1+C_2=3 \\Rightarrow C_2=2$",
+          "explain": {
+            "idea": "من المشتقة الثانية نكامل مرتين، ونستعمل شرطًا لكل ثابت. انتبهي: $e^0=1$ ليس صفرًا.",
+            "steps": [
+              "## التكامل الأول",
+              "$f'(x)=\\displaystyle\\int(6x+e^x)\\,dx=3x^2+e^x+C_1$",
+              "$f'(0)=0+1+C_1=2$ ، إذن $C_1=1$",
+              "## التكامل الثاني",
+              "$f(x)=\\displaystyle\\int(3x^2+e^x+1)\\,dx=x^3+e^x+x+C_2$",
+              "$f(0)=0+1+0+C_2=3$ ، إذن $C_2=2$",
+              "$f(x)=x^3+e^x+x+2$"
+            ],
+            "wrong": [
+              null,
+              "تنتج من اعتبار $C_1=2$؛ لكن $f'(0)=e^0+C_1=1+C_1$.",
+              "تنتج من اعتبار $C_2=3$؛ لكن $f(0)=e^0+C_2=1+C_2$.",
+              "نُسي الثابت $C_1$ ، فلم يظهر الحدّ $x$."
+            ]
+          },
+          "pattern": "إيجاد الاقتران من مشتقته الثانية"
+        },
+        {
+          "id": "n5q6",
+          "lesson": "u5-l2",
+          "difficulty": "medium",
+          "tag": "التكامل بالتعويض",
+          "text": "ناتج: $\\displaystyle\\int \\frac{\\sqrt{1+\\sqrt{x}}}{\\sqrt{x}}\\,dx$ هو:",
+          "options": [
+            "$\\frac{4}{3}(1+\\sqrt{x})^{\\frac{3}{2}}+C$",
+            "$\\frac{2}{3}(1+\\sqrt{x})^{\\frac{3}{2}}+C$",
+            "$\\frac{1}{3}(1+\\sqrt{x})^{\\frac{3}{2}}+C$",
+            "$4\\sqrt{1+\\sqrt{x}}+C$"
+          ],
+          "answer": 0,
+          "solution": "بالتعويض $u=1+\\sqrt x \\Rightarrow du=\\dfrac{dx}{2\\sqrt x}$: $\\displaystyle2\\int u^{\\frac12}du=\\frac43u^{\\frac32}+C=\\frac43(1+\\sqrt x)^{\\frac32}+C$",
+          "explain": {
+            "idea": "داخل الجذر $1+\\sqrt x$ ، ومشتقته $\\frac{1}{2\\sqrt x}$ موجودة تقريبًا ← تعويض $u=1+\\sqrt x$.",
+            "steps": [
+              "خطوات التكامل بالتعويض: نختار $u$ (غالبًا ما داخل القوس أو الجذر أو الأس، بحيث تظهر مشتقته في التكامل)، نحسب $du$ ، نحوّل التكامل كله إلى $u$ ، نكامل، ثم نرجع إلى $x$",
+              "$u=1+\\sqrt x$ ، $du=\\dfrac{dx}{2\\sqrt x}$ ، إذن $\\dfrac{dx}{\\sqrt x}=2\\,du$",
+              "$\\displaystyle\\int\\sqrt u\\cdot2\\,du=2\\int u^{\\frac12}\\,du=2\\times\\frac{u^{\\frac32}}{\\frac32}=\\frac43u^{\\frac32}$",
+              "$\\frac43(1+\\sqrt x)^{\\frac32}+C$"
+            ],
+            "wrong": [
+              null,
+              "نُسي العامل $2$ من $\\frac{dx}{\\sqrt x}=2\\,du$.",
+              "نضرب في $2$ لا نقسم عليه.",
+              "الأس يُرفع إلى $\\frac32$ ، لا يبقى $\\frac12$."
+            ]
+          },
+          "pattern": "التكامل بالتعويض: جذور"
+        },
+        {
+          "id": "n5q13",
+          "lesson": "u5-l4",
+          "difficulty": "hard",
+          "tag": "التكامل بالأجزاء",
+          "text": "قيمة: $\\displaystyle\\int_{0}^{1}x^{2}e^{x}\\,dx$ هي:",
+          "options": [
+            "$5e-2$",
+            "$e-2$",
+            "$e$",
+            "$e-1$"
+          ],
+          "answer": 1,
+          "solution": "بالأجزاء مرتين: $\\displaystyle\\int x^2e^xdx=x^2e^x-2\\int xe^xdx=x^2e^x-2(xe^x-e^x)=e^x(x^2-2x+2)$\n$\\big[e^x(x^2-2x+2)\\big]_0^1=e(1)-2=e-2$",
+          "explain": {
+            "idea": "$x^2e^x$ ← بالأجزاء مرتين (كل مرة تُخفض قوة $x$ واحدًا).",
+            "steps": [
+              "## المرة الأولى",
+              "$u=x^2$ ، $dv=e^x\\,dx$: $\\displaystyle\\int x^2e^x\\,dx=x^2e^x-2\\int xe^x\\,dx$",
+              "## المرة الثانية",
+              "$\\displaystyle\\int xe^x\\,dx=xe^x-e^x$",
+              "$x^2e^x-2(xe^x-e^x)=e^x(x^2-2x+2)$",
+              "## التعويض",
+              "عند $1$: $e(1-2+2)=e$ ، وعند $0$: $1\\times(0-0+2)=2$",
+              "$e-2$"
+            ],
+            "wrong": [
+              "الإشارات داخل القوس: $x^2-2x+2$ لا $x^2+2x+2$.",
+              null,
+              "نُسي طرح قيمة الحدّ السفلي $2$.",
+              "قيمة الحدّ السفلي $e^0(0-0+2)=2$ لا $1$."
+            ]
+          },
+          "pattern": "التكامل المحدود بالأجزاء"
+        },
+        {
+          "id": "n5q11",
+          "lesson": "u5-l3",
+          "difficulty": "hard",
+          "tag": "التكامل بالكسور الجزئية",
+          "text": "ناتج: $\\displaystyle\\int \\frac{x^{2}+2}{x^{3}-x}\\,dx$ هو:",
+          "options": [
+            "$-2\\ln|x|+\\frac{3}{2}\\ln|x^{2}-1|+C$",
+            "$2\\ln|x|-\\frac{3}{2}\\ln|x^{2}-1|+C$",
+            "$-2\\ln|x|+3\\ln|x^{2}-1|+C$",
+            "$-2\\ln|x|+\\frac{3}{2}\\ln|x-1|-\\frac{3}{2}\\ln|x+1|+C$"
+          ],
+          "answer": 0,
+          "solution": "$x^3-x=x(x-1)(x+1)$ ، و $\\dfrac{x^2+2}{x(x-1)(x+1)}=\\dfrac{A}{x}+\\dfrac{B}{x-1}+\\dfrac{D}{x+1}$\nعند $x=0$: $2=-A \\Rightarrow A=-2$ ، عند $x=1$: $3=2B \\Rightarrow B=\\frac32$ ، عند $x=-1$: $3=2D \\Rightarrow D=\\frac32$\nالناتج: $-2\\ln|x|+\\frac32\\ln|x-1|+\\frac32\\ln|x+1|+C=-2\\ln|x|+\\frac32\\ln|x^2-1|+C$",
+          "explain": {
+            "idea": "$x^3-x=x(x-1)(x+1)$: ثلاثة عوامل خطية مختلفة ← ثلاثة كسور، والتعويض بالأصفار يعطي الثوابت مباشرة.",
+            "steps": [
+              "$x^2+2=A(x-1)(x+1)+Bx(x+1)+Dx(x-1)$",
+              "$x=0$: $2=A(-1)(1)$ ، إذن $A=-2$",
+              "$x=1$: $3=B(1)(2)$ ، إذن $B=\\frac32$",
+              "$x=-1$: $3=D(-1)(-2)$ ، إذن $D=\\frac32$",
+              "$\\displaystyle\\int=-2\\ln|x|+\\frac32\\ln|x-1|+\\frac32\\ln|x+1|$",
+              "من خصائص اللوغاريتم: $\\ln|x-1|+\\ln|x+1|=\\ln|x^2-1|$ ، فالناتج: $-2\\ln|x|+\\frac32\\ln|x^2-1|+C$"
+            ],
+            "wrong": [
+              null,
+              "الإشارتان معكوستان: $A=-2$ و $B=D=\\frac32$.",
+              "من $3=2B$ تكون $B=\\frac32$ لا $3$.",
+              "$D=+\\frac32$: عند $x=-1$ الحاصل $(-1)(-2)=+2$."
+            ]
+          },
+          "pattern": "التكامل بالكسور الجزئية: عوامل خطية"
+        },
+        {
+          "id": "n5q12",
+          "lesson": "u5-l4",
+          "difficulty": "hard",
+          "tag": "التكامل بالأجزاء",
+          "text": "ناتج: $\\displaystyle\\int e^{\\sqrt{x}}\\,dx$ هو:",
+          "options": [
+            "$2\\sqrt{x}e^{\\sqrt{x}}+2e^{\\sqrt{x}}+C$",
+            "$2\\sqrt{x}e^{\\sqrt{x}}-2e^{\\sqrt{x}}+C$",
+            "$\\sqrt{x}e^{\\sqrt{x}}-e^{\\sqrt{x}}+C$",
+            "$2e^{\\sqrt{x}}+C$"
+          ],
+          "answer": 1,
+          "solution": "بالتعويض $u=\\sqrt x \\Rightarrow x=u^2,\\ dx=2u\\,du$: $\\displaystyle\\int2ue^udu$ ، وبالأجزاء: $2\\left(ue^u-e^u\\right)+C$\n$=2\\sqrt xe^{\\sqrt x}-2e^{\\sqrt x}+C$",
+          "explain": {
+            "idea": "$\\sqrt x$ في الأس ← $u=\\sqrt x$ ، فيظهر $ue^u$ ونكامله بالأجزاء.",
+            "steps": [
+              "$u=\\sqrt x$ ، $x=u^2$ ، $dx=2u\\,du$",
+              "$\\displaystyle\\int e^u\\cdot2u\\,du=2\\int ue^u\\,du$",
+              "التكامل بالأجزاء: $\\displaystyle\\int u\\,dv=uv-\\int v\\,du$ ، ونختار $u$ الحدّ الذي يصبح أبسط بالاشتقاق ($\\ln x$ أولًا، ثم كثير الحدود، ثم المثلثي أو الأسّي)",
+              "$\\displaystyle\\int ue^u\\,du=ue^u-\\int e^u\\,du=ue^u-e^u$",
+              "$2(ue^u-e^u)+C=2\\sqrt xe^{\\sqrt x}-2e^{\\sqrt x}+C$"
+            ],
+            "wrong": [
+              "$-\\int e^u\\,du=-e^u$ ، فالحدّ الثاني سالب.",
+              null,
+              "نُسي العامل $2$ من $dx=2u\\,du$.",
+              "نُسيت خطوة الأجزاء؛ اشتقاق هذا البديل يعطي $\\frac{e^{\\sqrt x}}{\\sqrt x}$."
+            ]
+          },
+          "pattern": "التكامل بالتعويض ثم بالأجزاء"
+        },
+        {
+          "id": "n5q10",
+          "lesson": "u5-l3",
+          "difficulty": "medium",
+          "tag": "التكامل بالكسور الجزئية",
+          "text": "ناتج: $\\displaystyle\\int \\frac{x^{3}-2x}{x^{2}-1}\\,dx$ هو:",
+          "options": [
+            "$\\frac{x^{2}}{2}+\\frac{1}{2}\\ln|x^{2}-1|+C$",
+            "$\\frac{x^{2}}{2}-\\frac{1}{2}\\ln|x^{2}-1|+C$",
+            "$\\frac{x^{2}}{2}-\\ln|x^{2}-1|+C$",
+            "$\\frac{x^{2}}{2}-\\frac{1}{2}\\ln|x-1|+\\frac{1}{2}\\ln|x+1|+C$"
+          ],
+          "answer": 1,
+          "solution": "بالقسمة: $x^3-2x=x(x^2-1)-x$ ، إذن المقدار $=x-\\dfrac{x}{x^2-1}=x-\\dfrac{1/2}{x-1}-\\dfrac{1/2}{x+1}$\nبالتكامل: $\\dfrac{x^2}{2}-\\frac12\\ln|x-1|-\\frac12\\ln|x+1|+C=\\dfrac{x^2}{2}-\\frac12\\ln|x^2-1|+C$",
+          "explain": {
+            "idea": "كسر غير فعلي ← نقسم أولًا. الباقي $\\frac{x}{x^2-1}$ بسطه نصف مشتقة مقامه.",
+            "steps": [
+              "## القسمة",
+              "$x(x^2-1)=x^3-x$ ، و $x^3-2x-(x^3-x)=-x$",
+              "$\\dfrac{x^3-2x}{x^2-1}=x-\\dfrac{x}{x^2-1}$",
+              "## التكامل",
+              "$\\displaystyle\\int x\\,dx=\\frac{x^2}{2}$",
+              "مشتقة $x^2-1$ هي $2x$ ، فـ $\\displaystyle\\int\\frac{x}{x^2-1}\\,dx=\\frac12\\ln|x^2-1|$",
+              "الناتج: $\\dfrac{x^2}{2}-\\dfrac12\\ln|x^2-1|+C$"
+            ],
+            "wrong": [
+              "الباقي $-x$ سالب، فالحدّ اللوغاريتمي يُطرح.",
+              null,
+              "البسط $x$ نصف المشتقة $2x$ ، فيظهر العامل $\\frac12$.",
+              "تجزئة $-\\frac{x}{x^2-1}$ تعطي $-\\frac{1/2}{x-1}-\\frac{1/2}{x+1}$ ، فكلا الحدّين سالب."
+            ]
+          },
+          "pattern": "التكامل بالكسور الجزئية: كسر غير فعلي"
+        },
+        {
+          "id": "n5q5",
+          "lesson": "u5-l1",
+          "difficulty": "hard",
+          "tag": "تطبيقات الحركة",
+          "text": "يتحرّك جسم في مسار مستقيم، وتُعطى سرعته بالاقتران: $v(t)=6t-3t^{2}$ ، حيث $t$ الزمن بالثواني، و $v$ سرعته بالمتر لكل ثانية. المسافة الكلية التي قطعها الجسم في الفترة الزمنية $[0,\\,3]$ هي:",
+          "options": [
+            "$0\\ \\text{m}$",
+            "$4\\ \\text{m}$",
+            "$8\\ \\text{m}$",
+            "$12\\ \\text{m}$"
+          ],
+          "answer": 2,
+          "solution": "$v(t)=3t(2-t)=0 \\Rightarrow t=2$ ، والسرعة موجبة في $(0,2)$ وسالبة في $(2,3]$\n$\\displaystyle\\int_0^2(6t-3t^2)dt=\\big[3t^2-t^3\\big]_0^2=4$ ، $\\displaystyle\\int_2^3(6t-3t^2)dt=0-4=-4$\nالمسافة $=4+|-4|=8\\ \\text{m}$ (والإزاحة صفر)",
+          "explain": {
+            "idea": "المسافة = $\\int|v|$ ← نقسم الفترة عند تغيّر إشارة السرعة.",
+            "steps": [
+              "$v=3t(2-t)=0$ عند $t=0$ و $t=2$",
+              "$v>0$ في $(0,2)$ ، و $v<0$ في $(2,3]$ (مثلًا $v(3)=-9$)",
+              "الاقتران الأصلي: $3t^2-t^3$",
+              "$[0,2]$: $(12-8)-0=4$",
+              "$[2,3]$: $(27-27)-4=-4$ ، والمسافة $4$",
+              "المسافة الكلية: $4+4=8\\ \\text{m}$"
+            ],
+            "wrong": [
+              "$0$ هي الإزاحة؛ الجسم عاد إلى مكانه.",
+              "هذه مسافة جزء واحد فقط.",
+              null,
+              "تحقّقي: كل جزء مسافته $4$ ، والمجموع $8$."
+            ]
+          },
+          "pattern": "الحركة: المسافة الكلية من السرعة"
         },
         {
           "id": "n5q2",
@@ -4136,334 +4625,35 @@ const mocks: MockSet = {
           "pattern": "تكامل باستعمال تقليص القوة"
         },
         {
-          "id": "n5q4",
+          "id": "n5q1",
           "lesson": "u5-l1",
-          "difficulty": "hard",
-          "tag": "الاقتران من مشتقته (الشروط الأولية)",
-          "text": "إذا كان: $f''(x)=6x+e^{x}$ ، وكان: $f'(0)=2$ ، $f(0)=3$ ، فإنّ قاعدة الاقتران $f(x)$ هي:",
+          "difficulty": "easy",
+          "tag": "تكامل الاقترانات الخاصة",
+          "text": "ناتج: $\\displaystyle\\int (1+\\tan^{2}3x)\\,dx$ هو:",
           "options": [
-            "$f(x)=x^{3}+e^{x}+x+2$",
-            "$f(x)=x^{3}+e^{x}+2x+2$",
-            "$f(x)=x^{3}+e^{x}+x+3$",
-            "$f(x)=x^{3}+e^{x}+2$"
-          ],
-          "answer": 0,
-          "solution": "$f'(x)=3x^2+e^x+C_1$ ، و $f'(0)=1+C_1=2 \\Rightarrow C_1=1$\n$f(x)=x^3+e^x+x+C_2$ ، و $f(0)=1+C_2=3 \\Rightarrow C_2=2$",
-          "explain": {
-            "idea": "من المشتقة الثانية نكامل مرتين، ونستعمل شرطًا لكل ثابت. انتبهي: $e^0=1$ ليس صفرًا.",
-            "steps": [
-              "## التكامل الأول",
-              "$f'(x)=\\displaystyle\\int(6x+e^x)\\,dx=3x^2+e^x+C_1$",
-              "$f'(0)=0+1+C_1=2$ ، إذن $C_1=1$",
-              "## التكامل الثاني",
-              "$f(x)=\\displaystyle\\int(3x^2+e^x+1)\\,dx=x^3+e^x+x+C_2$",
-              "$f(0)=0+1+0+C_2=3$ ، إذن $C_2=2$",
-              "$f(x)=x^3+e^x+x+2$"
-            ],
-            "wrong": [
-              null,
-              "تنتج من اعتبار $C_1=2$؛ لكن $f'(0)=e^0+C_1=1+C_1$.",
-              "تنتج من اعتبار $C_2=3$؛ لكن $f(0)=e^0+C_2=1+C_2$.",
-              "نُسي الثابت $C_1$ ، فلم يظهر الحدّ $x$."
-            ]
-          },
-          "pattern": "إيجاد الاقتران من مشتقته الثانية"
-        },
-        {
-          "id": "n5q5",
-          "lesson": "u5-l1",
-          "difficulty": "hard",
-          "tag": "تطبيقات الحركة",
-          "text": "يتحرّك جسم في مسار مستقيم، وتُعطى سرعته بالاقتران: $v(t)=6t-3t^{2}$ ، حيث $t$ الزمن بالثواني، و $v$ سرعته بالمتر لكل ثانية. المسافة الكلية التي قطعها الجسم في الفترة الزمنية $[0,\\,3]$ هي:",
-          "options": [
-            "$0\\ \\text{m}$",
-            "$4\\ \\text{m}$",
-            "$8\\ \\text{m}$",
-            "$12\\ \\text{m}$"
-          ],
-          "answer": 2,
-          "solution": "$v(t)=3t(2-t)=0 \\Rightarrow t=2$ ، والسرعة موجبة في $(0,2)$ وسالبة في $(2,3]$\n$\\displaystyle\\int_0^2(6t-3t^2)dt=\\big[3t^2-t^3\\big]_0^2=4$ ، $\\displaystyle\\int_2^3(6t-3t^2)dt=0-4=-4$\nالمسافة $=4+|-4|=8\\ \\text{m}$ (والإزاحة صفر)",
-          "explain": {
-            "idea": "المسافة = $\\int|v|$ ← نقسم الفترة عند تغيّر إشارة السرعة.",
-            "steps": [
-              "$v=3t(2-t)=0$ عند $t=0$ و $t=2$",
-              "$v>0$ في $(0,2)$ ، و $v<0$ في $(2,3]$ (مثلًا $v(3)=-9$)",
-              "الاقتران الأصلي: $3t^2-t^3$",
-              "$[0,2]$: $(12-8)-0=4$",
-              "$[2,3]$: $(27-27)-4=-4$ ، والمسافة $4$",
-              "المسافة الكلية: $4+4=8\\ \\text{m}$"
-            ],
-            "wrong": [
-              "$0$ هي الإزاحة؛ الجسم عاد إلى مكانه.",
-              "هذه مسافة جزء واحد فقط.",
-              null,
-              "تحقّقي: كل جزء مسافته $4$ ، والمجموع $8$."
-            ]
-          },
-          "pattern": "الحركة: المسافة الكلية من السرعة"
-        },
-        {
-          "id": "n5q6",
-          "lesson": "u5-l2",
-          "difficulty": "medium",
-          "tag": "التكامل بالتعويض",
-          "text": "ناتج: $\\displaystyle\\int \\frac{\\sqrt{1+\\sqrt{x}}}{\\sqrt{x}}\\,dx$ هو:",
-          "options": [
-            "$\\frac{4}{3}(1+\\sqrt{x})^{\\frac{3}{2}}+C$",
-            "$\\frac{2}{3}(1+\\sqrt{x})^{\\frac{3}{2}}+C$",
-            "$\\frac{1}{3}(1+\\sqrt{x})^{\\frac{3}{2}}+C$",
-            "$4\\sqrt{1+\\sqrt{x}}+C$"
-          ],
-          "answer": 0,
-          "solution": "بالتعويض $u=1+\\sqrt x \\Rightarrow du=\\dfrac{dx}{2\\sqrt x}$: $\\displaystyle2\\int u^{\\frac12}du=\\frac43u^{\\frac32}+C=\\frac43(1+\\sqrt x)^{\\frac32}+C$",
-          "explain": {
-            "idea": "داخل الجذر $1+\\sqrt x$ ، ومشتقته $\\frac{1}{2\\sqrt x}$ موجودة تقريبًا ← تعويض $u=1+\\sqrt x$.",
-            "steps": [
-              "خطوات التكامل بالتعويض: نختار $u$ (غالبًا ما داخل القوس أو الجذر أو الأس، بحيث تظهر مشتقته في التكامل)، نحسب $du$ ، نحوّل التكامل كله إلى $u$ ، نكامل، ثم نرجع إلى $x$",
-              "$u=1+\\sqrt x$ ، $du=\\dfrac{dx}{2\\sqrt x}$ ، إذن $\\dfrac{dx}{\\sqrt x}=2\\,du$",
-              "$\\displaystyle\\int\\sqrt u\\cdot2\\,du=2\\int u^{\\frac12}\\,du=2\\times\\frac{u^{\\frac32}}{\\frac32}=\\frac43u^{\\frac32}$",
-              "$\\frac43(1+\\sqrt x)^{\\frac32}+C$"
-            ],
-            "wrong": [
-              null,
-              "نُسي العامل $2$ من $\\frac{dx}{\\sqrt x}=2\\,du$.",
-              "نضرب في $2$ لا نقسم عليه.",
-              "الأس يُرفع إلى $\\frac32$ ، لا يبقى $\\frac12$."
-            ]
-          },
-          "pattern": "التكامل بالتعويض: جذور"
-        },
-        {
-          "id": "n5q7",
-          "lesson": "u5-l2",
-          "difficulty": "medium",
-          "tag": "التكامل بالتعويض",
-          "text": "ناتج: $\\displaystyle\\int \\frac{\\sin 2x}{\\sqrt{1+\\sin^{2}x}}\\,dx$ هو:",
-          "options": [
-            "$2\\sqrt{1+\\sin^{2}x}+C$",
-            "$\\sqrt{1+\\sin^{2}x}+C$",
-            "$\\frac{1}{2}\\sqrt{1+\\sin^{2}x}+C$",
-            "$\\ln(1+\\sin^{2}x)+C$"
-          ],
-          "answer": 0,
-          "solution": "بالتعويض $u=1+\\sin^2x \\Rightarrow du=2\\sin x\\cos x\\,dx=\\sin2x\\,dx$: $\\displaystyle\\int u^{-\\frac12}du=2\\sqrt u+C=2\\sqrt{1+\\sin^2x}+C$",
-          "explain": {
-            "idea": "$\\sin2x=2\\sin x\\cos x$ هو بالضبط مشتقة $1+\\sin^2x$ ← تعويض.",
-            "steps": [
-              "$u=1+\\sin^2x$ ، $du=2\\sin x\\cos x\\,dx=\\sin2x\\,dx$",
-              "$\\displaystyle\\int\\frac{du}{\\sqrt u}=\\int u^{-\\frac12}\\,du=2u^{\\frac12}+C$",
-              "$2\\sqrt{1+\\sin^2x}+C$"
-            ],
-            "wrong": [
-              null,
-              "نُسي العامل $2$ الناتج من القسمة على $\\frac12$.",
-              "القسمة على $\\frac12$ ضرب في $2$ لا في $\\frac12$.",
-              "$\\ln$ لتكامل $u^{-1}$ ، وهنا $u^{-\\frac12}$."
-            ]
-          },
-          "pattern": "التكامل بالتعويض: اقترانات مثلثية"
-        },
-        {
-          "id": "n5q8",
-          "lesson": "u5-l2",
-          "difficulty": "hard",
-          "tag": "التكامل بالتعويض",
-          "text": "قيمة: $\\displaystyle\\int_{1}^{5}\\frac{x}{\\sqrt{2x-1}}\\,dx$ هي:",
-          "options": [
-            "$\\frac{32}{3}$",
-            "$\\frac{8}{3}$",
-            "$\\frac{14}{3}$",
-            "$\\frac{16}{3}$"
-          ],
-          "answer": 3,
-          "solution": "بالتعويض $u=2x-1 \\Rightarrow x=\\frac{u+1}{2}$ ، $dx=\\frac{du}{2}$ ، والحدود $1\\to9$:\n$\\displaystyle\\frac14\\int_1^9\\frac{u+1}{\\sqrt u}du=\\frac14\\left[\\frac23u^{\\frac32}+2u^{\\frac12}\\right]_1^9=\\frac14\\left(24-\\frac83\\right)=\\frac{16}{3}$",
-          "explain": {
-            "idea": "تعويض $u=2x-1$ مع كتابة $x$ بدلالة $u$ وتغيير الحدود.",
-            "steps": [
-              "## التعويض",
-              "$u=2x-1$ ، $x=\\frac{u+1}{2}$ ، $dx=\\frac{du}{2}$",
-              "الحدود: $x=1$ ← $u=1$ ، و $x=5$ ← $u=9$",
-              "$\\displaystyle\\int_1^9\\frac{\\frac{u+1}{2}}{\\sqrt u}\\cdot\\frac{du}{2}=\\frac14\\int_1^9\\left(u^{\\frac12}+u^{-\\frac12}\\right)du$",
-              "## التكامل",
-              "$\\frac14\\left[\\frac23u^{\\frac32}+2u^{\\frac12}\\right]_1^9$",
-              "عند $9$: $\\frac23(27)+2(3)=18+6=24$ ، وعند $1$: $\\frac23+2=\\frac83$",
-              "$\\frac14\\left(24-\\frac83\\right)=\\frac14\\times\\frac{64}{3}=\\frac{16}{3}$"
-            ],
-            "wrong": [
-              "العامل $\\frac14$ (نصف من $x$ ونصف من $dx$)؛ هنا استُعمل $\\frac12$ فقط.",
-              "تحقّقي من التعويض بالحدّين: $24-\\frac83=\\frac{64}{3}$.",
-              "تحقّقي: $\\frac14\\times\\frac{64}{3}=\\frac{16}{3}$.",
-              null
-            ]
-          },
-          "pattern": "التكامل المحدود بالتعويض"
-        },
-        {
-          "id": "n5q9",
-          "lesson": "u5-l2",
-          "difficulty": "hard",
-          "tag": "التكامل بالتعويض",
-          "text": "ناتج: $\\displaystyle\\int \\tan^{3}x\\,dx$ هو:",
-          "options": [
-            "$\\frac{\\tan^{2}x}{2}-\\ln|\\cos x|+C$",
-            "$\\frac{\\tan^{4}x}{4}+C$",
-            "$\\frac{\\tan^{2}x}{2}+\\ln|\\sin x|+C$",
-            "$\\frac{\\tan^{2}x}{2}+\\ln|\\cos x|+C$"
-          ],
-          "answer": 3,
-          "solution": "$\\tan^3x=\\tan x(\\sec^2x-1)=\\tan x\\sec^2x-\\tan x$\n$\\displaystyle\\int\\tan x\\sec^2x\\,dx=\\frac{\\tan^2x}{2}$ (بالتعويض $u=\\tan x$) ، و $\\displaystyle\\int\\tan x\\,dx=-\\ln|\\cos x|$\nالناتج: $\\dfrac{\\tan^2x}{2}+\\ln|\\cos x|+C$",
-          "explain": {
-            "idea": "$\\tan^3x=\\tan x\\cdot\\tan^2x$ ، و $\\tan^2x=\\sec^2x-1$ ← حدّ يُكامل بالتعويض، وحدّ $\\tan x$ المعروف.",
-            "steps": [
-              "$\\tan^3x=\\tan x(\\sec^2x-1)=\\tan x\\sec^2x-\\tan x$",
-              "## الحدّ الأول",
-              "$u=\\tan x$ ، $du=\\sec^2x\\,dx$: $\\displaystyle\\int u\\,du=\\frac{u^2}{2}=\\frac{\\tan^2x}{2}$",
-              "## الحدّ الثاني",
-              "$\\displaystyle\\int\\tan x\\,dx=\\int\\frac{\\sin x}{\\cos x}\\,dx=-\\ln|\\cos x|$",
-              "الناتج: $\\dfrac{\\tan^2x}{2}-(-\\ln|\\cos x|)=\\dfrac{\\tan^2x}{2}+\\ln|\\cos x|+C$"
-            ],
-            "wrong": [
-              "نطرح $\\int\\tan x\\,dx=-\\ln|\\cos x|$ ، فتصبح الإشارة موجبة.",
-              "قاعدة القوة لا تصلح لـ $\\tan^3x$ دون وجود $\\sec^2x$.",
-              "$\\ln|\\sin x|$ هو تكامل $\\cot x$.",
-              null
-            ]
-          },
-          "pattern": "التكامل بالتعويض: قوى الاقترانات المثلثية"
-        },
-        {
-          "id": "n5q10",
-          "lesson": "u5-l3",
-          "difficulty": "medium",
-          "tag": "التكامل بالكسور الجزئية",
-          "text": "ناتج: $\\displaystyle\\int \\frac{x^{3}-2x}{x^{2}-1}\\,dx$ هو:",
-          "options": [
-            "$\\frac{x^{2}}{2}+\\frac{1}{2}\\ln|x^{2}-1|+C$",
-            "$\\frac{x^{2}}{2}-\\frac{1}{2}\\ln|x^{2}-1|+C$",
-            "$\\frac{x^{2}}{2}-\\ln|x^{2}-1|+C$",
-            "$\\frac{x^{2}}{2}-\\frac{1}{2}\\ln|x-1|+\\frac{1}{2}\\ln|x+1|+C$"
+            "$\\tan 3x+C$",
+            "$\\frac{1}{3}\\tan 3x+C$",
+            "$3\\tan 3x+C$",
+            "$x+\\frac{1}{3}\\tan 3x+C$"
           ],
           "answer": 1,
-          "solution": "بالقسمة: $x^3-2x=x(x^2-1)-x$ ، إذن المقدار $=x-\\dfrac{x}{x^2-1}=x-\\dfrac{1/2}{x-1}-\\dfrac{1/2}{x+1}$\nبالتكامل: $\\dfrac{x^2}{2}-\\frac12\\ln|x-1|-\\frac12\\ln|x+1|+C=\\dfrac{x^2}{2}-\\frac12\\ln|x^2-1|+C$",
+          "solution": "$1+\\tan^23x=\\sec^23x$ ، إذن $\\displaystyle\\int\\sec^23x\\,dx=\\frac13\\tan3x+C$",
           "explain": {
-            "idea": "كسر غير فعلي ← نقسم أولًا. الباقي $\\frac{x}{x^2-1}$ بسطه نصف مشتقة مقامه.",
+            "idea": "$1+\\tan^2u=\\sec^2u$ (متطابقة فيثاغورس) ← المقدار كله $\\sec^23x$ ، وتكامله $\\tan$ مقسومًا على $3$.",
             "steps": [
-              "## القسمة",
-              "$x(x^2-1)=x^3-x$ ، و $x^3-2x-(x^3-x)=-x$",
-              "$\\dfrac{x^3-2x}{x^2-1}=x-\\dfrac{x}{x^2-1}$",
-              "## التكامل",
-              "$\\displaystyle\\int x\\,dx=\\frac{x^2}{2}$",
-              "مشتقة $x^2-1$ هي $2x$ ، فـ $\\displaystyle\\int\\frac{x}{x^2-1}\\,dx=\\frac12\\ln|x^2-1|$",
-              "الناتج: $\\dfrac{x^2}{2}-\\dfrac12\\ln|x^2-1|+C$"
+              "$1+\\tan^23x=\\sec^23x$",
+              "مشتقة $\\tan3x$ هي $3\\sec^23x$ ، فتكامل $\\sec^23x$ هو $\\frac13\\tan3x$",
+              "$\\displaystyle\\int\\sec^23x\\,dx=\\frac13\\tan3x+C$"
             ],
             "wrong": [
-              "الباقي $-x$ سالب، فالحدّ اللوغاريتمي يُطرح.",
+              "نُسيت القسمة على معامل $x$ وهو $3$.",
               null,
-              "البسط $x$ نصف المشتقة $2x$ ، فيظهر العامل $\\frac12$.",
-              "تجزئة $-\\frac{x}{x^2-1}$ تعطي $-\\frac{1/2}{x-1}-\\frac{1/2}{x+1}$ ، فكلا الحدّين سالب."
-            ]
-          },
-          "pattern": "التكامل بالكسور الجزئية: كسر غير فعلي"
-        },
-        {
-          "id": "n5q11",
-          "lesson": "u5-l3",
-          "difficulty": "hard",
-          "tag": "التكامل بالكسور الجزئية",
-          "text": "ناتج: $\\displaystyle\\int \\frac{x^{2}+2}{x^{3}-x}\\,dx$ هو:",
-          "options": [
-            "$-2\\ln|x|+\\frac{3}{2}\\ln|x^{2}-1|+C$",
-            "$2\\ln|x|-\\frac{3}{2}\\ln|x^{2}-1|+C$",
-            "$-2\\ln|x|+3\\ln|x^{2}-1|+C$",
-            "$-2\\ln|x|+\\frac{3}{2}\\ln|x-1|-\\frac{3}{2}\\ln|x+1|+C$"
-          ],
-          "answer": 0,
-          "solution": "$x^3-x=x(x-1)(x+1)$ ، و $\\dfrac{x^2+2}{x(x-1)(x+1)}=\\dfrac{A}{x}+\\dfrac{B}{x-1}+\\dfrac{D}{x+1}$\nعند $x=0$: $2=-A \\Rightarrow A=-2$ ، عند $x=1$: $3=2B \\Rightarrow B=\\frac32$ ، عند $x=-1$: $3=2D \\Rightarrow D=\\frac32$\nالناتج: $-2\\ln|x|+\\frac32\\ln|x-1|+\\frac32\\ln|x+1|+C=-2\\ln|x|+\\frac32\\ln|x^2-1|+C$",
-          "explain": {
-            "idea": "$x^3-x=x(x-1)(x+1)$: ثلاثة عوامل خطية مختلفة ← ثلاثة كسور، والتعويض بالأصفار يعطي الثوابت مباشرة.",
-            "steps": [
-              "$x^2+2=A(x-1)(x+1)+Bx(x+1)+Dx(x-1)$",
-              "$x=0$: $2=A(-1)(1)$ ، إذن $A=-2$",
-              "$x=1$: $3=B(1)(2)$ ، إذن $B=\\frac32$",
-              "$x=-1$: $3=D(-1)(-2)$ ، إذن $D=\\frac32$",
-              "$\\displaystyle\\int=-2\\ln|x|+\\frac32\\ln|x-1|+\\frac32\\ln|x+1|$",
-              "من خصائص اللوغاريتم: $\\ln|x-1|+\\ln|x+1|=\\ln|x^2-1|$ ، فالناتج: $-2\\ln|x|+\\frac32\\ln|x^2-1|+C$"
+              "الضرب في $3$ يحدث في الاشتقاق، أما التكامل فيقسم.",
+              "$1+\\tan^23x$ مقدار واحد يساوي $\\sec^23x$؛ لا نكامل $1$ وحده ثم $\\tan^2$ كأنه $\\sec^2$."
             ],
-            "wrong": [
-              null,
-              "الإشارتان معكوستان: $A=-2$ و $B=D=\\frac32$.",
-              "من $3=2B$ تكون $B=\\frac32$ لا $3$.",
-              "$D=+\\frac32$: عند $x=-1$ الحاصل $(-1)(-2)=+2$."
-            ]
+            "tip": "للتحقّق من أيّ تكامل غير محدود: اشتقّي الناتج، فيجب أن يعطي المقدار الذي داخل التكامل."
           },
-          "pattern": "التكامل بالكسور الجزئية: عوامل خطية"
-        },
-        {
-          "id": "n5q12",
-          "lesson": "u5-l4",
-          "difficulty": "hard",
-          "tag": "التكامل بالأجزاء",
-          "text": "ناتج: $\\displaystyle\\int e^{\\sqrt{x}}\\,dx$ هو:",
-          "options": [
-            "$2\\sqrt{x}e^{\\sqrt{x}}+2e^{\\sqrt{x}}+C$",
-            "$2\\sqrt{x}e^{\\sqrt{x}}-2e^{\\sqrt{x}}+C$",
-            "$\\sqrt{x}e^{\\sqrt{x}}-e^{\\sqrt{x}}+C$",
-            "$2e^{\\sqrt{x}}+C$"
-          ],
-          "answer": 1,
-          "solution": "بالتعويض $u=\\sqrt x \\Rightarrow x=u^2,\\ dx=2u\\,du$: $\\displaystyle\\int2ue^udu$ ، وبالأجزاء: $2\\left(ue^u-e^u\\right)+C$\n$=2\\sqrt xe^{\\sqrt x}-2e^{\\sqrt x}+C$",
-          "explain": {
-            "idea": "$\\sqrt x$ في الأس ← $u=\\sqrt x$ ، فيظهر $ue^u$ ونكامله بالأجزاء.",
-            "steps": [
-              "$u=\\sqrt x$ ، $x=u^2$ ، $dx=2u\\,du$",
-              "$\\displaystyle\\int e^u\\cdot2u\\,du=2\\int ue^u\\,du$",
-              "التكامل بالأجزاء: $\\displaystyle\\int u\\,dv=uv-\\int v\\,du$ ، ونختار $u$ الحدّ الذي يصبح أبسط بالاشتقاق ($\\ln x$ أولًا، ثم كثير الحدود، ثم المثلثي أو الأسّي)",
-              "$\\displaystyle\\int ue^u\\,du=ue^u-\\int e^u\\,du=ue^u-e^u$",
-              "$2(ue^u-e^u)+C=2\\sqrt xe^{\\sqrt x}-2e^{\\sqrt x}+C$"
-            ],
-            "wrong": [
-              "$-\\int e^u\\,du=-e^u$ ، فالحدّ الثاني سالب.",
-              null,
-              "نُسي العامل $2$ من $dx=2u\\,du$.",
-              "نُسيت خطوة الأجزاء؛ اشتقاق هذا البديل يعطي $\\frac{e^{\\sqrt x}}{\\sqrt x}$."
-            ]
-          },
-          "pattern": "التكامل بالتعويض ثم بالأجزاء"
-        },
-        {
-          "id": "n5q13",
-          "lesson": "u5-l4",
-          "difficulty": "hard",
-          "tag": "التكامل بالأجزاء",
-          "text": "قيمة: $\\displaystyle\\int_{0}^{1}x^{2}e^{x}\\,dx$ هي:",
-          "options": [
-            "$5e-2$",
-            "$e-2$",
-            "$e$",
-            "$e-1$"
-          ],
-          "answer": 1,
-          "solution": "بالأجزاء مرتين: $\\displaystyle\\int x^2e^xdx=x^2e^x-2\\int xe^xdx=x^2e^x-2(xe^x-e^x)=e^x(x^2-2x+2)$\n$\\big[e^x(x^2-2x+2)\\big]_0^1=e(1)-2=e-2$",
-          "explain": {
-            "idea": "$x^2e^x$ ← بالأجزاء مرتين (كل مرة تُخفض قوة $x$ واحدًا).",
-            "steps": [
-              "## المرة الأولى",
-              "$u=x^2$ ، $dv=e^x\\,dx$: $\\displaystyle\\int x^2e^x\\,dx=x^2e^x-2\\int xe^x\\,dx$",
-              "## المرة الثانية",
-              "$\\displaystyle\\int xe^x\\,dx=xe^x-e^x$",
-              "$x^2e^x-2(xe^x-e^x)=e^x(x^2-2x+2)$",
-              "## التعويض",
-              "عند $1$: $e(1-2+2)=e$ ، وعند $0$: $1\\times(0-0+2)=2$",
-              "$e-2$"
-            ],
-            "wrong": [
-              "الإشارات داخل القوس: $x^2-2x+2$ لا $x^2+2x+2$.",
-              null,
-              "نُسي طرح قيمة الحدّ السفلي $2$.",
-              "قيمة الحدّ السفلي $e^0(0-0+2)=2$ لا $1$."
-            ]
-          },
-          "pattern": "التكامل المحدود بالأجزاء"
+          "pattern": "تكامل الاقترانات المثلثية"
         },
         {
           "id": "n5q14",
@@ -4499,96 +4689,37 @@ const mocks: MockSet = {
           "pattern": "المساحة تحت منحنى من الشكل"
         },
         {
-          "id": "n5q15",
-          "lesson": "u5-l5",
-          "difficulty": "hard",
-          "tag": "المساحات والحجوم",
-          "text": "حجم المُجسَّم الناتج من دوران المنطقة المحصورة بين منحنيي الاقترانين: $f(x)=\\sqrt{x}$ و $g(x)=x^{2}$ حول المحور $x$ (بالوحدات المكعبة) هو:",
-          "options": [
-            "$\\frac{3\\pi}{10}$",
-            "$\\frac{9\\pi}{70}$",
-            "$\\frac{\\pi}{3}$",
-            "$\\frac{7\\pi}{10}$"
-          ],
-          "answer": 0,
-          "solution": "التقاطع: $\\sqrt x=x^2 \\Rightarrow x=0,\\ x=1$ ، و $\\sqrt x\\ge x^2$ في $[0,1]$ ، فبطريقة الحلقات:\n$V=\\pi\\displaystyle\\int_0^1\\big((\\sqrt x)^2-(x^2)^2\\big)dx=\\pi\\left[\\frac{x^2}{2}-\\frac{x^5}{5}\\right]_0^1=\\frac{3\\pi}{10}$",
-          "explain": {
-            "idea": "المنطقة بين منحنيين ← طريقة الحلقات: $\\pi\\int(R^2-r^2)\\,dx$ ، والحدود من التقاطع.",
-            "steps": [
-              "التقاطع: $\\sqrt x=x^2$ عند $x=0$ و $x=1$",
-              "في $[0,1]$: $\\sqrt x\\ge x^2$ (عند $\\frac14$: $\\frac12>\\frac{1}{16}$) ، فـ $R=\\sqrt x$ و $r=x^2$",
-              "$V=\\pi\\displaystyle\\int_0^1\\left(x-x^4\\right)dx=\\pi\\left[\\frac{x^2}{2}-\\frac{x^5}{5}\\right]_0^1=\\pi\\left(\\frac12-\\frac15\\right)=\\frac{3\\pi}{10}$"
-            ],
-            "wrong": [
-              null,
-              "هذا $\\pi\\int(R-r)^2\\,dx$؛ لكن $(R-r)^2\\neq R^2-r^2$.",
-              "هذا $\\pi\\times$ المساحة بين المنحنيين.",
-              "$R^2$ و $r^2$ يُطرحان لا يُجمعان."
-            ]
-          },
-          "pattern": "الحجوم الدورانية: طريقة الحلقات"
-        },
-        {
-          "id": "n5q16",
-          "lesson": "u5-l6",
-          "difficulty": "hard",
-          "tag": "المعادلات التفاضلية",
-          "text": "حلّ المعادلة التفاضلية: $\\dfrac{dy}{dx}=\\frac{\\sin^{2}x}{\\cos^{2}y}$ هو:",
-          "options": [
-            "$\\frac{y}{2}-\\frac{\\sin 2y}{4}=\\frac{x}{2}+\\frac{\\sin 2x}{4}+C$",
-            "$\\tan y=\\frac{x}{2}-\\frac{\\sin 2x}{4}+C$",
-            "$\\frac{y}{2}+\\frac{\\sin 2y}{4}=\\frac{x}{2}-\\frac{\\sin 2x}{4}+C$",
-            "$\\frac{y}{2}+\\frac{\\sin 2y}{4}=\\frac{x}{2}+\\frac{\\sin 2x}{4}+C$"
-          ],
-          "answer": 2,
-          "solution": "بفصل المتغيرات: $\\cos^2y\\,dy=\\sin^2x\\,dx$ ، وباستعمال $\\cos^2y=\\dfrac{1+\\cos2y}{2}$ و $\\sin^2x=\\dfrac{1-\\cos2x}{2}$:\n$\\dfrac y2+\\dfrac{\\sin2y}{4}=\\dfrac x2-\\dfrac{\\sin2x}{4}+C$",
-          "explain": {
-            "idea": "نفصل المتغيرات فيصبح $\\cos^2y\\,dy=\\sin^2x\\,dx$ ، ونكامل كلًّا منهما بتقليص القوة.",
-            "steps": [
-              "المعادلة التفاضلية القابلة للفصل: نضع كل ما فيه $y$ مع $dy$ في طرف، وكل ما فيه $x$ مع $dx$ في الطرف الآخر، ثم نكامل الطرفين ونضيف ثابتًا واحدًا $C$",
-              "$\\cos^2y\\,dy=\\sin^2x\\,dx$",
-              "$\\cos^2y=\\dfrac{1+\\cos2y}{2}$ ، فتكامله $\\dfrac y2+\\dfrac{\\sin2y}{4}$",
-              "$\\sin^2x=\\dfrac{1-\\cos2x}{2}$ ، فتكامله $\\dfrac x2-\\dfrac{\\sin2x}{4}$",
-              "$\\dfrac y2+\\dfrac{\\sin2y}{4}=\\dfrac x2-\\dfrac{\\sin2x}{4}+C$"
-            ],
-            "wrong": [
-              "الصيغتان مبدّلتان: $\\cos^2$ معه $+$ ، و $\\sin^2$ معه $-$.",
-              "بعد الفصل $\\cos^2y$ في البسط مع $dy$ ، وتكامله ليس $\\tan y$.",
-              null,
-              "تكامل $\\sin^2x$ فيه $-\\frac{\\sin2x}{4}$."
-            ]
-          },
-          "pattern": "المعادلات التفاضلية: الحل العام"
-        },
-        {
-          "id": "n5q17",
-          "lesson": "u6-l1",
+          "id": "n5q21",
+          "lesson": "u6-l2",
           "difficulty": "medium",
-          "tag": "المتجهات: المقدار والوحدة والنقاط",
-          "text": "إذا كانت: $A(1,\\,-2,\\,3)$ ، $B(3,\\,-1,\\,1)$ ، وكانت النقطة $C$ تقع على $\\overline{AB}$ بحيث $AC:CB=2:1$ ، فإنّ إحداثيات النقطة $C$ هي:",
+          "tag": "المستقيمات في الفضاء",
+          "text": "العلاقة بين المستقيمين: $\\vec{\\mathbf{r}}_1=\\langle 1,0,1\\rangle+t\\langle 1,1,0\\rangle$ و $\\vec{\\mathbf{r}}_2=\\langle 2,3,1\\rangle+s\\langle 0,1,0\\rangle$ هي أنّهما:",
           "options": [
-            "$(\\frac{5}{3},\\,- \\frac{5}{3},\\,\\frac{7}{3})$",
-            "$(2,\\,- \\frac{3}{2},\\,2)$",
-            "$(\\frac{7}{3},\\,- \\frac{4}{3},\\,\\frac{5}{3})$",
-            "$(5,\\,0,\\,-1)$"
+            "متوازيان",
+            "متخالفان",
+            "منطبقان",
+            "متقاطعان"
           ],
-          "answer": 2,
-          "solution": "$\\overrightarrow{AB}=\\langle 2,1,-2\\rangle$ ، و $\\overrightarrow{AC}=\\frac23\\overrightarrow{AB}=\\left\\langle \\frac43,\\frac23,-\\frac43\\right\\rangle$\n$C=A+\\overrightarrow{AC}=\\left(\\frac73,\\ -\\frac43,\\ \\frac53\\right)$",
+          "answer": 3,
+          "solution": "متجها الاتجاه غير متوازيين. نساوي الإحداثيات: $1+t=2$ ، $t=3+s$ ، $1=1$\nمن الأولى $t=1$ ، ومن الثانية $s=-2$ ، والثالثة متحققة، إذن المستقيمان متقاطعان في النقطة $(2,1,1)$",
           "explain": {
-            "idea": "$AC:CB=2:1$ ← $C$ على ثلثي الطريق من $A$ إلى $B$: $C=A+\\frac23\\overrightarrow{AB}$.",
+            "idea": "نفحص التوازي، ثم نحلّ معادلات الإحداثيات بحثًا عن نقطة مشتركة.",
             "steps": [
-              "$\\overrightarrow{AB}=\\langle 3-1,\\ -1+2,\\ 1-3\\rangle=\\langle 2,1,-2\\rangle$",
-              "$\\overrightarrow{AC}=\\frac23\\overrightarrow{AB}=\\left\\langle \\frac43,\\frac23,-\\frac43\\right\\rangle$",
-              "$C=\\left(1+\\frac43,\\ -2+\\frac23,\\ 3-\\frac43\\right)=\\left(\\frac73,-\\frac43,\\frac53\\right)$"
+              "العلاقة بين مستقيمين: إذا توازى متجها الاتجاه فهما متوازيان أو منطبقان (نختبر نقطة من أحدهما على الآخر)، وإلّا فهما متقاطعان أو متخالفان (نحلّ معادلات تساوي الإحداثيات)",
+              "$\\langle 1,1,0\\rangle$ و $\\langle 0,1,0\\rangle$ غير متوازيين (الأول له مركبة $x$ والثاني لا)",
+              "$x$: $1+t=2$ ، إذن $t=1$",
+              "$y$: $t=3+s$ ، إذن $s=-2$",
+              "$z$: $1=1$ متحقّقة دائمًا ✔",
+              "يوجد حلّ، فهما متقاطعان في $(2,1,1)$"
             ],
             "wrong": [
-              "هذا $A+\\frac13\\overrightarrow{AB}$ ، أي $AC:CB=1:2$.",
-              "هذا منتصف $\\overline{AB}$.",
-              null,
-              "هذا $A+2\\overrightarrow{AB}$ ، نقطة خارج القطعة."
+              "متجها الاتجاه غير متوازيين.",
+              "المعادلات الثلاث لها حلّ، فيوجد تقاطع.",
+              "المنطبقان متوازيان، وهذان ليسا كذلك.",
+              null
             ]
           },
-          "pattern": "تقسيم قطعة مستقيمة بنسبة"
+          "pattern": "العلاقة بين مستقيمين"
         },
         {
           "id": "n5q18",
@@ -4660,98 +4791,34 @@ const mocks: MockSet = {
           "pattern": "المتجهات في الأشكال الهندسية والنسبة"
         },
         {
-          "id": "n5q20",
-          "lesson": "u6-l3",
+          "id": "n5q17",
+          "lesson": "u6-l1",
           "difficulty": "medium",
-          "tag": "التعامد والمسقط والبعد",
-          "text": "إذا كان: $\\vec{\\mathbf{u}}=\\langle 2,\\,-1,\\,3\\rangle$ ، $\\vec{\\mathbf{v}}=\\langle 1,\\,1,\\,0\\rangle$ ، فإنّ قيمة الثابت $k$ التي تجعل المتجه $\\vec{\\mathbf{u}}+k\\vec{\\mathbf{v}}$ عموديًّا على المتجه $\\vec{\\mathbf{v}}$ هي:",
+          "tag": "المتجهات: المقدار والوحدة والنقاط",
+          "text": "إذا كانت: $A(1,\\,-2,\\,3)$ ، $B(3,\\,-1,\\,1)$ ، وكانت النقطة $C$ تقع على $\\overline{AB}$ بحيث $AC:CB=2:1$ ، فإنّ إحداثيات النقطة $C$ هي:",
           "options": [
-            "$\\frac{1}{2}$",
-            "$-\\frac{1}{2}$",
-            "$-1$",
-            "$2$"
+            "$(\\frac{5}{3},\\,- \\frac{5}{3},\\,\\frac{7}{3})$",
+            "$(2,\\,- \\frac{3}{2},\\,2)$",
+            "$(\\frac{7}{3},\\,- \\frac{4}{3},\\,\\frac{5}{3})$",
+            "$(5,\\,0,\\,-1)$"
           ],
-          "answer": 1,
-          "solution": "$(\\vec{\\mathbf{u}}+k\\vec{\\mathbf{v}})\\cdot\\vec{\\mathbf{v}}=\\vec{\\mathbf{u}}\\cdot\\vec{\\mathbf{v}}+k|\\vec{\\mathbf{v}}|^2=(2-1+0)+2k=0 \\Rightarrow k=-\\frac12$",
+          "answer": 2,
+          "solution": "$\\overrightarrow{AB}=\\langle 2,1,-2\\rangle$ ، و $\\overrightarrow{AC}=\\frac23\\overrightarrow{AB}=\\left\\langle \\frac43,\\frac23,-\\frac43\\right\\rangle$\n$C=A+\\overrightarrow{AC}=\\left(\\frac73,\\ -\\frac43,\\ \\frac53\\right)$",
           "explain": {
-            "idea": "التعامد ← الضرب القياسي صفر؛ نوزّع الضرب: $(\\vec{\\mathbf{u}}+k\\vec{\\mathbf{v}})\\cdot\\vec{\\mathbf{v}}=\\vec{\\mathbf{u}}\\cdot\\vec{\\mathbf{v}}+k|\\vec{\\mathbf{v}}|^2$.",
+            "idea": "$AC:CB=2:1$ ← $C$ على ثلثي الطريق من $A$ إلى $B$: $C=A+\\frac23\\overrightarrow{AB}$.",
             "steps": [
-              "$\\vec{\\mathbf{u}}\\cdot\\vec{\\mathbf{v}}=2-1+0=1$",
-              "$|\\vec{\\mathbf{v}}|^2=1+1+0=2$",
-              "$1+2k=0$ ، إذن $k=-\\frac12$"
+              "$\\overrightarrow{AB}=\\langle 3-1,\\ -1+2,\\ 1-3\\rangle=\\langle 2,1,-2\\rangle$",
+              "$\\overrightarrow{AC}=\\frac23\\overrightarrow{AB}=\\left\\langle \\frac43,\\frac23,-\\frac43\\right\\rangle$",
+              "$C=\\left(1+\\frac43,\\ -2+\\frac23,\\ 3-\\frac43\\right)=\\left(\\frac73,-\\frac43,\\frac53\\right)$"
             ],
             "wrong": [
-              "خطأ إشارة: $2k=-1$.",
+              "هذا $A+\\frac13\\overrightarrow{AB}$ ، أي $AC:CB=1:2$.",
+              "هذا منتصف $\\overline{AB}$.",
               null,
-              "$|\\vec{\\mathbf{v}}|^2=2$ لا $1$.",
-              "تحقّقي: $1+2(2)=5\\neq0$."
+              "هذا $A+2\\overrightarrow{AB}$ ، نقطة خارج القطعة."
             ]
           },
-          "pattern": "التعامد وإيجاد ثوابت"
-        },
-        {
-          "id": "n5q21",
-          "lesson": "u6-l2",
-          "difficulty": "medium",
-          "tag": "المستقيمات في الفضاء",
-          "text": "العلاقة بين المستقيمين: $\\vec{\\mathbf{r}}_1=\\langle 1,0,1\\rangle+t\\langle 1,1,0\\rangle$ و $\\vec{\\mathbf{r}}_2=\\langle 2,3,1\\rangle+s\\langle 0,1,0\\rangle$ هي أنّهما:",
-          "options": [
-            "متوازيان",
-            "متخالفان",
-            "منطبقان",
-            "متقاطعان"
-          ],
-          "answer": 3,
-          "solution": "متجها الاتجاه غير متوازيين. نساوي الإحداثيات: $1+t=2$ ، $t=3+s$ ، $1=1$\nمن الأولى $t=1$ ، ومن الثانية $s=-2$ ، والثالثة متحققة، إذن المستقيمان متقاطعان في النقطة $(2,1,1)$",
-          "explain": {
-            "idea": "نفحص التوازي، ثم نحلّ معادلات الإحداثيات بحثًا عن نقطة مشتركة.",
-            "steps": [
-              "العلاقة بين مستقيمين: إذا توازى متجها الاتجاه فهما متوازيان أو منطبقان (نختبر نقطة من أحدهما على الآخر)، وإلّا فهما متقاطعان أو متخالفان (نحلّ معادلات تساوي الإحداثيات)",
-              "$\\langle 1,1,0\\rangle$ و $\\langle 0,1,0\\rangle$ غير متوازيين (الأول له مركبة $x$ والثاني لا)",
-              "$x$: $1+t=2$ ، إذن $t=1$",
-              "$y$: $t=3+s$ ، إذن $s=-2$",
-              "$z$: $1=1$ متحقّقة دائمًا ✔",
-              "يوجد حلّ، فهما متقاطعان في $(2,1,1)$"
-            ],
-            "wrong": [
-              "متجها الاتجاه غير متوازيين.",
-              "المعادلات الثلاث لها حلّ، فيوجد تقاطع.",
-              "المنطبقان متوازيان، وهذان ليسا كذلك.",
-              null
-            ]
-          },
-          "pattern": "العلاقة بين مستقيمين"
-        },
-        {
-          "id": "n5q22",
-          "lesson": "u6-l2",
-          "difficulty": "hard",
-          "tag": "التعامد والمسقط والبعد",
-          "text": "بُعد النقطة $P(5,\\,2,\\,3)$ عن المستقيم: $\\vec{\\mathbf{r}}=\\langle 2,\\,-1,\\,0\\rangle+t\\langle 1,\\,-1,\\,1\\rangle$ هو:",
-          "options": [
-            "$\\sqrt{6}$",
-            "$2\\sqrt{6}$",
-            "$24$",
-            "$\\sqrt{29}$"
-          ],
-          "answer": 1,
-          "solution": "نفرض مسقط العمود $Q=(2+t,\\ -1-t,\\ t)$ ، و $\\overrightarrow{PQ}=\\langle t-3,\\ -3-t,\\ t-3\\rangle\\perp\\langle 1,-1,1\\rangle$:\n$(t-3)+(3+t)+(t-3)=0 \\Rightarrow t=1$ ، فـ $Q=(3,-2,1)$ ، والبعد $|\\overrightarrow{PQ}|=|\\langle -2,-4,-2\\rangle|=\\sqrt{24}=2\\sqrt6$",
-          "explain": {
-            "idea": "بُعد نقطة عن مستقيم = طول العمود منها إليه ← نجد مسقط العمود $Q$ ، ثم $|\\overrightarrow{PQ}|$.",
-            "steps": [
-              "$Q=(2+t,\\ -1-t,\\ t)$ ، و $\\overrightarrow{PQ}=\\langle t-3,\\ -3-t,\\ t-3\\rangle$",
-              "$\\overrightarrow{PQ}\\cdot\\langle 1,-1,1\\rangle=(t-3)+(3+t)+(t-3)=3t-3=0$ ، إذن $t=1$",
-              "$Q=(3,-2,1)$ ، و $\\overrightarrow{PQ}=\\langle -2,-4,-2\\rangle$",
-              "البعد: $\\sqrt{4+16+4}=\\sqrt{24}=2\\sqrt6$"
-            ],
-            "wrong": [
-              "$\\sqrt{24}=2\\sqrt6$ لا $\\sqrt6$.",
-              null,
-              "هذا مربّع البعد.",
-              "البعد أقصر مسافة، وهي $\\sqrt{24}$ عند مسقط العمود؛ $\\sqrt{29}$ أكبر منها."
-            ]
-          },
-          "pattern": "بعد نقطة عن مستقيم"
+          "pattern": "تقسيم قطعة مستقيمة بنسبة"
         },
         {
           "id": "n5q23",
@@ -4814,6 +4881,37 @@ const mocks: MockSet = {
           "pattern": "خصائص الضرب القياسي"
         },
         {
+          "id": "n5q22",
+          "lesson": "u6-l2",
+          "difficulty": "hard",
+          "tag": "التعامد والمسقط والبعد",
+          "text": "بُعد النقطة $P(5,\\,2,\\,3)$ عن المستقيم: $\\vec{\\mathbf{r}}=\\langle 2,\\,-1,\\,0\\rangle+t\\langle 1,\\,-1,\\,1\\rangle$ هو:",
+          "options": [
+            "$\\sqrt{6}$",
+            "$2\\sqrt{6}$",
+            "$24$",
+            "$\\sqrt{29}$"
+          ],
+          "answer": 1,
+          "solution": "نفرض مسقط العمود $Q=(2+t,\\ -1-t,\\ t)$ ، و $\\overrightarrow{PQ}=\\langle t-3,\\ -3-t,\\ t-3\\rangle\\perp\\langle 1,-1,1\\rangle$:\n$(t-3)+(3+t)+(t-3)=0 \\Rightarrow t=1$ ، فـ $Q=(3,-2,1)$ ، والبعد $|\\overrightarrow{PQ}|=|\\langle -2,-4,-2\\rangle|=\\sqrt{24}=2\\sqrt6$",
+          "explain": {
+            "idea": "بُعد نقطة عن مستقيم = طول العمود منها إليه ← نجد مسقط العمود $Q$ ، ثم $|\\overrightarrow{PQ}|$.",
+            "steps": [
+              "$Q=(2+t,\\ -1-t,\\ t)$ ، و $\\overrightarrow{PQ}=\\langle t-3,\\ -3-t,\\ t-3\\rangle$",
+              "$\\overrightarrow{PQ}\\cdot\\langle 1,-1,1\\rangle=(t-3)+(3+t)+(t-3)=3t-3=0$ ، إذن $t=1$",
+              "$Q=(3,-2,1)$ ، و $\\overrightarrow{PQ}=\\langle -2,-4,-2\\rangle$",
+              "البعد: $\\sqrt{4+16+4}=\\sqrt{24}=2\\sqrt6$"
+            ],
+            "wrong": [
+              "$\\sqrt{24}=2\\sqrt6$ لا $\\sqrt6$.",
+              null,
+              "هذا مربّع البعد.",
+              "البعد أقصر مسافة، وهي $\\sqrt{24}$ عند مسقط العمود؛ $\\sqrt{29}$ أكبر منها."
+            ]
+          },
+          "pattern": "بعد نقطة عن مستقيم"
+        },
+        {
           "id": "n5q25",
           "lesson": "u6-l3",
           "difficulty": "hard",
@@ -4843,6 +4941,36 @@ const mocks: MockSet = {
             ]
           },
           "pattern": "الزاوية بين متجهين: إيجاد ثابت"
+        },
+        {
+          "id": "n5q20",
+          "lesson": "u6-l3",
+          "difficulty": "medium",
+          "tag": "التعامد والمسقط والبعد",
+          "text": "إذا كان: $\\vec{\\mathbf{u}}=\\langle 2,\\,-1,\\,3\\rangle$ ، $\\vec{\\mathbf{v}}=\\langle 1,\\,1,\\,0\\rangle$ ، فإنّ قيمة الثابت $k$ التي تجعل المتجه $\\vec{\\mathbf{u}}+k\\vec{\\mathbf{v}}$ عموديًّا على المتجه $\\vec{\\mathbf{v}}$ هي:",
+          "options": [
+            "$\\frac{1}{2}$",
+            "$-\\frac{1}{2}$",
+            "$-1$",
+            "$2$"
+          ],
+          "answer": 1,
+          "solution": "$(\\vec{\\mathbf{u}}+k\\vec{\\mathbf{v}})\\cdot\\vec{\\mathbf{v}}=\\vec{\\mathbf{u}}\\cdot\\vec{\\mathbf{v}}+k|\\vec{\\mathbf{v}}|^2=(2-1+0)+2k=0 \\Rightarrow k=-\\frac12$",
+          "explain": {
+            "idea": "التعامد ← الضرب القياسي صفر؛ نوزّع الضرب: $(\\vec{\\mathbf{u}}+k\\vec{\\mathbf{v}})\\cdot\\vec{\\mathbf{v}}=\\vec{\\mathbf{u}}\\cdot\\vec{\\mathbf{v}}+k|\\vec{\\mathbf{v}}|^2$.",
+            "steps": [
+              "$\\vec{\\mathbf{u}}\\cdot\\vec{\\mathbf{v}}=2-1+0=1$",
+              "$|\\vec{\\mathbf{v}}|^2=1+1+0=2$",
+              "$1+2k=0$ ، إذن $k=-\\frac12$"
+            ],
+            "wrong": [
+              "خطأ إشارة: $2k=-1$.",
+              null,
+              "$|\\vec{\\mathbf{v}}|^2=2$ لا $1$.",
+              "تحقّقي: $1+2(2)=5\\neq0$."
+            ]
+          },
+          "pattern": "التعامد وإيجاد ثوابت"
         },
         {
           "id": "n5q26",
@@ -5010,6 +5138,38 @@ const mocks: MockSet = {
         8,
         7,
         7
+      ],
+      "sourceOrder": [
+        6,
+        8,
+        14,
+        15,
+        7,
+        3,
+        5,
+        12,
+        10,
+        11,
+        9,
+        4,
+        1,
+        2,
+        0,
+        13,
+        20,
+        17,
+        18,
+        16,
+        22,
+        23,
+        21,
+        24,
+        19,
+        25,
+        26,
+        27,
+        28,
+        29
       ]
     },
     {
@@ -5018,44 +5178,6 @@ const mocks: MockSet = {
       "title": "النموذج (6)",
       "minutes": 90,
       "questions": [
-        {
-          "id": "n6q1",
-          "lesson": "u5-l1",
-          "difficulty": "easy",
-          "tag": "تكامل الاقترانات الخاصة",
-          "text": "ناتج: $\\displaystyle\\int \\tan\\frac{x}{3}\\,dx$ هو:",
-          "options": [
-            "$-3\\ln|\\cos\\frac{x}{3}|+C$",
-            "$3\\ln|\\sin\\frac{x}{3}|+C$",
-            "$-\\frac{1}{3}\\ln|\\cos\\frac{x}{3}|+C$",
-            "$\\frac{1}{3}\\ln|\\sin\\frac{x}{3}|+C$"
-          ],
-          "answer": 0,
-          "solution": "$\\tan\\frac x3=\\dfrac{\\sin\\frac x3}{\\cos\\frac x3}$ ، والبسط يساوي $-3$ مضروبًا في مشتقة المقام، إذن $\\displaystyle\\int\\tan\\frac x3\\,dx=-3\\ln\\left|\\cos\\frac x3\\right|+C$",
-          "explain": {
-            "idea": "$\\tan$ يُكتب كسرًا: $\\dfrac{\\sin}{\\cos}$ ، والبسط هو (تقريبًا) سالب مشتقة المقام ← التكامل $-\\ln|\\cos|$ ، ثم نقسم على معامل $x$ وهو $\\frac13$ (أي نضرب في $3$).",
-            "steps": [
-              "## كتابة المقدار كسرًا",
-              "$\\tan\\dfrac x3=\\dfrac{\\sin\\frac x3}{\\cos\\frac x3}$",
-              "## التعويض",
-              "نفرض $u=\\cos\\dfrac x3$ ، فتكون $du=-\\dfrac13\\sin\\dfrac x3\\,dx$ (مشتقة الزاوية $\\frac x3$ هي $\\frac13$)",
-              "نضرب الطرفين في $-3$: $\\sin\\dfrac x3\\,dx=-3\\,du$",
-              "$\\displaystyle\\int\\frac{\\sin\\frac x3}{\\cos\\frac x3}\\,dx=\\int\\frac{-3\\,du}{u}=-3\\ln|u|+C$",
-              "نرجع إلى $x$: $-3\\ln\\left|\\cos\\dfrac x3\\right|+C$",
-              "## تحقّق بالاشتقاق",
-              "$\\left(-3\\ln\\left|\\cos\\frac x3\\right|\\right)'=-3\\times\\dfrac{-\\frac13\\sin\\frac x3}{\\cos\\frac x3}=\\tan\\dfrac x3$ ✔"
-            ],
-            "quick": "$\\displaystyle\\int\\tan x\\,dx=-\\ln|\\cos x|+C$ و $\\displaystyle\\int\\cot x\\,dx=\\ln|\\sin x|+C$ (البسط مشتقة المقام أو سالبها) ، ومع الزاوية $\\frac x3$ نقسم على $\\frac13$ أي نضرب في $3$.",
-            "wrong": [
-              null,
-              "$3\\ln|\\sin\\frac x3|$ هو تكامل $\\cot\\frac x3$ لا $\\tan\\frac x3$. اشتقّيه: $3\\times\\frac{\\frac13\\cos\\frac x3}{\\sin\\frac x3}=\\cot\\frac x3$.",
-              "ضربتِ في $\\frac13$ بدل القسمة عليه. اشتقاق $-\\frac13\\ln|\\cos\\frac x3|$ يعطي $\\frac19\\tan\\frac x3$.",
-              "خطآن معًا: الاقتران ($\\ln|\\sin|$ هو تكامل $\\cot$) والمعامل ($\\frac13$ بدل $3$)."
-            ],
-            "tip": "مع الزاوية $\\frac{x}{n}$ نقسم على $\\frac1n$ ، أي نضرب في $n$؛ لا تضربي في $\\frac1n$."
-          },
-          "pattern": "تكامل الاقترانات المثلثية"
-        },
         {
           "id": "n6q2",
           "lesson": "u5-l1",
@@ -5091,6 +5213,159 @@ const mocks: MockSet = {
             "tip": "لا يُرفع الأس في تكامل $a^x$ كما في $x^n$؛ نقسم على $\\ln a$ فقط."
           },
           "pattern": "التكامل المحدود للاقتران الأسي"
+        },
+        {
+          "id": "n6q10",
+          "lesson": "u5-l3",
+          "difficulty": "medium",
+          "tag": "التكامل بالكسور الجزئية",
+          "text": "ناتج: $\\displaystyle\\int \\frac{x^{2}+15}{x^{3}+3x}\\,dx$ هو:",
+          "options": [
+            "$5\\ln|x|+2\\ln(x^{2}+3)+C$",
+            "$5\\ln|x|-2\\ln(x^{2}+3)+C$",
+            "$2\\ln|x|-5\\ln(x^{2}+3)+C$",
+            "$2\\ln|x|+5\\ln(x^{2}+3)+C$"
+          ],
+          "answer": 1,
+          "solution": "$\\dfrac{x^2+15}{x(x^2+3)}=\\dfrac{A}{x}+\\dfrac{Bx+D}{x^2+3}$ ، عند $x=0$: $15=3A \\Rightarrow A=5$ ، ومعامل $x^2$: $1=A+B \\Rightarrow B=-4$ ، و $D=0$\n$\\displaystyle\\int\\left(\\frac5x-\\frac{4x}{x^2+3}\\right)dx=5\\ln|x|-2\\ln(x^2+3)+C$",
+          "explain": {
+            "idea": "المقام $x(x^2+3)$: عامل خطي وعامل تربيعي لا يتحلّل ← $\\dfrac{A}{x}+\\dfrac{Bx+D}{x^2+3}$ ، والكسر الثاني بسطه مضاعف لمشتقة مقامه.",
+            "steps": [
+              "## أولًا: التحليل والكسور",
+              "$x^3+3x=x(x^2+3)$ ، و $\\dfrac{x^2+15}{x(x^2+3)}=\\dfrac{A}{x}+\\dfrac{Bx+D}{x^2+3}$",
+              "نضرب في المقام: $x^2+15=A(x^2+3)+(Bx+D)x$",
+              "## ثانيًا: الثوابت",
+              "عند $x=0$: $15=3A$ ، إذن $A=5$",
+              "معامل $x^2$: $1=A+B$ ، إذن $B=1-5=-4$",
+              "معامل $x$: $0=D$",
+              "## ثالثًا: التكامل",
+              "$\\displaystyle\\int\\frac5x\\,dx=5\\ln|x|$",
+              "$\\dfrac{-4x}{x^2+3}=-2\\times\\dfrac{2x}{x^2+3}$ ، و $2x$ مشتقة $x^2+3$ ، إذن $\\displaystyle\\int\\frac{-4x}{x^2+3}\\,dx=-2\\ln(x^2+3)$",
+              "الناتج: $5\\ln|x|-2\\ln(x^2+3)+C$"
+            ],
+            "wrong": [
+              "خطأ إشارة: $B=1-A=-4$ سالب، فالحدّ الثاني يُطرح.",
+              null,
+              "المعاملان مبدّلان: $5$ هو $A$ (معامل $\\ln|x|$)، و $2$ جاء من $\\frac{-4x}{x^2+3}$.",
+              "خطآن: المعاملان مبدّلان، والإشارة خطأ."
+            ],
+            "tip": "إذا كان البسط مشتقة المقام: $\\displaystyle\\int\\frac{g'(x)}{g(x)}\\,dx=\\ln|g(x)|+C$"
+          },
+          "pattern": "التكامل بالكسور الجزئية: عامل تربيعي"
+        },
+        {
+          "id": "n6q12",
+          "lesson": "u5-l4",
+          "difficulty": "hard",
+          "tag": "التكامل بالأجزاء",
+          "text": "ناتج: $\\displaystyle\\int \\sin\\sqrt{x}\\,dx$ هو:",
+          "options": [
+            "$2\\sqrt{x}\\cos\\sqrt{x}+2\\sin\\sqrt{x}+C$",
+            "$-2\\sqrt{x}\\cos\\sqrt{x}-2\\sin\\sqrt{x}+C$",
+            "$2\\sqrt{x}\\cos\\sqrt{x}-2\\sin\\sqrt{x}+C$",
+            "$-2\\sqrt{x}\\cos\\sqrt{x}+2\\sin\\sqrt{x}+C$"
+          ],
+          "answer": 3,
+          "solution": "بالتعويض $u=\\sqrt x \\Rightarrow x=u^2$ ، $dx=2u\\,du$: $\\displaystyle\\int2u\\sin u\\,du$\nوبالأجزاء: $2\\left(-u\\cos u+\\int\\cos u\\,du\\right)=-2u\\cos u+2\\sin u+C=-2\\sqrt x\\cos\\sqrt x+2\\sin\\sqrt x+C$",
+          "explain": {
+            "idea": "$\\sqrt x$ داخل الاقتران المثلثي ← نعوّض $u=\\sqrt x$ ، فيظهر $u\\sin u$ ونكامله بالأجزاء.",
+            "steps": [
+              "## أولًا: التعويض",
+              "$u=\\sqrt x$ ، إذن $x=u^2$ و $dx=2u\\,du$",
+              "$\\displaystyle\\int\\sin\\sqrt x\\,dx=\\int\\sin u\\cdot2u\\,du=2\\int u\\sin u\\,du$",
+              "## ثانيًا: الأجزاء",
+              "التكامل بالأجزاء: $\\displaystyle\\int u\\,dv=uv-\\int v\\,du$ ، ونختار $u$ الحدّ الذي يصبح أبسط بالاشتقاق ($\\ln x$ أولًا، ثم كثير الحدود، ثم المثلثي أو الأسّي)",
+              "الحدّ الذي نشتقّه $u$ (مشتقته $1$)، والذي نكامله $\\sin u$ (تكامله $-\\cos u$)",
+              "$\\displaystyle\\int u\\sin u\\,du=-u\\cos u-\\int(-\\cos u)\\,du=-u\\cos u+\\sin u$",
+              "## ثالثًا: النتيجة",
+              "$2(-u\\cos u+\\sin u)+C=-2\\sqrt x\\cos\\sqrt x+2\\sin\\sqrt x+C$",
+              "## تحقّق بالاشتقاق",
+              "مشتقة $\\sqrt x$ هي $\\dfrac{1}{2\\sqrt x}$: $\\left(-2\\sqrt x\\cos\\sqrt x\\right)'=-\\dfrac{\\cos\\sqrt x}{\\sqrt x}+\\sin\\sqrt x$ ، و $\\left(2\\sin\\sqrt x\\right)'=\\dfrac{\\cos\\sqrt x}{\\sqrt x}$ ، والمجموع $\\sin\\sqrt x$ ✔"
+            ],
+            "wrong": [
+              "إشارة الحدّ الأول خطأ: تكامل $\\sin u$ هو $-\\cos u$ ، فيظهر $-u\\cos u$.",
+              "إشارة الحدّ الثاني خطأ: $-\\int(-\\cos u)\\,du=+\\sin u$ (سالب في سالب).",
+              "خطآن في الإشارتين: تكامل $\\sin u$ هو $-\\cos u$ ، و $-\\int(-\\cos u)\\,du=+\\sin u$.",
+              null
+            ]
+          },
+          "pattern": "التكامل بالتعويض ثم بالأجزاء"
+        },
+        {
+          "id": "n6q14",
+          "lesson": "u5-l5",
+          "difficulty": "easy",
+          "tag": "المساحات والحجوم",
+          "text": "يُبيّن التمثيل البياني الآتي منحنى الاقتران: $f(x)=\\frac{3}{x}\\ ,\\ x\\neq 0$. إذا كانت مساحة المنطقة المُظلَّلة هي $12$ وحدة مربعة، فإنّ قيمة الثابت $a$ هي:",
+          "options": [
+            "$e^{3}$",
+            "$e^{5}$",
+            "$e^{4}$",
+            "$e^{12}$"
+          ],
+          "answer": 2,
+          "solution": "$\\displaystyle\\int_1^a\\frac3x\\,dx=3\\big[\\ln x\\big]_1^a=3\\ln a-3\\ln1=3\\ln a$\n$3\\ln a=12 \\Rightarrow \\ln a=4 \\Rightarrow a=e^4$",
+          "explain": {
+            "idea": "المساحة المظلّلة تساوي $\\displaystyle\\int_1^af(x)\\,dx$ (المنحنى فوق المحور $x$) ، نساويها بـ $12$ ونحلّ المعادلة اللوغاريتمية.",
+            "steps": [
+              "## أولًا: التكامل",
+              "$\\displaystyle\\int\\frac3x\\,dx=3\\ln|x|$",
+              "$\\big[3\\ln x\\big]_1^a=3\\ln a-3\\ln1=3\\ln a$ (لأن $\\ln1=0$)",
+              "## ثانيًا: المعادلة",
+              "$3\\ln a=12 \\Rightarrow \\ln a=4$",
+              "نحوّل إلى الصورة الأسّية: $a=e^4$",
+              "## تحقّق",
+              "$3\\ln e^4=3\\times4=12$ ✔"
+            ],
+            "wrong": [
+              "المعامل $3$ ليس هو الأس. تحقّقي: $3\\ln e^3=9\\neq12$.",
+              "اعتُبر $\\ln1=1$ فصارت المعادلة $3\\ln a-3=12$؛ لكن $\\ln1=0$. تحقّقي: $3\\ln e^5=15\\neq12$.",
+              null,
+              "نُسيت القسمة على $3$: من $3\\ln a=12$ يكون $\\ln a=4$ لا $12$."
+            ],
+            "tip": "إذا كان $\\ln a=n$ فإن $a=e^n$ (الاقتران الأسّي يلغي $\\ln$)."
+          },
+          "figure": "fig/n6q14.svg",
+          "pattern": "المساحة: إيجاد ثابت"
+        },
+        {
+          "id": "n6q9",
+          "lesson": "u5-l2",
+          "difficulty": "medium",
+          "tag": "التكامل بالتعويض",
+          "text": "قيمة: $\\displaystyle\\int_{-3}^{-2}x\\sqrt[3]{(x+3)^{2}}\\,dx$ هي:",
+          "options": [
+            "$\\frac{57}{40}$",
+            "$\\frac{87}{40}$",
+            "$-\\frac{87}{40}$",
+            "$-\\frac{57}{40}$"
+          ],
+          "answer": 3,
+          "solution": "بالتعويض $u=x+3$ ، $x=u-3$ ، والحدود: $x=-3\\to u=0$ ، $x=-2\\to u=1$\n$\\displaystyle\\int_0^1(u-3)u^{\\frac23}du=\\left[\\frac38u^{\\frac83}-\\frac95u^{\\frac53}\\right]_0^1=\\frac38-\\frac95=-\\frac{57}{40}$",
+          "explain": {
+            "idea": "تعويض $u=x+3$ مع كتابة $x$ بدلالة $u$ ($x=u-3$) وتغيير الحدود، ثم نوزّع وندمج الأسس.",
+            "steps": [
+              "## التعويض",
+              "$u=x+3$ ، إذن $x=u-3$ و $dx=du$",
+              "في التكامل المحدود بالتعويض نغيّر الحدود أيضًا: نعوّض كل حدّ من حدود $x$ في علاقة $u$ ، فلا نحتاج إلى الرجوع إلى $x$",
+              "الحدود: $x=-3$ ← $u=0$ ، و $x=-2$ ← $u=1$",
+              "$\\sqrt[3]{(x+3)^2}=u^{\\frac23}$ ، فالتكامل $\\displaystyle\\int_0^1(u-3)u^{\\frac23}\\,du=\\int_0^1\\left(u^{\\frac53}-3u^{\\frac23}\\right)du$",
+              "## التكامل",
+              "$\\displaystyle\\int u^{\\frac53}\\,du=\\frac{u^{\\frac83}}{\\frac83}=\\frac38u^{\\frac83}$ ، و $\\displaystyle\\int3u^{\\frac23}\\,du=3\\times\\frac35u^{\\frac53}=\\frac95u^{\\frac53}$",
+              "## التعويض بالحدود",
+              "عند $1$: $\\dfrac38-\\dfrac95=\\dfrac{15-72}{40}=-\\dfrac{57}{40}$ ، وعند $0$: $0$",
+              "القيمة: $-\\dfrac{57}{40}$"
+            ],
+            "quick": "على الفترة $[-3,-2]$: $x<0$ و $\\sqrt[3]{(x+3)^2}\\ge0$ ، فالتكامل سالب؛ يبقى بديلان سالبان، والفرق بينهما في $x=u-3$.",
+            "wrong": [
+              "خطأ إشارة: المقدار $x\\sqrt[3]{(x+3)^2}$ سالب على الفترة ($x$ سالب والجذر موجب)، فالتكامل سالب.",
+              "كُتب $x=u+3$ بدل $u-3$ ، فصار الناتج $\\frac38+\\frac95=\\frac{87}{40}$ (مجموعًا لا فرقًا)، مع أن المقدار سالب على الفترة.",
+              "كُتب $x=u+3$ بدل $u-3$ (مجموع بدل فرق) مع خطأ إشارة.",
+              null
+            ],
+            "tip": "من $u=x+3$ نعزل $x$: $x=u-3$؛ انتبهي إلى الإشارة عند نقل العدد."
+          },
+          "pattern": "التكامل المحدود بالتعويض"
         },
         {
           "id": "n6q3",
@@ -5134,43 +5409,39 @@ const mocks: MockSet = {
           "pattern": "تكامل باستعمال تقليص القوة"
         },
         {
-          "id": "n6q4",
-          "lesson": "u5-l1",
-          "difficulty": "medium",
-          "tag": "الاقتران من مشتقته (الشروط الأولية)",
-          "text": "إذا كان: $f'(x)=\\frac{6x^{3}+2}{x}$ ، وكان: $f(1)=7$ ، فإنّ قاعدة الاقتران $f$ هي:",
+          "id": "n6q8",
+          "lesson": "u5-l2",
+          "difficulty": "easy",
+          "tag": "التكامل بالتعويض",
+          "text": "ناتج: $\\displaystyle\\int\\frac{(\\ln x)^{6}}{x}\\,dx$ هو:",
           "options": [
-            "$f(x)=6x^{2}+2\\ln|x|+5$",
-            "$f(x)=2x^{3}+2\\ln|x|+5$",
-            "$f(x)=2x^{3}+2\\ln|x|-5$",
-            "$f(x)=2x^{3}-2\\ln|x|+5$"
+            "$\\frac{1}{8}(\\ln x)^{8}+C$",
+            "$\\frac{1}{7}(\\ln x)^{7}+C$",
+            "$\\frac{1}{7}\\ln x^{7}+C$",
+            "$\\frac{1}{8}\\ln x^{8}+C$"
           ],
           "answer": 1,
-          "solution": "$f'(x)=6x^2+\\dfrac2x$ ، إذن $f(x)=2x^3+2\\ln|x|+C$ ، و $f(1)=2+0+C=7 \\Rightarrow C=5$",
+          "solution": "بالتعويض $u=\\ln x \\Rightarrow du=\\dfrac{dx}{x}$: $\\displaystyle\\int u^6du=\\frac{u^7}{7}+C=\\frac17(\\ln x)^7+C$",
           "explain": {
-            "idea": "نقسم كل حدّ من البسط على $x$ فنحصل على حدّين سهلين، نكامل، ثم نعوّض النقطة لإيجاد الثابت. تذكّري أن $\\ln1=0$.",
+            "idea": "$\\frac1x$ هو مشتقة $\\ln x$ ← تعويض $u=\\ln x$ يحوّل التكامل إلى $\\int u^6\\,du$.",
             "steps": [
-              "## تجزئة الكسر",
-              "$f'(x)=\\dfrac{6x^3}{x}+\\dfrac{2}{x}=6x^2+\\dfrac2x$",
-              "## التكامل",
-              "قاعدة القوة في التكامل: $\\displaystyle\\int x^n\\,dx=\\frac{x^{n+1}}{n+1}+C$ (نزيد الأس واحدًا ونقسم على الأس الجديد)، بشرط $n\\neq-1$",
-              "$\\displaystyle\\int6x^2\\,dx=\\frac{6x^3}{3}=2x^3$ ، و $\\displaystyle\\int\\frac2x\\,dx=2\\ln|x|$",
-              "$f(x)=2x^3+2\\ln|x|+C$",
-              "## إيجاد الثابت",
-              "$f(1)=2(1)^3+2\\ln1+C=2+0+C=7$ ، إذن $C=5$",
-              "$f(x)=2x^3+2\\ln|x|+5$",
-              "## تحقّق",
-              "$f'(x)=6x^2+\\dfrac2x$ ✔ ، و $f(1)=2+0+5=7$ ✔"
+              "## التعويض",
+              "خطوات التكامل بالتعويض: نختار $u$ (غالبًا ما داخل القوس أو الجذر أو الأس، بحيث تظهر مشتقته في التكامل)، نحسب $du$ ، نحوّل التكامل كله إلى $u$ ، نكامل، ثم نرجع إلى $x$",
+              "$u=\\ln x$ ، $du=\\dfrac1x\\,dx$",
+              "$\\displaystyle\\int(\\ln x)^6\\cdot\\frac1x\\,dx=\\int u^6\\,du=\\frac{u^7}{7}+C$",
+              "نرجع إلى $x$: $\\dfrac17(\\ln x)^7+C$",
+              "## تحقّق بالاشتقاق",
+              "$\\left(\\frac17(\\ln x)^7\\right)'=\\frac17\\times7(\\ln x)^6\\times\\frac1x=\\dfrac{(\\ln x)^6}{x}$ ✔"
             ],
-            "quick": "يمكنك أيضًا التحقّق من البدائل: الصحيح يحقّق الشرطين معًا (مشتقته تساوي المعطى، ويمرّ بالنقطة). مشتقة البديل الثاني $12x+\\frac2x$ ، والثالث يعطي $f(1)=-3$ ، ومشتقة الرابع $6x^2-\\frac2x$.",
             "wrong": [
-              "الحدّ $6x^2$ بقي كما هو دون تكامل (هو من المشتقة المعطاة)؛ تكامل $6x^2$ هو $2x^3$.",
+              "رُفع الأس درجتين: $6+1=7$ لا $8$. اشتقاق $\\frac18(\\ln x)^8$ يعطي $\\frac{(\\ln x)^7}{x}$.",
               null,
-              "خطأ في إشارة الثابت: $2+C=7$ يعطي $C=5$. تحقّقي: هذا البديل عند $x=1$ يعطي $2-5=-3\\neq7$.",
-              "إشارة حدّ اللوغاريتم خطأ: $\\int\\frac2x\\,dx=+2\\ln|x|$ ، واشتقاق هذا البديل يعطي $6x^2-\\frac2x$."
-            ]
+              "$\\ln x^7$ تعني $\\ln(x^7)=7\\ln x$ ، وهي غير $(\\ln x)^7$؛ فهذا البديل يساوي $\\ln x$ ومشتقته $\\frac1x$ فقط.",
+              "خطآن: الأس $8$ بدل $7$ ، و $\\ln x^8$ بدل $(\\ln x)^8$ (وهو أيضًا يساوي $\\ln x$)."
+            ],
+            "tip": "انتبهي للأقواس: $(\\ln x)^7$ قوة للوغاريتم، أما $\\ln x^7$ فلوغاريتم لقوة ويساوي $7\\ln x$."
           },
-          "pattern": "إيجاد الاقتران بمعلومية مشتقته ونقطة"
+          "pattern": "التكامل بالتعويض: لوغاريتمات"
         },
         {
           "id": "n6q5",
@@ -5212,6 +5483,45 @@ const mocks: MockSet = {
           "pattern": "الحركة: المسافة الكلية من السرعة"
         },
         {
+          "id": "n6q4",
+          "lesson": "u5-l1",
+          "difficulty": "medium",
+          "tag": "الاقتران من مشتقته (الشروط الأولية)",
+          "text": "إذا كان: $f'(x)=\\frac{6x^{3}+2}{x}$ ، وكان: $f(1)=7$ ، فإنّ قاعدة الاقتران $f$ هي:",
+          "options": [
+            "$f(x)=6x^{2}+2\\ln|x|+5$",
+            "$f(x)=2x^{3}+2\\ln|x|+5$",
+            "$f(x)=2x^{3}+2\\ln|x|-5$",
+            "$f(x)=2x^{3}-2\\ln|x|+5$"
+          ],
+          "answer": 1,
+          "solution": "$f'(x)=6x^2+\\dfrac2x$ ، إذن $f(x)=2x^3+2\\ln|x|+C$ ، و $f(1)=2+0+C=7 \\Rightarrow C=5$",
+          "explain": {
+            "idea": "نقسم كل حدّ من البسط على $x$ فنحصل على حدّين سهلين، نكامل، ثم نعوّض النقطة لإيجاد الثابت. تذكّري أن $\\ln1=0$.",
+            "steps": [
+              "## تجزئة الكسر",
+              "$f'(x)=\\dfrac{6x^3}{x}+\\dfrac{2}{x}=6x^2+\\dfrac2x$",
+              "## التكامل",
+              "قاعدة القوة في التكامل: $\\displaystyle\\int x^n\\,dx=\\frac{x^{n+1}}{n+1}+C$ (نزيد الأس واحدًا ونقسم على الأس الجديد)، بشرط $n\\neq-1$",
+              "$\\displaystyle\\int6x^2\\,dx=\\frac{6x^3}{3}=2x^3$ ، و $\\displaystyle\\int\\frac2x\\,dx=2\\ln|x|$",
+              "$f(x)=2x^3+2\\ln|x|+C$",
+              "## إيجاد الثابت",
+              "$f(1)=2(1)^3+2\\ln1+C=2+0+C=7$ ، إذن $C=5$",
+              "$f(x)=2x^3+2\\ln|x|+5$",
+              "## تحقّق",
+              "$f'(x)=6x^2+\\dfrac2x$ ✔ ، و $f(1)=2+0+5=7$ ✔"
+            ],
+            "quick": "يمكنك أيضًا التحقّق من البدائل: الصحيح يحقّق الشرطين معًا (مشتقته تساوي المعطى، ويمرّ بالنقطة). مشتقة البديل الثاني $12x+\\frac2x$ ، والثالث يعطي $f(1)=-3$ ، ومشتقة الرابع $6x^2-\\frac2x$.",
+            "wrong": [
+              "الحدّ $6x^2$ بقي كما هو دون تكامل (هو من المشتقة المعطاة)؛ تكامل $6x^2$ هو $2x^3$.",
+              null,
+              "خطأ في إشارة الثابت: $2+C=7$ يعطي $C=5$. تحقّقي: هذا البديل عند $x=1$ يعطي $2-5=-3\\neq7$.",
+              "إشارة حدّ اللوغاريتم خطأ: $\\int\\frac2x\\,dx=+2\\ln|x|$ ، واشتقاق هذا البديل يعطي $6x^2-\\frac2x$."
+            ]
+          },
+          "pattern": "إيجاد الاقتران بمعلومية مشتقته ونقطة"
+        },
+        {
           "id": "n6q6",
           "lesson": "u5-l2",
           "difficulty": "easy",
@@ -5247,156 +5557,6 @@ const mocks: MockSet = {
             "tip": "عندما يكون أسّ القوس هو نفسه أسّ $x$ الذي خارجه، جرّبي إدخال $x$ إلى القوس قبل أي فكّ."
           },
           "pattern": "التكامل بالتعويض بعد التبسيط"
-        },
-        {
-          "id": "n6q7",
-          "lesson": "u5-l2",
-          "difficulty": "medium",
-          "tag": "التكامل بالتعويض",
-          "text": "ناتج: $\\displaystyle\\int \\cos^{3}x\\,\\sin^{4}x\\,dx$ هو:",
-          "options": [
-            "$\\frac{1}{7}\\sin^{5}x-\\frac{1}{5}\\sin^{7}x+C$",
-            "$\\frac{1}{5}\\sin^{5}x+\\frac{1}{7}\\sin^{7}x+C$",
-            "$\\frac{1}{5}\\sin^{5}x-\\frac{1}{7}\\sin^{7}x+C$",
-            "$\\frac{1}{7}\\sin^{5}x+\\frac{1}{5}\\sin^{7}x+C$"
-          ],
-          "answer": 2,
-          "solution": "$\\cos^3x\\sin^4x=(1-\\sin^2x)\\sin^4x\\cos x$ ، وبالتعويض $u=\\sin x \\Rightarrow du=\\cos x\\,dx$:\n$\\displaystyle\\int(u^4-u^6)du=\\frac{u^5}{5}-\\frac{u^7}{7}+C=\\frac15\\sin^5x-\\frac17\\sin^7x+C$",
-          "explain": {
-            "idea": "قوة $\\cos$ فردية ← نفصل منها $\\cos x$ واحدًا (مشتقة $\\sin x$)، ونحوّل الباقي $\\cos^2x$ إلى $1-\\sin^2x$ ، ثم نعوّض $u=\\sin x$.",
-            "steps": [
-              "## إعادة الكتابة",
-              "$\\cos^3x\\sin^4x=\\cos^2x\\,\\sin^4x\\,\\cos x=(1-\\sin^2x)\\sin^4x\\cos x$",
-              "## التعويض",
-              "$u=\\sin x$ ، $du=\\cos x\\,dx$",
-              "$\\displaystyle\\int(1-u^2)u^4\\,du=\\int(u^4-u^6)\\,du$",
-              "قاعدة القوة في التكامل: $\\displaystyle\\int x^n\\,dx=\\frac{x^{n+1}}{n+1}+C$ (نزيد الأس واحدًا ونقسم على الأس الجديد)، بشرط $n\\neq-1$",
-              "$\\dfrac{u^5}{5}-\\dfrac{u^7}{7}+C$",
-              "نرجع إلى $x$: $\\dfrac15\\sin^5x-\\dfrac17\\sin^7x+C$",
-              "## تحقّق بالاشتقاق",
-              "$\\left(\\frac15\\sin^5x-\\frac17\\sin^7x\\right)'=\\sin^4x\\cos x-\\sin^6x\\cos x=\\sin^4x\\cos x\\,(1-\\sin^2x)=\\cos^3x\\sin^4x$ ✔"
-            ],
-            "wrong": [
-              "المعاملان مبدّلان: $u^5$ يُقسم على $5$ و $u^7$ يُقسم على $7$ (كل حدّ على أسّه الجديد).",
-              "خطأ إشارة: $(1-u^2)u^4=u^4-u^6$ ، فالحدّ الثاني يُطرح.",
-              null,
-              "خطآن: المعاملان مبدّلان، والإشارة خطأ."
-            ]
-          },
-          "pattern": "التكامل بالتعويض: قوى الاقترانات المثلثية"
-        },
-        {
-          "id": "n6q8",
-          "lesson": "u5-l2",
-          "difficulty": "easy",
-          "tag": "التكامل بالتعويض",
-          "text": "ناتج: $\\displaystyle\\int\\frac{(\\ln x)^{6}}{x}\\,dx$ هو:",
-          "options": [
-            "$\\frac{1}{8}(\\ln x)^{8}+C$",
-            "$\\frac{1}{7}(\\ln x)^{7}+C$",
-            "$\\frac{1}{7}\\ln x^{7}+C$",
-            "$\\frac{1}{8}\\ln x^{8}+C$"
-          ],
-          "answer": 1,
-          "solution": "بالتعويض $u=\\ln x \\Rightarrow du=\\dfrac{dx}{x}$: $\\displaystyle\\int u^6du=\\frac{u^7}{7}+C=\\frac17(\\ln x)^7+C$",
-          "explain": {
-            "idea": "$\\frac1x$ هو مشتقة $\\ln x$ ← تعويض $u=\\ln x$ يحوّل التكامل إلى $\\int u^6\\,du$.",
-            "steps": [
-              "## التعويض",
-              "خطوات التكامل بالتعويض: نختار $u$ (غالبًا ما داخل القوس أو الجذر أو الأس، بحيث تظهر مشتقته في التكامل)، نحسب $du$ ، نحوّل التكامل كله إلى $u$ ، نكامل، ثم نرجع إلى $x$",
-              "$u=\\ln x$ ، $du=\\dfrac1x\\,dx$",
-              "$\\displaystyle\\int(\\ln x)^6\\cdot\\frac1x\\,dx=\\int u^6\\,du=\\frac{u^7}{7}+C$",
-              "نرجع إلى $x$: $\\dfrac17(\\ln x)^7+C$",
-              "## تحقّق بالاشتقاق",
-              "$\\left(\\frac17(\\ln x)^7\\right)'=\\frac17\\times7(\\ln x)^6\\times\\frac1x=\\dfrac{(\\ln x)^6}{x}$ ✔"
-            ],
-            "wrong": [
-              "رُفع الأس درجتين: $6+1=7$ لا $8$. اشتقاق $\\frac18(\\ln x)^8$ يعطي $\\frac{(\\ln x)^7}{x}$.",
-              null,
-              "$\\ln x^7$ تعني $\\ln(x^7)=7\\ln x$ ، وهي غير $(\\ln x)^7$؛ فهذا البديل يساوي $\\ln x$ ومشتقته $\\frac1x$ فقط.",
-              "خطآن: الأس $8$ بدل $7$ ، و $\\ln x^8$ بدل $(\\ln x)^8$ (وهو أيضًا يساوي $\\ln x$)."
-            ],
-            "tip": "انتبهي للأقواس: $(\\ln x)^7$ قوة للوغاريتم، أما $\\ln x^7$ فلوغاريتم لقوة ويساوي $7\\ln x$."
-          },
-          "pattern": "التكامل بالتعويض: لوغاريتمات"
-        },
-        {
-          "id": "n6q9",
-          "lesson": "u5-l2",
-          "difficulty": "medium",
-          "tag": "التكامل بالتعويض",
-          "text": "قيمة: $\\displaystyle\\int_{-3}^{-2}x\\sqrt[3]{(x+3)^{2}}\\,dx$ هي:",
-          "options": [
-            "$\\frac{57}{40}$",
-            "$\\frac{87}{40}$",
-            "$-\\frac{87}{40}$",
-            "$-\\frac{57}{40}$"
-          ],
-          "answer": 3,
-          "solution": "بالتعويض $u=x+3$ ، $x=u-3$ ، والحدود: $x=-3\\to u=0$ ، $x=-2\\to u=1$\n$\\displaystyle\\int_0^1(u-3)u^{\\frac23}du=\\left[\\frac38u^{\\frac83}-\\frac95u^{\\frac53}\\right]_0^1=\\frac38-\\frac95=-\\frac{57}{40}$",
-          "explain": {
-            "idea": "تعويض $u=x+3$ مع كتابة $x$ بدلالة $u$ ($x=u-3$) وتغيير الحدود، ثم نوزّع وندمج الأسس.",
-            "steps": [
-              "## التعويض",
-              "$u=x+3$ ، إذن $x=u-3$ و $dx=du$",
-              "في التكامل المحدود بالتعويض نغيّر الحدود أيضًا: نعوّض كل حدّ من حدود $x$ في علاقة $u$ ، فلا نحتاج إلى الرجوع إلى $x$",
-              "الحدود: $x=-3$ ← $u=0$ ، و $x=-2$ ← $u=1$",
-              "$\\sqrt[3]{(x+3)^2}=u^{\\frac23}$ ، فالتكامل $\\displaystyle\\int_0^1(u-3)u^{\\frac23}\\,du=\\int_0^1\\left(u^{\\frac53}-3u^{\\frac23}\\right)du$",
-              "## التكامل",
-              "$\\displaystyle\\int u^{\\frac53}\\,du=\\frac{u^{\\frac83}}{\\frac83}=\\frac38u^{\\frac83}$ ، و $\\displaystyle\\int3u^{\\frac23}\\,du=3\\times\\frac35u^{\\frac53}=\\frac95u^{\\frac53}$",
-              "## التعويض بالحدود",
-              "عند $1$: $\\dfrac38-\\dfrac95=\\dfrac{15-72}{40}=-\\dfrac{57}{40}$ ، وعند $0$: $0$",
-              "القيمة: $-\\dfrac{57}{40}$"
-            ],
-            "quick": "على الفترة $[-3,-2]$: $x<0$ و $\\sqrt[3]{(x+3)^2}\\ge0$ ، فالتكامل سالب؛ يبقى بديلان سالبان، والفرق بينهما في $x=u-3$.",
-            "wrong": [
-              "خطأ إشارة: المقدار $x\\sqrt[3]{(x+3)^2}$ سالب على الفترة ($x$ سالب والجذر موجب)، فالتكامل سالب.",
-              "كُتب $x=u+3$ بدل $u-3$ ، فصار الناتج $\\frac38+\\frac95=\\frac{87}{40}$ (مجموعًا لا فرقًا)، مع أن المقدار سالب على الفترة.",
-              "كُتب $x=u+3$ بدل $u-3$ (مجموع بدل فرق) مع خطأ إشارة.",
-              null
-            ],
-            "tip": "من $u=x+3$ نعزل $x$: $x=u-3$؛ انتبهي إلى الإشارة عند نقل العدد."
-          },
-          "pattern": "التكامل المحدود بالتعويض"
-        },
-        {
-          "id": "n6q10",
-          "lesson": "u5-l3",
-          "difficulty": "medium",
-          "tag": "التكامل بالكسور الجزئية",
-          "text": "ناتج: $\\displaystyle\\int \\frac{x^{2}+15}{x^{3}+3x}\\,dx$ هو:",
-          "options": [
-            "$5\\ln|x|+2\\ln(x^{2}+3)+C$",
-            "$5\\ln|x|-2\\ln(x^{2}+3)+C$",
-            "$2\\ln|x|-5\\ln(x^{2}+3)+C$",
-            "$2\\ln|x|+5\\ln(x^{2}+3)+C$"
-          ],
-          "answer": 1,
-          "solution": "$\\dfrac{x^2+15}{x(x^2+3)}=\\dfrac{A}{x}+\\dfrac{Bx+D}{x^2+3}$ ، عند $x=0$: $15=3A \\Rightarrow A=5$ ، ومعامل $x^2$: $1=A+B \\Rightarrow B=-4$ ، و $D=0$\n$\\displaystyle\\int\\left(\\frac5x-\\frac{4x}{x^2+3}\\right)dx=5\\ln|x|-2\\ln(x^2+3)+C$",
-          "explain": {
-            "idea": "المقام $x(x^2+3)$: عامل خطي وعامل تربيعي لا يتحلّل ← $\\dfrac{A}{x}+\\dfrac{Bx+D}{x^2+3}$ ، والكسر الثاني بسطه مضاعف لمشتقة مقامه.",
-            "steps": [
-              "## أولًا: التحليل والكسور",
-              "$x^3+3x=x(x^2+3)$ ، و $\\dfrac{x^2+15}{x(x^2+3)}=\\dfrac{A}{x}+\\dfrac{Bx+D}{x^2+3}$",
-              "نضرب في المقام: $x^2+15=A(x^2+3)+(Bx+D)x$",
-              "## ثانيًا: الثوابت",
-              "عند $x=0$: $15=3A$ ، إذن $A=5$",
-              "معامل $x^2$: $1=A+B$ ، إذن $B=1-5=-4$",
-              "معامل $x$: $0=D$",
-              "## ثالثًا: التكامل",
-              "$\\displaystyle\\int\\frac5x\\,dx=5\\ln|x|$",
-              "$\\dfrac{-4x}{x^2+3}=-2\\times\\dfrac{2x}{x^2+3}$ ، و $2x$ مشتقة $x^2+3$ ، إذن $\\displaystyle\\int\\frac{-4x}{x^2+3}\\,dx=-2\\ln(x^2+3)$",
-              "الناتج: $5\\ln|x|-2\\ln(x^2+3)+C$"
-            ],
-            "wrong": [
-              "خطأ إشارة: $B=1-A=-4$ سالب، فالحدّ الثاني يُطرح.",
-              null,
-              "المعاملان مبدّلان: $5$ هو $A$ (معامل $\\ln|x|$)، و $2$ جاء من $\\frac{-4x}{x^2+3}$.",
-              "خطآن: المعاملان مبدّلان، والإشارة خطأ."
-            ],
-            "tip": "إذا كان البسط مشتقة المقام: $\\displaystyle\\int\\frac{g'(x)}{g(x)}\\,dx=\\ln|g(x)|+C$"
-          },
-          "pattern": "التكامل بالكسور الجزئية: عامل تربيعي"
         },
         {
           "id": "n6q11",
@@ -5438,115 +5598,78 @@ const mocks: MockSet = {
           "pattern": "التكامل بالكسور الجزئية: كسر غير فعلي"
         },
         {
-          "id": "n6q12",
-          "lesson": "u5-l4",
-          "difficulty": "hard",
-          "tag": "التكامل بالأجزاء",
-          "text": "ناتج: $\\displaystyle\\int \\sin\\sqrt{x}\\,dx$ هو:",
-          "options": [
-            "$2\\sqrt{x}\\cos\\sqrt{x}+2\\sin\\sqrt{x}+C$",
-            "$-2\\sqrt{x}\\cos\\sqrt{x}-2\\sin\\sqrt{x}+C$",
-            "$2\\sqrt{x}\\cos\\sqrt{x}-2\\sin\\sqrt{x}+C$",
-            "$-2\\sqrt{x}\\cos\\sqrt{x}+2\\sin\\sqrt{x}+C$"
-          ],
-          "answer": 3,
-          "solution": "بالتعويض $u=\\sqrt x \\Rightarrow x=u^2$ ، $dx=2u\\,du$: $\\displaystyle\\int2u\\sin u\\,du$\nوبالأجزاء: $2\\left(-u\\cos u+\\int\\cos u\\,du\\right)=-2u\\cos u+2\\sin u+C=-2\\sqrt x\\cos\\sqrt x+2\\sin\\sqrt x+C$",
-          "explain": {
-            "idea": "$\\sqrt x$ داخل الاقتران المثلثي ← نعوّض $u=\\sqrt x$ ، فيظهر $u\\sin u$ ونكامله بالأجزاء.",
-            "steps": [
-              "## أولًا: التعويض",
-              "$u=\\sqrt x$ ، إذن $x=u^2$ و $dx=2u\\,du$",
-              "$\\displaystyle\\int\\sin\\sqrt x\\,dx=\\int\\sin u\\cdot2u\\,du=2\\int u\\sin u\\,du$",
-              "## ثانيًا: الأجزاء",
-              "التكامل بالأجزاء: $\\displaystyle\\int u\\,dv=uv-\\int v\\,du$ ، ونختار $u$ الحدّ الذي يصبح أبسط بالاشتقاق ($\\ln x$ أولًا، ثم كثير الحدود، ثم المثلثي أو الأسّي)",
-              "الحدّ الذي نشتقّه $u$ (مشتقته $1$)، والذي نكامله $\\sin u$ (تكامله $-\\cos u$)",
-              "$\\displaystyle\\int u\\sin u\\,du=-u\\cos u-\\int(-\\cos u)\\,du=-u\\cos u+\\sin u$",
-              "## ثالثًا: النتيجة",
-              "$2(-u\\cos u+\\sin u)+C=-2\\sqrt x\\cos\\sqrt x+2\\sin\\sqrt x+C$",
-              "## تحقّق بالاشتقاق",
-              "مشتقة $\\sqrt x$ هي $\\dfrac{1}{2\\sqrt x}$: $\\left(-2\\sqrt x\\cos\\sqrt x\\right)'=-\\dfrac{\\cos\\sqrt x}{\\sqrt x}+\\sin\\sqrt x$ ، و $\\left(2\\sin\\sqrt x\\right)'=\\dfrac{\\cos\\sqrt x}{\\sqrt x}$ ، والمجموع $\\sin\\sqrt x$ ✔"
-            ],
-            "wrong": [
-              "إشارة الحدّ الأول خطأ: تكامل $\\sin u$ هو $-\\cos u$ ، فيظهر $-u\\cos u$.",
-              "إشارة الحدّ الثاني خطأ: $-\\int(-\\cos u)\\,du=+\\sin u$ (سالب في سالب).",
-              "خطآن في الإشارتين: تكامل $\\sin u$ هو $-\\cos u$ ، و $-\\int(-\\cos u)\\,du=+\\sin u$.",
-              null
-            ]
-          },
-          "pattern": "التكامل بالتعويض ثم بالأجزاء"
-        },
-        {
-          "id": "n6q13",
-          "lesson": "u5-l4",
+          "id": "n6q7",
+          "lesson": "u5-l2",
           "difficulty": "medium",
-          "tag": "التكامل بالأجزاء",
-          "text": "إذا كان: $\\displaystyle\\int_{0}^{1}f(x)\\,dx=4$ ، $f(1)=9$ ، $f(0)=2$ ، فإنّ قيمة $\\displaystyle\\int_{0}^{1}x\\,f'(x)\\,dx$ تساوي:",
+          "tag": "التكامل بالتعويض",
+          "text": "ناتج: $\\displaystyle\\int \\cos^{3}x\\,\\sin^{4}x\\,dx$ هو:",
           "options": [
-            "$9$",
-            "$5$",
-            "$7$",
-            "$3$"
-          ],
-          "answer": 1,
-          "solution": "بالأجزاء: $u=x$ ، $dv=f'(x)dx \\Rightarrow v=f(x)$: $\\displaystyle\\int_0^1xf'(x)dx=\\big[xf(x)\\big]_0^1-\\int_0^1f(x)dx=(1\\times9-0)-4=5$",
-          "explain": {
-            "idea": "حاصل ضرب $x$ في مشتقة اقتران ← بالأجزاء مع $u=x$ و $dv=f'(x)\\,dx$ ، فيظهر $\\int f$ المعطى.",
-            "steps": [
-              "## أولًا: الاختيار",
-              "التكامل بالأجزاء: $\\displaystyle\\int u\\,dv=uv-\\int v\\,du$ ، ونختار $u$ الحدّ الذي يصبح أبسط بالاشتقاق ($\\ln x$ أولًا، ثم كثير الحدود، ثم المثلثي أو الأسّي)",
-              "$u=x \\Rightarrow du=dx$ ، و $dv=f'(x)\\,dx \\Rightarrow v=f(x)$",
-              "## ثانيًا: التطبيق",
-              "$\\displaystyle\\int_0^1xf'(x)\\,dx=\\big[xf(x)\\big]_0^1-\\int_0^1f(x)\\,dx$",
-              "## ثالثًا: التعويض بالمعطيات",
-              "$\\big[xf(x)\\big]_0^1=1\\times f(1)-0\\times f(0)=9-0=9$ (لاحظي أن $f(0)$ لا يلزم لأنه مضروب في صفر)",
-              "$\\displaystyle\\int_0^1f(x)\\,dx=4$",
-              "القيمة: $9-4=5$"
-            ],
-            "wrong": [
-              "هذا الحدّ الأول $[xf(x)]_0^1$ وحده؛ نُسي طرح $\\int_0^1f(x)\\,dx=4$.",
-              null,
-              "هذا $f(1)-f(0)=7$ ، وهو قيمة $\\int_0^1f'(x)\\,dx$ لا $\\int_0^1xf'(x)\\,dx$ (نُسي العامل $x$).",
-              "هذا $f(1)-f(0)-4$: الحدّ الأول حُسب $f(1)-f(0)$ ، لكن $f(0)$ مضروب في $x=0$ فيختفي."
-            ]
-          },
-          "pattern": "التكامل بالأجزاء: من قيم معطاة"
-        },
-        {
-          "id": "n6q14",
-          "lesson": "u5-l5",
-          "difficulty": "easy",
-          "tag": "المساحات والحجوم",
-          "text": "يُبيّن التمثيل البياني الآتي منحنى الاقتران: $f(x)=\\frac{3}{x}\\ ,\\ x\\neq 0$. إذا كانت مساحة المنطقة المُظلَّلة هي $12$ وحدة مربعة، فإنّ قيمة الثابت $a$ هي:",
-          "options": [
-            "$e^{3}$",
-            "$e^{5}$",
-            "$e^{4}$",
-            "$e^{12}$"
+            "$\\frac{1}{7}\\sin^{5}x-\\frac{1}{5}\\sin^{7}x+C$",
+            "$\\frac{1}{5}\\sin^{5}x+\\frac{1}{7}\\sin^{7}x+C$",
+            "$\\frac{1}{5}\\sin^{5}x-\\frac{1}{7}\\sin^{7}x+C$",
+            "$\\frac{1}{7}\\sin^{5}x+\\frac{1}{5}\\sin^{7}x+C$"
           ],
           "answer": 2,
-          "solution": "$\\displaystyle\\int_1^a\\frac3x\\,dx=3\\big[\\ln x\\big]_1^a=3\\ln a-3\\ln1=3\\ln a$\n$3\\ln a=12 \\Rightarrow \\ln a=4 \\Rightarrow a=e^4$",
+          "solution": "$\\cos^3x\\sin^4x=(1-\\sin^2x)\\sin^4x\\cos x$ ، وبالتعويض $u=\\sin x \\Rightarrow du=\\cos x\\,dx$:\n$\\displaystyle\\int(u^4-u^6)du=\\frac{u^5}{5}-\\frac{u^7}{7}+C=\\frac15\\sin^5x-\\frac17\\sin^7x+C$",
           "explain": {
-            "idea": "المساحة المظلّلة تساوي $\\displaystyle\\int_1^af(x)\\,dx$ (المنحنى فوق المحور $x$) ، نساويها بـ $12$ ونحلّ المعادلة اللوغاريتمية.",
+            "idea": "قوة $\\cos$ فردية ← نفصل منها $\\cos x$ واحدًا (مشتقة $\\sin x$)، ونحوّل الباقي $\\cos^2x$ إلى $1-\\sin^2x$ ، ثم نعوّض $u=\\sin x$.",
             "steps": [
-              "## أولًا: التكامل",
-              "$\\displaystyle\\int\\frac3x\\,dx=3\\ln|x|$",
-              "$\\big[3\\ln x\\big]_1^a=3\\ln a-3\\ln1=3\\ln a$ (لأن $\\ln1=0$)",
-              "## ثانيًا: المعادلة",
-              "$3\\ln a=12 \\Rightarrow \\ln a=4$",
-              "نحوّل إلى الصورة الأسّية: $a=e^4$",
-              "## تحقّق",
-              "$3\\ln e^4=3\\times4=12$ ✔"
+              "## إعادة الكتابة",
+              "$\\cos^3x\\sin^4x=\\cos^2x\\,\\sin^4x\\,\\cos x=(1-\\sin^2x)\\sin^4x\\cos x$",
+              "## التعويض",
+              "$u=\\sin x$ ، $du=\\cos x\\,dx$",
+              "$\\displaystyle\\int(1-u^2)u^4\\,du=\\int(u^4-u^6)\\,du$",
+              "قاعدة القوة في التكامل: $\\displaystyle\\int x^n\\,dx=\\frac{x^{n+1}}{n+1}+C$ (نزيد الأس واحدًا ونقسم على الأس الجديد)، بشرط $n\\neq-1$",
+              "$\\dfrac{u^5}{5}-\\dfrac{u^7}{7}+C$",
+              "نرجع إلى $x$: $\\dfrac15\\sin^5x-\\dfrac17\\sin^7x+C$",
+              "## تحقّق بالاشتقاق",
+              "$\\left(\\frac15\\sin^5x-\\frac17\\sin^7x\\right)'=\\sin^4x\\cos x-\\sin^6x\\cos x=\\sin^4x\\cos x\\,(1-\\sin^2x)=\\cos^3x\\sin^4x$ ✔"
             ],
             "wrong": [
-              "المعامل $3$ ليس هو الأس. تحقّقي: $3\\ln e^3=9\\neq12$.",
-              "اعتُبر $\\ln1=1$ فصارت المعادلة $3\\ln a-3=12$؛ لكن $\\ln1=0$. تحقّقي: $3\\ln e^5=15\\neq12$.",
+              "المعاملان مبدّلان: $u^5$ يُقسم على $5$ و $u^7$ يُقسم على $7$ (كل حدّ على أسّه الجديد).",
+              "خطأ إشارة: $(1-u^2)u^4=u^4-u^6$ ، فالحدّ الثاني يُطرح.",
               null,
-              "نُسيت القسمة على $3$: من $3\\ln a=12$ يكون $\\ln a=4$ لا $12$."
-            ],
-            "tip": "إذا كان $\\ln a=n$ فإن $a=e^n$ (الاقتران الأسّي يلغي $\\ln$)."
+              "خطآن: المعاملان مبدّلان، والإشارة خطأ."
+            ]
           },
-          "figure": "fig/n6q14.svg",
-          "pattern": "المساحة: إيجاد ثابت"
+          "pattern": "التكامل بالتعويض: قوى الاقترانات المثلثية"
+        },
+        {
+          "id": "n6q16",
+          "lesson": "u5-l6",
+          "difficulty": "medium",
+          "tag": "المعادلات التفاضلية",
+          "text": "حلّ المعادلة التفاضلية: $\\dfrac{dy}{dx}=\\frac{1}{\\sin^{2}x\\sin^{2}y}$ هو:",
+          "options": [
+            "$\\frac{1}{2}y-\\frac{1}{2}\\sin 2y=-\\cot x+C$",
+            "$\\frac{1}{2}y-\\frac{1}{4}\\sin 2y=\\cot x+C$",
+            "$\\frac{1}{2}y-\\frac{1}{4}\\sin 2y=-\\cot x+C$",
+            "$\\frac{1}{2}y-\\frac{1}{2}\\sin 2y=\\cot x+C$"
+          ],
+          "answer": 2,
+          "solution": "بفصل المتغيرات: $\\sin^2y\\,dy=\\csc^2x\\,dx$ ، و $\\sin^2y=\\dfrac{1-\\cos2y}{2}$ ، إذن $\\dfrac12y-\\dfrac14\\sin2y=-\\cot x+C$",
+          "explain": {
+            "idea": "نفصل المتغيرات فيصبح $\\sin^2y\\,dy=\\csc^2x\\,dx$ ، ونكامل الطرف الأيسر بتقليص القوة والأيمن مباشرة.",
+            "steps": [
+              "## أولًا: الفصل",
+              "المعادلة التفاضلية القابلة للفصل: نضع كل ما فيه $y$ مع $dy$ في طرف، وكل ما فيه $x$ مع $dx$ في الطرف الآخر، ثم نكامل الطرفين ونضيف ثابتًا واحدًا $C$",
+              "$\\dfrac{dy}{dx}=\\dfrac{1}{\\sin^2x\\sin^2y} \\Rightarrow \\sin^2y\\,dy=\\dfrac{1}{\\sin^2x}\\,dx=\\csc^2x\\,dx$",
+              "## ثانيًا: الطرف الأيسر",
+              "$\\sin^2y=\\dfrac{1-\\cos2y}{2}=\\dfrac12-\\dfrac12\\cos2y$",
+              "$\\displaystyle\\int\\left(\\frac12-\\frac12\\cos2y\\right)dy=\\frac12y-\\frac12\\times\\frac{\\sin2y}{2}=\\frac12y-\\frac14\\sin2y$",
+              "## ثالثًا: الطرف الأيمن",
+              "$\\displaystyle\\int\\csc^2x\\,dx=-\\cot x$",
+              "الحلّ: $\\dfrac12y-\\dfrac14\\sin2y=-\\cot x+C$"
+            ],
+            "wrong": [
+              "نُسيت القسمة على $2$ (معامل $y$ في $\\cos2y$): تكامل $\\frac12\\cos2y$ هو $\\frac14\\sin2y$ لا $\\frac12\\sin2y$.",
+              "إشارة الطرف الأيمن خطأ: تكامل $\\csc^2x$ هو $-\\cot x$ (لأن مشتقة $\\cot x$ هي $-\\csc^2x$).",
+              null,
+              "خطآن: $\\frac12\\sin2y$ بدل $\\frac14\\sin2y$ ، و $+\\cot x$ بدل $-\\cot x$."
+            ],
+            "tip": "تكاملات مثلثية أساسية: $\\displaystyle\\int\\sec^2x\\,dx=\\tan x$ ، $\\displaystyle\\int\\csc^2x\\,dx=-\\cot x$ ، $\\displaystyle\\int\\sec x\\tan x\\,dx=\\sec x$ ، $\\displaystyle\\int\\csc x\\cot x\\,dx=-\\csc x$"
+          },
+          "pattern": "المعادلات التفاضلية: الحل العام"
         },
         {
           "id": "n6q15",
@@ -5588,76 +5711,78 @@ const mocks: MockSet = {
           "pattern": "الحركة من منحنى السرعة–الزمن"
         },
         {
-          "id": "n6q16",
-          "lesson": "u5-l6",
+          "id": "n6q13",
+          "lesson": "u5-l4",
           "difficulty": "medium",
-          "tag": "المعادلات التفاضلية",
-          "text": "حلّ المعادلة التفاضلية: $\\dfrac{dy}{dx}=\\frac{1}{\\sin^{2}x\\sin^{2}y}$ هو:",
+          "tag": "التكامل بالأجزاء",
+          "text": "إذا كان: $\\displaystyle\\int_{0}^{1}f(x)\\,dx=4$ ، $f(1)=9$ ، $f(0)=2$ ، فإنّ قيمة $\\displaystyle\\int_{0}^{1}x\\,f'(x)\\,dx$ تساوي:",
           "options": [
-            "$\\frac{1}{2}y-\\frac{1}{2}\\sin 2y=-\\cot x+C$",
-            "$\\frac{1}{2}y-\\frac{1}{4}\\sin 2y=\\cot x+C$",
-            "$\\frac{1}{2}y-\\frac{1}{4}\\sin 2y=-\\cot x+C$",
-            "$\\frac{1}{2}y-\\frac{1}{2}\\sin 2y=\\cot x+C$"
+            "$9$",
+            "$5$",
+            "$7$",
+            "$3$"
           ],
-          "answer": 2,
-          "solution": "بفصل المتغيرات: $\\sin^2y\\,dy=\\csc^2x\\,dx$ ، و $\\sin^2y=\\dfrac{1-\\cos2y}{2}$ ، إذن $\\dfrac12y-\\dfrac14\\sin2y=-\\cot x+C$",
+          "answer": 1,
+          "solution": "بالأجزاء: $u=x$ ، $dv=f'(x)dx \\Rightarrow v=f(x)$: $\\displaystyle\\int_0^1xf'(x)dx=\\big[xf(x)\\big]_0^1-\\int_0^1f(x)dx=(1\\times9-0)-4=5$",
           "explain": {
-            "idea": "نفصل المتغيرات فيصبح $\\sin^2y\\,dy=\\csc^2x\\,dx$ ، ونكامل الطرف الأيسر بتقليص القوة والأيمن مباشرة.",
+            "idea": "حاصل ضرب $x$ في مشتقة اقتران ← بالأجزاء مع $u=x$ و $dv=f'(x)\\,dx$ ، فيظهر $\\int f$ المعطى.",
             "steps": [
-              "## أولًا: الفصل",
-              "المعادلة التفاضلية القابلة للفصل: نضع كل ما فيه $y$ مع $dy$ في طرف، وكل ما فيه $x$ مع $dx$ في الطرف الآخر، ثم نكامل الطرفين ونضيف ثابتًا واحدًا $C$",
-              "$\\dfrac{dy}{dx}=\\dfrac{1}{\\sin^2x\\sin^2y} \\Rightarrow \\sin^2y\\,dy=\\dfrac{1}{\\sin^2x}\\,dx=\\csc^2x\\,dx$",
-              "## ثانيًا: الطرف الأيسر",
-              "$\\sin^2y=\\dfrac{1-\\cos2y}{2}=\\dfrac12-\\dfrac12\\cos2y$",
-              "$\\displaystyle\\int\\left(\\frac12-\\frac12\\cos2y\\right)dy=\\frac12y-\\frac12\\times\\frac{\\sin2y}{2}=\\frac12y-\\frac14\\sin2y$",
-              "## ثالثًا: الطرف الأيمن",
-              "$\\displaystyle\\int\\csc^2x\\,dx=-\\cot x$",
-              "الحلّ: $\\dfrac12y-\\dfrac14\\sin2y=-\\cot x+C$"
+              "## أولًا: الاختيار",
+              "التكامل بالأجزاء: $\\displaystyle\\int u\\,dv=uv-\\int v\\,du$ ، ونختار $u$ الحدّ الذي يصبح أبسط بالاشتقاق ($\\ln x$ أولًا، ثم كثير الحدود، ثم المثلثي أو الأسّي)",
+              "$u=x \\Rightarrow du=dx$ ، و $dv=f'(x)\\,dx \\Rightarrow v=f(x)$",
+              "## ثانيًا: التطبيق",
+              "$\\displaystyle\\int_0^1xf'(x)\\,dx=\\big[xf(x)\\big]_0^1-\\int_0^1f(x)\\,dx$",
+              "## ثالثًا: التعويض بالمعطيات",
+              "$\\big[xf(x)\\big]_0^1=1\\times f(1)-0\\times f(0)=9-0=9$ (لاحظي أن $f(0)$ لا يلزم لأنه مضروب في صفر)",
+              "$\\displaystyle\\int_0^1f(x)\\,dx=4$",
+              "القيمة: $9-4=5$"
             ],
             "wrong": [
-              "نُسيت القسمة على $2$ (معامل $y$ في $\\cos2y$): تكامل $\\frac12\\cos2y$ هو $\\frac14\\sin2y$ لا $\\frac12\\sin2y$.",
-              "إشارة الطرف الأيمن خطأ: تكامل $\\csc^2x$ هو $-\\cot x$ (لأن مشتقة $\\cot x$ هي $-\\csc^2x$).",
+              "هذا الحدّ الأول $[xf(x)]_0^1$ وحده؛ نُسي طرح $\\int_0^1f(x)\\,dx=4$.",
               null,
-              "خطآن: $\\frac12\\sin2y$ بدل $\\frac14\\sin2y$ ، و $+\\cot x$ بدل $-\\cot x$."
-            ],
-            "tip": "تكاملات مثلثية أساسية: $\\displaystyle\\int\\sec^2x\\,dx=\\tan x$ ، $\\displaystyle\\int\\csc^2x\\,dx=-\\cot x$ ، $\\displaystyle\\int\\sec x\\tan x\\,dx=\\sec x$ ، $\\displaystyle\\int\\csc x\\cot x\\,dx=-\\csc x$"
-          },
-          "pattern": "المعادلات التفاضلية: الحل العام"
-        },
-        {
-          "id": "n6q17",
-          "lesson": "u6-l1",
-          "difficulty": "medium",
-          "tag": "المتجهات: المقدار والوحدة والنقاط",
-          "text": "إذا كانت: $A(-1,\\,a,\\,4)$ و $B(5,\\,4,\\,a+b)$ ، وكانت إحداثيات نقطة منتصف $\\overline{AB}$ هي $(2,\\,3,\\,1)$ ، فإنّ قيمة الثابت $b$ هي:",
-          "options": [
-            "$4$",
-            "$-2$",
-            "$2$",
-            "$-4$"
-          ],
-          "answer": 3,
-          "solution": "من الإحداثي $y$: $\\dfrac{a+4}{2}=3 \\Rightarrow a=2$\nمن الإحداثي $z$: $\\dfrac{4+a+b}{2}=1 \\Rightarrow a+b=-2 \\Rightarrow b=-4$",
-          "explain": {
-            "idea": "إحداثيات المنتصف = متوسط إحداثيات الطرفين. الإحداثي $y$ فيه $a$ وحدها فنجدها أولًا، ثم نعوّضها في الإحداثي $z$ لإيجاد $b$.",
-            "steps": [
-              "منتصف القطعة بين نقطتين = متوسط إحداثياتهما: $\\left(\\frac{x_1+x_2}{2},\\frac{y_1+y_2}{2},\\frac{z_1+z_2}{2}\\right)$",
-              "## أولًا: إيجاد a",
-              "الإحداثي $y$: $\\dfrac{a+4}{2}=3 \\Rightarrow a+4=6 \\Rightarrow a=2$",
-              "## ثانيًا: إيجاد b",
-              "الإحداثي $z$: $\\dfrac{4+(a+b)}{2}=1 \\Rightarrow 4+a+b=2 \\Rightarrow a+b=-2$",
-              "نعوّض $a=2$: $2+b=-2 \\Rightarrow b=-4$",
-              "## تحقّق",
-              "الإحداثي $x$: $\\dfrac{-1+5}{2}=2$ ✔ ، ومع $a=2$ و $b=-4$: $A(-1,2,4)$ و $B(5,4,-2)$ ، ومنتصفهما $(2,\\,3,\\,1)$ ✔"
-            ],
-            "wrong": [
-              "خطأ إشارة: من $2+b=-2$ تكون $b=-2-2=-4$ لا $4$.",
-              "هذه قيمة $a+b$؛ بقي طرح $a=2$.",
-              "هذه قيمة $a$؛ المطلوب $b$ ، ويُحسب بعدها من الإحداثي $z$.",
-              null
+              "هذا $f(1)-f(0)=7$ ، وهو قيمة $\\int_0^1f'(x)\\,dx$ لا $\\int_0^1xf'(x)\\,dx$ (نُسي العامل $x$).",
+              "هذا $f(1)-f(0)-4$: الحدّ الأول حُسب $f(1)-f(0)$ ، لكن $f(0)$ مضروب في $x=0$ فيختفي."
             ]
           },
-          "pattern": "المتجهات: منتصف قطعة مستقيمة"
+          "pattern": "التكامل بالأجزاء: من قيم معطاة"
+        },
+        {
+          "id": "n6q1",
+          "lesson": "u5-l1",
+          "difficulty": "easy",
+          "tag": "تكامل الاقترانات الخاصة",
+          "text": "ناتج: $\\displaystyle\\int \\tan\\frac{x}{3}\\,dx$ هو:",
+          "options": [
+            "$-3\\ln|\\cos\\frac{x}{3}|+C$",
+            "$3\\ln|\\sin\\frac{x}{3}|+C$",
+            "$-\\frac{1}{3}\\ln|\\cos\\frac{x}{3}|+C$",
+            "$\\frac{1}{3}\\ln|\\sin\\frac{x}{3}|+C$"
+          ],
+          "answer": 0,
+          "solution": "$\\tan\\frac x3=\\dfrac{\\sin\\frac x3}{\\cos\\frac x3}$ ، والبسط يساوي $-3$ مضروبًا في مشتقة المقام، إذن $\\displaystyle\\int\\tan\\frac x3\\,dx=-3\\ln\\left|\\cos\\frac x3\\right|+C$",
+          "explain": {
+            "idea": "$\\tan$ يُكتب كسرًا: $\\dfrac{\\sin}{\\cos}$ ، والبسط هو (تقريبًا) سالب مشتقة المقام ← التكامل $-\\ln|\\cos|$ ، ثم نقسم على معامل $x$ وهو $\\frac13$ (أي نضرب في $3$).",
+            "steps": [
+              "## كتابة المقدار كسرًا",
+              "$\\tan\\dfrac x3=\\dfrac{\\sin\\frac x3}{\\cos\\frac x3}$",
+              "## التعويض",
+              "نفرض $u=\\cos\\dfrac x3$ ، فتكون $du=-\\dfrac13\\sin\\dfrac x3\\,dx$ (مشتقة الزاوية $\\frac x3$ هي $\\frac13$)",
+              "نضرب الطرفين في $-3$: $\\sin\\dfrac x3\\,dx=-3\\,du$",
+              "$\\displaystyle\\int\\frac{\\sin\\frac x3}{\\cos\\frac x3}\\,dx=\\int\\frac{-3\\,du}{u}=-3\\ln|u|+C$",
+              "نرجع إلى $x$: $-3\\ln\\left|\\cos\\dfrac x3\\right|+C$",
+              "## تحقّق بالاشتقاق",
+              "$\\left(-3\\ln\\left|\\cos\\frac x3\\right|\\right)'=-3\\times\\dfrac{-\\frac13\\sin\\frac x3}{\\cos\\frac x3}=\\tan\\dfrac x3$ ✔"
+            ],
+            "quick": "$\\displaystyle\\int\\tan x\\,dx=-\\ln|\\cos x|+C$ و $\\displaystyle\\int\\cot x\\,dx=\\ln|\\sin x|+C$ (البسط مشتقة المقام أو سالبها) ، ومع الزاوية $\\frac x3$ نقسم على $\\frac13$ أي نضرب في $3$.",
+            "wrong": [
+              null,
+              "$3\\ln|\\sin\\frac x3|$ هو تكامل $\\cot\\frac x3$ لا $\\tan\\frac x3$. اشتقّيه: $3\\times\\frac{\\frac13\\cos\\frac x3}{\\sin\\frac x3}=\\cot\\frac x3$.",
+              "ضربتِ في $\\frac13$ بدل القسمة عليه. اشتقاق $-\\frac13\\ln|\\cos\\frac x3|$ يعطي $\\frac19\\tan\\frac x3$.",
+              "خطآن معًا: الاقتران ($\\ln|\\sin|$ هو تكامل $\\cot$) والمعامل ($\\frac13$ بدل $3$)."
+            ],
+            "tip": "مع الزاوية $\\frac{x}{n}$ نقسم على $\\frac1n$ ، أي نضرب في $n$؛ لا تضربي في $\\frac1n$."
+          },
+          "pattern": "تكامل الاقترانات المثلثية"
         },
         {
           "id": "n6q18",
@@ -5694,7 +5819,7 @@ const mocks: MockSet = {
             ],
             "tip": "$\\overrightarrow{AB}=\\overrightarrow{BD}$ معناه أن $B$ منتصف $\\overline{AD}$ ، فيكون $D=2B-A$."
           },
-          "lead": "❖ إذا كانت: $A(1,\\,-2,\\,3),\\ B(4,\\,1,\\,-1),\\ C(\\alpha,\\,0,\\,5)$ ، وكانت $D$ نقطة في الفضاء، حيث: $\\overrightarrow{AB}=\\overrightarrow{BD}$ ، فاعتمد ذلك للإجابة عن الفقرتين (18) و (19) الآتيتين:",
+          "lead": "❖ إذا كانت: $A(1,\\,-2,\\,3),\\ B(4,\\,1,\\,-1),\\ C(\\alpha,\\,0,\\,5)$ ، وكانت $D$ نقطة في الفضاء، حيث: $\\overrightarrow{AB}=\\overrightarrow{BD}$ ، فاعتمد ذلك للإجابة عن الفقرتين (17) و (18) الآتيتين:",
           "pattern": "المتجهات: نقطة ومتجه موقع (نص مشترك)"
         },
         {
@@ -5737,43 +5862,107 @@ const mocks: MockSet = {
           "pattern": "المتجهات: المقدار وإيجاد ثابت (نص مشترك)"
         },
         {
-          "id": "n6q20",
-          "lesson": "u6-l1",
-          "difficulty": "medium",
-          "tag": "المتجهات في الأشكال",
-          "text": "في متوازي المستطيلات الآتي، إذا كانت إحداثيات الرأس $B$ هي: $(3,\\,4,\\,6)$ ، فإنّ إحداثيات نقطة منتصف $\\overline{CF}$ هي:",
+          "id": "n6q25",
+          "lesson": "u6-l3",
+          "difficulty": "easy",
+          "tag": "الضرب القياسي والزوايا",
+          "text": "إذا كان: $A(4,\\,2,\\,-1)$ ، $B(2,\\,-1,\\,-1)$ ، $\\vec{\\mathbf{c}}=\\langle 1,\\,-4,\\,3\\rangle$ ، وكان $\\vec{\\mathbf{u}}=\\overrightarrow{AB}$ ، فإنّ $\\vec{\\mathbf{u}}\\cdot\\vec{\\mathbf{c}}$ يساوي:",
           "options": [
-            "$(\\frac{3}{2},\\,4,\\,0)$",
-            "$(0,\\,4,\\,3)$",
-            "$(\\frac{3}{2},\\,4,\\,3)$",
-            "$(\\frac{3}{2},\\,2,\\,3)$"
+            "$-10$",
+            "$10$",
+            "$-14$",
+            "$14$"
           ],
-          "answer": 2,
-          "solution": "من الشكل: $C(0,\\,4,\\,6)$ (فوق $G(0,4,0)$ بارتفاع $6$) ، و $F(3,\\,4,\\,0)$ (تحت $B$)\nمنتصف $\\overline{CF}$: $\\left(\\dfrac{0+3}{2},\\ \\dfrac{4+4}{2},\\ \\dfrac{6+0}{2}\\right)=\\left(\\dfrac32,\\,4,\\,3\\right)$",
+          "answer": 1,
+          "solution": "$\\vec{\\mathbf{u}}=\\overrightarrow{AB}=\\langle 2-4,\\ -1-2,\\ -1+1\\rangle=\\langle -2,\\,-3,\\,0\\rangle$\n$\\vec{\\mathbf{u}}\\cdot\\vec{\\mathbf{c}}=(-2)(1)+(-3)(-4)+0(3)=-2+12+0=10$",
           "explain": {
-            "idea": "نقرأ إحداثيات الرأسين $C$ و $F$ من الشكل بمساعدة إحداثيات $B$ ، ثم نجد المنتصف بمتوسط الإحداثيات.",
+            "idea": "نحسب $\\vec{\\mathbf{u}}=\\overrightarrow{AB}=B-A$ (النهاية ناقص البداية)، ثم الضرب القياسي مع $\\vec{\\mathbf{c}}$ مركبةً مركبة.",
             "steps": [
-              "## أولًا: الأبعاد من B",
-              "قراءة متوازي المستطيلات: الرأس $O$ نقطة الأصل، والرؤوس على المحاور لها إحداثي واحد غير صفري، والرأس المقابل لـ $O$ إحداثياته الأبعاد الثلاثة؛ وكل رأس آخر نأخذ منه البعدين اللذين يمرّ بهما",
-              "$B(3,\\,4,\\,6)$ يعني: الطول على $x$ هو $3$ ، وعلى $y$ هو $4$ ، والارتفاع على $z$ هو $6$",
-              "## ثانيًا: الرأسان",
-              "$C$ فوق $G(0,4,0)$ (الرأس الذي على المحور $y$) بارتفاع $6$: $C(0,\\,4,\\,6)$",
-              "$F$ الرأس الأمامي السفلي تحت $B$: $F(3,\\,4,\\,0)$",
-              "## ثالثًا: المنتصف",
-              "منتصف القطعة بين نقطتين = متوسط إحداثياتهما: $\\left(\\frac{x_1+x_2}{2},\\frac{y_1+y_2}{2},\\frac{z_1+z_2}{2}\\right)$",
-              "$\\left(\\dfrac{0+3}{2},\\ \\dfrac{4+4}{2},\\ \\dfrac{6+0}{2}\\right)=\\left(\\dfrac32,\\,4,\\,3\\right)$",
-              "## تحقّق",
-              "$C$ و $F$ كلاهما على الوجه $y=4$ (الوجه $FGCB$)، فمنتصف القطعة بينهما إحداثيه $y$ يساوي $4$ ✔"
+              "## أولًا: المتجه u",
+              "المتجه من النقطة $A$ إلى النقطة $B$: $\\overrightarrow{AB}=B-A$ (إحداثيات النهاية ناقص إحداثيات البداية)",
+              "$\\vec{\\mathbf{u}}=\\langle 2-4,\\ -1-2,\\ -1-(-1)\\rangle=\\langle -2,\\,-3,\\,0\\rangle$",
+              "## ثانيًا: الضرب القياسي",
+              "الضرب القياسي: $\\langle a_1,a_2,a_3\\rangle\\cdot\\langle b_1,b_2,b_3\\rangle=a_1b_1+a_2b_2+a_3b_3$ ، وأيضًا $\\vec{\\mathbf{u}}\\cdot\\vec{\\mathbf{v}}=|\\vec{\\mathbf{u}}||\\vec{\\mathbf{v}}|\\cos\\theta$ ، والمتجهان متعامدان إذا كان ضربهما القياسي صفرًا",
+              "$\\vec{\\mathbf{u}}\\cdot\\vec{\\mathbf{c}}=(-2)(1)+(-3)(-4)+(0)(3)=-2+12+0=10$"
             ],
             "wrong": [
-              "أُخذت $C$ على أنها $G(0,4,0)$ (الرأس الذي تحتها)، فخرج الإحداثي $z$ صفرًا؛ هذا منتصف $\\overline{GF}$.",
-              "أُخذت $F$ على أنها $G(0,4,0)$ ، فخرج الإحداثي $x$ صفرًا؛ هذا منتصف $\\overline{CG}$.",
+              "هذا $\\overrightarrow{BA}\\cdot\\vec{\\mathbf{c}}$: أُخذ $A-B$ بدل $B-A$ فانعكست الإشارة.",
               null,
-              "أُخذت $C$ على أنها $D(0,0,6)$ ، فصار الإحداثي $y$ يساوي $2$؛ هذا منتصف $\\overline{DF}$ (مركز متوازي المستطيلات)."
+              "خطأ إشارة في حاصل ضرب: $(-3)(-4)=+12$ لا $-12$.",
+              "خطآن: $\\overrightarrow{BA}$ بدل $\\overrightarrow{AB}$ ، وإشارة أحد حواصل الضرب."
             ]
           },
-          "figure": "fig/n6q20.svg",
-          "pattern": "المتجهات من شكل ثلاثي الأبعاد"
+          "pattern": "الضرب القياسي ومتجهات بين نقاط"
+        },
+        {
+          "id": "n6q17",
+          "lesson": "u6-l1",
+          "difficulty": "medium",
+          "tag": "المتجهات: المقدار والوحدة والنقاط",
+          "text": "إذا كانت: $A(-1,\\,a,\\,4)$ و $B(5,\\,4,\\,a+b)$ ، وكانت إحداثيات نقطة منتصف $\\overline{AB}$ هي $(2,\\,3,\\,1)$ ، فإنّ قيمة الثابت $b$ هي:",
+          "options": [
+            "$4$",
+            "$-2$",
+            "$2$",
+            "$-4$"
+          ],
+          "answer": 3,
+          "solution": "من الإحداثي $y$: $\\dfrac{a+4}{2}=3 \\Rightarrow a=2$\nمن الإحداثي $z$: $\\dfrac{4+a+b}{2}=1 \\Rightarrow a+b=-2 \\Rightarrow b=-4$",
+          "explain": {
+            "idea": "إحداثيات المنتصف = متوسط إحداثيات الطرفين. الإحداثي $y$ فيه $a$ وحدها فنجدها أولًا، ثم نعوّضها في الإحداثي $z$ لإيجاد $b$.",
+            "steps": [
+              "منتصف القطعة بين نقطتين = متوسط إحداثياتهما: $\\left(\\frac{x_1+x_2}{2},\\frac{y_1+y_2}{2},\\frac{z_1+z_2}{2}\\right)$",
+              "## أولًا: إيجاد a",
+              "الإحداثي $y$: $\\dfrac{a+4}{2}=3 \\Rightarrow a+4=6 \\Rightarrow a=2$",
+              "## ثانيًا: إيجاد b",
+              "الإحداثي $z$: $\\dfrac{4+(a+b)}{2}=1 \\Rightarrow 4+a+b=2 \\Rightarrow a+b=-2$",
+              "نعوّض $a=2$: $2+b=-2 \\Rightarrow b=-4$",
+              "## تحقّق",
+              "الإحداثي $x$: $\\dfrac{-1+5}{2}=2$ ✔ ، ومع $a=2$ و $b=-4$: $A(-1,2,4)$ و $B(5,4,-2)$ ، ومنتصفهما $(2,\\,3,\\,1)$ ✔"
+            ],
+            "wrong": [
+              "خطأ إشارة: من $2+b=-2$ تكون $b=-2-2=-4$ لا $4$.",
+              "هذه قيمة $a+b$؛ بقي طرح $a=2$.",
+              "هذه قيمة $a$؛ المطلوب $b$ ، ويُحسب بعدها من الإحداثي $z$.",
+              null
+            ]
+          },
+          "pattern": "المتجهات: منتصف قطعة مستقيمة"
+        },
+        {
+          "id": "n6q22",
+          "lesson": "u6-l2",
+          "difficulty": "easy",
+          "tag": "المستقيمات في الفضاء",
+          "text": "إذا كان المستقيم $l$ يوازي المتجه: $\\vec{\\mathbf{v}}=-3\\hat{i}+2\\hat{j}+6\\hat{k}$ ، ويمرّ بالنقطة $A$ التي متجه موقعها هو: $5\\hat{i}-4\\hat{k}$ ، فإنّ للمستقيم $l$ معادلة متجهة هي:",
+          "options": [
+            "$\\vec{\\mathbf{m}}=\\langle -3,\\,2,\\,6\\rangle+t\\langle 5,\\,0,\\,-4\\rangle$",
+            "$\\vec{\\mathbf{n}}=\\langle 0,\\,5,\\,-4\\rangle+t\\langle -3,\\,2,\\,6\\rangle$",
+            "$\\vec{\\mathbf{r}}=\\langle 5,\\,0,\\,-4\\rangle+t\\langle -3,\\,2,\\,6\\rangle$",
+            "$\\vec{\\mathbf{p}}=\\langle -3,\\,2,\\,6\\rangle+t\\langle 0,\\,5,\\,-4\\rangle$"
+          ],
+          "answer": 2,
+          "solution": "متجه موقع النقطة $A$ هو $5\\hat{i}+0\\hat{j}-4\\hat{k}=\\langle 5,\\,0,\\,-4\\rangle$ (لا يوجد $\\hat{j}$) ، ومتجه الاتجاه $\\langle -3,\\,2,\\,6\\rangle$:\n$\\vec{\\mathbf{r}}=\\langle 5,0,-4\\rangle+t\\langle -3,2,6\\rangle$",
+          "explain": {
+            "idea": "المعادلة المتجهة: متجه موقع نقطة على المستقيم، ثم متجه الاتجاه مضروبًا في $t$. والمركبة الغائبة من $5\\hat{i}-4\\hat{k}$ هي مركبة $\\hat{j}$ وتساوي صفرًا.",
+            "steps": [
+              "المعادلة المتجهة للمستقيم: $\\vec{\\mathbf{r}}=\\vec{\\mathbf{r}}_0+t\\vec{\\mathbf{v}}$ ، حيث $\\vec{\\mathbf{r}}_0$ متجه موقع نقطة على المستقيم، و $\\vec{\\mathbf{v}}$ متجه اتجاهه",
+              "## أولًا: متجه الموقع",
+              "المتجه $a\\hat{i}+b\\hat{j}+c\\hat{k}$ هو نفسه $\\langle a,\\,b,\\,c\\rangle$ ؛ والمركبة الغائبة صفر (مثلًا $4\\hat{j}-3\\hat{k}=\\langle 0,\\,4,\\,-3\\rangle$)",
+              "$5\\hat{i}-4\\hat{k}=5\\hat{i}+0\\hat{j}-4\\hat{k}=\\langle 5,\\,0,\\,-4\\rangle$ (الصفر في المكان الثاني)",
+              "## ثانيًا: متجه الاتجاه",
+              "$\\vec{\\mathbf{v}}=-3\\hat{i}+2\\hat{j}+6\\hat{k}=\\langle -3,\\,2,\\,6\\rangle$",
+              "## ثالثًا: المعادلة",
+              "$\\vec{\\mathbf{r}}=\\langle 5,\\,0,\\,-4\\rangle+t\\langle -3,\\,2,\\,6\\rangle$"
+            ],
+            "wrong": [
+              "دورا النقطة ومتجه الاتجاه مبدّلان: النقطة تُكتب أولًا، ومتجه الاتجاه هو الذي يُضرب في $t$.",
+              "الصفر في المكان الخطأ: الغائب هو $\\hat{j}$ (المركبة الثانية)، فالنقطة $\\langle 5,\\,0,\\,-4\\rangle$ لا $\\langle 0,\\,5,\\,-4\\rangle$.",
+              null,
+              "خطآن: دورا النقطة والاتجاه مبدّلان، والصفر في المكان الخطأ."
+            ]
+          },
+          "pattern": "معادلة المستقيم في الفضاء"
         },
         {
           "id": "n6q21",
@@ -5814,41 +6003,6 @@ const mocks: MockSet = {
           "pattern": "المتجهات: الجمع الهندسي من الشكل"
         },
         {
-          "id": "n6q22",
-          "lesson": "u6-l2",
-          "difficulty": "easy",
-          "tag": "المستقيمات في الفضاء",
-          "text": "إذا كان المستقيم $l$ يوازي المتجه: $\\vec{\\mathbf{v}}=-3\\hat{i}+2\\hat{j}+6\\hat{k}$ ، ويمرّ بالنقطة $A$ التي متجه موقعها هو: $5\\hat{i}-4\\hat{k}$ ، فإنّ للمستقيم $l$ معادلة متجهة هي:",
-          "options": [
-            "$\\vec{\\mathbf{m}}=\\langle -3,\\,2,\\,6\\rangle+t\\langle 5,\\,0,\\,-4\\rangle$",
-            "$\\vec{\\mathbf{n}}=\\langle 0,\\,5,\\,-4\\rangle+t\\langle -3,\\,2,\\,6\\rangle$",
-            "$\\vec{\\mathbf{r}}=\\langle 5,\\,0,\\,-4\\rangle+t\\langle -3,\\,2,\\,6\\rangle$",
-            "$\\vec{\\mathbf{p}}=\\langle -3,\\,2,\\,6\\rangle+t\\langle 0,\\,5,\\,-4\\rangle$"
-          ],
-          "answer": 2,
-          "solution": "متجه موقع النقطة $A$ هو $5\\hat{i}+0\\hat{j}-4\\hat{k}=\\langle 5,\\,0,\\,-4\\rangle$ (لا يوجد $\\hat{j}$) ، ومتجه الاتجاه $\\langle -3,\\,2,\\,6\\rangle$:\n$\\vec{\\mathbf{r}}=\\langle 5,0,-4\\rangle+t\\langle -3,2,6\\rangle$",
-          "explain": {
-            "idea": "المعادلة المتجهة: متجه موقع نقطة على المستقيم، ثم متجه الاتجاه مضروبًا في $t$. والمركبة الغائبة من $5\\hat{i}-4\\hat{k}$ هي مركبة $\\hat{j}$ وتساوي صفرًا.",
-            "steps": [
-              "المعادلة المتجهة للمستقيم: $\\vec{\\mathbf{r}}=\\vec{\\mathbf{r}}_0+t\\vec{\\mathbf{v}}$ ، حيث $\\vec{\\mathbf{r}}_0$ متجه موقع نقطة على المستقيم، و $\\vec{\\mathbf{v}}$ متجه اتجاهه",
-              "## أولًا: متجه الموقع",
-              "المتجه $a\\hat{i}+b\\hat{j}+c\\hat{k}$ هو نفسه $\\langle a,\\,b,\\,c\\rangle$ ؛ والمركبة الغائبة صفر (مثلًا $4\\hat{j}-3\\hat{k}=\\langle 0,\\,4,\\,-3\\rangle$)",
-              "$5\\hat{i}-4\\hat{k}=5\\hat{i}+0\\hat{j}-4\\hat{k}=\\langle 5,\\,0,\\,-4\\rangle$ (الصفر في المكان الثاني)",
-              "## ثانيًا: متجه الاتجاه",
-              "$\\vec{\\mathbf{v}}=-3\\hat{i}+2\\hat{j}+6\\hat{k}=\\langle -3,\\,2,\\,6\\rangle$",
-              "## ثالثًا: المعادلة",
-              "$\\vec{\\mathbf{r}}=\\langle 5,\\,0,\\,-4\\rangle+t\\langle -3,\\,2,\\,6\\rangle$"
-            ],
-            "wrong": [
-              "دورا النقطة ومتجه الاتجاه مبدّلان: النقطة تُكتب أولًا، ومتجه الاتجاه هو الذي يُضرب في $t$.",
-              "الصفر في المكان الخطأ: الغائب هو $\\hat{j}$ (المركبة الثانية)، فالنقطة $\\langle 5,\\,0,\\,-4\\rangle$ لا $\\langle 0,\\,5,\\,-4\\rangle$.",
-              null,
-              "خطآن: دورا النقطة والاتجاه مبدّلان، والصفر في المكان الخطأ."
-            ]
-          },
-          "pattern": "معادلة المستقيم في الفضاء"
-        },
-        {
           "id": "n6q23",
           "lesson": "u6-l2",
           "difficulty": "easy",
@@ -5881,6 +6035,45 @@ const mocks: MockSet = {
             "tip": "طرح عدد سالب يعني جمعه: $1-(-3)=1+3=4$."
           },
           "pattern": "بعد نقطة عن مستقيم"
+        },
+        {
+          "id": "n6q20",
+          "lesson": "u6-l1",
+          "difficulty": "medium",
+          "tag": "المتجهات في الأشكال",
+          "text": "في متوازي المستطيلات الآتي، إذا كانت إحداثيات الرأس $B$ هي: $(3,\\,4,\\,6)$ ، فإنّ إحداثيات نقطة منتصف $\\overline{CF}$ هي:",
+          "options": [
+            "$(\\frac{3}{2},\\,4,\\,0)$",
+            "$(0,\\,4,\\,3)$",
+            "$(\\frac{3}{2},\\,4,\\,3)$",
+            "$(\\frac{3}{2},\\,2,\\,3)$"
+          ],
+          "answer": 2,
+          "solution": "من الشكل: $C(0,\\,4,\\,6)$ (فوق $G(0,4,0)$ بارتفاع $6$) ، و $F(3,\\,4,\\,0)$ (تحت $B$)\nمنتصف $\\overline{CF}$: $\\left(\\dfrac{0+3}{2},\\ \\dfrac{4+4}{2},\\ \\dfrac{6+0}{2}\\right)=\\left(\\dfrac32,\\,4,\\,3\\right)$",
+          "explain": {
+            "idea": "نقرأ إحداثيات الرأسين $C$ و $F$ من الشكل بمساعدة إحداثيات $B$ ، ثم نجد المنتصف بمتوسط الإحداثيات.",
+            "steps": [
+              "## أولًا: الأبعاد من B",
+              "قراءة متوازي المستطيلات: الرأس $O$ نقطة الأصل، والرؤوس على المحاور لها إحداثي واحد غير صفري، والرأس المقابل لـ $O$ إحداثياته الأبعاد الثلاثة؛ وكل رأس آخر نأخذ منه البعدين اللذين يمرّ بهما",
+              "$B(3,\\,4,\\,6)$ يعني: الطول على $x$ هو $3$ ، وعلى $y$ هو $4$ ، والارتفاع على $z$ هو $6$",
+              "## ثانيًا: الرأسان",
+              "$C$ فوق $G(0,4,0)$ (الرأس الذي على المحور $y$) بارتفاع $6$: $C(0,\\,4,\\,6)$",
+              "$F$ الرأس الأمامي السفلي تحت $B$: $F(3,\\,4,\\,0)$",
+              "## ثالثًا: المنتصف",
+              "منتصف القطعة بين نقطتين = متوسط إحداثياتهما: $\\left(\\frac{x_1+x_2}{2},\\frac{y_1+y_2}{2},\\frac{z_1+z_2}{2}\\right)$",
+              "$\\left(\\dfrac{0+3}{2},\\ \\dfrac{4+4}{2},\\ \\dfrac{6+0}{2}\\right)=\\left(\\dfrac32,\\,4,\\,3\\right)$",
+              "## تحقّق",
+              "$C$ و $F$ كلاهما على الوجه $y=4$ (الوجه $FGCB$)، فمنتصف القطعة بينهما إحداثيه $y$ يساوي $4$ ✔"
+            ],
+            "wrong": [
+              "أُخذت $C$ على أنها $G(0,4,0)$ (الرأس الذي تحتها)، فخرج الإحداثي $z$ صفرًا؛ هذا منتصف $\\overline{GF}$.",
+              "أُخذت $F$ على أنها $G(0,4,0)$ ، فخرج الإحداثي $x$ صفرًا؛ هذا منتصف $\\overline{CG}$.",
+              null,
+              "أُخذت $C$ على أنها $D(0,0,6)$ ، فصار الإحداثي $y$ يساوي $2$؛ هذا منتصف $\\overline{DF}$ (مركز متوازي المستطيلات)."
+            ]
+          },
+          "figure": "fig/n6q20.svg",
+          "pattern": "المتجهات من شكل ثلاثي الأبعاد"
         },
         {
           "id": "n6q24",
@@ -5917,39 +6110,6 @@ const mocks: MockSet = {
             ]
           },
           "pattern": "التعامد وإيجاد ثوابت"
-        },
-        {
-          "id": "n6q25",
-          "lesson": "u6-l3",
-          "difficulty": "easy",
-          "tag": "الضرب القياسي والزوايا",
-          "text": "إذا كان: $A(4,\\,2,\\,-1)$ ، $B(2,\\,-1,\\,-1)$ ، $\\vec{\\mathbf{c}}=\\langle 1,\\,-4,\\,3\\rangle$ ، وكان $\\vec{\\mathbf{u}}=\\overrightarrow{AB}$ ، فإنّ $\\vec{\\mathbf{u}}\\cdot\\vec{\\mathbf{c}}$ يساوي:",
-          "options": [
-            "$-10$",
-            "$10$",
-            "$-14$",
-            "$14$"
-          ],
-          "answer": 1,
-          "solution": "$\\vec{\\mathbf{u}}=\\overrightarrow{AB}=\\langle 2-4,\\ -1-2,\\ -1+1\\rangle=\\langle -2,\\,-3,\\,0\\rangle$\n$\\vec{\\mathbf{u}}\\cdot\\vec{\\mathbf{c}}=(-2)(1)+(-3)(-4)+0(3)=-2+12+0=10$",
-          "explain": {
-            "idea": "نحسب $\\vec{\\mathbf{u}}=\\overrightarrow{AB}=B-A$ (النهاية ناقص البداية)، ثم الضرب القياسي مع $\\vec{\\mathbf{c}}$ مركبةً مركبة.",
-            "steps": [
-              "## أولًا: المتجه u",
-              "المتجه من النقطة $A$ إلى النقطة $B$: $\\overrightarrow{AB}=B-A$ (إحداثيات النهاية ناقص إحداثيات البداية)",
-              "$\\vec{\\mathbf{u}}=\\langle 2-4,\\ -1-2,\\ -1-(-1)\\rangle=\\langle -2,\\,-3,\\,0\\rangle$",
-              "## ثانيًا: الضرب القياسي",
-              "الضرب القياسي: $\\langle a_1,a_2,a_3\\rangle\\cdot\\langle b_1,b_2,b_3\\rangle=a_1b_1+a_2b_2+a_3b_3$ ، وأيضًا $\\vec{\\mathbf{u}}\\cdot\\vec{\\mathbf{v}}=|\\vec{\\mathbf{u}}||\\vec{\\mathbf{v}}|\\cos\\theta$ ، والمتجهان متعامدان إذا كان ضربهما القياسي صفرًا",
-              "$\\vec{\\mathbf{u}}\\cdot\\vec{\\mathbf{c}}=(-2)(1)+(-3)(-4)+(0)(3)=-2+12+0=10$"
-            ],
-            "wrong": [
-              "هذا $\\overrightarrow{BA}\\cdot\\vec{\\mathbf{c}}$: أُخذ $A-B$ بدل $B-A$ فانعكست الإشارة.",
-              null,
-              "خطأ إشارة في حاصل ضرب: $(-3)(-4)=+12$ لا $-12$.",
-              "خطآن: $\\overrightarrow{BA}$ بدل $\\overrightarrow{AB}$ ، وإشارة أحد حواصل الضرب."
-            ]
-          },
-          "pattern": "الضرب القياسي ومتجهات بين نقاط"
         },
         {
           "id": "n6q26",
@@ -6134,6 +6294,38 @@ const mocks: MockSet = {
         8,
         7,
         7
+      ],
+      "sourceOrder": [
+        1,
+        9,
+        11,
+        13,
+        8,
+        2,
+        7,
+        4,
+        3,
+        5,
+        10,
+        6,
+        15,
+        14,
+        12,
+        0,
+        17,
+        18,
+        24,
+        16,
+        21,
+        20,
+        22,
+        19,
+        23,
+        25,
+        26,
+        27,
+        28,
+        29
       ]
     },
     {
@@ -6142,185 +6334,6 @@ const mocks: MockSet = {
       "title": "النموذج (7)",
       "minutes": 90,
       "questions": [
-        {
-          "id": "n7q1",
-          "lesson": "u5-l1",
-          "difficulty": "easy",
-          "tag": "تكامل الاقترانات الخاصة",
-          "text": "ناتج: $\\displaystyle\\int\\left(\\frac{1}{\\sin^{2}\\frac{x}{4}}+\\pi\\right)dx$ هو:",
-          "options": [
-            "$-4\\cot\\frac{x}{4}+\\pi x+C$",
-            "$4\\cot\\frac{x}{4}+\\pi+C$",
-            "$-4\\tan\\frac{x}{4}+\\pi x+C$",
-            "$4\\tan\\frac{x}{4}+\\pi+C$"
-          ],
-          "answer": 0,
-          "solution": "$\\dfrac{1}{\\sin^2\\frac x4}=\\csc^2\\frac x4$ وتكامله $-4\\cot\\frac x4$ ، و $\\pi$ عدد ثابت تكامله $\\pi x$ ، إذن الناتج $-4\\cot\\frac x4+\\pi x+C$",
-          "explain": {
-            "idea": "نكتب $\\dfrac{1}{\\sin^2u}$ على صورة $\\csc^2u$ ، وتكامله $-\\cot u$ مقسومًا على معامل $x$؛ أمّا $\\pi$ فعدد ثابت تكامله $\\pi x$.",
-            "steps": [
-              "## أولًا: إعادة كتابة المقدار",
-              "$\\dfrac{1}{\\sin^2\\frac x4}=\\csc^2\\dfrac x4$",
-              "تكاملات مثلثية أساسية: $\\displaystyle\\int\\sec^2x\\,dx=\\tan x$ ، $\\displaystyle\\int\\csc^2x\\,dx=-\\cot x$ ، $\\displaystyle\\int\\sec x\\tan x\\,dx=\\sec x$ ، $\\displaystyle\\int\\csc x\\cot x\\,dx=-\\csc x$",
-              "## ثانيًا: تكامل كلّ حدّ",
-              "مشتقة $\\cot\\frac x4$ هي $-\\frac14\\csc^2\\frac x4$ ، فتكامل $\\csc^2\\frac x4$ هو $-4\\cot\\frac x4$ (نقسم على $\\frac14$ ، أي نضرب في $4$)",
-              "$\\pi$ عدد ثابت مثل أيّ عدد، فـ $\\displaystyle\\int\\pi\\,dx=\\pi x$",
-              "## ثالثًا: الناتج",
-              "$-4\\cot\\dfrac x4+\\pi x+C$"
-            ],
-            "quick": "اشتقّي البديل: $-4\\left(-\\frac14\\csc^2\\frac x4\\right)+\\pi=\\csc^2\\frac x4+\\pi$ ✔",
-            "wrong": [
-              null,
-              "خطآن: تكامل $\\csc^2$ هو $-\\cot$ (بإشارة سالبة)، و $\\pi$ ثابت تكامله $\\pi x$ لا $\\pi$ (مشتقة $\\pi$ صفر).",
-              "$\\tan$ هو تكامل $\\sec^2=\\frac{1}{\\cos^2}$؛ أمّا $\\frac{1}{\\sin^2}=\\csc^2$ فتكامله $-\\cot$.",
-              "خلط بين $\\csc^2$ و $\\sec^2$ ، وتُرك $\\pi$ دون تكامل (تكامله $\\pi x$)."
-            ],
-            "tip": "العدد الثابت ($\\pi$ أو $e$ أو $3$) تكامله العدد نفسه مضروبًا في $x$."
-          },
-          "pattern": "تكامل الاقترانات المثلثية"
-        },
-        {
-          "id": "n7q2",
-          "lesson": "u5-l1",
-          "difficulty": "medium",
-          "tag": "تكامل الاقترانات الخاصة",
-          "text": "ناتج: $\\displaystyle\\int \\frac{2^{4x+3}}{\\ln 2}\\,dx$ هو:",
-          "options": [
-            "$\\frac{2^{4x+1}}{(\\ln 2)^{2}}+C$",
-            "$\\frac{2^{4x+1}}{\\ln 2}+C$",
-            "$\\frac{2^{4x+3}}{(\\ln 2)^{2}}+C$",
-            "$\\frac{2^{4x+3}}{\\ln 2}+C$"
-          ],
-          "answer": 0,
-          "solution": "$\\dfrac{1}{\\ln2}\\displaystyle\\int2^{4x+3}dx=\\frac{1}{\\ln2}\\cdot\\frac{2^{4x+3}}{4\\ln2}=\\frac{2^{4x+3}}{2^2(\\ln2)^2}=\\frac{2^{4x+1}}{(\\ln2)^2}+C$",
-          "explain": {
-            "idea": "$\\frac{1}{\\ln2}$ عدد ثابت يبقى خارج التكامل، وتكامل $2^{4x+3}$ يُقسم على $4\\ln2$ ، ثم نكتب القسمة على $4=2^2$ بإنقاص الأس.",
-            "steps": [
-              "## أولًا: القانون",
-              "تكامل الاقتران الأسّي: $\\displaystyle\\int a^{x}\\,dx=\\frac{a^{x}}{\\ln a}+C$ ، وإذا كان الأس $kx+b$ نقسم أيضًا على معامل $x$: $\\displaystyle\\int a^{kx+b}\\,dx=\\frac{a^{kx+b}}{k\\ln a}+C$",
-              "## ثانيًا: التكامل",
-              "$\\displaystyle\\int\\frac{2^{4x+3}}{\\ln2}\\,dx=\\frac{1}{\\ln2}\\int2^{4x+3}\\,dx=\\frac{1}{\\ln2}\\cdot\\frac{2^{4x+3}}{4\\ln2}=\\frac{2^{4x+3}}{4(\\ln2)^2}$",
-              "## ثالثًا: التبسيط",
-              "$4=2^2$ ، و $\\dfrac{2^{4x+3}}{2^2}=2^{4x+3-2}=2^{4x+1}$",
-              "الناتج: $\\dfrac{2^{4x+1}}{(\\ln2)^2}+C$"
-            ],
-            "quick": "اشتقّي البديل: $\\dfrac{2^{4x+1}\\cdot4\\ln2}{(\\ln2)^2}=\\dfrac{4\\cdot2^{4x+1}}{\\ln2}=\\dfrac{2^{4x+3}}{\\ln2}$ ✔",
-            "wrong": [
-              null,
-              "قُسم على $4$ (فصار الأس $4x+1$)، لكن نُسيت القسمة على $\\ln2$ الناتجة من التكامل، فبقي في المقام $\\ln2$ واحد فقط.",
-              "قُسم على $\\ln2$ مرّتين، لكن نُسي معامل $x$ وهو $4$ ، فبقي الأس $4x+3$.",
-              "هذا هو المقدار الذي داخل التكامل نفسه: لم يُقسم على $4$ ولا على $\\ln2$."
-            ],
-            "tip": "القسمة على $2^k$ تُنقص أس الأساس $2$ بمقدار $k$: $\\frac{2^{4x+3}}{4}=2^{4x+1}$."
-          },
-          "pattern": "تكامل الاقتران الأسي"
-        },
-        {
-          "id": "n7q3",
-          "lesson": "u5-l1",
-          "difficulty": "easy",
-          "tag": "تكامل الاقترانات الخاصة",
-          "text": "ناتج: $\\displaystyle\\int\\left(\\cot^{2}4x-\\csc^{2}4x\\right)dx$ هو:",
-          "options": [
-            "$x+C$",
-            "$x+\\frac{1}{2}\\cot 4x+C$",
-            "$-\\frac{1}{2}\\cot 4x-x+C$",
-            "$-x+C$"
-          ],
-          "answer": 3,
-          "solution": "من $1+\\cot^2u=\\csc^2u$ يكون $\\cot^24x-\\csc^24x=-1$ ، إذن $\\displaystyle\\int(-1)\\,dx=-x+C$",
-          "explain": {
-            "idea": "من متطابقة فيثاغورس $1+\\cot^2u=\\csc^2u$ يكون $\\cot^2u-\\csc^2u=-1$ ، فالمقدار كلّه عدد ثابت.",
-            "steps": [
-              "## أولًا: التبسيط بالمتطابقة",
-              "متطابقات فيثاغورس: $\\sin^2x+\\cos^2x=1$ ، $1+\\tan^2x=\\sec^2x$ ، $1+\\cot^2x=\\csc^2x$",
-              "$1+\\cot^24x=\\csc^24x$ ، إذن $\\cot^24x-\\csc^24x=-1$",
-              "## ثانيًا: التكامل",
-              "$\\displaystyle\\int(\\cot^24x-\\csc^24x)\\,dx=\\int(-1)\\,dx=-x+C$"
-            ],
-            "quick": "اشتقّي $-x$: تحصلين على $-1$ ، وهو المقدار نفسه بعد التبسيط.",
-            "wrong": [
-              "إشارة المتطابقة معكوسة: $\\cot^2u-\\csc^2u=-1$ لا $+1$.",
-              "استُعملت المتطابقة خطأً $\\cot^2u=1-\\csc^2u$ ، فصار المقدار $1-2\\csc^24x$ وتكامله $x+\\frac12\\cot4x$ ؛ والصحيح $\\cot^2u=\\csc^2u-1$.",
-              "جُمع الحدّان بدل طرحهما: $\\cot^24x+\\csc^24x=2\\csc^24x-1$ ، وتكامله $-\\frac12\\cot4x-x$.",
-              null
-            ],
-            "tip": "قبل التكامل حدًّا حدًّا ابحثي عن متطابقة تبسّط المقدار؛ هنا يتحوّل كلّه إلى عدد."
-          },
-          "pattern": "تكامل باستعمال متطابقات فيثاغورس"
-        },
-        {
-          "id": "n7q4",
-          "lesson": "u5-l1",
-          "difficulty": "medium",
-          "tag": "الاقتران من مشتقته (الشروط الأولية)",
-          "text": "يُمثّل الاقتران: $\\dfrac{dy}{dx}=e^{2x}-e^{-x}$ ميل المماس لمنحنى الاقتران $y$. إذا كان منحنى $y$ يمرّ بالنقطة $(0,\\,1)$ ، فإنّ قاعدة الاقتران $y$ هي:",
-          "options": [
-            "$y=\\frac{1}{2}e^{2x}+e^{-x}+\\frac{1}{2}$",
-            "$y=\\frac{1}{2}e^{2x}-e^{-x}+\\frac{3}{2}$",
-            "$y=\\frac{1}{2}e^{2x}+e^{-x}-\\frac{1}{2}$",
-            "$y=\\frac{1}{2}e^{2x}-e^{-x}-\\frac{3}{2}$"
-          ],
-          "answer": 2,
-          "solution": "$y=\\displaystyle\\int(e^{2x}-e^{-x})dx=\\frac12e^{2x}+e^{-x}+C$ ، و $y(0)=\\frac12+1+C=1 \\Rightarrow C=-\\frac12$",
-          "explain": {
-            "idea": "نكامل $\\dfrac{dy}{dx}$ فنحصل على $y$ مع ثابت، ثم نعوّض النقطة $(0,1)$ لإيجاد الثابت. انتبهي: $e^0=1$ ليس صفرًا.",
-            "steps": [
-              "## أولًا: التكامل",
-              "إيجاد الاقتران من مشتقته: نكامل فنحصل على الاقتران مع ثابت $C$ ، ثم نعوّض النقطة المعطاة (أو القيمة الابتدائية) لإيجاد $C$",
-              "$\\displaystyle\\int e^{kx}\\,dx=\\frac{e^{kx}}{k}$ و $\\displaystyle\\int\\cos kx\\,dx=\\frac{\\sin kx}{k}$ و $\\displaystyle\\int\\sin kx\\,dx=-\\frac{\\cos kx}{k}$ (نقسم على معامل $x$)",
-              "$y=\\displaystyle\\int(e^{2x}-e^{-x})\\,dx=\\frac12e^{2x}-\\frac{e^{-x}}{-1}+C=\\frac12e^{2x}+e^{-x}+C$",
-              "## ثانيًا: إيجاد الثابت",
-              "عند $(0,1)$: $1=\\frac12e^0+e^0+C=\\frac12+1+C$",
-              "$C=1-\\frac32=-\\frac12$",
-              "$y=\\frac12e^{2x}+e^{-x}-\\frac12$"
-            ],
-            "quick": "تحقّقي من البديل: مشتقته $e^{2x}-e^{-x}$ ✔ ، وعند $x=0$: $\\frac12+1-\\frac12=1$ ✔",
-            "wrong": [
-              "خطأ في إشارة الثابت عند الحلّ: $\\frac32+C=1$ يعطي $C=-\\frac12$ لا $\\frac12$ (هذا البديل يعطي $y(0)=2$).",
-              "تكامل $-e^{-x}$ هو $+e^{-x}$ (لأنّ $\\int e^{-x}dx=-e^{-x}$)؛ مشتقة هذا البديل $e^{2x}+e^{-x}$ ، مع أنه يمرّ بالنقطة.",
-              null,
-              "خطآن: إشارة تكامل $e^{-x}$ ، ثم إشارة الثابت."
-            ]
-          },
-          "pattern": "إيجاد الاقتران بمعلومية مشتقته ونقطة"
-        },
-        {
-          "id": "n7q5",
-          "lesson": "u5-l1",
-          "difficulty": "medium",
-          "tag": "تطبيقات الحركة",
-          "text": "يتحرّك جُسيم في مسار مستقيم، وتُعطى سرعته بالاقتران: $v(t)=16-(2t-6)^{2}$ ، حيث $v$ السرعة بالمتر لكل ثانية و $t$ الزمن بالثواني. إذا كان الموقع الابتدائي للجُسيم هو $10\\ \\text{m}$ ، فإنّ موقع الجُسيم بعد $3$ ثوانٍ هو:",
-          "options": [
-            "$74\\ \\text{m}$",
-            "$22\\ \\text{m}$",
-            "$58\\ \\text{m}$",
-            "$12\\ \\text{m}$"
-          ],
-          "answer": 1,
-          "solution": "$s(t)=16t-\\dfrac{(2t-6)^3}{6}+C$ ، و $s(0)=36+C=10 \\Rightarrow C=-26$\n$s(3)=48-0-26=22\\ \\text{m}$",
-          "explain": {
-            "idea": "الموقع = الموقع الابتدائي + الإزاحة. نجد الاقتران الأصلي للسرعة (مع القسمة على معامل $t$ داخل القوس)، ونستعمل $s(0)=10$ لإيجاد الثابت.",
-            "steps": [
-              "## أولًا: اقتران الموقع",
-              "$s(t)=\\displaystyle\\int\\big(16-(2t-6)^2\\big)dt=16t-\\frac{(2t-6)^3}{3\\times2}+C=16t-\\frac{(2t-6)^3}{6}+C$",
-              "## ثانيًا: الثابت من الموقع الابتدائي",
-              "$s(0)=0-\\dfrac{(-6)^3}{6}+C=-\\dfrac{-216}{6}+C=36+C$",
-              "$36+C=10 \\Rightarrow C=-26$",
-              "## ثالثًا: الموقع بعد 3 ثوانٍ",
-              "$s(3)=16(3)-\\dfrac{0^3}{6}-26=48-26=22\\ \\text{m}$"
-            ],
-            "quick": "الموقع = الموقع الابتدائي + الإزاحة: $s(3)=10+\\displaystyle\\int_0^3v\\,dt=10+(48-36)=22\\ \\text{m}$",
-            "wrong": [
-              "خطأ في إشارة الثابت: $36+C=10$ يعطي $C=-26$ لا $26$.",
-              null,
-              "اعتُبر الثابت $C$ هو الموقع الابتدائي $10$ مباشرة، ونُسي أنّ الاقتران الأصلي عند $t=0$ فيه الحدّ $-\\frac{(-6)^3}{6}=36$.",
-              "هذه الإزاحة في الفترة $[0,3]$ وحدها ($48-36=12$)؛ نُسي الموقع الابتدائي $10\\ \\text{m}$."
-            ],
-            "tip": "$(2t-6)^3$ عند $t=0$ هو $(-6)^3=-216$ (سالب)؛ انتبهي للإشارة."
-          },
-          "pattern": "الحركة: الموقع بمعلومية الموقع الابتدائي"
-        },
         {
           "id": "n7q6",
           "lesson": "u5-l2",
@@ -6359,41 +6372,41 @@ const mocks: MockSet = {
           "pattern": "التكامل بالتعويض: قوى الاقترانات المثلثية"
         },
         {
-          "id": "n7q7",
-          "lesson": "u5-l2",
+          "id": "n7q15",
+          "lesson": "u5-l5",
           "difficulty": "medium",
-          "tag": "التكامل بالتعويض",
-          "text": "ناتج: $\\displaystyle\\int (1-4x)\\sqrt[3]{2x^{2}-x}\\,dx$ هو:",
+          "tag": "المساحات والحجوم",
+          "text": "إذا كان الاقتران المُبيّن مُنحناه في الشكل الآتي هو: $f(x)=x^{2}(4-x)$ ، فإنّ مساحة المنطقة المُظلَّلة (بالوحدات المربعة) هي:",
           "options": [
-            "$\\frac{3\\sqrt[3]{(2x^{2}-x)^{4}}}{4}+C$",
-            "$-\\frac{3\\sqrt[4]{(2x^{2}-x)^{3}}}{4}+C$",
-            "$\\frac{3\\sqrt[4]{(2x^{2}-x)^{3}}}{4}+C$",
-            "$-\\frac{3\\sqrt[3]{(2x^{2}-x)^{4}}}{4}+C$"
+            "$\\frac{3}{64}$",
+            "$64$",
+            "$\\frac{256}{3}$",
+            "$\\frac{64}{3}$"
           ],
           "answer": 3,
-          "solution": "$u=2x^2-x \\Rightarrow du=(4x-1)dx=-(1-4x)dx$: $\\displaystyle-\\int u^{\\frac13}du=-\\frac34u^{\\frac43}+C=-\\frac{3\\sqrt[3]{(2x^2-x)^4}}{4}+C$",
+          "solution": "أصفار الاقتران $0$ (مكرّر، يمسّ المحور) و $4$ ، و $\\displaystyle\\int_0^4(4x^2-x^3)dx=\\left[\\frac{4x^3}{3}-\\frac{x^4}{4}\\right]_0^4=\\frac{256}{3}-64=\\frac{64}{3}$",
           "explain": {
-            "idea": "مشتقة ما تحت الجذر $2x^2-x$ هي $4x-1$ ، وهي سالب المقدار $1-4x$ الموجود ← تعويض مع إشارة سالبة.",
+            "idea": "الشكل بلا أعداد، فنجد حدود المنطقة من أصفار الاقتران: $0$ و $4$ ، ثم نكامل بعد فكّ الأقواس.",
             "steps": [
-              "## أولًا: التعويض",
-              "خطوات التكامل بالتعويض: نختار $u$ (غالبًا ما داخل القوس أو الجذر أو الأس، بحيث تظهر مشتقته في التكامل)، نحسب $du$ ، نحوّل التكامل كله إلى $u$ ، نكامل، ثم نرجع إلى $x$",
-              "$u=2x^2-x \\Rightarrow du=(4x-1)\\,dx=-(1-4x)\\,dx$",
-              "$\\displaystyle\\int(1-4x)\\sqrt[3]{2x^2-x}\\,dx=-\\int u^{\\frac13}\\,du$",
-              "## ثانيًا: قاعدة القوة",
-              "قاعدة القوة في التكامل: $\\displaystyle\\int x^n\\,dx=\\frac{x^{n+1}}{n+1}+C$ (نزيد الأس واحدًا ونقسم على الأس الجديد)، بشرط $n\\neq-1$",
-              "$-\\dfrac{u^{\\frac43}}{\\frac43}=-\\dfrac34u^{\\frac43}$",
-              "## ثالثًا: الصورة الجذرية",
-              "$u^{\\frac43}=\\sqrt[3]{u^4}$ (البسط أسّ القوة، والمقام دليل الجذر)",
-              "الناتج: $-\\dfrac{3\\sqrt[3]{(2x^2-x)^4}}{4}+C$"
+              "## أولًا: حدود المنطقة من الأصفار",
+              "$x^2(4-x)=0$ عند $x=0$ (صفر مكرّر: المنحنى يمسّ المحور) و $x=4$",
+              "المنطقة المُظلّلة فوق المحور $x$ ، من $x=0$ إلى $x=4$",
+              "المساحة بين منحنى والمحور $x$: إذا كان المنحنى فوق المحور فالمساحة $\\displaystyle\\int_a^bf(x)\\,dx$ ، وإذا كان تحته نأخذ القيمة المطلقة للتكامل (المساحة لا تكون سالبة)",
+              "## ثانيًا: التكامل",
+              "$x^2(4-x)=4x^2-x^3$",
+              "$\\displaystyle\\int_0^4(4x^2-x^3)\\,dx=\\left[\\frac{4x^3}{3}-\\frac{x^4}{4}\\right]_0^4$",
+              "$\\dfrac{4(64)}{3}-\\dfrac{256}{4}=\\dfrac{256}{3}-64=\\dfrac{256-192}{3}=\\dfrac{64}{3}$"
             ],
             "wrong": [
-              "نُسيت الإشارة السالبة: $du=(4x-1)dx$ ، أمّا الموجود فهو $1-4x=-(4x-1)$.",
-              "$u^{\\frac43}$ تعني جذرًا تكعيبيًّا للقوة الرابعة $\\sqrt[3]{u^4}$ ، لا $\\sqrt[4]{u^3}$ (قُلب الأس $\\frac43$).",
-              "خطآن: الإشارة، وقلب الأس $\\frac43$ إلى $\\frac34$.",
+              "هذا مقلوب الناتج؛ المساحة $\\frac{64}{3}\\approx21.3$ وحدة مربعة.",
+              "هذه قيمة الحدّ $\\frac{x^4}{4}$ وحده عند $x=4$؛ نُسي الحدّ الأول $\\frac{4x^3}{3}=\\frac{256}{3}$.",
+              "هذه قيمة الحدّ $\\frac{4x^3}{3}$ وحده؛ نُسي طرح $\\frac{x^4}{4}=64$.",
               null
-            ]
+            ],
+            "tip": "إذا لم تُكتب أعداد على الشكل، فحدود المنطقة هي أصفار الاقتران: نحلّ $f(x)=0$ من الصورة المحلّلة."
           },
-          "pattern": "التكامل بالتعويض: جذور"
+          "figure": "fig/n7q15.svg",
+          "pattern": "المساحة تحت منحنى من الشكل"
         },
         {
           "id": "n7q8",
@@ -6430,6 +6443,185 @@ const mocks: MockSet = {
             ]
           },
           "pattern": "التكامل المحدود بالتعويض"
+        },
+        {
+          "id": "n7q2",
+          "lesson": "u5-l1",
+          "difficulty": "medium",
+          "tag": "تكامل الاقترانات الخاصة",
+          "text": "ناتج: $\\displaystyle\\int \\frac{2^{4x+3}}{\\ln 2}\\,dx$ هو:",
+          "options": [
+            "$\\frac{2^{4x+1}}{(\\ln 2)^{2}}+C$",
+            "$\\frac{2^{4x+1}}{\\ln 2}+C$",
+            "$\\frac{2^{4x+3}}{(\\ln 2)^{2}}+C$",
+            "$\\frac{2^{4x+3}}{\\ln 2}+C$"
+          ],
+          "answer": 0,
+          "solution": "$\\dfrac{1}{\\ln2}\\displaystyle\\int2^{4x+3}dx=\\frac{1}{\\ln2}\\cdot\\frac{2^{4x+3}}{4\\ln2}=\\frac{2^{4x+3}}{2^2(\\ln2)^2}=\\frac{2^{4x+1}}{(\\ln2)^2}+C$",
+          "explain": {
+            "idea": "$\\frac{1}{\\ln2}$ عدد ثابت يبقى خارج التكامل، وتكامل $2^{4x+3}$ يُقسم على $4\\ln2$ ، ثم نكتب القسمة على $4=2^2$ بإنقاص الأس.",
+            "steps": [
+              "## أولًا: القانون",
+              "تكامل الاقتران الأسّي: $\\displaystyle\\int a^{x}\\,dx=\\frac{a^{x}}{\\ln a}+C$ ، وإذا كان الأس $kx+b$ نقسم أيضًا على معامل $x$: $\\displaystyle\\int a^{kx+b}\\,dx=\\frac{a^{kx+b}}{k\\ln a}+C$",
+              "## ثانيًا: التكامل",
+              "$\\displaystyle\\int\\frac{2^{4x+3}}{\\ln2}\\,dx=\\frac{1}{\\ln2}\\int2^{4x+3}\\,dx=\\frac{1}{\\ln2}\\cdot\\frac{2^{4x+3}}{4\\ln2}=\\frac{2^{4x+3}}{4(\\ln2)^2}$",
+              "## ثالثًا: التبسيط",
+              "$4=2^2$ ، و $\\dfrac{2^{4x+3}}{2^2}=2^{4x+3-2}=2^{4x+1}$",
+              "الناتج: $\\dfrac{2^{4x+1}}{(\\ln2)^2}+C$"
+            ],
+            "quick": "اشتقّي البديل: $\\dfrac{2^{4x+1}\\cdot4\\ln2}{(\\ln2)^2}=\\dfrac{4\\cdot2^{4x+1}}{\\ln2}=\\dfrac{2^{4x+3}}{\\ln2}$ ✔",
+            "wrong": [
+              null,
+              "قُسم على $4$ (فصار الأس $4x+1$)، لكن نُسيت القسمة على $\\ln2$ الناتجة من التكامل، فبقي في المقام $\\ln2$ واحد فقط.",
+              "قُسم على $\\ln2$ مرّتين، لكن نُسي معامل $x$ وهو $4$ ، فبقي الأس $4x+3$.",
+              "هذا هو المقدار الذي داخل التكامل نفسه: لم يُقسم على $4$ ولا على $\\ln2$."
+            ],
+            "tip": "القسمة على $2^k$ تُنقص أس الأساس $2$ بمقدار $k$: $\\frac{2^{4x+3}}{4}=2^{4x+1}$."
+          },
+          "pattern": "تكامل الاقتران الأسي"
+        },
+        {
+          "id": "n7q16",
+          "lesson": "u5-l6",
+          "difficulty": "medium",
+          "tag": "المعادلات التفاضلية",
+          "text": "حلّ المعادلة التفاضلية: $\\dfrac{dy}{dx}=2y-2xy$ الذي تُحقّقه النقطة $(1,\\,1)$ هو:",
+          "options": [
+            "$\\ln|y|=2x-x^{2}+1$",
+            "$\\ln|y|=2x+x^{2}-1$",
+            "$\\ln|y|=2x-x^{2}-1$",
+            "$\\ln|y|=2x+x^{2}+1$"
+          ],
+          "answer": 2,
+          "solution": "$\\dfrac{dy}{y}=(2-2x)dx \\Rightarrow \\ln|y|=2x-x^2+C$ ، وعند $(1,1)$: $0=2-1+C \\Rightarrow C=-1$",
+          "explain": {
+            "idea": "نُخرج $y$ عاملًا مشتركًا، فنفصل المتغيّرين، ونكامل، ثم نعوّض النقطة $(1,1)$ لإيجاد الثابت.",
+            "steps": [
+              "## أولًا: الفصل",
+              "$\\dfrac{dy}{dx}=2y-2xy=y(2-2x)$",
+              "المعادلة التفاضلية القابلة للفصل: نضع كل ما فيه $y$ مع $dy$ في طرف، وكل ما فيه $x$ مع $dx$ في الطرف الآخر، ثم نكامل الطرفين ونضيف ثابتًا واحدًا $C$",
+              "$\\dfrac{dy}{y}=(2-2x)\\,dx$",
+              "## ثانيًا: التكامل",
+              "$\\ln|y|=2x-x^2+C$",
+              "## ثالثًا: النقطة",
+              "عند $(1,1)$: $\\ln1=2-1+C$ ، أي $0=1+C$ ، إذن $C=-1$",
+              "$\\ln|y|=2x-x^2-1$"
+            ],
+            "wrong": [
+              "خطأ في إشارة الثابت: $0=1+C$ يعطي $C=-1$ (تذكّري أنّ $\\ln1=0$).",
+              "تكامل $-2x$ هو $-x^2$ ، فالحدّ $x^2$ يُطرح.",
+              null,
+              "خطآن: إشارة $x^2$ ، وإشارة الثابت."
+            ]
+          },
+          "pattern": "المعادلات التفاضلية: الحل الخاص"
+        },
+        {
+          "id": "n7q3",
+          "lesson": "u5-l1",
+          "difficulty": "easy",
+          "tag": "تكامل الاقترانات الخاصة",
+          "text": "ناتج: $\\displaystyle\\int\\left(\\cot^{2}4x-\\csc^{2}4x\\right)dx$ هو:",
+          "options": [
+            "$x+C$",
+            "$x+\\frac{1}{2}\\cot 4x+C$",
+            "$-\\frac{1}{2}\\cot 4x-x+C$",
+            "$-x+C$"
+          ],
+          "answer": 3,
+          "solution": "من $1+\\cot^2u=\\csc^2u$ يكون $\\cot^24x-\\csc^24x=-1$ ، إذن $\\displaystyle\\int(-1)\\,dx=-x+C$",
+          "explain": {
+            "idea": "من متطابقة فيثاغورس $1+\\cot^2u=\\csc^2u$ يكون $\\cot^2u-\\csc^2u=-1$ ، فالمقدار كلّه عدد ثابت.",
+            "steps": [
+              "## أولًا: التبسيط بالمتطابقة",
+              "متطابقات فيثاغورس: $\\sin^2x+\\cos^2x=1$ ، $1+\\tan^2x=\\sec^2x$ ، $1+\\cot^2x=\\csc^2x$",
+              "$1+\\cot^24x=\\csc^24x$ ، إذن $\\cot^24x-\\csc^24x=-1$",
+              "## ثانيًا: التكامل",
+              "$\\displaystyle\\int(\\cot^24x-\\csc^24x)\\,dx=\\int(-1)\\,dx=-x+C$"
+            ],
+            "quick": "اشتقّي $-x$: تحصلين على $-1$ ، وهو المقدار نفسه بعد التبسيط.",
+            "wrong": [
+              "إشارة المتطابقة معكوسة: $\\cot^2u-\\csc^2u=-1$ لا $+1$.",
+              "استُعملت المتطابقة خطأً $\\cot^2u=1-\\csc^2u$ ، فصار المقدار $1-2\\csc^24x$ وتكامله $x+\\frac12\\cot4x$ ؛ والصحيح $\\cot^2u=\\csc^2u-1$.",
+              "جُمع الحدّان بدل طرحهما: $\\cot^24x+\\csc^24x=2\\csc^24x-1$ ، وتكامله $-\\frac12\\cot4x-x$.",
+              null
+            ],
+            "tip": "قبل التكامل حدًّا حدًّا ابحثي عن متطابقة تبسّط المقدار؛ هنا يتحوّل كلّه إلى عدد."
+          },
+          "pattern": "تكامل باستعمال متطابقات فيثاغورس"
+        },
+        {
+          "id": "n7q1",
+          "lesson": "u5-l1",
+          "difficulty": "easy",
+          "tag": "تكامل الاقترانات الخاصة",
+          "text": "ناتج: $\\displaystyle\\int\\left(\\frac{1}{\\sin^{2}\\frac{x}{4}}+\\pi\\right)dx$ هو:",
+          "options": [
+            "$-4\\cot\\frac{x}{4}+\\pi x+C$",
+            "$4\\cot\\frac{x}{4}+\\pi+C$",
+            "$-4\\tan\\frac{x}{4}+\\pi x+C$",
+            "$4\\tan\\frac{x}{4}+\\pi+C$"
+          ],
+          "answer": 0,
+          "solution": "$\\dfrac{1}{\\sin^2\\frac x4}=\\csc^2\\frac x4$ وتكامله $-4\\cot\\frac x4$ ، و $\\pi$ عدد ثابت تكامله $\\pi x$ ، إذن الناتج $-4\\cot\\frac x4+\\pi x+C$",
+          "explain": {
+            "idea": "نكتب $\\dfrac{1}{\\sin^2u}$ على صورة $\\csc^2u$ ، وتكامله $-\\cot u$ مقسومًا على معامل $x$؛ أمّا $\\pi$ فعدد ثابت تكامله $\\pi x$.",
+            "steps": [
+              "## أولًا: إعادة كتابة المقدار",
+              "$\\dfrac{1}{\\sin^2\\frac x4}=\\csc^2\\dfrac x4$",
+              "تكاملات مثلثية أساسية: $\\displaystyle\\int\\sec^2x\\,dx=\\tan x$ ، $\\displaystyle\\int\\csc^2x\\,dx=-\\cot x$ ، $\\displaystyle\\int\\sec x\\tan x\\,dx=\\sec x$ ، $\\displaystyle\\int\\csc x\\cot x\\,dx=-\\csc x$",
+              "## ثانيًا: تكامل كلّ حدّ",
+              "مشتقة $\\cot\\frac x4$ هي $-\\frac14\\csc^2\\frac x4$ ، فتكامل $\\csc^2\\frac x4$ هو $-4\\cot\\frac x4$ (نقسم على $\\frac14$ ، أي نضرب في $4$)",
+              "$\\pi$ عدد ثابت مثل أيّ عدد، فـ $\\displaystyle\\int\\pi\\,dx=\\pi x$",
+              "## ثالثًا: الناتج",
+              "$-4\\cot\\dfrac x4+\\pi x+C$"
+            ],
+            "quick": "اشتقّي البديل: $-4\\left(-\\frac14\\csc^2\\frac x4\\right)+\\pi=\\csc^2\\frac x4+\\pi$ ✔",
+            "wrong": [
+              null,
+              "خطآن: تكامل $\\csc^2$ هو $-\\cot$ (بإشارة سالبة)، و $\\pi$ ثابت تكامله $\\pi x$ لا $\\pi$ (مشتقة $\\pi$ صفر).",
+              "$\\tan$ هو تكامل $\\sec^2=\\frac{1}{\\cos^2}$؛ أمّا $\\frac{1}{\\sin^2}=\\csc^2$ فتكامله $-\\cot$.",
+              "خلط بين $\\csc^2$ و $\\sec^2$ ، وتُرك $\\pi$ دون تكامل (تكامله $\\pi x$)."
+            ],
+            "tip": "العدد الثابت ($\\pi$ أو $e$ أو $3$) تكامله العدد نفسه مضروبًا في $x$."
+          },
+          "pattern": "تكامل الاقترانات المثلثية"
+        },
+        {
+          "id": "n7q5",
+          "lesson": "u5-l1",
+          "difficulty": "medium",
+          "tag": "تطبيقات الحركة",
+          "text": "يتحرّك جُسيم في مسار مستقيم، وتُعطى سرعته بالاقتران: $v(t)=16-(2t-6)^{2}$ ، حيث $v$ السرعة بالمتر لكل ثانية و $t$ الزمن بالثواني. إذا كان الموقع الابتدائي للجُسيم هو $10\\ \\text{m}$ ، فإنّ موقع الجُسيم بعد $3$ ثوانٍ هو:",
+          "options": [
+            "$74\\ \\text{m}$",
+            "$22\\ \\text{m}$",
+            "$58\\ \\text{m}$",
+            "$12\\ \\text{m}$"
+          ],
+          "answer": 1,
+          "solution": "$s(t)=16t-\\dfrac{(2t-6)^3}{6}+C$ ، و $s(0)=36+C=10 \\Rightarrow C=-26$\n$s(3)=48-0-26=22\\ \\text{m}$",
+          "explain": {
+            "idea": "الموقع = الموقع الابتدائي + الإزاحة. نجد الاقتران الأصلي للسرعة (مع القسمة على معامل $t$ داخل القوس)، ونستعمل $s(0)=10$ لإيجاد الثابت.",
+            "steps": [
+              "## أولًا: اقتران الموقع",
+              "$s(t)=\\displaystyle\\int\\big(16-(2t-6)^2\\big)dt=16t-\\frac{(2t-6)^3}{3\\times2}+C=16t-\\frac{(2t-6)^3}{6}+C$",
+              "## ثانيًا: الثابت من الموقع الابتدائي",
+              "$s(0)=0-\\dfrac{(-6)^3}{6}+C=-\\dfrac{-216}{6}+C=36+C$",
+              "$36+C=10 \\Rightarrow C=-26$",
+              "## ثالثًا: الموقع بعد 3 ثوانٍ",
+              "$s(3)=16(3)-\\dfrac{0^3}{6}-26=48-26=22\\ \\text{m}$"
+            ],
+            "quick": "الموقع = الموقع الابتدائي + الإزاحة: $s(3)=10+\\displaystyle\\int_0^3v\\,dt=10+(48-36)=22\\ \\text{m}$",
+            "wrong": [
+              "خطأ في إشارة الثابت: $36+C=10$ يعطي $C=-26$ لا $26$.",
+              null,
+              "اعتُبر الثابت $C$ هو الموقع الابتدائي $10$ مباشرة، ونُسي أنّ الاقتران الأصلي عند $t=0$ فيه الحدّ $-\\frac{(-6)^3}{6}=36$.",
+              "هذه الإزاحة في الفترة $[0,3]$ وحدها ($48-36=12$)؛ نُسي الموقع الابتدائي $10\\ \\text{m}$."
+            ],
+            "tip": "$(2t-6)^3$ عند $t=0$ هو $(-6)^3=-216$ (سالب)؛ انتبهي للإشارة."
+          },
+          "pattern": "الحركة: الموقع بمعلومية الموقع الابتدائي"
         },
         {
           "id": "n7q9",
@@ -6470,39 +6662,76 @@ const mocks: MockSet = {
           "pattern": "إيجاد الاقتران من معدّل تغيّره في سياق حياتي"
         },
         {
-          "id": "n7q10",
-          "lesson": "u5-l3",
-          "difficulty": "easy",
-          "tag": "التكامل بالكسور الجزئية",
-          "text": "ناتج: $\\displaystyle\\int \\frac{x+6}{x^{2}+2x}\\,dx$ هو:",
+          "id": "n7q13",
+          "lesson": "u5-l4",
+          "difficulty": "medium",
+          "tag": "التكامل بالأجزاء",
+          "text": "ناتج: $\\displaystyle\\int x\\csc^{2}2x\\,dx$ هو:",
           "options": [
-            "$3\\ln|x|+2\\ln|x+2|+C$",
-            "$3\\ln|x|-2\\ln|x+2|+C$",
-            "$2\\ln|x|-3\\ln|x+2|+C$",
-            "$2\\ln|x|+3\\ln|x+2|+C$"
+            "$\\frac{x}{2}\\cot 2x-\\frac{1}{4}\\ln|\\sin 2x|+C$",
+            "$-\\frac{x}{2}\\cot 2x+\\frac{1}{4}\\ln|\\cos 2x|+C$",
+            "$\\frac{x}{2}\\cot 2x-\\frac{1}{4}\\ln|\\cos 2x|+C$",
+            "$-\\frac{x}{2}\\cot 2x+\\frac{1}{4}\\ln|\\sin 2x|+C$"
           ],
-          "answer": 1,
-          "solution": "$\\dfrac{x+6}{x(x+2)}=\\dfrac{A}{x}+\\dfrac{B}{x+2}$ ، عند $x=0$: $6=2A \\Rightarrow A=3$ ، عند $x=-2$: $4=-2B \\Rightarrow B=-2$",
+          "answer": 3,
+          "solution": "بالأجزاء: $u=x$ ، $dv=\\csc^22x\\,dx \\Rightarrow v=-\\frac12\\cot2x$: $\\displaystyle-\\frac x2\\cot2x+\\frac12\\int\\cot2x\\,dx=-\\frac x2\\cot2x+\\frac14\\ln|\\sin2x|+C$",
           "explain": {
-            "idea": "نحلّل المقام إلى $x(x+2)$ ونجزّئ الكسر إلى كسرين، ثم يُكامل كلّ منهما إلى $\\ln$.",
+            "idea": "بالأجزاء: $u=x$ و $dv=\\csc^22x\\,dx$ ، ثم نحتاج إلى $\\int\\cot2x\\,dx$.",
             "steps": [
-              "## أولًا: التجزئة",
-              "الكسور الجزئية: نحلّل المقام، نكتب كسرًا لكل عامل، نضرب الطرفين في المقام، ثم نعوّض بأصفار العوامل لإيجاد الثوابت؛ وتكامل $\\dfrac{A}{x-a}$ هو $A\\ln|x-a|$",
-              "$\\dfrac{x+6}{x(x+2)}=\\dfrac{A}{x}+\\dfrac{B}{x+2} \\Rightarrow x+6=A(x+2)+Bx$",
-              "عند $x=0$: $6=2A \\Rightarrow A=3$",
-              "عند $x=-2$: $4=-2B \\Rightarrow B=-2$",
-              "## ثانيًا: التكامل",
-              "$\\displaystyle\\int\\left(\\frac3x-\\frac{2}{x+2}\\right)dx=3\\ln|x|-2\\ln|x+2|+C$"
+              "## أولًا: الأجزاء",
+              "التكامل بالأجزاء: $\\displaystyle\\int u\\,dv=uv-\\int v\\,du$ ، ونختار $u$ الحدّ الذي يصبح أبسط بالاشتقاق ($\\ln x$ أولًا، ثم كثير الحدود، ثم المثلثي أو الأسّي)",
+              "$u=x \\Rightarrow du=dx$ ، و $dv=\\csc^22x\\,dx \\Rightarrow v=-\\dfrac12\\cot2x$",
+              "$\\displaystyle\\int x\\csc^22x\\,dx=-\\frac x2\\cot2x+\\frac12\\int\\cot2x\\,dx$",
+              "## ثانيًا: تكامل cot",
+              "$\\displaystyle\\int\\tan x\\,dx=-\\ln|\\cos x|+C$ و $\\displaystyle\\int\\cot x\\,dx=\\ln|\\sin x|+C$ (البسط مشتقة المقام أو سالبها)",
+              "$\\displaystyle\\int\\cot2x\\,dx=\\frac12\\ln|\\sin2x|$",
+              "الناتج: $-\\dfrac x2\\cot2x+\\dfrac14\\ln|\\sin2x|+C$"
             ],
-            "quick": "تحقّقي بتوحيد المقامات: $\\frac3x-\\frac{2}{x+2}=\\frac{3(x+2)-2x}{x(x+2)}=\\frac{x+6}{x^2+2x}$ ✔",
+            "quick": "اشتقّي البديل: $-\\frac12\\cot2x+x\\csc^22x+\\frac14\\cdot\\frac{2\\cos2x}{\\sin2x}=x\\csc^22x$ ✔",
             "wrong": [
-              "أُهملت إشارة $B$: عند $x=-2$ يكون $-2+6=4=-2B$ ، فـ $B=-2$ سالبة.",
-              null,
-              "بُدّل الثابتان بين الكسرين: $A=3$ للعامل $x$ ، و $B=-2$ للعامل $x+2$.",
-              "خطآن: تبديل الثابتين، وإهمال إشارة $B$."
+              "تكامل $\\csc^22x$ هو $-\\frac12\\cot2x$ (بإشارة سالبة)؛ أخذه موجبًا قلب إشارتي الحدّين.",
+              "$\\int\\cot u\\,du=\\ln|\\sin u|$ ؛ أمّا $\\ln|\\cos u|$ فيأتي من تكامل $\\tan$ (بإشارة سالبة).",
+              "خطآن: إشارة $v$ ، واستبدال $\\ln|\\sin2x|$ بـ $\\ln|\\cos2x|$.",
+              null
             ]
           },
-          "pattern": "التكامل بالكسور الجزئية: عوامل خطية"
+          "pattern": "التكامل بالأجزاء"
+        },
+        {
+          "id": "n7q4",
+          "lesson": "u5-l1",
+          "difficulty": "medium",
+          "tag": "الاقتران من مشتقته (الشروط الأولية)",
+          "text": "يُمثّل الاقتران: $\\dfrac{dy}{dx}=e^{2x}-e^{-x}$ ميل المماس لمنحنى الاقتران $y$. إذا كان منحنى $y$ يمرّ بالنقطة $(0,\\,1)$ ، فإنّ قاعدة الاقتران $y$ هي:",
+          "options": [
+            "$y=\\frac{1}{2}e^{2x}+e^{-x}+\\frac{1}{2}$",
+            "$y=\\frac{1}{2}e^{2x}-e^{-x}+\\frac{3}{2}$",
+            "$y=\\frac{1}{2}e^{2x}+e^{-x}-\\frac{1}{2}$",
+            "$y=\\frac{1}{2}e^{2x}-e^{-x}-\\frac{3}{2}$"
+          ],
+          "answer": 2,
+          "solution": "$y=\\displaystyle\\int(e^{2x}-e^{-x})dx=\\frac12e^{2x}+e^{-x}+C$ ، و $y(0)=\\frac12+1+C=1 \\Rightarrow C=-\\frac12$",
+          "explain": {
+            "idea": "نكامل $\\dfrac{dy}{dx}$ فنحصل على $y$ مع ثابت، ثم نعوّض النقطة $(0,1)$ لإيجاد الثابت. انتبهي: $e^0=1$ ليس صفرًا.",
+            "steps": [
+              "## أولًا: التكامل",
+              "إيجاد الاقتران من مشتقته: نكامل فنحصل على الاقتران مع ثابت $C$ ، ثم نعوّض النقطة المعطاة (أو القيمة الابتدائية) لإيجاد $C$",
+              "$\\displaystyle\\int e^{kx}\\,dx=\\frac{e^{kx}}{k}$ و $\\displaystyle\\int\\cos kx\\,dx=\\frac{\\sin kx}{k}$ و $\\displaystyle\\int\\sin kx\\,dx=-\\frac{\\cos kx}{k}$ (نقسم على معامل $x$)",
+              "$y=\\displaystyle\\int(e^{2x}-e^{-x})\\,dx=\\frac12e^{2x}-\\frac{e^{-x}}{-1}+C=\\frac12e^{2x}+e^{-x}+C$",
+              "## ثانيًا: إيجاد الثابت",
+              "عند $(0,1)$: $1=\\frac12e^0+e^0+C=\\frac12+1+C$",
+              "$C=1-\\frac32=-\\frac12$",
+              "$y=\\frac12e^{2x}+e^{-x}-\\frac12$"
+            ],
+            "quick": "تحقّقي من البديل: مشتقته $e^{2x}-e^{-x}$ ✔ ، وعند $x=0$: $\\frac12+1-\\frac12=1$ ✔",
+            "wrong": [
+              "خطأ في إشارة الثابت عند الحلّ: $\\frac32+C=1$ يعطي $C=-\\frac12$ لا $\\frac12$ (هذا البديل يعطي $y(0)=2$).",
+              "تكامل $-e^{-x}$ هو $+e^{-x}$ (لأنّ $\\int e^{-x}dx=-e^{-x}$)؛ مشتقة هذا البديل $e^{2x}+e^{-x}$ ، مع أنه يمرّ بالنقطة.",
+              null,
+              "خطآن: إشارة تكامل $e^{-x}$ ، ثم إشارة الثابت."
+            ]
+          },
+          "pattern": "إيجاد الاقتران بمعلومية مشتقته ونقطة"
         },
         {
           "id": "n7q11",
@@ -6573,42 +6802,6 @@ const mocks: MockSet = {
           "pattern": "التكامل بالأجزاء"
         },
         {
-          "id": "n7q13",
-          "lesson": "u5-l4",
-          "difficulty": "medium",
-          "tag": "التكامل بالأجزاء",
-          "text": "ناتج: $\\displaystyle\\int x\\csc^{2}2x\\,dx$ هو:",
-          "options": [
-            "$\\frac{x}{2}\\cot 2x-\\frac{1}{4}\\ln|\\sin 2x|+C$",
-            "$-\\frac{x}{2}\\cot 2x+\\frac{1}{4}\\ln|\\cos 2x|+C$",
-            "$\\frac{x}{2}\\cot 2x-\\frac{1}{4}\\ln|\\cos 2x|+C$",
-            "$-\\frac{x}{2}\\cot 2x+\\frac{1}{4}\\ln|\\sin 2x|+C$"
-          ],
-          "answer": 3,
-          "solution": "بالأجزاء: $u=x$ ، $dv=\\csc^22x\\,dx \\Rightarrow v=-\\frac12\\cot2x$: $\\displaystyle-\\frac x2\\cot2x+\\frac12\\int\\cot2x\\,dx=-\\frac x2\\cot2x+\\frac14\\ln|\\sin2x|+C$",
-          "explain": {
-            "idea": "بالأجزاء: $u=x$ و $dv=\\csc^22x\\,dx$ ، ثم نحتاج إلى $\\int\\cot2x\\,dx$.",
-            "steps": [
-              "## أولًا: الأجزاء",
-              "التكامل بالأجزاء: $\\displaystyle\\int u\\,dv=uv-\\int v\\,du$ ، ونختار $u$ الحدّ الذي يصبح أبسط بالاشتقاق ($\\ln x$ أولًا، ثم كثير الحدود، ثم المثلثي أو الأسّي)",
-              "$u=x \\Rightarrow du=dx$ ، و $dv=\\csc^22x\\,dx \\Rightarrow v=-\\dfrac12\\cot2x$",
-              "$\\displaystyle\\int x\\csc^22x\\,dx=-\\frac x2\\cot2x+\\frac12\\int\\cot2x\\,dx$",
-              "## ثانيًا: تكامل cot",
-              "$\\displaystyle\\int\\tan x\\,dx=-\\ln|\\cos x|+C$ و $\\displaystyle\\int\\cot x\\,dx=\\ln|\\sin x|+C$ (البسط مشتقة المقام أو سالبها)",
-              "$\\displaystyle\\int\\cot2x\\,dx=\\frac12\\ln|\\sin2x|$",
-              "الناتج: $-\\dfrac x2\\cot2x+\\dfrac14\\ln|\\sin2x|+C$"
-            ],
-            "quick": "اشتقّي البديل: $-\\frac12\\cot2x+x\\csc^22x+\\frac14\\cdot\\frac{2\\cos2x}{\\sin2x}=x\\csc^22x$ ✔",
-            "wrong": [
-              "تكامل $\\csc^22x$ هو $-\\frac12\\cot2x$ (بإشارة سالبة)؛ أخذه موجبًا قلب إشارتي الحدّين.",
-              "$\\int\\cot u\\,du=\\ln|\\sin u|$ ؛ أمّا $\\ln|\\cos u|$ فيأتي من تكامل $\\tan$ (بإشارة سالبة).",
-              "خطآن: إشارة $v$ ، واستبدال $\\ln|\\sin2x|$ بـ $\\ln|\\cos2x|$.",
-              null
-            ]
-          },
-          "pattern": "التكامل بالأجزاء"
-        },
-        {
           "id": "n7q14",
           "lesson": "u5-l5",
           "difficulty": "hard",
@@ -6650,108 +6843,179 @@ const mocks: MockSet = {
           "pattern": "الحجوم الدورانية من الشكل"
         },
         {
-          "id": "n7q15",
-          "lesson": "u5-l5",
-          "difficulty": "medium",
-          "tag": "المساحات والحجوم",
-          "text": "إذا كان الاقتران المُبيّن مُنحناه في الشكل الآتي هو: $f(x)=x^{2}(4-x)$ ، فإنّ مساحة المنطقة المُظلَّلة (بالوحدات المربعة) هي:",
+          "id": "n7q10",
+          "lesson": "u5-l3",
+          "difficulty": "easy",
+          "tag": "التكامل بالكسور الجزئية",
+          "text": "ناتج: $\\displaystyle\\int \\frac{x+6}{x^{2}+2x}\\,dx$ هو:",
           "options": [
-            "$\\frac{3}{64}$",
-            "$64$",
-            "$\\frac{256}{3}$",
-            "$\\frac{64}{3}$"
+            "$3\\ln|x|+2\\ln|x+2|+C$",
+            "$3\\ln|x|-2\\ln|x+2|+C$",
+            "$2\\ln|x|-3\\ln|x+2|+C$",
+            "$2\\ln|x|+3\\ln|x+2|+C$"
           ],
-          "answer": 3,
-          "solution": "أصفار الاقتران $0$ (مكرّر، يمسّ المحور) و $4$ ، و $\\displaystyle\\int_0^4(4x^2-x^3)dx=\\left[\\frac{4x^3}{3}-\\frac{x^4}{4}\\right]_0^4=\\frac{256}{3}-64=\\frac{64}{3}$",
+          "answer": 1,
+          "solution": "$\\dfrac{x+6}{x(x+2)}=\\dfrac{A}{x}+\\dfrac{B}{x+2}$ ، عند $x=0$: $6=2A \\Rightarrow A=3$ ، عند $x=-2$: $4=-2B \\Rightarrow B=-2$",
           "explain": {
-            "idea": "الشكل بلا أعداد، فنجد حدود المنطقة من أصفار الاقتران: $0$ و $4$ ، ثم نكامل بعد فكّ الأقواس.",
+            "idea": "نحلّل المقام إلى $x(x+2)$ ونجزّئ الكسر إلى كسرين، ثم يُكامل كلّ منهما إلى $\\ln$.",
             "steps": [
-              "## أولًا: حدود المنطقة من الأصفار",
-              "$x^2(4-x)=0$ عند $x=0$ (صفر مكرّر: المنحنى يمسّ المحور) و $x=4$",
-              "المنطقة المُظلّلة فوق المحور $x$ ، من $x=0$ إلى $x=4$",
-              "المساحة بين منحنى والمحور $x$: إذا كان المنحنى فوق المحور فالمساحة $\\displaystyle\\int_a^bf(x)\\,dx$ ، وإذا كان تحته نأخذ القيمة المطلقة للتكامل (المساحة لا تكون سالبة)",
+              "## أولًا: التجزئة",
+              "الكسور الجزئية: نحلّل المقام، نكتب كسرًا لكل عامل، نضرب الطرفين في المقام، ثم نعوّض بأصفار العوامل لإيجاد الثوابت؛ وتكامل $\\dfrac{A}{x-a}$ هو $A\\ln|x-a|$",
+              "$\\dfrac{x+6}{x(x+2)}=\\dfrac{A}{x}+\\dfrac{B}{x+2} \\Rightarrow x+6=A(x+2)+Bx$",
+              "عند $x=0$: $6=2A \\Rightarrow A=3$",
+              "عند $x=-2$: $4=-2B \\Rightarrow B=-2$",
               "## ثانيًا: التكامل",
-              "$x^2(4-x)=4x^2-x^3$",
-              "$\\displaystyle\\int_0^4(4x^2-x^3)\\,dx=\\left[\\frac{4x^3}{3}-\\frac{x^4}{4}\\right]_0^4$",
-              "$\\dfrac{4(64)}{3}-\\dfrac{256}{4}=\\dfrac{256}{3}-64=\\dfrac{256-192}{3}=\\dfrac{64}{3}$"
+              "$\\displaystyle\\int\\left(\\frac3x-\\frac{2}{x+2}\\right)dx=3\\ln|x|-2\\ln|x+2|+C$"
             ],
+            "quick": "تحقّقي بتوحيد المقامات: $\\frac3x-\\frac{2}{x+2}=\\frac{3(x+2)-2x}{x(x+2)}=\\frac{x+6}{x^2+2x}$ ✔",
             "wrong": [
-              "هذا مقلوب الناتج؛ المساحة $\\frac{64}{3}\\approx21.3$ وحدة مربعة.",
-              "هذه قيمة الحدّ $\\frac{x^4}{4}$ وحده عند $x=4$؛ نُسي الحدّ الأول $\\frac{4x^3}{3}=\\frac{256}{3}$.",
-              "هذه قيمة الحدّ $\\frac{4x^3}{3}$ وحده؛ نُسي طرح $\\frac{x^4}{4}=64$.",
-              null
-            ],
-            "tip": "إذا لم تُكتب أعداد على الشكل، فحدود المنطقة هي أصفار الاقتران: نحلّ $f(x)=0$ من الصورة المحلّلة."
+              "أُهملت إشارة $B$: عند $x=-2$ يكون $-2+6=4=-2B$ ، فـ $B=-2$ سالبة.",
+              null,
+              "بُدّل الثابتان بين الكسرين: $A=3$ للعامل $x$ ، و $B=-2$ للعامل $x+2$.",
+              "خطآن: تبديل الثابتين، وإهمال إشارة $B$."
+            ]
           },
-          "figure": "fig/n7q15.svg",
-          "pattern": "المساحة تحت منحنى من الشكل"
+          "pattern": "التكامل بالكسور الجزئية: عوامل خطية"
         },
         {
-          "id": "n7q16",
-          "lesson": "u5-l6",
+          "id": "n7q7",
+          "lesson": "u5-l2",
           "difficulty": "medium",
-          "tag": "المعادلات التفاضلية",
-          "text": "حلّ المعادلة التفاضلية: $\\dfrac{dy}{dx}=2y-2xy$ الذي تُحقّقه النقطة $(1,\\,1)$ هو:",
+          "tag": "التكامل بالتعويض",
+          "text": "ناتج: $\\displaystyle\\int (1-4x)\\sqrt[3]{2x^{2}-x}\\,dx$ هو:",
           "options": [
-            "$\\ln|y|=2x-x^{2}+1$",
-            "$\\ln|y|=2x+x^{2}-1$",
-            "$\\ln|y|=2x-x^{2}-1$",
-            "$\\ln|y|=2x+x^{2}+1$"
+            "$\\frac{3\\sqrt[3]{(2x^{2}-x)^{4}}}{4}+C$",
+            "$-\\frac{3\\sqrt[4]{(2x^{2}-x)^{3}}}{4}+C$",
+            "$\\frac{3\\sqrt[4]{(2x^{2}-x)^{3}}}{4}+C$",
+            "$-\\frac{3\\sqrt[3]{(2x^{2}-x)^{4}}}{4}+C$"
+          ],
+          "answer": 3,
+          "solution": "$u=2x^2-x \\Rightarrow du=(4x-1)dx=-(1-4x)dx$: $\\displaystyle-\\int u^{\\frac13}du=-\\frac34u^{\\frac43}+C=-\\frac{3\\sqrt[3]{(2x^2-x)^4}}{4}+C$",
+          "explain": {
+            "idea": "مشتقة ما تحت الجذر $2x^2-x$ هي $4x-1$ ، وهي سالب المقدار $1-4x$ الموجود ← تعويض مع إشارة سالبة.",
+            "steps": [
+              "## أولًا: التعويض",
+              "خطوات التكامل بالتعويض: نختار $u$ (غالبًا ما داخل القوس أو الجذر أو الأس، بحيث تظهر مشتقته في التكامل)، نحسب $du$ ، نحوّل التكامل كله إلى $u$ ، نكامل، ثم نرجع إلى $x$",
+              "$u=2x^2-x \\Rightarrow du=(4x-1)\\,dx=-(1-4x)\\,dx$",
+              "$\\displaystyle\\int(1-4x)\\sqrt[3]{2x^2-x}\\,dx=-\\int u^{\\frac13}\\,du$",
+              "## ثانيًا: قاعدة القوة",
+              "قاعدة القوة في التكامل: $\\displaystyle\\int x^n\\,dx=\\frac{x^{n+1}}{n+1}+C$ (نزيد الأس واحدًا ونقسم على الأس الجديد)، بشرط $n\\neq-1$",
+              "$-\\dfrac{u^{\\frac43}}{\\frac43}=-\\dfrac34u^{\\frac43}$",
+              "## ثالثًا: الصورة الجذرية",
+              "$u^{\\frac43}=\\sqrt[3]{u^4}$ (البسط أسّ القوة، والمقام دليل الجذر)",
+              "الناتج: $-\\dfrac{3\\sqrt[3]{(2x^2-x)^4}}{4}+C$"
+            ],
+            "wrong": [
+              "نُسيت الإشارة السالبة: $du=(4x-1)dx$ ، أمّا الموجود فهو $1-4x=-(4x-1)$.",
+              "$u^{\\frac43}$ تعني جذرًا تكعيبيًّا للقوة الرابعة $\\sqrt[3]{u^4}$ ، لا $\\sqrt[4]{u^3}$ (قُلب الأس $\\frac43$).",
+              "خطآن: الإشارة، وقلب الأس $\\frac43$ إلى $\\frac34$.",
+              null
+            ]
+          },
+          "pattern": "التكامل بالتعويض: جذور"
+        },
+        {
+          "id": "n7q24",
+          "lesson": "u6-l3",
+          "difficulty": "hard",
+          "tag": "الضرب القياسي والزوايا",
+          "text": "إذا كانت $D,\\ E,\\ F$ ثلاث نقاط في الفضاء، وكان: $\\overrightarrow{DE}=\\langle 2,\\,-1,\\,4\\rangle$ ، و $\\overrightarrow{FE}=\\langle 4,\\,-3,\\,1\\rangle$ ، فإنّ $\\overrightarrow{DE}\\cdot\\overrightarrow{DF}$ يساوي:",
+          "options": [
+            "$-6$",
+            "$15$",
+            "$6$",
+            "$-15$"
           ],
           "answer": 2,
-          "solution": "$\\dfrac{dy}{y}=(2-2x)dx \\Rightarrow \\ln|y|=2x-x^2+C$ ، وعند $(1,1)$: $0=2-1+C \\Rightarrow C=-1$",
+          "solution": "$\\overrightarrow{DF}=\\overrightarrow{DE}+\\overrightarrow{EF}=\\overrightarrow{DE}-\\overrightarrow{FE}=\\langle -2,\\,2,\\,3\\rangle$\n$\\overrightarrow{DE}\\cdot\\overrightarrow{DF}=-4-2+12=6$",
           "explain": {
-            "idea": "نُخرج $y$ عاملًا مشتركًا، فنفصل المتغيّرين، ونكامل، ثم نعوّض النقطة $(1,1)$ لإيجاد الثابت.",
+            "idea": "نكوّن $\\overrightarrow{DF}$ من المتجهين المعطيين: $\\overrightarrow{DF}=\\overrightarrow{DE}+\\overrightarrow{EF}=\\overrightarrow{DE}-\\overrightarrow{FE}$ ، ثم نضرب ضربًا قياسيًّا.",
             "steps": [
-              "## أولًا: الفصل",
-              "$\\dfrac{dy}{dx}=2y-2xy=y(2-2x)$",
-              "المعادلة التفاضلية القابلة للفصل: نضع كل ما فيه $y$ مع $dy$ في طرف، وكل ما فيه $x$ مع $dx$ في الطرف الآخر، ثم نكامل الطرفين ونضيف ثابتًا واحدًا $C$",
-              "$\\dfrac{dy}{y}=(2-2x)\\,dx$",
-              "## ثانيًا: التكامل",
-              "$\\ln|y|=2x-x^2+C$",
-              "## ثالثًا: النقطة",
-              "عند $(1,1)$: $\\ln1=2-1+C$ ، أي $0=1+C$ ، إذن $C=-1$",
-              "$\\ln|y|=2x-x^2-1$"
+              "## أولًا: المتجه DF",
+              "$\\overrightarrow{EF}=-\\overrightarrow{FE}=\\langle -4,\\,3,\\,-1\\rangle$",
+              "$\\overrightarrow{DF}=\\overrightarrow{DE}+\\overrightarrow{EF}=\\langle 2-4,\\ -1+3,\\ 4-1\\rangle=\\langle -2,\\,2,\\,3\\rangle$",
+              "## ثانيًا: الضرب القياسي",
+              "الضرب القياسي: $\\langle a_1,a_2,a_3\\rangle\\cdot\\langle b_1,b_2,b_3\\rangle=a_1b_1+a_2b_2+a_3b_3$ ، وأيضًا $\\vec{\\mathbf{u}}\\cdot\\vec{\\mathbf{v}}=|\\vec{\\mathbf{u}}||\\vec{\\mathbf{v}}|\\cos\\theta$ ، والمتجهان متعامدان إذا كان ضربهما القياسي صفرًا",
+              "$\\overrightarrow{DE}\\cdot\\overrightarrow{DF}=(2)(-2)+(-1)(2)+(4)(3)=-4-2+12=6$"
             ],
             "wrong": [
-              "خطأ في إشارة الثابت: $0=1+C$ يعطي $C=-1$ (تذكّري أنّ $\\ln1=0$).",
-              "تكامل $-2x$ هو $-x^2$ ، فالحدّ $x^2$ يُطرح.",
+              "طُرح بالترتيب المعكوس: $\\overrightarrow{FE}-\\overrightarrow{DE}=\\overrightarrow{FD}$ ، وهو عكس $\\overrightarrow{DF}$ ، فانعكست الإشارة.",
+              "هذا $\\overrightarrow{DE}\\cdot\\overrightarrow{FE}$: استُعمل المتجه المعطى مباشرة دون تكوين $\\overrightarrow{DF}$.",
               null,
-              "خطآن: إشارة $x^2$ ، وإشارة الثابت."
+              "هذا $\\overrightarrow{DE}\\cdot\\overrightarrow{EF}$: عُكس $\\overrightarrow{FE}$ فقط دون تكوين $\\overrightarrow{DF}$."
             ]
           },
-          "pattern": "المعادلات التفاضلية: الحل الخاص"
+          "pattern": "الضرب القياسي ومتجهات بين نقاط"
         },
         {
-          "id": "n7q17",
+          "id": "n7q19",
           "lesson": "u6-l1",
           "difficulty": "medium",
-          "tag": "التوازي والاستقامة",
-          "text": "إذا كانت $A,\\ B,\\ C$ ثلاث نقاط في الفضاء، وكان: $\\overrightarrow{AB}=\\langle 3,\\,a+1,\\,-2\\rangle$ ، و $\\overrightarrow{AC}=\\langle 6,\\,10,\\,-4\\rangle$ ، فإنّ قيمة $a$ التي تجعل النقاط $A,\\ B,\\ C$ تقع على استقامة واحدة هي:",
+          "tag": "المتجهات: المقدار والوحدة والنقاط",
+          "text": "إذا كان متجه الموقع للنقطة $P$ هو $\\langle 2,\\,-3,\\,5\\rangle$ ، وكان متجه الموقع للنقطة $Q$ هو $\\langle 6,\\,5,\\,-7\\rangle$ ، فإنّ متجه الموقع للنقطة $F$ التي تقع على $\\overline{PQ}$ ، حيث: $\\overrightarrow{PF}=\\frac{3}{4}\\overrightarrow{PQ}$ هو:",
           "options": [
-            "$6$",
-            "$5$",
-            "$9$",
-            "$4$"
+            "$\\langle 4,\\,8,\\,-12\\rangle$",
+            "$\\langle 5,\\,3,\\,-4\\rangle$",
+            "$\\langle 3,\\,6,\\,-9\\rangle$",
+            "$\\langle 5,\\,-9,\\,14\\rangle$"
           ],
-          "answer": 3,
-          "solution": "$\\overrightarrow{AB}=k\\overrightarrow{AC}$: من المركبة الأولى $3=6k \\Rightarrow k=\\frac12$ (وتتحقّق في الثالثة: $-2=\\frac12(-4)$)\n$a+1=\\frac12(10)=5 \\Rightarrow a=4$",
+          "answer": 1,
+          "solution": "$\\overrightarrow{PQ}=\\langle 4,\\,8,\\,-12\\rangle$ ، و $\\overrightarrow{PF}=\\frac34\\overrightarrow{PQ}=\\langle 3,\\,6,\\,-9\\rangle$\nمتجه موقع $F$: $\\langle 2,-3,5\\rangle+\\langle 3,6,-9\\rangle=\\langle 5,\\,3,\\,-4\\rangle$",
           "explain": {
-            "idea": "تقع النقاط على استقامة واحدة إذا كان $\\overrightarrow{AB}$ مضاعفًا لـ $\\overrightarrow{AC}$؛ نجد العامل من مركبتين معلومتين، ثم نطبّقه على المركبة التي فيها $a$.",
+            "idea": "نجد $\\overrightarrow{PQ}$ ، ثم $\\overrightarrow{PF}=\\frac34\\overrightarrow{PQ}$ ، ثم نضيفه إلى متجه موقع $P$.",
             "steps": [
-              "تقع ثلاث نقاط على استقامة واحدة إذا كان المتجهان المنطلقان من إحداها إلى الأخريين متوازيين (أحدهما مضاعف للآخر)",
-              "$\\overrightarrow{AB}=k\\,\\overrightarrow{AC}$: من المركبة الأولى $3=6k \\Rightarrow k=\\dfrac12$",
-              "تحقّق في الثالثة: $\\frac12(-4)=-2$ ✔",
-              "المركبة الثانية: $a+1=\\frac12(10)=5 \\Rightarrow a=4$"
+              "## أولًا: المتجه PQ",
+              "المتجه من النقطة $A$ إلى النقطة $B$: $\\overrightarrow{AB}=B-A$ (إحداثيات النهاية ناقص إحداثيات البداية)",
+              "$\\overrightarrow{PQ}=\\langle 6-2,\\ 5-(-3),\\ -7-5\\rangle=\\langle 4,\\,8,\\,-12\\rangle$",
+              "## ثانيًا: المتجه PF",
+              "$\\overrightarrow{PF}=\\frac34\\langle 4,\\,8,\\,-12\\rangle=\\langle 3,\\,6,\\,-9\\rangle$",
+              "## ثالثًا: موقع F",
+              "$\\langle 2,\\,-3,\\,5\\rangle+\\langle 3,\\,6,\\,-9\\rangle=\\langle 5,\\,3,\\,-4\\rangle$"
             ],
             "wrong": [
-              "نُقل الثابت بإشارة خطأ: من $a+1=5$ يكون $a=5-1=4$ لا $5+1$.",
-              "سُوّيت المركبة الثانية $a+1$ بالمركبة الأولى من $\\overrightarrow{AC}$ ($a+1=6$)؛ التوازي يقارن كلّ مركبة بنظيرتها وبالعامل نفسه.",
-              "نُسي العامل $k$: أُخذ $a+1=10$ كأنّ $\\overrightarrow{AB}=\\overrightarrow{AC}$؛ لكنّ المركبتين الأولى والثالثة تعطيان $k=\\frac12$.",
-              null
+              "هذا $\\overrightarrow{PQ}$ كاملًا، لا متجه موقع $F$.",
+              null,
+              "هذا $\\overrightarrow{PF}$ ؛ نُسي إضافة متجه موقع $P$.",
+              "أُضيف $\\langle 3,-6,9\\rangle$ بإشارتين خطأ في المركبتين الثانية والثالثة؛ والصحيح $\\overrightarrow{PF}=\\langle 3,6,-9\\rangle$."
             ]
           },
-          "pattern": "النقاط على استقامة واحدة"
+          "pattern": "تقسيم قطعة مستقيمة بنسبة"
+        },
+        {
+          "id": "n7q21",
+          "lesson": "u6-l1",
+          "difficulty": "medium",
+          "tag": "المتجهات: المقدار والوحدة والنقاط",
+          "text": "إذا كان: $G(-1,\\,4,\\,2),\\ H(7,\\,3,\\,6)$ ، فإنّ متجه الوحدة الذي في اتجاه $\\overrightarrow{GH}$ هو:",
+          "options": [
+            "$\\langle \\frac{8}{9},\\,- \\frac{1}{9},\\,\\frac{4}{9}\\rangle$",
+            "$\\langle - \\frac{8}{9},\\,\\frac{1}{9},\\,- \\frac{4}{9}\\rangle$",
+            "$\\langle 8,\\,-1,\\,4\\rangle$",
+            "$\\langle -8,\\,1,\\,-4\\rangle$"
+          ],
+          "answer": 0,
+          "solution": "$\\overrightarrow{GH}=\\langle 8,\\,-1,\\,4\\rangle$ ، و $|\\overrightarrow{GH}|=\\sqrt{64+1+16}=9$ ، فمتجه الوحدة $\\left\\langle\\frac89,-\\frac19,\\frac49\\right\\rangle$",
+          "explain": {
+            "idea": "متجه الوحدة هو المتجه مقسومًا على مقداره، والمتجه المطلوب $\\overrightarrow{GH}=H-G$.",
+            "steps": [
+              "## أولًا: المتجه GH",
+              "المتجه من النقطة $A$ إلى النقطة $B$: $\\overrightarrow{AB}=B-A$ (إحداثيات النهاية ناقص إحداثيات البداية)",
+              "$\\overrightarrow{GH}=\\langle 7-(-1),\\ 3-4,\\ 6-2\\rangle=\\langle 8,\\,-1,\\,4\\rangle$",
+              "## ثانيًا: المقدار",
+              "مقدار المتجه $\\langle a,b,c\\rangle$ هو $\\sqrt{a^2+b^2+c^2}$",
+              "$|\\overrightarrow{GH}|=\\sqrt{64+1+16}=\\sqrt{81}=9$",
+              "## ثالثًا: متجه الوحدة",
+              "متجه الوحدة في اتجاه $\\vec{\\mathbf{v}}$ هو $\\dfrac{\\vec{\\mathbf{v}}}{|\\vec{\\mathbf{v}}|}$ (نقسم كل مركبة على المقدار)، ومقداره دائمًا $1$",
+              "$\\left\\langle \\dfrac89,\\,-\\dfrac19,\\,\\dfrac49\\right\\rangle$"
+            ],
+            "wrong": [
+              null,
+              "هذا متجه الوحدة في اتجاه $\\overrightarrow{HG}$ (طُرح $H$ من $G$).",
+              "هذا $\\overrightarrow{GH}$ نفسه ومقداره $9$ لا $1$؛ بقيت القسمة على المقدار.",
+              "خطآن: الاتجاه $\\overrightarrow{HG}$ ، ولا قسمة على المقدار."
+            ]
+          },
+          "pattern": "متجه الوحدة"
         },
         {
           "id": "n7q18",
@@ -6790,40 +7054,6 @@ const mocks: MockSet = {
           "pattern": "المتجهات في الأشكال الهندسية والنسبة"
         },
         {
-          "id": "n7q19",
-          "lesson": "u6-l1",
-          "difficulty": "medium",
-          "tag": "المتجهات: المقدار والوحدة والنقاط",
-          "text": "إذا كان متجه الموقع للنقطة $P$ هو $\\langle 2,\\,-3,\\,5\\rangle$ ، وكان متجه الموقع للنقطة $Q$ هو $\\langle 6,\\,5,\\,-7\\rangle$ ، فإنّ متجه الموقع للنقطة $F$ التي تقع على $\\overline{PQ}$ ، حيث: $\\overrightarrow{PF}=\\frac{3}{4}\\overrightarrow{PQ}$ هو:",
-          "options": [
-            "$\\langle 4,\\,8,\\,-12\\rangle$",
-            "$\\langle 5,\\,3,\\,-4\\rangle$",
-            "$\\langle 3,\\,6,\\,-9\\rangle$",
-            "$\\langle 5,\\,-9,\\,14\\rangle$"
-          ],
-          "answer": 1,
-          "solution": "$\\overrightarrow{PQ}=\\langle 4,\\,8,\\,-12\\rangle$ ، و $\\overrightarrow{PF}=\\frac34\\overrightarrow{PQ}=\\langle 3,\\,6,\\,-9\\rangle$\nمتجه موقع $F$: $\\langle 2,-3,5\\rangle+\\langle 3,6,-9\\rangle=\\langle 5,\\,3,\\,-4\\rangle$",
-          "explain": {
-            "idea": "نجد $\\overrightarrow{PQ}$ ، ثم $\\overrightarrow{PF}=\\frac34\\overrightarrow{PQ}$ ، ثم نضيفه إلى متجه موقع $P$.",
-            "steps": [
-              "## أولًا: المتجه PQ",
-              "المتجه من النقطة $A$ إلى النقطة $B$: $\\overrightarrow{AB}=B-A$ (إحداثيات النهاية ناقص إحداثيات البداية)",
-              "$\\overrightarrow{PQ}=\\langle 6-2,\\ 5-(-3),\\ -7-5\\rangle=\\langle 4,\\,8,\\,-12\\rangle$",
-              "## ثانيًا: المتجه PF",
-              "$\\overrightarrow{PF}=\\frac34\\langle 4,\\,8,\\,-12\\rangle=\\langle 3,\\,6,\\,-9\\rangle$",
-              "## ثالثًا: موقع F",
-              "$\\langle 2,\\,-3,\\,5\\rangle+\\langle 3,\\,6,\\,-9\\rangle=\\langle 5,\\,3,\\,-4\\rangle$"
-            ],
-            "wrong": [
-              "هذا $\\overrightarrow{PQ}$ كاملًا، لا متجه موقع $F$.",
-              null,
-              "هذا $\\overrightarrow{PF}$ ؛ نُسي إضافة متجه موقع $P$.",
-              "أُضيف $\\langle 3,-6,9\\rangle$ بإشارتين خطأ في المركبتين الثانية والثالثة؛ والصحيح $\\overrightarrow{PF}=\\langle 3,6,-9\\rangle$."
-            ]
-          },
-          "pattern": "تقسيم قطعة مستقيمة بنسبة"
-        },
-        {
           "id": "n7q20",
           "lesson": "u6-l1",
           "difficulty": "easy",
@@ -6852,42 +7082,6 @@ const mocks: MockSet = {
             ]
           },
           "pattern": "العمليات على المتجهات"
-        },
-        {
-          "id": "n7q21",
-          "lesson": "u6-l1",
-          "difficulty": "medium",
-          "tag": "المتجهات: المقدار والوحدة والنقاط",
-          "text": "إذا كان: $G(-1,\\,4,\\,2),\\ H(7,\\,3,\\,6)$ ، فإنّ متجه الوحدة الذي في اتجاه $\\overrightarrow{GH}$ هو:",
-          "options": [
-            "$\\langle \\frac{8}{9},\\,- \\frac{1}{9},\\,\\frac{4}{9}\\rangle$",
-            "$\\langle - \\frac{8}{9},\\,\\frac{1}{9},\\,- \\frac{4}{9}\\rangle$",
-            "$\\langle 8,\\,-1,\\,4\\rangle$",
-            "$\\langle -8,\\,1,\\,-4\\rangle$"
-          ],
-          "answer": 0,
-          "solution": "$\\overrightarrow{GH}=\\langle 8,\\,-1,\\,4\\rangle$ ، و $|\\overrightarrow{GH}|=\\sqrt{64+1+16}=9$ ، فمتجه الوحدة $\\left\\langle\\frac89,-\\frac19,\\frac49\\right\\rangle$",
-          "explain": {
-            "idea": "متجه الوحدة هو المتجه مقسومًا على مقداره، والمتجه المطلوب $\\overrightarrow{GH}=H-G$.",
-            "steps": [
-              "## أولًا: المتجه GH",
-              "المتجه من النقطة $A$ إلى النقطة $B$: $\\overrightarrow{AB}=B-A$ (إحداثيات النهاية ناقص إحداثيات البداية)",
-              "$\\overrightarrow{GH}=\\langle 7-(-1),\\ 3-4,\\ 6-2\\rangle=\\langle 8,\\,-1,\\,4\\rangle$",
-              "## ثانيًا: المقدار",
-              "مقدار المتجه $\\langle a,b,c\\rangle$ هو $\\sqrt{a^2+b^2+c^2}$",
-              "$|\\overrightarrow{GH}|=\\sqrt{64+1+16}=\\sqrt{81}=9$",
-              "## ثالثًا: متجه الوحدة",
-              "متجه الوحدة في اتجاه $\\vec{\\mathbf{v}}$ هو $\\dfrac{\\vec{\\mathbf{v}}}{|\\vec{\\mathbf{v}}|}$ (نقسم كل مركبة على المقدار)، ومقداره دائمًا $1$",
-              "$\\left\\langle \\dfrac89,\\,-\\dfrac19,\\,\\dfrac49\\right\\rangle$"
-            ],
-            "wrong": [
-              null,
-              "هذا متجه الوحدة في اتجاه $\\overrightarrow{HG}$ (طُرح $H$ من $G$).",
-              "هذا $\\overrightarrow{GH}$ نفسه ومقداره $9$ لا $1$؛ بقيت القسمة على المقدار.",
-              "خطآن: الاتجاه $\\overrightarrow{HG}$ ، ولا قسمة على المقدار."
-            ]
-          },
-          "pattern": "متجه الوحدة"
         },
         {
           "id": "n7q22",
@@ -6952,37 +7146,35 @@ const mocks: MockSet = {
           "pattern": "تقاطع مستقيم مع مستوى إحداثي"
         },
         {
-          "id": "n7q24",
-          "lesson": "u6-l3",
-          "difficulty": "hard",
-          "tag": "الضرب القياسي والزوايا",
-          "text": "إذا كانت $D,\\ E,\\ F$ ثلاث نقاط في الفضاء، وكان: $\\overrightarrow{DE}=\\langle 2,\\,-1,\\,4\\rangle$ ، و $\\overrightarrow{FE}=\\langle 4,\\,-3,\\,1\\rangle$ ، فإنّ $\\overrightarrow{DE}\\cdot\\overrightarrow{DF}$ يساوي:",
+          "id": "n7q17",
+          "lesson": "u6-l1",
+          "difficulty": "medium",
+          "tag": "التوازي والاستقامة",
+          "text": "إذا كانت $A,\\ B,\\ C$ ثلاث نقاط في الفضاء، وكان: $\\overrightarrow{AB}=\\langle 3,\\,a+1,\\,-2\\rangle$ ، و $\\overrightarrow{AC}=\\langle 6,\\,10,\\,-4\\rangle$ ، فإنّ قيمة $a$ التي تجعل النقاط $A,\\ B,\\ C$ تقع على استقامة واحدة هي:",
           "options": [
-            "$-6$",
-            "$15$",
             "$6$",
-            "$-15$"
+            "$5$",
+            "$9$",
+            "$4$"
           ],
-          "answer": 2,
-          "solution": "$\\overrightarrow{DF}=\\overrightarrow{DE}+\\overrightarrow{EF}=\\overrightarrow{DE}-\\overrightarrow{FE}=\\langle -2,\\,2,\\,3\\rangle$\n$\\overrightarrow{DE}\\cdot\\overrightarrow{DF}=-4-2+12=6$",
+          "answer": 3,
+          "solution": "$\\overrightarrow{AB}=k\\overrightarrow{AC}$: من المركبة الأولى $3=6k \\Rightarrow k=\\frac12$ (وتتحقّق في الثالثة: $-2=\\frac12(-4)$)\n$a+1=\\frac12(10)=5 \\Rightarrow a=4$",
           "explain": {
-            "idea": "نكوّن $\\overrightarrow{DF}$ من المتجهين المعطيين: $\\overrightarrow{DF}=\\overrightarrow{DE}+\\overrightarrow{EF}=\\overrightarrow{DE}-\\overrightarrow{FE}$ ، ثم نضرب ضربًا قياسيًّا.",
+            "idea": "تقع النقاط على استقامة واحدة إذا كان $\\overrightarrow{AB}$ مضاعفًا لـ $\\overrightarrow{AC}$؛ نجد العامل من مركبتين معلومتين، ثم نطبّقه على المركبة التي فيها $a$.",
             "steps": [
-              "## أولًا: المتجه DF",
-              "$\\overrightarrow{EF}=-\\overrightarrow{FE}=\\langle -4,\\,3,\\,-1\\rangle$",
-              "$\\overrightarrow{DF}=\\overrightarrow{DE}+\\overrightarrow{EF}=\\langle 2-4,\\ -1+3,\\ 4-1\\rangle=\\langle -2,\\,2,\\,3\\rangle$",
-              "## ثانيًا: الضرب القياسي",
-              "الضرب القياسي: $\\langle a_1,a_2,a_3\\rangle\\cdot\\langle b_1,b_2,b_3\\rangle=a_1b_1+a_2b_2+a_3b_3$ ، وأيضًا $\\vec{\\mathbf{u}}\\cdot\\vec{\\mathbf{v}}=|\\vec{\\mathbf{u}}||\\vec{\\mathbf{v}}|\\cos\\theta$ ، والمتجهان متعامدان إذا كان ضربهما القياسي صفرًا",
-              "$\\overrightarrow{DE}\\cdot\\overrightarrow{DF}=(2)(-2)+(-1)(2)+(4)(3)=-4-2+12=6$"
+              "تقع ثلاث نقاط على استقامة واحدة إذا كان المتجهان المنطلقان من إحداها إلى الأخريين متوازيين (أحدهما مضاعف للآخر)",
+              "$\\overrightarrow{AB}=k\\,\\overrightarrow{AC}$: من المركبة الأولى $3=6k \\Rightarrow k=\\dfrac12$",
+              "تحقّق في الثالثة: $\\frac12(-4)=-2$ ✔",
+              "المركبة الثانية: $a+1=\\frac12(10)=5 \\Rightarrow a=4$"
             ],
             "wrong": [
-              "طُرح بالترتيب المعكوس: $\\overrightarrow{FE}-\\overrightarrow{DE}=\\overrightarrow{FD}$ ، وهو عكس $\\overrightarrow{DF}$ ، فانعكست الإشارة.",
-              "هذا $\\overrightarrow{DE}\\cdot\\overrightarrow{FE}$: استُعمل المتجه المعطى مباشرة دون تكوين $\\overrightarrow{DF}$.",
-              null,
-              "هذا $\\overrightarrow{DE}\\cdot\\overrightarrow{EF}$: عُكس $\\overrightarrow{FE}$ فقط دون تكوين $\\overrightarrow{DF}$."
+              "نُقل الثابت بإشارة خطأ: من $a+1=5$ يكون $a=5-1=4$ لا $5+1$.",
+              "سُوّيت المركبة الثانية $a+1$ بالمركبة الأولى من $\\overrightarrow{AC}$ ($a+1=6$)؛ التوازي يقارن كلّ مركبة بنظيرتها وبالعامل نفسه.",
+              "نُسي العامل $k$: أُخذ $a+1=10$ كأنّ $\\overrightarrow{AB}=\\overrightarrow{AC}$؛ لكنّ المركبتين الأولى والثالثة تعطيان $k=\\frac12$.",
+              null
             ]
           },
-          "pattern": "الضرب القياسي ومتجهات بين نقاط"
+          "pattern": "النقاط على استقامة واحدة"
         },
         {
           "id": "n7q25",
@@ -7197,6 +7389,38 @@ const mocks: MockSet = {
         8,
         7,
         7
+      ],
+      "sourceOrder": [
+        5,
+        14,
+        7,
+        1,
+        15,
+        2,
+        0,
+        4,
+        8,
+        12,
+        3,
+        10,
+        11,
+        13,
+        9,
+        6,
+        23,
+        18,
+        20,
+        17,
+        19,
+        21,
+        22,
+        16,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29
       ]
     },
     {
@@ -7238,38 +7462,176 @@ const mocks: MockSet = {
           "pattern": "تكامل الاقترانات المثلثية"
         },
         {
-          "id": "n8q2",
-          "lesson": "u5-l1",
-          "difficulty": "easy",
-          "tag": "تكامل الاقترانات الخاصة",
-          "text": "ناتج: $\\displaystyle\\int\\left(3e^{2x}+3^{2x}\\right)dx$ هو:",
+          "id": "n8q9",
+          "lesson": "u5-l2",
+          "difficulty": "medium",
+          "tag": "التكامل بالتعويض",
+          "text": "قيمة: $\\displaystyle\\int_{-3}^{0}\\sqrt{9x^{2}-x^{4}}\\,dx$ هي:",
           "options": [
-            "$\\frac{3e^{2x}}{2}+\\frac{3^{2x}}{2\\ln 3}+C$",
-            "$\\frac{3e^{2x}}{2}+\\frac{3^{2x}}{\\ln 3}+C$",
-            "$\\frac{e^{2x}}{2}+\\frac{3^{2x}}{2\\ln 3}+C$",
-            "$\\frac{e^{2x}}{2}+\\frac{3^{2x}}{\\ln 3}+C$"
+            "$-9$",
+            "$18$",
+            "$-18$",
+            "$9$"
           ],
-          "answer": 0,
-          "solution": "$\\displaystyle\\int3e^{2x}dx=\\frac{3e^{2x}}{2}$ ، و $\\displaystyle\\int3^{2x}dx=\\frac{3^{2x}}{2\\ln3}$ ، إذن الناتج $\\dfrac{3e^{2x}}{2}+\\dfrac{3^{2x}}{2\\ln3}+C$",
+          "answer": 3,
+          "solution": "$\\sqrt{9x^2-x^4}=|x|\\sqrt{9-x^2}=-x\\sqrt{9-x^2}$ في $[-3,0]$\n$u=9-x^2$: $\\displaystyle\\int_{-3}^0-x\\sqrt{9-x^2}\\,dx=\\frac12\\int_0^9u^{\\frac12}du=\\frac13\\left[u^{\\frac32}\\right]_0^9=9$",
           "explain": {
-            "idea": "نكامل كل حدّ وحده: في $e^{kx}$ نقسم على $k$ ، وفي $a^{kx}$ نقسم على $k\\ln a$.",
+            "idea": "نُخرج $x^2$ من الجذر فيظهر $|x|$؛ وعلى فترة سالبة $|x|=-x$ ، ثم نعوّض ونغيّر الحدود.",
             "steps": [
-              "## الحدّ الأول",
-              "$\\displaystyle\\int3e^{2x}\\,dx=3\\cdot\\frac{e^{2x}}{2}=\\frac{3e^{2x}}{2}$ (المعامل $3$ يبقى، ونقسم على $2$)",
-              "## الحدّ الثاني",
-              "تكامل الاقتران الأسّي: $\\displaystyle\\int a^{x}\\,dx=\\frac{a^{x}}{\\ln a}+C$ ، وإذا كان الأس $kx+b$ نقسم أيضًا على معامل $x$: $\\displaystyle\\int a^{kx+b}\\,dx=\\frac{a^{kx+b}}{k\\ln a}+C$",
-              "$\\displaystyle\\int3^{2x}\\,dx=\\frac{3^{2x}}{2\\ln3}$",
-              "الناتج: $\\dfrac{3e^{2x}}{2}+\\dfrac{3^{2x}}{2\\ln3}+C$"
+              "## أولًا: تبسيط الجذر",
+              "$\\sqrt{9x^2-x^4}=\\sqrt{x^2(9-x^2)}=\\sqrt{x^2}\\,\\sqrt{9-x^2}=|x|\\sqrt{9-x^2}$",
+              "في $[-3,0]$ تكون $x\\le0$ ، إذن $|x|=-x$ ، والمقدار $-x\\sqrt{9-x^2}$",
+              "## ثانيًا: التعويض",
+              "في التكامل المحدود بالتعويض نغيّر الحدود أيضًا: نعوّض كل حدّ من حدود $x$ في علاقة $u$ ، فلا نحتاج إلى الرجوع إلى $x$",
+              "$u=9-x^2$ ، $du=-2x\\,dx$ ، أي $-x\\,dx=\\frac12du$",
+              "الحدود: $x=-3$ ← $u=0$ ، و $x=0$ ← $u=9$",
+              "$\\displaystyle\\frac12\\int_0^9u^{\\frac12}\\,du=\\frac12\\cdot\\frac23\\left[u^{\\frac32}\\right]_0^9=\\frac13(27-0)=9$"
             ],
             "wrong": [
+              "أُخذ $\\sqrt{x^2}=x$؛ لكن $x$ سالبة في الفترة، فالصحيح $|x|=-x$ (والمقدار تحت التكامل موجب فلا يكون تكامله سالبًا).",
+              "نُسي العامل $\\frac12$ الذي يأتي من $-x\\,dx=\\frac12du$.",
+              "خطآن: $\\sqrt{x^2}=x$ ، ونسيان العامل $\\frac12$.",
+              null
+            ],
+            "tip": "المقدار تحت التكامل موجب، فالناتج يجب أن يكون موجبًا؛ أيّ بديل سالب يُستبعد فورًا."
+          },
+          "pattern": "التكامل المحدود بالتعويض"
+        },
+        {
+          "id": "n8q6",
+          "lesson": "u5-l2",
+          "difficulty": "easy",
+          "tag": "التكامل بالتعويض",
+          "text": "ناتج: $\\displaystyle\\int x^{6}\\left(1-\\frac{1}{x}\\right)^{6}\\,dx$ هو:",
+          "options": [
+            "$\\frac{1}{6}(x-1)^{6}+C$",
+            "$\\frac{1}{7}x^{7}-\\frac{1}{6}x^{6}+C$",
+            "$\\frac{1}{7}x^{7}+\\frac{1}{6}x^{6}+C$",
+            "$\\frac{1}{7}(x-1)^{7}+C$"
+          ],
+          "answer": 3,
+          "solution": "$x^6\\left(1-\\frac1x\\right)^6=\\left(x-1\\right)^6$ ، إذن $\\displaystyle\\int(x-1)^6dx=\\frac17(x-1)^7+C$",
+          "explain": {
+            "idea": "نُدخل $x^6$ داخل القوس قبل أيّ شيء: $x\\left(1-\\frac1x\\right)=x-1$ ، فيصير المقدار قوة لمقدار خطي.",
+            "steps": [
+              "$x^6\\left(1-\\frac1x\\right)^6=\\left(x\\left(1-\\frac1x\\right)\\right)^6=(x-1)^6$",
+              "قاعدة القوة في التكامل: $\\displaystyle\\int x^n\\,dx=\\frac{x^{n+1}}{n+1}+C$ (نزيد الأس واحدًا ونقسم على الأس الجديد)، بشرط $n\\neq-1$",
+              "$\\displaystyle\\int(x-1)^6\\,dx=\\frac{(x-1)^7}{7}+C$ (مشتقة $x-1$ تساوي $1$ ، فلا عامل إضافي)"
+            ],
+            "quick": "اشتقّي $\\frac17(x-1)^7$: يعطي $(x-1)^6=x^6\\left(1-\\frac1x\\right)^6$ ✔",
+            "wrong": [
+              "لم يُرفع الأس: قاعدة القوة تزيد الأس إلى $7$ ثم تقسم عليه.",
+              "أُهمل أس القوس فصار المقدار $x^6\\left(1-\\frac1x\\right)=x^6-x^5$؛ لكن القوس مرفوع للقوة $6$.",
+              "أُهمل أس القوس، ثم أُخطئ في الإشارة أيضًا: $x^6\\left(1-\\frac1x\\right)=x^6-x^5$ لا $x^6+x^5$.",
+              null
+            ]
+          },
+          "pattern": "التكامل بالتعويض بعد التبسيط"
+        },
+        {
+          "id": "n8q13",
+          "lesson": "u5-l4",
+          "difficulty": "medium",
+          "tag": "التكامل بالأجزاء",
+          "text": "قيمة: $\\displaystyle\\int_{0}^{1}x\\,2^{x}\\,dx$ هي:",
+          "options": [
+            "$\\frac{2\\ln 2+1}{(\\ln 2)^{2}}$",
+            "$\\frac{2\\ln 2-1}{(\\ln 2)^{2}}$",
+            "$\\frac{2\\ln 2-2}{(\\ln 2)^{2}}$",
+            "$\\frac{2\\ln 2+2}{(\\ln 2)^{2}}$"
+          ],
+          "answer": 1,
+          "solution": "بالأجزاء: $\\displaystyle\\int x2^xdx=\\frac{x2^x}{\\ln2}-\\frac{2^x}{(\\ln2)^2}$ ، و $\\left[\\dfrac{x2^x}{\\ln2}-\\dfrac{2^x}{(\\ln2)^2}\\right]_0^1=\\dfrac{2}{\\ln2}-\\dfrac{2}{(\\ln2)^2}+\\dfrac{1}{(\\ln2)^2}=\\dfrac{2\\ln2-1}{(\\ln2)^2}$",
+          "explain": {
+            "idea": "حاصل ضرب $x$ في اقتران أسّي ← بالأجزاء، ثم نعوّض الحدّين، وننتبه إلى أن الحدّ السفلي لا يعطي صفرًا لأنّ $2^0=1$.",
+            "steps": [
+              "التكامل بالأجزاء: $\\displaystyle\\int u\\,dv=uv-\\int v\\,du$ ، ونختار $u$ الحدّ الذي يصبح أبسط بالاشتقاق ($\\ln x$ أولًا، ثم كثير الحدود، ثم المثلثي أو الأسّي)",
+              "$u=x$ ، $dv=2^x\\,dx$ ، فيكون $du=dx$ و $v=\\dfrac{2^x}{\\ln2}$",
+              "$\\displaystyle\\int x\\,2^x\\,dx=\\frac{x\\,2^x}{\\ln2}-\\int\\frac{2^x}{\\ln2}\\,dx=\\frac{x\\,2^x}{\\ln2}-\\frac{2^x}{(\\ln2)^2}$",
+              "## التعويض",
+              "عند $1$: $\\dfrac{2}{\\ln2}-\\dfrac{2}{(\\ln2)^2}$",
+              "عند $0$: $0-\\dfrac{2^0}{(\\ln2)^2}=-\\dfrac{1}{(\\ln2)^2}$",
+              "الفرق: $\\dfrac{2}{\\ln2}-\\dfrac{2}{(\\ln2)^2}+\\dfrac{1}{(\\ln2)^2}=\\dfrac{2}{\\ln2}-\\dfrac{1}{(\\ln2)^2}=\\dfrac{2\\ln2-1}{(\\ln2)^2}$"
+            ],
+            "wrong": [
+              "خطأ في إشارة الحدّ الثاني من قانون الأجزاء ($-\\int v\\,du$).",
               null,
-              "نُسي معامل $x$ (وهو $2$) في تكامل $3^{2x}$؛ المقام الصحيح $2\\ln3$.",
-              "ضاع المعامل $3$ أمام $e^{2x}$: $\\int3e^{2x}\\,dx=\\frac{3e^{2x}}{2}$ لا $\\frac{e^{2x}}{2}$.",
-              "خطآن معًا: ضاع المعامل $3$ ، ونُسي العامل $2$ في مقام الحدّ الثاني."
+              "نُسي تعويض الحدّ السفلي: عند $x=0$ يبقى $-\\frac{2^0}{(\\ln2)^2}=-\\frac{1}{(\\ln2)^2}$ (ولاحظي أن قيمة هذا البديل سالبة لأنّ $2\\ln2<2$ ، والمقدار $x\\,2^x$ موجب على $[0,1]$).",
+              "خطآن: إشارة الحدّ الثاني، ونسيان الحدّ السفلي."
+            ]
+          },
+          "pattern": "التكامل المحدود بالأجزاء"
+        },
+        {
+          "id": "n8q8",
+          "lesson": "u5-l2",
+          "difficulty": "easy",
+          "tag": "التكامل بالتعويض",
+          "text": "ناتج: $\\displaystyle\\int \\frac{e^{x}}{(2+e^{x})^{4}}\\,dx$ هو:",
+          "options": [
+            "$\\frac{1}{3(2+e^{x})^{3}}+C$",
+            "$-\\frac{1}{3(2+e^{x})^{3}}+C$",
+            "$-\\frac{3}{(2+e^{x})^{3}}+C$",
+            "$\\frac{3}{(2+e^{x})^{3}}+C$"
+          ],
+          "answer": 1,
+          "solution": "$u=2+e^x \\Rightarrow du=e^xdx$: $\\displaystyle\\int u^{-4}du=\\frac{u^{-3}}{-3}+C=-\\frac{1}{3(2+e^x)^3}+C$",
+          "explain": {
+            "idea": "البسط $e^x$ هو مشتقة ما داخل القوس $2+e^x$ ← تعويض، ثم قاعدة القوة بأس سالب.",
+            "steps": [
+              "خطوات التكامل بالتعويض: نختار $u$ (غالبًا ما داخل القوس أو الجذر أو الأس، بحيث تظهر مشتقته في التكامل)، نحسب $du$ ، نحوّل التكامل كله إلى $u$ ، نكامل، ثم نرجع إلى $x$",
+              "$u=2+e^x$ ، $du=e^x\\,dx$",
+              "$\\displaystyle\\int\\frac{du}{u^4}=\\int u^{-4}\\,du=\\frac{u^{-3}}{-3}=-\\frac{1}{3u^3}$",
+              "الناتج: $-\\dfrac{1}{3(2+e^x)^3}+C$"
+            ],
+            "wrong": [
+              "ضاعت الإشارة السالبة الناتجة من القسمة على الأس الجديد $-3$.",
+              null,
+              "في قاعدة القوة نقسم على الأس الجديد $-3$ ، لا نضرب فيه.",
+              "خطآن: الضرب في $3$ بدل القسمة عليه، وضياع الإشارة السالبة."
             ],
             "tip": "للتحقّق من أيّ تكامل غير محدود: اشتقّي الناتج، فيجب أن يعطي المقدار الذي داخل التكامل."
           },
-          "pattern": "تكامل الاقتران الأسي"
+          "pattern": "التكامل بالتعويض"
+        },
+        {
+          "id": "n8q15",
+          "lesson": "u5-l5",
+          "difficulty": "hard",
+          "tag": "المساحات والحجوم",
+          "text": "اعتمادًا على التمثيل البياني الآتي الذي يُبيّن منحنى الاقتران: $f(x)=\\sqrt{x\\sin x}$ ، فإنّ حجم المُجسَّم الناتج من دوران المنطقة المُظلَّلة حول المحور $x$ بالوحدات المكعّبة هو:",
+          "options": [
+            "$\\frac{\\pi^{3}}{2}$",
+            "$\\pi$",
+            "$\\frac{\\pi^{2}}{2}$",
+            "$\\pi^{2}$"
+          ],
+          "answer": 3,
+          "solution": "المنحنى يقطع المحور $x$ عند $x=0$ و $x=\\pi$ ، و $V=\\pi\\displaystyle\\int_0^{\\pi}x\\sin x\\,dx=\\pi\\big[-x\\cos x+\\sin x\\big]_0^{\\pi}=\\pi(\\pi)=\\pi^2$",
+          "explain": {
+            "idea": "حجم الدوران حول المحور $x$: $V=\\pi\\int f^2\\,dx$ ، والتربيع يزيل الجذر؛ وحدود التكامل نقاط تقاطع المنحنى مع المحور $x$ (غير مكتوبة على الشكل).",
+            "steps": [
+              "الحجم الدوراني حول المحور $x$: $V=\\pi\\displaystyle\\int_a^b \\big(f(x)\\big)^2\\,dx$ ، وبين منحنيين (طريقة الحلقات): $V=\\pi\\displaystyle\\int_a^b\\left(R^2-r^2\\right)dx$ حيث $R$ البعيد عن المحور و $r$ القريب",
+              "## أولًا: حدود التكامل",
+              "$f(x)=0$ عندما $x\\sin x=0$ ، أي $x=0$ أو $\\sin x=0$ ، وأوّل صفر موجب للجيب $x=\\pi$",
+              "المنطقة المظلّلة من $x=0$ إلى $x=\\pi$",
+              "## ثانيًا: التكامل",
+              "$V=\\pi\\displaystyle\\int_0^{\\pi}\\left(\\sqrt{x\\sin x}\\right)^2dx=\\pi\\int_0^{\\pi}x\\sin x\\,dx$",
+              "التكامل بالأجزاء: $\\displaystyle\\int u\\,dv=uv-\\int v\\,du$ ، ونختار $u$ الحدّ الذي يصبح أبسط بالاشتقاق ($\\ln x$ أولًا، ثم كثير الحدود، ثم المثلثي أو الأسّي)",
+              "$u=x$ ، $dv=\\sin x\\,dx$ ، $v=-\\cos x$: $\\displaystyle\\int x\\sin x\\,dx=-x\\cos x+\\int\\cos x\\,dx=-x\\cos x+\\sin x$",
+              "عند $\\pi$: $-\\pi\\cos\\pi+\\sin\\pi=-\\pi(-1)+0=\\pi$ ، وعند $0$: $0+0=0$",
+              "$V=\\pi\\times\\pi=\\pi^2$"
+            ],
+            "wrong": [
+              "كُومل حاصل الضرب عاملًا عاملًا: $\\int x\\sin x\\,dx\\neq\\frac{x^2}{2}\\cdot(-\\cos x)$ ؛ حاصل الضرب يُكامل بالأجزاء.",
+              "هذه قيمة $\\displaystyle\\int_0^{\\pi}x\\sin x\\,dx$ وحدها؛ نُسي ضربها في $\\pi$ من قانون الحجم.",
+              "خطآن: تكامل حاصل الضرب عاملًا عاملًا، ونسيان $\\pi$ في قانون الحجم.",
+              null
+            ],
+            "tip": "انتبهي: $\\cos\\pi=-1$ لا $1$؛ هذه أكثر نقطة يُخطأ فيها عند التعويض."
+          },
+          "figure": "fig/n8q15.svg",
+          "pattern": "الحجوم الدورانية من الشكل"
         },
         {
           "id": "n8q3",
@@ -7307,6 +7669,38 @@ const mocks: MockSet = {
             ]
           },
           "pattern": "التكامل المحدود: القيمة المطلقة"
+        },
+        {
+          "id": "n8q11",
+          "lesson": "u5-l3",
+          "difficulty": "medium",
+          "tag": "التكامل بالكسور الجزئية",
+          "text": "ناتج: $\\displaystyle\\int \\frac{3x+1}{x-x^{2}}\\,dx$ هو:",
+          "options": [
+            "$\\ln|x|+4\\ln|1-x|+C$",
+            "$\\ln|x|-4\\ln|1-x|+C$",
+            "$\\ln|x-x^{2}|+C$",
+            "$-\\ln|x-x^{2}|+C$"
+          ],
+          "answer": 1,
+          "solution": "$\\dfrac{3x+1}{x(1-x)}=\\dfrac{A}{x}+\\dfrac{B}{1-x}$ ، عند $x=0$: $A=1$ ، عند $x=1$: $B=4$\nو $\\displaystyle\\int\\frac{4}{1-x}dx=-4\\ln|1-x|$ ، إذن الناتج $\\ln|x|-4\\ln|1-x|+C$",
+          "explain": {
+            "idea": "المقام $x-x^2=x(1-x)$ ، فنجزّئ إلى كسرين، وننتبه إلى أن تكامل $\\frac{1}{1-x}$ تظهر فيه إشارة سالبة.",
+            "steps": [
+              "الكسور الجزئية: نحلّل المقام، نكتب كسرًا لكل عامل، نضرب الطرفين في المقام، ثم نعوّض بأصفار العوامل لإيجاد الثوابت؛ وتكامل $\\dfrac{A}{x-a}$ هو $A\\ln|x-a|$",
+              "$\\dfrac{3x+1}{x(1-x)}=\\dfrac{A}{x}+\\dfrac{B}{1-x}$ ، أي $3x+1=A(1-x)+Bx$",
+              "عند $x=0$: $1=A$ ، وعند $x=1$: $4=B$",
+              "$\\displaystyle\\int\\frac{4}{1-x}\\,dx=-4\\ln|1-x|$ (معامل $x$ داخل $1-x$ هو $-1$)",
+              "الناتج: $\\ln|x|-4\\ln|1-x|+C$"
+            ],
+            "wrong": [
+              "نُسيت الإشارة السالبة التي يأتي بها معامل $x$ في $1-x$.",
+              null,
+              "$\\ln|x-x^2|$ يصحّ لو كان البسط مشتقة المقام $1-2x$ ، والبسط هنا $3x+1$.",
+              "حتى مع الإشارة السالبة، البسط $3x+1$ ليس $-(1-2x)=2x-1$ ؛ فلا بدّ من الكسور الجزئية."
+            ]
+          },
+          "pattern": "التكامل بالكسور الجزئية: عوامل خطية"
         },
         {
           "id": "n8q4",
@@ -7379,206 +7773,74 @@ const mocks: MockSet = {
           "pattern": "الحركة: المسافة الكلية من السرعة"
         },
         {
-          "id": "n8q6",
-          "lesson": "u5-l2",
-          "difficulty": "easy",
-          "tag": "التكامل بالتعويض",
-          "text": "ناتج: $\\displaystyle\\int x^{6}\\left(1-\\frac{1}{x}\\right)^{6}\\,dx$ هو:",
+          "id": "n8q14",
+          "lesson": "u5-l5",
+          "difficulty": "medium",
+          "tag": "تطبيقات الحركة",
+          "text": "يُبيّن الشكل الآتي منحنى السرعة – الزمن لجسم يتحرّك على المحور $x$ في الفترة الزمنية $[0,\\,6]$. إذا بدأ الجسم الحركة من $x=2$ عندما $t=0$ ، فإنّ المسافة التي قطعها الجسم في الفترة الزمنية المُعطاة هي:",
           "options": [
-            "$\\frac{1}{6}(x-1)^{6}+C$",
-            "$\\frac{1}{7}x^{7}-\\frac{1}{6}x^{6}+C$",
-            "$\\frac{1}{7}x^{7}+\\frac{1}{6}x^{6}+C$",
-            "$\\frac{1}{7}(x-1)^{7}+C$"
+            "$4\\ \\text{m}$",
+            "$6\\ \\text{m}$",
+            "$10\\ \\text{m}$",
+            "$7\\ \\text{m}$"
           ],
-          "answer": 3,
-          "solution": "$x^6\\left(1-\\frac1x\\right)^6=\\left(x-1\\right)^6$ ، إذن $\\displaystyle\\int(x-1)^6dx=\\frac17(x-1)^7+C$",
+          "answer": 2,
+          "solution": "المساحة تحت محور $t$: $2(1)+\\frac12(1)(2)=3$ ، وفوقه: $\\frac12(1)(2)+3(2)=7$\nالمسافة $=3+7=10\\ \\text{m}$ (الموقع الابتدائي لا يدخل في حساب المسافة)",
           "explain": {
-            "idea": "نُدخل $x^6$ داخل القوس قبل أيّ شيء: $x\\left(1-\\frac1x\\right)=x-1$ ، فيصير المقدار قوة لمقدار خطي.",
+            "idea": "المسافة = مجموع المساحات بين المنحنى ومحور $t$ (كلها تُحسب موجبة)، والموقع الابتدائي لا يدخل في حسابها.",
             "steps": [
-              "$x^6\\left(1-\\frac1x\\right)^6=\\left(x\\left(1-\\frac1x\\right)\\right)^6=(x-1)^6$",
-              "قاعدة القوة في التكامل: $\\displaystyle\\int x^n\\,dx=\\frac{x^{n+1}}{n+1}+C$ (نزيد الأس واحدًا ونقسم على الأس الجديد)، بشرط $n\\neq-1$",
-              "$\\displaystyle\\int(x-1)^6\\,dx=\\frac{(x-1)^7}{7}+C$ (مشتقة $x-1$ تساوي $1$ ، فلا عامل إضافي)"
+              "من منحنى السرعة – الزمن: الإزاحة = المساحة فوق محور $t$ − المساحة تحته، والمسافة = مجموع المساحتين، والموقع النهائي = الموقع الابتدائي + الإزاحة",
+              "## أولًا: القطع",
+              "من $0$ إلى $1$: مستطيل تحت المحور، مساحته $1\\times2=2$",
+              "من $1$ إلى $2$: مثلث تحت المحور، مساحته $\\frac12\\times1\\times2=1$",
+              "من $2$ إلى $3$: مثلث فوق المحور، مساحته $\\frac12\\times1\\times2=1$",
+              "من $3$ إلى $6$: مستطيل فوق المحور، مساحته $3\\times2=6$",
+              "## ثانيًا: المسافة",
+              "المسافة: $2+1+1+6=10\\ \\text{m}$"
             ],
-            "quick": "اشتقّي $\\frac17(x-1)^7$: يعطي $(x-1)^6=x^6\\left(1-\\frac1x\\right)^6$ ✔",
             "wrong": [
-              "لم يُرفع الأس: قاعدة القوة تزيد الأس إلى $7$ ثم تقسم عليه.",
-              "أُهمل أس القوس فصار المقدار $x^6\\left(1-\\frac1x\\right)=x^6-x^5$؛ لكن القوس مرفوع للقوة $6$.",
-              "أُهمل أس القوس، ثم أُخطئ في الإشارة أيضًا: $x^6\\left(1-\\frac1x\\right)=x^6-x^5$ لا $x^6+x^5$.",
-              null
+              "هذه الإزاحة: $(1+6)-(2+1)=4$؛ الإزاحة تطرح ما تحت المحور، والمسافة تجمعه.",
+              "هذا الموقع النهائي: $2+4=6$؛ المطلوب المسافة لا الموقع.",
+              null,
+              "هذه المساحة فوق المحور فقط ($1+6$)؛ نُسي ما تحته ($2+1$)."
+            ],
+            "tip": "$x=2$ معلومة زائدة هنا: تلزم للموقع النهائي فقط، لا للمسافة."
+          },
+          "figure": "fig/n8q14.svg",
+          "pattern": "الحركة من منحنى السرعة–الزمن"
+        },
+        {
+          "id": "n8q16",
+          "lesson": "u5-l6",
+          "difficulty": "easy",
+          "tag": "المعادلات التفاضلية",
+          "text": "الحلّ الخاص للمعادلة التفاضلية: $dy=\\csc x\\cot x\\,dx$ ، الذي يُحقّق النقطة $\\left(\\frac{\\pi}{2},\\,3\\right)$ هو:",
+          "options": [
+            "$y=-\\csc x+4$",
+            "$y=-\\csc x-4$",
+            "$y=\\csc x+2$",
+            "$y=\\csc x-2$"
+          ],
+          "answer": 0,
+          "solution": "$y=\\displaystyle\\int\\csc x\\cot x\\,dx=-\\csc x+C$ ، و $3=-\\csc\\frac{\\pi}{2}+C=-1+C \\Rightarrow C=4$",
+          "explain": {
+            "idea": "نكامل الطرفين: $\\int\\csc x\\cot x\\,dx=-\\csc x$ ، ثم نعوّض النقطة لإيجاد الثابت.",
+            "steps": [
+              "تكاملات مثلثية أساسية: $\\displaystyle\\int\\sec^2x\\,dx=\\tan x$ ، $\\displaystyle\\int\\csc^2x\\,dx=-\\cot x$ ، $\\displaystyle\\int\\sec x\\tan x\\,dx=\\sec x$ ، $\\displaystyle\\int\\csc x\\cot x\\,dx=-\\csc x$",
+              "$y=\\displaystyle\\int\\csc x\\cot x\\,dx=-\\csc x+C$",
+              "$\\csc\\frac{\\pi}{2}=\\dfrac{1}{\\sin\\frac{\\pi}{2}}=1$",
+              "النقطة $\\left(\\frac{\\pi}{2},3\\right)$: $3=-1+C$ ، إذن $C=4$",
+              "الحلّ الخاص: $y=-\\csc x+4$"
+            ],
+            "quick": "الصحيح يحقّق الشرطين معًا: مشتقته $\\csc x\\cot x$ ، ويمرّ بالنقطة $\\left(\\frac{\\pi}{2},3\\right)$.",
+            "wrong": [
+              null,
+              "خطأ في إشارة الثابت: $3=-1+C$ يعطي $C=4$؛ هذا البديل لا يمرّ بالنقطة ($y=-5$).",
+              "يمرّ بالنقطة، لكن مشتقة $\\csc x$ هي $-\\csc x\\cot x$ ، فلا يحقّق المعادلة؛ نُسيت الإشارة السالبة في التكامل.",
+              "خطآن: إشارة الاقتران الأصلي وإشارة الثابت؛ فلا يحقّق المعادلة ولا يمرّ بالنقطة."
             ]
           },
-          "pattern": "التكامل بالتعويض بعد التبسيط"
-        },
-        {
-          "id": "n8q7",
-          "lesson": "u5-l2",
-          "difficulty": "easy",
-          "tag": "التكامل بالتعويض",
-          "text": "ناتج: $\\displaystyle\\int \\cos^{2}x\\sin 2x\\,dx$ هو:",
-          "options": [
-            "$\\frac{\\cos^{4}x}{2}+C$",
-            "$-\\frac{\\cos^{4}x}{2}+C$",
-            "$-\\frac{\\sin^{4}x}{2}+C$",
-            "$-\\frac{\\cos^{3}x}{3}+C$"
-          ],
-          "answer": 1,
-          "solution": "$\\sin2x=2\\sin x\\cos x$ ، فالمقدار $=2\\cos^3x\\sin x$ ، و $u=\\cos x \\Rightarrow du=-\\sin x\\,dx$: $\\displaystyle-2\\int u^3du=-\\frac{\\cos^4x}{2}+C$",
-          "explain": {
-            "idea": "نكتب $\\sin2x=2\\sin x\\cos x$ ، فيظهر $\\sin x$ وهو (بإشارة سالبة) مشتقة $\\cos x$ ← تعويض $u=\\cos x$.",
-            "steps": [
-              "$\\cos^2x\\sin2x=\\cos^2x\\cdot2\\sin x\\cos x=2\\cos^3x\\sin x$",
-              "خطوات التكامل بالتعويض: نختار $u$ (غالبًا ما داخل القوس أو الجذر أو الأس، بحيث تظهر مشتقته في التكامل)، نحسب $du$ ، نحوّل التكامل كله إلى $u$ ، نكامل، ثم نرجع إلى $x$",
-              "$u=\\cos x$ ، $du=-\\sin x\\,dx$ ، أي $\\sin x\\,dx=-du$",
-              "$\\displaystyle\\int2u^3\\,(-du)=-2\\cdot\\frac{u^4}{4}=-\\frac{u^4}{2}$",
-              "الناتج: $-\\dfrac{\\cos^4x}{2}+C$"
-            ],
-            "quick": "اشتقّي $-\\frac{\\cos^4x}{2}$: $-\\frac12\\cdot4\\cos^3x\\cdot(-\\sin x)=2\\cos^3x\\sin x=\\cos^2x\\sin2x$ ✔",
-            "wrong": [
-              "ضاعت الإشارة السالبة التي تأتي من $du=-\\sin x\\,dx$.",
-              null,
-              "التعويض هنا $u=\\cos x$ لا $\\sin x$؛ اشتقاق هذا البديل يعطي $-2\\sin^3x\\cos x$.",
-              "عُومل $\\sin2x$ كأنه $\\sin x$ (نُسيت متطابقة ضعف الزاوية)؛ اشتقاق هذا البديل يعطي $\\cos^2x\\sin x$ فقط."
-            ]
-          },
-          "pattern": "التكامل بالتعويض: قوى الاقترانات المثلثية"
-        },
-        {
-          "id": "n8q8",
-          "lesson": "u5-l2",
-          "difficulty": "easy",
-          "tag": "التكامل بالتعويض",
-          "text": "ناتج: $\\displaystyle\\int \\frac{e^{x}}{(2+e^{x})^{4}}\\,dx$ هو:",
-          "options": [
-            "$\\frac{1}{3(2+e^{x})^{3}}+C$",
-            "$-\\frac{1}{3(2+e^{x})^{3}}+C$",
-            "$-\\frac{3}{(2+e^{x})^{3}}+C$",
-            "$\\frac{3}{(2+e^{x})^{3}}+C$"
-          ],
-          "answer": 1,
-          "solution": "$u=2+e^x \\Rightarrow du=e^xdx$: $\\displaystyle\\int u^{-4}du=\\frac{u^{-3}}{-3}+C=-\\frac{1}{3(2+e^x)^3}+C$",
-          "explain": {
-            "idea": "البسط $e^x$ هو مشتقة ما داخل القوس $2+e^x$ ← تعويض، ثم قاعدة القوة بأس سالب.",
-            "steps": [
-              "خطوات التكامل بالتعويض: نختار $u$ (غالبًا ما داخل القوس أو الجذر أو الأس، بحيث تظهر مشتقته في التكامل)، نحسب $du$ ، نحوّل التكامل كله إلى $u$ ، نكامل، ثم نرجع إلى $x$",
-              "$u=2+e^x$ ، $du=e^x\\,dx$",
-              "$\\displaystyle\\int\\frac{du}{u^4}=\\int u^{-4}\\,du=\\frac{u^{-3}}{-3}=-\\frac{1}{3u^3}$",
-              "الناتج: $-\\dfrac{1}{3(2+e^x)^3}+C$"
-            ],
-            "wrong": [
-              "ضاعت الإشارة السالبة الناتجة من القسمة على الأس الجديد $-3$.",
-              null,
-              "في قاعدة القوة نقسم على الأس الجديد $-3$ ، لا نضرب فيه.",
-              "خطآن: الضرب في $3$ بدل القسمة عليه، وضياع الإشارة السالبة."
-            ],
-            "tip": "للتحقّق من أيّ تكامل غير محدود: اشتقّي الناتج، فيجب أن يعطي المقدار الذي داخل التكامل."
-          },
-          "pattern": "التكامل بالتعويض"
-        },
-        {
-          "id": "n8q9",
-          "lesson": "u5-l2",
-          "difficulty": "medium",
-          "tag": "التكامل بالتعويض",
-          "text": "قيمة: $\\displaystyle\\int_{-3}^{0}\\sqrt{9x^{2}-x^{4}}\\,dx$ هي:",
-          "options": [
-            "$-9$",
-            "$18$",
-            "$-18$",
-            "$9$"
-          ],
-          "answer": 3,
-          "solution": "$\\sqrt{9x^2-x^4}=|x|\\sqrt{9-x^2}=-x\\sqrt{9-x^2}$ في $[-3,0]$\n$u=9-x^2$: $\\displaystyle\\int_{-3}^0-x\\sqrt{9-x^2}\\,dx=\\frac12\\int_0^9u^{\\frac12}du=\\frac13\\left[u^{\\frac32}\\right]_0^9=9$",
-          "explain": {
-            "idea": "نُخرج $x^2$ من الجذر فيظهر $|x|$؛ وعلى فترة سالبة $|x|=-x$ ، ثم نعوّض ونغيّر الحدود.",
-            "steps": [
-              "## أولًا: تبسيط الجذر",
-              "$\\sqrt{9x^2-x^4}=\\sqrt{x^2(9-x^2)}=\\sqrt{x^2}\\,\\sqrt{9-x^2}=|x|\\sqrt{9-x^2}$",
-              "في $[-3,0]$ تكون $x\\le0$ ، إذن $|x|=-x$ ، والمقدار $-x\\sqrt{9-x^2}$",
-              "## ثانيًا: التعويض",
-              "في التكامل المحدود بالتعويض نغيّر الحدود أيضًا: نعوّض كل حدّ من حدود $x$ في علاقة $u$ ، فلا نحتاج إلى الرجوع إلى $x$",
-              "$u=9-x^2$ ، $du=-2x\\,dx$ ، أي $-x\\,dx=\\frac12du$",
-              "الحدود: $x=-3$ ← $u=0$ ، و $x=0$ ← $u=9$",
-              "$\\displaystyle\\frac12\\int_0^9u^{\\frac12}\\,du=\\frac12\\cdot\\frac23\\left[u^{\\frac32}\\right]_0^9=\\frac13(27-0)=9$"
-            ],
-            "wrong": [
-              "أُخذ $\\sqrt{x^2}=x$؛ لكن $x$ سالبة في الفترة، فالصحيح $|x|=-x$ (والمقدار تحت التكامل موجب فلا يكون تكامله سالبًا).",
-              "نُسي العامل $\\frac12$ الذي يأتي من $-x\\,dx=\\frac12du$.",
-              "خطآن: $\\sqrt{x^2}=x$ ، ونسيان العامل $\\frac12$.",
-              null
-            ],
-            "tip": "المقدار تحت التكامل موجب، فالناتج يجب أن يكون موجبًا؛ أيّ بديل سالب يُستبعد فورًا."
-          },
-          "pattern": "التكامل المحدود بالتعويض"
-        },
-        {
-          "id": "n8q10",
-          "lesson": "u5-l3",
-          "difficulty": "medium",
-          "tag": "التكامل بالكسور الجزئية",
-          "text": "ناتج: $\\displaystyle\\int \\frac{2x^{2}+20}{x^{3}+5x}\\,dx$ هو:",
-          "options": [
-            "$4\\ln|x|+\\ln(x^{2}+5)+C$",
-            "$4\\ln|x|-\\ln(x^{2}+5)+C$",
-            "$\\ln|x|-4\\ln(x^{2}+5)+C$",
-            "$\\ln|x|+4\\ln(x^{2}+5)+C$"
-          ],
-          "answer": 1,
-          "solution": "$\\dfrac{2x^2+20}{x(x^2+5)}=\\dfrac{A}{x}+\\dfrac{Bx+D}{x^2+5}$ ، عند $x=0$: $20=5A \\Rightarrow A=4$ ، ومعامل $x^2$: $2=A+B \\Rightarrow B=-2$ ، و $D=0$\n$\\displaystyle\\int\\left(\\frac4x-\\frac{2x}{x^2+5}\\right)dx=4\\ln|x|-\\ln(x^2+5)+C$",
-          "explain": {
-            "idea": "المقام $x(x^2+5)$: عامل خطي وعامل تربيعي لا يتحلّل، فنكتب $\\dfrac{A}{x}+\\dfrac{Bx+D}{x^2+5}$.",
-            "steps": [
-              "## أولًا: التجزئة",
-              "$\\dfrac{2x^2+20}{x(x^2+5)}=\\dfrac{A}{x}+\\dfrac{Bx+D}{x^2+5}$",
-              "نضرب في المقام: $2x^2+20=A(x^2+5)+(Bx+D)x$",
-              "عند $x=0$: $20=5A$ ، إذن $A=4$",
-              "معامل $x^2$: $2=A+B$ ، إذن $B=-2$ ، ومعامل $x$: $0=D$",
-              "## ثانيًا: التكامل",
-              "$\\displaystyle\\int\\left(\\frac4x-\\frac{2x}{x^2+5}\\right)dx$",
-              "إذا كان البسط مشتقة المقام: $\\displaystyle\\int\\frac{g'(x)}{g(x)}\\,dx=\\ln|g(x)|+C$",
-              "$\\displaystyle\\int\\frac{2x}{x^2+5}\\,dx=\\ln(x^2+5)$ (البسط مشتقة المقام)",
-              "الناتج: $4\\ln|x|-\\ln(x^2+5)+C$"
-            ],
-            "wrong": [
-              "ضاعت إشارة $B=-2$ ؛ الحدّ الثاني يُطرح.",
-              null,
-              "بُدّل المعاملان: العدد $4$ معامل $\\frac1x$ (من $x=0$)، أما $\\frac{2x}{x^2+5}$ فيعطي $\\ln(x^2+5)$ بمعامل $1$.",
-              "المعاملان مبدّلان، والإشارة ضائعة أيضًا."
-            ],
-            "tip": "البسط $2x$ فوق $x^2+5$ هو مشتقته بالضبط، فالعدد $2$ «يذوب» في اللوغاريتم ولا يبقى معاملًا."
-          },
-          "pattern": "التكامل بالكسور الجزئية: عامل تربيعي"
-        },
-        {
-          "id": "n8q11",
-          "lesson": "u5-l3",
-          "difficulty": "medium",
-          "tag": "التكامل بالكسور الجزئية",
-          "text": "ناتج: $\\displaystyle\\int \\frac{3x+1}{x-x^{2}}\\,dx$ هو:",
-          "options": [
-            "$\\ln|x|+4\\ln|1-x|+C$",
-            "$\\ln|x|-4\\ln|1-x|+C$",
-            "$\\ln|x-x^{2}|+C$",
-            "$-\\ln|x-x^{2}|+C$"
-          ],
-          "answer": 1,
-          "solution": "$\\dfrac{3x+1}{x(1-x)}=\\dfrac{A}{x}+\\dfrac{B}{1-x}$ ، عند $x=0$: $A=1$ ، عند $x=1$: $B=4$\nو $\\displaystyle\\int\\frac{4}{1-x}dx=-4\\ln|1-x|$ ، إذن الناتج $\\ln|x|-4\\ln|1-x|+C$",
-          "explain": {
-            "idea": "المقام $x-x^2=x(1-x)$ ، فنجزّئ إلى كسرين، وننتبه إلى أن تكامل $\\frac{1}{1-x}$ تظهر فيه إشارة سالبة.",
-            "steps": [
-              "الكسور الجزئية: نحلّل المقام، نكتب كسرًا لكل عامل، نضرب الطرفين في المقام، ثم نعوّض بأصفار العوامل لإيجاد الثوابت؛ وتكامل $\\dfrac{A}{x-a}$ هو $A\\ln|x-a|$",
-              "$\\dfrac{3x+1}{x(1-x)}=\\dfrac{A}{x}+\\dfrac{B}{1-x}$ ، أي $3x+1=A(1-x)+Bx$",
-              "عند $x=0$: $1=A$ ، وعند $x=1$: $4=B$",
-              "$\\displaystyle\\int\\frac{4}{1-x}\\,dx=-4\\ln|1-x|$ (معامل $x$ داخل $1-x$ هو $-1$)",
-              "الناتج: $\\ln|x|-4\\ln|1-x|+C$"
-            ],
-            "wrong": [
-              "نُسيت الإشارة السالبة التي يأتي بها معامل $x$ في $1-x$.",
-              null,
-              "$\\ln|x-x^2|$ يصحّ لو كان البسط مشتقة المقام $1-2x$ ، والبسط هنا $3x+1$.",
-              "حتى مع الإشارة السالبة، البسط $3x+1$ ليس $-(1-2x)=2x-1$ ؛ فلا بدّ من الكسور الجزئية."
-            ]
-          },
-          "pattern": "التكامل بالكسور الجزئية: عوامل خطية"
+          "pattern": "المعادلات التفاضلية: الحل الخاص"
         },
         {
           "id": "n8q12",
@@ -7619,210 +7881,171 @@ const mocks: MockSet = {
           "pattern": "التكامل بالتعويض ثم بالأجزاء"
         },
         {
-          "id": "n8q13",
-          "lesson": "u5-l4",
-          "difficulty": "medium",
-          "tag": "التكامل بالأجزاء",
-          "text": "قيمة: $\\displaystyle\\int_{0}^{1}x\\,2^{x}\\,dx$ هي:",
+          "id": "n8q2",
+          "lesson": "u5-l1",
+          "difficulty": "easy",
+          "tag": "تكامل الاقترانات الخاصة",
+          "text": "ناتج: $\\displaystyle\\int\\left(3e^{2x}+3^{2x}\\right)dx$ هو:",
           "options": [
-            "$\\frac{2\\ln 2+1}{(\\ln 2)^{2}}$",
-            "$\\frac{2\\ln 2-1}{(\\ln 2)^{2}}$",
-            "$\\frac{2\\ln 2-2}{(\\ln 2)^{2}}$",
-            "$\\frac{2\\ln 2+2}{(\\ln 2)^{2}}$"
+            "$\\frac{3e^{2x}}{2}+\\frac{3^{2x}}{2\\ln 3}+C$",
+            "$\\frac{3e^{2x}}{2}+\\frac{3^{2x}}{\\ln 3}+C$",
+            "$\\frac{e^{2x}}{2}+\\frac{3^{2x}}{2\\ln 3}+C$",
+            "$\\frac{e^{2x}}{2}+\\frac{3^{2x}}{\\ln 3}+C$"
+          ],
+          "answer": 0,
+          "solution": "$\\displaystyle\\int3e^{2x}dx=\\frac{3e^{2x}}{2}$ ، و $\\displaystyle\\int3^{2x}dx=\\frac{3^{2x}}{2\\ln3}$ ، إذن الناتج $\\dfrac{3e^{2x}}{2}+\\dfrac{3^{2x}}{2\\ln3}+C$",
+          "explain": {
+            "idea": "نكامل كل حدّ وحده: في $e^{kx}$ نقسم على $k$ ، وفي $a^{kx}$ نقسم على $k\\ln a$.",
+            "steps": [
+              "## الحدّ الأول",
+              "$\\displaystyle\\int3e^{2x}\\,dx=3\\cdot\\frac{e^{2x}}{2}=\\frac{3e^{2x}}{2}$ (المعامل $3$ يبقى، ونقسم على $2$)",
+              "## الحدّ الثاني",
+              "تكامل الاقتران الأسّي: $\\displaystyle\\int a^{x}\\,dx=\\frac{a^{x}}{\\ln a}+C$ ، وإذا كان الأس $kx+b$ نقسم أيضًا على معامل $x$: $\\displaystyle\\int a^{kx+b}\\,dx=\\frac{a^{kx+b}}{k\\ln a}+C$",
+              "$\\displaystyle\\int3^{2x}\\,dx=\\frac{3^{2x}}{2\\ln3}$",
+              "الناتج: $\\dfrac{3e^{2x}}{2}+\\dfrac{3^{2x}}{2\\ln3}+C$"
+            ],
+            "wrong": [
+              null,
+              "نُسي معامل $x$ (وهو $2$) في تكامل $3^{2x}$؛ المقام الصحيح $2\\ln3$.",
+              "ضاع المعامل $3$ أمام $e^{2x}$: $\\int3e^{2x}\\,dx=\\frac{3e^{2x}}{2}$ لا $\\frac{e^{2x}}{2}$.",
+              "خطآن معًا: ضاع المعامل $3$ ، ونُسي العامل $2$ في مقام الحدّ الثاني."
+            ],
+            "tip": "للتحقّق من أيّ تكامل غير محدود: اشتقّي الناتج، فيجب أن يعطي المقدار الذي داخل التكامل."
+          },
+          "pattern": "تكامل الاقتران الأسي"
+        },
+        {
+          "id": "n8q10",
+          "lesson": "u5-l3",
+          "difficulty": "medium",
+          "tag": "التكامل بالكسور الجزئية",
+          "text": "ناتج: $\\displaystyle\\int \\frac{2x^{2}+20}{x^{3}+5x}\\,dx$ هو:",
+          "options": [
+            "$4\\ln|x|+\\ln(x^{2}+5)+C$",
+            "$4\\ln|x|-\\ln(x^{2}+5)+C$",
+            "$\\ln|x|-4\\ln(x^{2}+5)+C$",
+            "$\\ln|x|+4\\ln(x^{2}+5)+C$"
           ],
           "answer": 1,
-          "solution": "بالأجزاء: $\\displaystyle\\int x2^xdx=\\frac{x2^x}{\\ln2}-\\frac{2^x}{(\\ln2)^2}$ ، و $\\left[\\dfrac{x2^x}{\\ln2}-\\dfrac{2^x}{(\\ln2)^2}\\right]_0^1=\\dfrac{2}{\\ln2}-\\dfrac{2}{(\\ln2)^2}+\\dfrac{1}{(\\ln2)^2}=\\dfrac{2\\ln2-1}{(\\ln2)^2}$",
+          "solution": "$\\dfrac{2x^2+20}{x(x^2+5)}=\\dfrac{A}{x}+\\dfrac{Bx+D}{x^2+5}$ ، عند $x=0$: $20=5A \\Rightarrow A=4$ ، ومعامل $x^2$: $2=A+B \\Rightarrow B=-2$ ، و $D=0$\n$\\displaystyle\\int\\left(\\frac4x-\\frac{2x}{x^2+5}\\right)dx=4\\ln|x|-\\ln(x^2+5)+C$",
           "explain": {
-            "idea": "حاصل ضرب $x$ في اقتران أسّي ← بالأجزاء، ثم نعوّض الحدّين، وننتبه إلى أن الحدّ السفلي لا يعطي صفرًا لأنّ $2^0=1$.",
+            "idea": "المقام $x(x^2+5)$: عامل خطي وعامل تربيعي لا يتحلّل، فنكتب $\\dfrac{A}{x}+\\dfrac{Bx+D}{x^2+5}$.",
             "steps": [
-              "التكامل بالأجزاء: $\\displaystyle\\int u\\,dv=uv-\\int v\\,du$ ، ونختار $u$ الحدّ الذي يصبح أبسط بالاشتقاق ($\\ln x$ أولًا، ثم كثير الحدود، ثم المثلثي أو الأسّي)",
-              "$u=x$ ، $dv=2^x\\,dx$ ، فيكون $du=dx$ و $v=\\dfrac{2^x}{\\ln2}$",
-              "$\\displaystyle\\int x\\,2^x\\,dx=\\frac{x\\,2^x}{\\ln2}-\\int\\frac{2^x}{\\ln2}\\,dx=\\frac{x\\,2^x}{\\ln2}-\\frac{2^x}{(\\ln2)^2}$",
-              "## التعويض",
-              "عند $1$: $\\dfrac{2}{\\ln2}-\\dfrac{2}{(\\ln2)^2}$",
-              "عند $0$: $0-\\dfrac{2^0}{(\\ln2)^2}=-\\dfrac{1}{(\\ln2)^2}$",
-              "الفرق: $\\dfrac{2}{\\ln2}-\\dfrac{2}{(\\ln2)^2}+\\dfrac{1}{(\\ln2)^2}=\\dfrac{2}{\\ln2}-\\dfrac{1}{(\\ln2)^2}=\\dfrac{2\\ln2-1}{(\\ln2)^2}$"
-            ],
-            "wrong": [
-              "خطأ في إشارة الحدّ الثاني من قانون الأجزاء ($-\\int v\\,du$).",
-              null,
-              "نُسي تعويض الحدّ السفلي: عند $x=0$ يبقى $-\\frac{2^0}{(\\ln2)^2}=-\\frac{1}{(\\ln2)^2}$ (ولاحظي أن قيمة هذا البديل سالبة لأنّ $2\\ln2<2$ ، والمقدار $x\\,2^x$ موجب على $[0,1]$).",
-              "خطآن: إشارة الحدّ الثاني، ونسيان الحدّ السفلي."
-            ]
-          },
-          "pattern": "التكامل المحدود بالأجزاء"
-        },
-        {
-          "id": "n8q14",
-          "lesson": "u5-l5",
-          "difficulty": "medium",
-          "tag": "تطبيقات الحركة",
-          "text": "يُبيّن الشكل الآتي منحنى السرعة – الزمن لجسم يتحرّك على المحور $x$ في الفترة الزمنية $[0,\\,6]$. إذا بدأ الجسم الحركة من $x=2$ عندما $t=0$ ، فإنّ المسافة التي قطعها الجسم في الفترة الزمنية المُعطاة هي:",
-          "options": [
-            "$4\\ \\text{m}$",
-            "$6\\ \\text{m}$",
-            "$10\\ \\text{m}$",
-            "$7\\ \\text{m}$"
-          ],
-          "answer": 2,
-          "solution": "المساحة تحت محور $t$: $2(1)+\\frac12(1)(2)=3$ ، وفوقه: $\\frac12(1)(2)+3(2)=7$\nالمسافة $=3+7=10\\ \\text{m}$ (الموقع الابتدائي لا يدخل في حساب المسافة)",
-          "explain": {
-            "idea": "المسافة = مجموع المساحات بين المنحنى ومحور $t$ (كلها تُحسب موجبة)، والموقع الابتدائي لا يدخل في حسابها.",
-            "steps": [
-              "من منحنى السرعة – الزمن: الإزاحة = المساحة فوق محور $t$ − المساحة تحته، والمسافة = مجموع المساحتين، والموقع النهائي = الموقع الابتدائي + الإزاحة",
-              "## أولًا: القطع",
-              "من $0$ إلى $1$: مستطيل تحت المحور، مساحته $1\\times2=2$",
-              "من $1$ إلى $2$: مثلث تحت المحور، مساحته $\\frac12\\times1\\times2=1$",
-              "من $2$ إلى $3$: مثلث فوق المحور، مساحته $\\frac12\\times1\\times2=1$",
-              "من $3$ إلى $6$: مستطيل فوق المحور، مساحته $3\\times2=6$",
-              "## ثانيًا: المسافة",
-              "المسافة: $2+1+1+6=10\\ \\text{m}$"
-            ],
-            "wrong": [
-              "هذه الإزاحة: $(1+6)-(2+1)=4$؛ الإزاحة تطرح ما تحت المحور، والمسافة تجمعه.",
-              "هذا الموقع النهائي: $2+4=6$؛ المطلوب المسافة لا الموقع.",
-              null,
-              "هذه المساحة فوق المحور فقط ($1+6$)؛ نُسي ما تحته ($2+1$)."
-            ],
-            "tip": "$x=2$ معلومة زائدة هنا: تلزم للموقع النهائي فقط، لا للمسافة."
-          },
-          "figure": "fig/n8q14.svg",
-          "pattern": "الحركة من منحنى السرعة–الزمن"
-        },
-        {
-          "id": "n8q15",
-          "lesson": "u5-l5",
-          "difficulty": "hard",
-          "tag": "المساحات والحجوم",
-          "text": "اعتمادًا على التمثيل البياني الآتي الذي يُبيّن منحنى الاقتران: $f(x)=\\sqrt{x\\sin x}$ ، فإنّ حجم المُجسَّم الناتج من دوران المنطقة المُظلَّلة حول المحور $x$ بالوحدات المكعّبة هو:",
-          "options": [
-            "$\\frac{\\pi^{3}}{2}$",
-            "$\\pi$",
-            "$\\frac{\\pi^{2}}{2}$",
-            "$\\pi^{2}$"
-          ],
-          "answer": 3,
-          "solution": "المنحنى يقطع المحور $x$ عند $x=0$ و $x=\\pi$ ، و $V=\\pi\\displaystyle\\int_0^{\\pi}x\\sin x\\,dx=\\pi\\big[-x\\cos x+\\sin x\\big]_0^{\\pi}=\\pi(\\pi)=\\pi^2$",
-          "explain": {
-            "idea": "حجم الدوران حول المحور $x$: $V=\\pi\\int f^2\\,dx$ ، والتربيع يزيل الجذر؛ وحدود التكامل نقاط تقاطع المنحنى مع المحور $x$ (غير مكتوبة على الشكل).",
-            "steps": [
-              "الحجم الدوراني حول المحور $x$: $V=\\pi\\displaystyle\\int_a^b \\big(f(x)\\big)^2\\,dx$ ، وبين منحنيين (طريقة الحلقات): $V=\\pi\\displaystyle\\int_a^b\\left(R^2-r^2\\right)dx$ حيث $R$ البعيد عن المحور و $r$ القريب",
-              "## أولًا: حدود التكامل",
-              "$f(x)=0$ عندما $x\\sin x=0$ ، أي $x=0$ أو $\\sin x=0$ ، وأوّل صفر موجب للجيب $x=\\pi$",
-              "المنطقة المظلّلة من $x=0$ إلى $x=\\pi$",
+              "## أولًا: التجزئة",
+              "$\\dfrac{2x^2+20}{x(x^2+5)}=\\dfrac{A}{x}+\\dfrac{Bx+D}{x^2+5}$",
+              "نضرب في المقام: $2x^2+20=A(x^2+5)+(Bx+D)x$",
+              "عند $x=0$: $20=5A$ ، إذن $A=4$",
+              "معامل $x^2$: $2=A+B$ ، إذن $B=-2$ ، ومعامل $x$: $0=D$",
               "## ثانيًا: التكامل",
-              "$V=\\pi\\displaystyle\\int_0^{\\pi}\\left(\\sqrt{x\\sin x}\\right)^2dx=\\pi\\int_0^{\\pi}x\\sin x\\,dx$",
-              "التكامل بالأجزاء: $\\displaystyle\\int u\\,dv=uv-\\int v\\,du$ ، ونختار $u$ الحدّ الذي يصبح أبسط بالاشتقاق ($\\ln x$ أولًا، ثم كثير الحدود، ثم المثلثي أو الأسّي)",
-              "$u=x$ ، $dv=\\sin x\\,dx$ ، $v=-\\cos x$: $\\displaystyle\\int x\\sin x\\,dx=-x\\cos x+\\int\\cos x\\,dx=-x\\cos x+\\sin x$",
-              "عند $\\pi$: $-\\pi\\cos\\pi+\\sin\\pi=-\\pi(-1)+0=\\pi$ ، وعند $0$: $0+0=0$",
-              "$V=\\pi\\times\\pi=\\pi^2$"
+              "$\\displaystyle\\int\\left(\\frac4x-\\frac{2x}{x^2+5}\\right)dx$",
+              "إذا كان البسط مشتقة المقام: $\\displaystyle\\int\\frac{g'(x)}{g(x)}\\,dx=\\ln|g(x)|+C$",
+              "$\\displaystyle\\int\\frac{2x}{x^2+5}\\,dx=\\ln(x^2+5)$ (البسط مشتقة المقام)",
+              "الناتج: $4\\ln|x|-\\ln(x^2+5)+C$"
             ],
             "wrong": [
-              "كُومل حاصل الضرب عاملًا عاملًا: $\\int x\\sin x\\,dx\\neq\\frac{x^2}{2}\\cdot(-\\cos x)$ ؛ حاصل الضرب يُكامل بالأجزاء.",
-              "هذه قيمة $\\displaystyle\\int_0^{\\pi}x\\sin x\\,dx$ وحدها؛ نُسي ضربها في $\\pi$ من قانون الحجم.",
-              "خطآن: تكامل حاصل الضرب عاملًا عاملًا، ونسيان $\\pi$ في قانون الحجم.",
-              null
+              "ضاعت إشارة $B=-2$ ؛ الحدّ الثاني يُطرح.",
+              null,
+              "بُدّل المعاملان: العدد $4$ معامل $\\frac1x$ (من $x=0$)، أما $\\frac{2x}{x^2+5}$ فيعطي $\\ln(x^2+5)$ بمعامل $1$.",
+              "المعاملان مبدّلان، والإشارة ضائعة أيضًا."
             ],
-            "tip": "انتبهي: $\\cos\\pi=-1$ لا $1$؛ هذه أكثر نقطة يُخطأ فيها عند التعويض."
+            "tip": "البسط $2x$ فوق $x^2+5$ هو مشتقته بالضبط، فالعدد $2$ «يذوب» في اللوغاريتم ولا يبقى معاملًا."
           },
-          "figure": "fig/n8q15.svg",
-          "pattern": "الحجوم الدورانية من الشكل"
+          "pattern": "التكامل بالكسور الجزئية: عامل تربيعي"
         },
         {
-          "id": "n8q16",
-          "lesson": "u5-l6",
+          "id": "n8q7",
+          "lesson": "u5-l2",
           "difficulty": "easy",
-          "tag": "المعادلات التفاضلية",
-          "text": "الحلّ الخاص للمعادلة التفاضلية: $dy=\\csc x\\cot x\\,dx$ ، الذي يُحقّق النقطة $\\left(\\frac{\\pi}{2},\\,3\\right)$ هو:",
+          "tag": "التكامل بالتعويض",
+          "text": "ناتج: $\\displaystyle\\int \\cos^{2}x\\sin 2x\\,dx$ هو:",
           "options": [
-            "$y=-\\csc x+4$",
-            "$y=-\\csc x-4$",
-            "$y=\\csc x+2$",
-            "$y=\\csc x-2$"
+            "$\\frac{\\cos^{4}x}{2}+C$",
+            "$-\\frac{\\cos^{4}x}{2}+C$",
+            "$-\\frac{\\sin^{4}x}{2}+C$",
+            "$-\\frac{\\cos^{3}x}{3}+C$"
           ],
-          "answer": 0,
-          "solution": "$y=\\displaystyle\\int\\csc x\\cot x\\,dx=-\\csc x+C$ ، و $3=-\\csc\\frac{\\pi}{2}+C=-1+C \\Rightarrow C=4$",
+          "answer": 1,
+          "solution": "$\\sin2x=2\\sin x\\cos x$ ، فالمقدار $=2\\cos^3x\\sin x$ ، و $u=\\cos x \\Rightarrow du=-\\sin x\\,dx$: $\\displaystyle-2\\int u^3du=-\\frac{\\cos^4x}{2}+C$",
           "explain": {
-            "idea": "نكامل الطرفين: $\\int\\csc x\\cot x\\,dx=-\\csc x$ ، ثم نعوّض النقطة لإيجاد الثابت.",
+            "idea": "نكتب $\\sin2x=2\\sin x\\cos x$ ، فيظهر $\\sin x$ وهو (بإشارة سالبة) مشتقة $\\cos x$ ← تعويض $u=\\cos x$.",
             "steps": [
-              "تكاملات مثلثية أساسية: $\\displaystyle\\int\\sec^2x\\,dx=\\tan x$ ، $\\displaystyle\\int\\csc^2x\\,dx=-\\cot x$ ، $\\displaystyle\\int\\sec x\\tan x\\,dx=\\sec x$ ، $\\displaystyle\\int\\csc x\\cot x\\,dx=-\\csc x$",
-              "$y=\\displaystyle\\int\\csc x\\cot x\\,dx=-\\csc x+C$",
-              "$\\csc\\frac{\\pi}{2}=\\dfrac{1}{\\sin\\frac{\\pi}{2}}=1$",
-              "النقطة $\\left(\\frac{\\pi}{2},3\\right)$: $3=-1+C$ ، إذن $C=4$",
-              "الحلّ الخاص: $y=-\\csc x+4$"
+              "$\\cos^2x\\sin2x=\\cos^2x\\cdot2\\sin x\\cos x=2\\cos^3x\\sin x$",
+              "خطوات التكامل بالتعويض: نختار $u$ (غالبًا ما داخل القوس أو الجذر أو الأس، بحيث تظهر مشتقته في التكامل)، نحسب $du$ ، نحوّل التكامل كله إلى $u$ ، نكامل، ثم نرجع إلى $x$",
+              "$u=\\cos x$ ، $du=-\\sin x\\,dx$ ، أي $\\sin x\\,dx=-du$",
+              "$\\displaystyle\\int2u^3\\,(-du)=-2\\cdot\\frac{u^4}{4}=-\\frac{u^4}{2}$",
+              "الناتج: $-\\dfrac{\\cos^4x}{2}+C$"
             ],
-            "quick": "الصحيح يحقّق الشرطين معًا: مشتقته $\\csc x\\cot x$ ، ويمرّ بالنقطة $\\left(\\frac{\\pi}{2},3\\right)$.",
+            "quick": "اشتقّي $-\\frac{\\cos^4x}{2}$: $-\\frac12\\cdot4\\cos^3x\\cdot(-\\sin x)=2\\cos^3x\\sin x=\\cos^2x\\sin2x$ ✔",
             "wrong": [
+              "ضاعت الإشارة السالبة التي تأتي من $du=-\\sin x\\,dx$.",
               null,
-              "خطأ في إشارة الثابت: $3=-1+C$ يعطي $C=4$؛ هذا البديل لا يمرّ بالنقطة ($y=-5$).",
-              "يمرّ بالنقطة، لكن مشتقة $\\csc x$ هي $-\\csc x\\cot x$ ، فلا يحقّق المعادلة؛ نُسيت الإشارة السالبة في التكامل.",
-              "خطآن: إشارة الاقتران الأصلي وإشارة الثابت؛ فلا يحقّق المعادلة ولا يمرّ بالنقطة."
+              "التعويض هنا $u=\\cos x$ لا $\\sin x$؛ اشتقاق هذا البديل يعطي $-2\\sin^3x\\cos x$.",
+              "عُومل $\\sin2x$ كأنه $\\sin x$ (نُسيت متطابقة ضعف الزاوية)؛ اشتقاق هذا البديل يعطي $\\cos^2x\\sin x$ فقط."
             ]
           },
-          "pattern": "المعادلات التفاضلية: الحل الخاص"
+          "pattern": "التكامل بالتعويض: قوى الاقترانات المثلثية"
         },
         {
-          "id": "n8q17",
+          "id": "n8q25",
+          "lesson": "u6-l3",
+          "difficulty": "easy",
+          "tag": "الضرب القياسي والزوايا",
+          "text": "إذا كان: $|\\vec{\\mathbf{a}}|=2$ ، $|\\vec{\\mathbf{b}}|=\\sqrt{2}$ ، وكان: $\\vec{\\mathbf{a}}\\cdot\\vec{\\mathbf{b}}=-2$ ، فإنّ قياس الزاوية بين المتجهين $\\vec{\\mathbf{a}}$ و $\\vec{\\mathbf{b}}$ هو:",
+          "options": [
+            "$45^{\\circ}$",
+            "$120^{\\circ}$",
+            "$135^{\\circ}$",
+            "$180^{\\circ}$"
+          ],
+          "answer": 2,
+          "solution": "$\\cos\\theta=\\dfrac{-2}{2\\sqrt2}=-\\dfrac{\\sqrt2}{2} \\Rightarrow \\theta=135^{\\circ}$",
+          "explain": {
+            "idea": "$\\cos\\theta=\\dfrac{\\vec{\\mathbf{a}}\\cdot\\vec{\\mathbf{b}}}{|\\vec{\\mathbf{a}}||\\vec{\\mathbf{b}}|}$ ، وإشارة الضرب القياسي السالبة تعني زاوية منفرجة.",
+            "steps": [
+              "الزاوية بين متجهين: $\\cos\\theta=\\dfrac{\\vec{\\mathbf{u}}\\cdot\\vec{\\mathbf{v}}}{|\\vec{\\mathbf{u}}||\\vec{\\mathbf{v}}|}$ ، و $0\\le\\theta\\le\\pi$ (إشارة الضرب القياسي السالبة تعني زاوية منفرجة)",
+              "$\\cos\\theta=\\dfrac{-2}{2\\times\\sqrt2}=-\\dfrac{1}{\\sqrt2}=-\\dfrac{\\sqrt2}{2}$",
+              "الزاوية الحادّة التي جيب تمامها $\\frac{\\sqrt2}{2}$ هي $45^{\\circ}$ ، والإشارة السالبة تجعل الزاوية منفرجة: $\\theta=180^{\\circ}-45^{\\circ}=135^{\\circ}$"
+            ],
+            "wrong": [
+              "أُهملت الإشارة السالبة: $\\cos\\theta=+\\frac{\\sqrt2}{2}$ يعطي $45^{\\circ}$ ، لكن الضرب القياسي سالب فالزاوية منفرجة.",
+              "عُومل $\\sqrt2$ كأنه $2$: $\\frac{-2}{2\\times2}=-\\frac12$ يعطي $120^{\\circ}$.",
+              null,
+              "قُسم على مقدار متجه واحد فقط: $\\frac{-2}{2}=-1$ يعطي $180^{\\circ}$؛ القسمة على حاصل ضرب المقدارين."
+            ]
+          },
+          "pattern": "الزاوية بين متجهين"
+        },
+        {
+          "id": "n8q20",
           "lesson": "u6-l1",
           "difficulty": "medium",
           "tag": "المتجهات: المقدار والوحدة والنقاط",
-          "text": "إذا كانت: $P(7,\\,-6,\\,2)$ ، $Q(-1,\\,-2,\\,8)$ ، وكانت $N$ نقطة منتصف $\\overline{PQ}$ ، فإنّ مقدار متجه الموقع للنقطة $N$ هو:",
+          "text": "إذا كان متجه الموقع للنقطة $P$ هو $\\langle 4,\\,-8,\\,3\\rangle$ ، ومتجه الموقع للنقطة $Q$ هو $\\langle -4,\\,8,\\,3\\rangle$ ، وكانت النقطة $K$ تقع على $\\overline{PQ}$ بحيث أنّ: $\\overrightarrow{PK}=\\frac{1}{3}\\overrightarrow{KQ}$ ، فإنّ متجه الموقع للنقطة $K$ هو:",
           "options": [
-            "$5\\sqrt{2}$",
-            "$10\\sqrt{2}$",
-            "$2\\sqrt{5}$",
-            "$2\\sqrt{10}$"
+            "$\\langle 2,\\,-4,\\,3\\rangle$",
+            "$\\langle -2,\\,4,\\,3\\rangle$",
+            "$\\langle \\frac{4}{3},\\,- \\frac{8}{3},\\,3\\rangle$",
+            "$\\langle - \\frac{4}{3},\\,\\frac{8}{3},\\,3\\rangle$"
           ],
           "answer": 0,
-          "solution": "$N=\\left(\\dfrac{7-1}{2},\\ \\dfrac{-6-2}{2},\\ \\dfrac{2+8}{2}\\right)=(3,\\,-4,\\,5)$ ، و $|\\overrightarrow{ON}|=\\sqrt{9+16+25}=\\sqrt{50}=5\\sqrt2$",
+          "solution": "$PK:KQ=1:3 \\Rightarrow \\overrightarrow{PK}=\\frac14\\overrightarrow{PQ}=\\frac14\\langle -8,\\,16,\\,0\\rangle=\\langle -2,\\,4,\\,0\\rangle$\n$K=P+\\overrightarrow{PK}=\\langle 4-2,\\ -8+4,\\ 3\\rangle=\\langle 2,\\,-4,\\,3\\rangle$",
           "explain": {
-            "idea": "نجد إحداثيات المنتصف أولًا (متوسط الإحداثيات)، ثم مقدار متجه موقعه.",
+            "idea": "نحوّل العلاقة المتجهة إلى نسبة: $PK=\\frac13KQ$ يعني $PK:KQ=1:3$ ، أي أن $K$ على ربع المسافة من $P$ إلى $Q$.",
             "steps": [
-              "منتصف القطعة بين نقطتين = متوسط إحداثياتهما: $\\left(\\frac{x_1+x_2}{2},\\frac{y_1+y_2}{2},\\frac{z_1+z_2}{2}\\right)$",
-              "$N=\\left(\\dfrac{7+(-1)}{2},\\ \\dfrac{-6+(-2)}{2},\\ \\dfrac{2+8}{2}\\right)=(3,\\,-4,\\,5)$",
-              "مقدار المتجه $\\langle a,b,c\\rangle$ هو $\\sqrt{a^2+b^2+c^2}$",
-              "$|\\overrightarrow{ON}|=\\sqrt{3^2+(-4)^2+5^2}=\\sqrt{9+16+25}=\\sqrt{50}$",
-              "$\\sqrt{50}=\\sqrt{25\\times2}=5\\sqrt2$"
+              "$PK:KQ=1:3$ ، فالقطعة $\\overline{PQ}$ أربعة أجزاء متساوية، و $PK$ جزء واحد منها",
+              "إذا كانت $N$ على $\\overline{TM}$ و $TN:NM=m:n$ ، فإنّ $\\overrightarrow{TN}=\\dfrac{m}{m+n}\\overrightarrow{TM}$ و $N=T+\\overrightarrow{TN}$",
+              "$\\overrightarrow{PK}=\\dfrac14\\overrightarrow{PQ}$",
+              "$\\overrightarrow{PQ}=\\langle -4-4,\\ 8-(-8),\\ 3-3\\rangle=\\langle -8,\\,16,\\,0\\rangle$ ، و $\\dfrac14\\overrightarrow{PQ}=\\langle -2,\\,4,\\,0\\rangle$",
+              "$K=P+\\dfrac14\\overrightarrow{PQ}=\\langle 4-2,\\ -8+4,\\ 3+0\\rangle=\\langle 2,\\,-4,\\,3\\rangle$"
             ],
             "wrong": [
               null,
-              "نُسيت القسمة على $2$: هذا مقدار $\\overrightarrow{OP}+\\overrightarrow{OQ}=\\langle 6,-8,10\\rangle$ ، وهو ضعف المطلوب.",
-              "بُدّل العدد الخارج من الجذر مع ما تحته: $2\\sqrt5=\\sqrt{20}$ ، أما $\\sqrt{50}=\\sqrt{25\\times2}=5\\sqrt2$ (يخرج من الجذر جذر المربع الكامل $25$).",
-              "خطآن: لم يُقسم على $2$ (فصار المقدار $\\sqrt{200}=10\\sqrt2$)، ثم بُدّل العدد الخارج مع ما تحت الجذر فكُتب $2\\sqrt{10}=\\sqrt{40}$."
+              "هذه النقطة على ربع المسافة من $Q$ لا من $P$: $Q+\\frac14\\overrightarrow{QP}=\\langle -2,4,3\\rangle$؛ لكن $PK$ الجزء الأصغر، فـ $K$ أقرب إلى $P$.",
+              "قُرئت العلاقة كأنها $PK=\\frac13PQ$؛ لكن الثلث من $KQ$ لا من $PQ$ ، فالكسر الصحيح $\\frac14$.",
+              "خطآن: الكسر $\\frac13$ بدل $\\frac14$ ، والقياس من $Q$ بدل $P$."
             ]
           },
-          "pattern": "المتجهات: منتصف قطعة مستقيمة"
-        },
-        {
-          "id": "n8q18",
-          "lesson": "u6-l1",
-          "difficulty": "easy",
-          "tag": "المتجهات: المقدار والوحدة والنقاط",
-          "text": "إذا كانت: $A(3,\\,-7,\\,4)$ ، $B(-2,\\,5,\\,-6)$ ، فإنّ متجه الإزاحة من النقطة $A$ إلى النقطة $B$ هو:",
-          "options": [
-            "$\\langle 5,\\,-12,\\,-10\\rangle$",
-            "$\\langle -5,\\,12,\\,10\\rangle$",
-            "$\\langle -5,\\,12,\\,-10\\rangle$",
-            "$\\langle 5,\\,12,\\,10\\rangle$"
-          ],
-          "answer": 2,
-          "solution": "$\\overrightarrow{AB}=B-A=\\langle -2-3,\\ 5+7,\\ -6-4\\rangle=\\langle -5,\\,12,\\,-10\\rangle$",
-          "explain": {
-            "idea": "متجه الإزاحة من $A$ إلى $B$ هو $B-A$: إحداثيات النهاية ناقص إحداثيات البداية، بالترتيب نفسه في المركبات الثلاث.",
-            "steps": [
-              "المتجه من النقطة $A$ إلى النقطة $B$: $\\overrightarrow{AB}=B-A$ (إحداثيات النهاية ناقص إحداثيات البداية)",
-              "$\\overrightarrow{AB}=\\langle -2-3,\\ 5-(-7),\\ -6-4\\rangle$",
-              "$5-(-7)=5+7=12$ ، و $-6-4=-10$",
-              "$\\overrightarrow{AB}=\\langle -5,\\,12,\\,-10\\rangle$"
-            ],
-            "wrong": [
-              "طُرحت المركبتان الأولى والثانية بالترتيب المعكوس ($A-B$) والثالثة بالترتيب الصحيح؛ الترتيب واحد في المركبات كلها.",
-              "المركبة الثالثة طُرحت بالترتيب المعكوس: $-6-4=-10$ لا $10$.",
-              null,
-              "المركبتان الأولى والثالثة طُرحتا بالترتيب المعكوس؛ الصحيح $B-A$ في المركبات الثلاث."
-            ]
-          },
-          "pattern": "المتجهات: متجه الإزاحة"
+          "pattern": "تقسيم قطعة مستقيمة بنسبة"
         },
         {
           "id": "n8q19",
@@ -7858,36 +8081,67 @@ const mocks: MockSet = {
           "pattern": "المتجهات: نقطة ومتجه موقع"
         },
         {
-          "id": "n8q20",
+          "id": "n8q18",
+          "lesson": "u6-l1",
+          "difficulty": "easy",
+          "tag": "المتجهات: المقدار والوحدة والنقاط",
+          "text": "إذا كانت: $A(3,\\,-7,\\,4)$ ، $B(-2,\\,5,\\,-6)$ ، فإنّ متجه الإزاحة من النقطة $A$ إلى النقطة $B$ هو:",
+          "options": [
+            "$\\langle 5,\\,-12,\\,-10\\rangle$",
+            "$\\langle -5,\\,12,\\,10\\rangle$",
+            "$\\langle -5,\\,12,\\,-10\\rangle$",
+            "$\\langle 5,\\,12,\\,10\\rangle$"
+          ],
+          "answer": 2,
+          "solution": "$\\overrightarrow{AB}=B-A=\\langle -2-3,\\ 5+7,\\ -6-4\\rangle=\\langle -5,\\,12,\\,-10\\rangle$",
+          "explain": {
+            "idea": "متجه الإزاحة من $A$ إلى $B$ هو $B-A$: إحداثيات النهاية ناقص إحداثيات البداية، بالترتيب نفسه في المركبات الثلاث.",
+            "steps": [
+              "المتجه من النقطة $A$ إلى النقطة $B$: $\\overrightarrow{AB}=B-A$ (إحداثيات النهاية ناقص إحداثيات البداية)",
+              "$\\overrightarrow{AB}=\\langle -2-3,\\ 5-(-7),\\ -6-4\\rangle$",
+              "$5-(-7)=5+7=12$ ، و $-6-4=-10$",
+              "$\\overrightarrow{AB}=\\langle -5,\\,12,\\,-10\\rangle$"
+            ],
+            "wrong": [
+              "طُرحت المركبتان الأولى والثانية بالترتيب المعكوس ($A-B$) والثالثة بالترتيب الصحيح؛ الترتيب واحد في المركبات كلها.",
+              "المركبة الثالثة طُرحت بالترتيب المعكوس: $-6-4=-10$ لا $10$.",
+              null,
+              "المركبتان الأولى والثالثة طُرحتا بالترتيب المعكوس؛ الصحيح $B-A$ في المركبات الثلاث."
+            ]
+          },
+          "pattern": "المتجهات: متجه الإزاحة"
+        },
+        {
+          "id": "n8q17",
           "lesson": "u6-l1",
           "difficulty": "medium",
           "tag": "المتجهات: المقدار والوحدة والنقاط",
-          "text": "إذا كان متجه الموقع للنقطة $P$ هو $\\langle 4,\\,-8,\\,3\\rangle$ ، ومتجه الموقع للنقطة $Q$ هو $\\langle -4,\\,8,\\,3\\rangle$ ، وكانت النقطة $K$ تقع على $\\overline{PQ}$ بحيث أنّ: $\\overrightarrow{PK}=\\frac{1}{3}\\overrightarrow{KQ}$ ، فإنّ متجه الموقع للنقطة $K$ هو:",
+          "text": "إذا كانت: $P(7,\\,-6,\\,2)$ ، $Q(-1,\\,-2,\\,8)$ ، وكانت $N$ نقطة منتصف $\\overline{PQ}$ ، فإنّ مقدار متجه الموقع للنقطة $N$ هو:",
           "options": [
-            "$\\langle 2,\\,-4,\\,3\\rangle$",
-            "$\\langle -2,\\,4,\\,3\\rangle$",
-            "$\\langle \\frac{4}{3},\\,- \\frac{8}{3},\\,3\\rangle$",
-            "$\\langle - \\frac{4}{3},\\,\\frac{8}{3},\\,3\\rangle$"
+            "$5\\sqrt{2}$",
+            "$10\\sqrt{2}$",
+            "$2\\sqrt{5}$",
+            "$2\\sqrt{10}$"
           ],
           "answer": 0,
-          "solution": "$PK:KQ=1:3 \\Rightarrow \\overrightarrow{PK}=\\frac14\\overrightarrow{PQ}=\\frac14\\langle -8,\\,16,\\,0\\rangle=\\langle -2,\\,4,\\,0\\rangle$\n$K=P+\\overrightarrow{PK}=\\langle 4-2,\\ -8+4,\\ 3\\rangle=\\langle 2,\\,-4,\\,3\\rangle$",
+          "solution": "$N=\\left(\\dfrac{7-1}{2},\\ \\dfrac{-6-2}{2},\\ \\dfrac{2+8}{2}\\right)=(3,\\,-4,\\,5)$ ، و $|\\overrightarrow{ON}|=\\sqrt{9+16+25}=\\sqrt{50}=5\\sqrt2$",
           "explain": {
-            "idea": "نحوّل العلاقة المتجهة إلى نسبة: $PK=\\frac13KQ$ يعني $PK:KQ=1:3$ ، أي أن $K$ على ربع المسافة من $P$ إلى $Q$.",
+            "idea": "نجد إحداثيات المنتصف أولًا (متوسط الإحداثيات)، ثم مقدار متجه موقعه.",
             "steps": [
-              "$PK:KQ=1:3$ ، فالقطعة $\\overline{PQ}$ أربعة أجزاء متساوية، و $PK$ جزء واحد منها",
-              "إذا كانت $N$ على $\\overline{TM}$ و $TN:NM=m:n$ ، فإنّ $\\overrightarrow{TN}=\\dfrac{m}{m+n}\\overrightarrow{TM}$ و $N=T+\\overrightarrow{TN}$",
-              "$\\overrightarrow{PK}=\\dfrac14\\overrightarrow{PQ}$",
-              "$\\overrightarrow{PQ}=\\langle -4-4,\\ 8-(-8),\\ 3-3\\rangle=\\langle -8,\\,16,\\,0\\rangle$ ، و $\\dfrac14\\overrightarrow{PQ}=\\langle -2,\\,4,\\,0\\rangle$",
-              "$K=P+\\dfrac14\\overrightarrow{PQ}=\\langle 4-2,\\ -8+4,\\ 3+0\\rangle=\\langle 2,\\,-4,\\,3\\rangle$"
+              "منتصف القطعة بين نقطتين = متوسط إحداثياتهما: $\\left(\\frac{x_1+x_2}{2},\\frac{y_1+y_2}{2},\\frac{z_1+z_2}{2}\\right)$",
+              "$N=\\left(\\dfrac{7+(-1)}{2},\\ \\dfrac{-6+(-2)}{2},\\ \\dfrac{2+8}{2}\\right)=(3,\\,-4,\\,5)$",
+              "مقدار المتجه $\\langle a,b,c\\rangle$ هو $\\sqrt{a^2+b^2+c^2}$",
+              "$|\\overrightarrow{ON}|=\\sqrt{3^2+(-4)^2+5^2}=\\sqrt{9+16+25}=\\sqrt{50}$",
+              "$\\sqrt{50}=\\sqrt{25\\times2}=5\\sqrt2$"
             ],
             "wrong": [
               null,
-              "هذه النقطة على ربع المسافة من $Q$ لا من $P$: $Q+\\frac14\\overrightarrow{QP}=\\langle -2,4,3\\rangle$؛ لكن $PK$ الجزء الأصغر، فـ $K$ أقرب إلى $P$.",
-              "قُرئت العلاقة كأنها $PK=\\frac13PQ$؛ لكن الثلث من $KQ$ لا من $PQ$ ، فالكسر الصحيح $\\frac14$.",
-              "خطآن: الكسر $\\frac13$ بدل $\\frac14$ ، والقياس من $Q$ بدل $P$."
+              "نُسيت القسمة على $2$: هذا مقدار $\\overrightarrow{OP}+\\overrightarrow{OQ}=\\langle 6,-8,10\\rangle$ ، وهو ضعف المطلوب.",
+              "بُدّل العدد الخارج من الجذر مع ما تحته: $2\\sqrt5=\\sqrt{20}$ ، أما $\\sqrt{50}=\\sqrt{25\\times2}=5\\sqrt2$ (يخرج من الجذر جذر المربع الكامل $25$).",
+              "خطآن: لم يُقسم على $2$ (فصار المقدار $\\sqrt{200}=10\\sqrt2$)، ثم بُدّل العدد الخارج مع ما تحت الجذر فكُتب $2\\sqrt{10}=\\sqrt{40}$."
             ]
           },
-          "pattern": "تقسيم قطعة مستقيمة بنسبة"
+          "pattern": "المتجهات: منتصف قطعة مستقيمة"
         },
         {
           "id": "n8q21",
@@ -7919,6 +8173,39 @@ const mocks: MockSet = {
             ]
           },
           "pattern": "نقطة في مستوى إحداثي"
+        },
+        {
+          "id": "n8q23",
+          "lesson": "u6-l2",
+          "difficulty": "medium",
+          "tag": "التعامد والمسقط والبعد",
+          "text": "إذا كانت: $\\vec{\\mathbf{r}}=\\langle 3,\\,-2,\\,1\\rangle+t\\langle 2,\\,-1,\\,0\\rangle$ معادلة متجهة للمستقيم $l$ ، و $P(-1,\\,4,\\,1)$ نقطة غير واقعة عليه، وكانت النقطة $F$ هي مسقط النقطة $P$ على المستقيم $l$ ، فإنّ $\\overrightarrow{PF}$ هو:",
+          "options": [
+            "$\\langle 4+2t,\\,-6-t,\\,0\\rangle$",
+            "$\\langle 2+2t,\\,2-t,\\,2\\rangle$",
+            "$\\langle -4+2t,\\,6-t,\\,0\\rangle$",
+            "$\\langle -1+2t,\\,4-t,\\,1\\rangle$"
+          ],
+          "answer": 0,
+          "solution": "$F$ نقطة على المستقيم: $F=(3+2t,\\ -2-t,\\ 1)$ ، و $\\overrightarrow{PF}=F-P=\\langle 4+2t,\\ -6-t,\\ 0\\rangle$",
+          "explain": {
+            "idea": "المسقط $F$ نقطة على المستقيم، فنكتب إحداثياتها العامة بدلالة $t$ ، ثم $\\overrightarrow{PF}=F-P$.",
+            "steps": [
+              "مسقط العمود من $P$ على مستقيم هو النقطة $Q$ عليه التي تجعل $\\overrightarrow{PQ}$ عموديًّا على متجه اتجاه المستقيم (ضربهما القياسي صفر)",
+              "نقطة على المستقيم ← نكتب إحداثياتها العامة بدلالة $t$ ، ونستعمل المعلومة المعطاة لإيجاد $t$ ، ثم نعوّض في باقي الإحداثيات",
+              "$F=(3+2t,\\ -2-t,\\ 1)$ (النقطة العامة على $l$)",
+              "$\\overrightarrow{PF}=F-P=\\langle 3+2t-(-1),\\ -2-t-4,\\ 1-1\\rangle$",
+              "$\\overrightarrow{PF}=\\langle 4+2t,\\,-6-t,\\,0\\rangle$"
+            ],
+            "wrong": [
+              null,
+              "هذا $F+P$: جُمعت الإحداثيات بدل طرحها.",
+              "الجزء الثابت مطروح بالعكس: $P-\\langle 3,-2,1\\rangle=\\langle -4,6,0\\rangle$ ، والصحيح $\\langle 3,-2,1\\rangle-P=\\langle 4,-6,0\\rangle$.",
+              "هذا $P+t\\langle 2,-1,0\\rangle$: معادلة مستقيم يمرّ بـ $P$ ، لا المتجه من $P$ إلى $F$."
+            ],
+            "tip": "لإيجاد $F$ نفسها نكمل بشرط التعامد $\\overrightarrow{PF}\\cdot\\langle 2,-1,0\\rangle=0$؛ والسؤال هنا يقف عند الخطوة الأولى."
+          },
+          "pattern": "مسقط العمود من نقطة على مستقيم"
         },
         {
           "id": "n8q22",
@@ -7958,39 +8245,6 @@ const mocks: MockSet = {
           "pattern": "المتجهات في الأشكال الهندسية والنسبة"
         },
         {
-          "id": "n8q23",
-          "lesson": "u6-l2",
-          "difficulty": "medium",
-          "tag": "التعامد والمسقط والبعد",
-          "text": "إذا كانت: $\\vec{\\mathbf{r}}=\\langle 3,\\,-2,\\,1\\rangle+t\\langle 2,\\,-1,\\,0\\rangle$ معادلة متجهة للمستقيم $l$ ، و $P(-1,\\,4,\\,1)$ نقطة غير واقعة عليه، وكانت النقطة $F$ هي مسقط النقطة $P$ على المستقيم $l$ ، فإنّ $\\overrightarrow{PF}$ هو:",
-          "options": [
-            "$\\langle 4+2t,\\,-6-t,\\,0\\rangle$",
-            "$\\langle 2+2t,\\,2-t,\\,2\\rangle$",
-            "$\\langle -4+2t,\\,6-t,\\,0\\rangle$",
-            "$\\langle -1+2t,\\,4-t,\\,1\\rangle$"
-          ],
-          "answer": 0,
-          "solution": "$F$ نقطة على المستقيم: $F=(3+2t,\\ -2-t,\\ 1)$ ، و $\\overrightarrow{PF}=F-P=\\langle 4+2t,\\ -6-t,\\ 0\\rangle$",
-          "explain": {
-            "idea": "المسقط $F$ نقطة على المستقيم، فنكتب إحداثياتها العامة بدلالة $t$ ، ثم $\\overrightarrow{PF}=F-P$.",
-            "steps": [
-              "مسقط العمود من $P$ على مستقيم هو النقطة $Q$ عليه التي تجعل $\\overrightarrow{PQ}$ عموديًّا على متجه اتجاه المستقيم (ضربهما القياسي صفر)",
-              "نقطة على المستقيم ← نكتب إحداثياتها العامة بدلالة $t$ ، ونستعمل المعلومة المعطاة لإيجاد $t$ ، ثم نعوّض في باقي الإحداثيات",
-              "$F=(3+2t,\\ -2-t,\\ 1)$ (النقطة العامة على $l$)",
-              "$\\overrightarrow{PF}=F-P=\\langle 3+2t-(-1),\\ -2-t-4,\\ 1-1\\rangle$",
-              "$\\overrightarrow{PF}=\\langle 4+2t,\\,-6-t,\\,0\\rangle$"
-            ],
-            "wrong": [
-              null,
-              "هذا $F+P$: جُمعت الإحداثيات بدل طرحها.",
-              "الجزء الثابت مطروح بالعكس: $P-\\langle 3,-2,1\\rangle=\\langle -4,6,0\\rangle$ ، والصحيح $\\langle 3,-2,1\\rangle-P=\\langle 4,-6,0\\rangle$.",
-              "هذا $P+t\\langle 2,-1,0\\rangle$: معادلة مستقيم يمرّ بـ $P$ ، لا المتجه من $P$ إلى $F$."
-            ],
-            "tip": "لإيجاد $F$ نفسها نكمل بشرط التعامد $\\overrightarrow{PF}\\cdot\\langle 2,-1,0\\rangle=0$؛ والسؤال هنا يقف عند الخطوة الأولى."
-          },
-          "pattern": "مسقط العمود من نقطة على مستقيم"
-        },
-        {
           "id": "n8q24",
           "lesson": "u6-l3",
           "difficulty": "medium",
@@ -8025,36 +8279,6 @@ const mocks: MockSet = {
             ]
           },
           "pattern": "مساحة مثلث باستعمال الضرب القياسي"
-        },
-        {
-          "id": "n8q25",
-          "lesson": "u6-l3",
-          "difficulty": "easy",
-          "tag": "الضرب القياسي والزوايا",
-          "text": "إذا كان: $|\\vec{\\mathbf{a}}|=2$ ، $|\\vec{\\mathbf{b}}|=\\sqrt{2}$ ، وكان: $\\vec{\\mathbf{a}}\\cdot\\vec{\\mathbf{b}}=-2$ ، فإنّ قياس الزاوية بين المتجهين $\\vec{\\mathbf{a}}$ و $\\vec{\\mathbf{b}}$ هو:",
-          "options": [
-            "$45^{\\circ}$",
-            "$120^{\\circ}$",
-            "$135^{\\circ}$",
-            "$180^{\\circ}$"
-          ],
-          "answer": 2,
-          "solution": "$\\cos\\theta=\\dfrac{-2}{2\\sqrt2}=-\\dfrac{\\sqrt2}{2} \\Rightarrow \\theta=135^{\\circ}$",
-          "explain": {
-            "idea": "$\\cos\\theta=\\dfrac{\\vec{\\mathbf{a}}\\cdot\\vec{\\mathbf{b}}}{|\\vec{\\mathbf{a}}||\\vec{\\mathbf{b}}|}$ ، وإشارة الضرب القياسي السالبة تعني زاوية منفرجة.",
-            "steps": [
-              "الزاوية بين متجهين: $\\cos\\theta=\\dfrac{\\vec{\\mathbf{u}}\\cdot\\vec{\\mathbf{v}}}{|\\vec{\\mathbf{u}}||\\vec{\\mathbf{v}}|}$ ، و $0\\le\\theta\\le\\pi$ (إشارة الضرب القياسي السالبة تعني زاوية منفرجة)",
-              "$\\cos\\theta=\\dfrac{-2}{2\\times\\sqrt2}=-\\dfrac{1}{\\sqrt2}=-\\dfrac{\\sqrt2}{2}$",
-              "الزاوية الحادّة التي جيب تمامها $\\frac{\\sqrt2}{2}$ هي $45^{\\circ}$ ، والإشارة السالبة تجعل الزاوية منفرجة: $\\theta=180^{\\circ}-45^{\\circ}=135^{\\circ}$"
-            ],
-            "wrong": [
-              "أُهملت الإشارة السالبة: $\\cos\\theta=+\\frac{\\sqrt2}{2}$ يعطي $45^{\\circ}$ ، لكن الضرب القياسي سالب فالزاوية منفرجة.",
-              "عُومل $\\sqrt2$ كأنه $2$: $\\frac{-2}{2\\times2}=-\\frac12$ يعطي $120^{\\circ}$.",
-              null,
-              "قُسم على مقدار متجه واحد فقط: $\\frac{-2}{2}=-1$ يعطي $180^{\\circ}$؛ القسمة على حاصل ضرب المقدارين."
-            ]
-          },
-          "pattern": "الزاوية بين متجهين"
         },
         {
           "id": "n8q26",
@@ -8223,6 +8447,38 @@ const mocks: MockSet = {
         8,
         7,
         7
+      ],
+      "sourceOrder": [
+        0,
+        8,
+        5,
+        12,
+        7,
+        14,
+        2,
+        10,
+        3,
+        4,
+        13,
+        15,
+        11,
+        1,
+        9,
+        6,
+        24,
+        19,
+        18,
+        17,
+        16,
+        20,
+        22,
+        21,
+        23,
+        25,
+        26,
+        27,
+        28,
+        29
       ]
     },
     {
@@ -8232,38 +8488,41 @@ const mocks: MockSet = {
       "minutes": 90,
       "questions": [
         {
-          "id": "n9q1",
-          "lesson": "u5-l1",
-          "difficulty": "easy",
-          "tag": "تكامل الاقترانات الخاصة",
-          "text": "ناتج: $\\displaystyle\\int \\cot 3x\\,dx$ هو:",
+          "id": "n9q13",
+          "lesson": "u5-l4",
+          "difficulty": "medium",
+          "tag": "التكامل بالأجزاء",
+          "text": "قيمة: $\\displaystyle\\int_{1}^{e}\\ln x^{3}\\,dx$ هي:",
           "options": [
-            "$3\\ln|\\sin 3x|+C$",
-            "$-\\frac{1}{3}\\ln|\\cos 3x|+C$",
-            "$-3\\ln|\\cos 3x|+C$",
-            "$\\frac{1}{3}\\ln|\\sin 3x|+C$"
+            "$0$",
+            "$3$",
+            "$-3$",
+            "$1$"
           ],
-          "answer": 3,
-          "solution": "$\\displaystyle\\int\\cot3x\\,dx=\\int\\frac{\\cos3x}{\\sin3x}\\,dx=\\frac13\\ln|\\sin3x|+C$ (نقسم على معامل $x$ وهو $3$)",
+          "answer": 1,
+          "solution": "$\\ln x^3=3\\ln x$ ، و $\\displaystyle\\int\\ln x\\,dx=x\\ln x-x$\n$3\\big[x\\ln x-x\\big]_1^e=3\\big[(e-e)-(0-1)\\big]=3$",
           "explain": {
-            "idea": "$\\cot u=\\dfrac{\\cos u}{\\sin u}$: البسط مشتقة المقام (مقسومةً على معامل $x$) ← الناتج لوغاريتم $|\\sin3x|$ مقسومًا على $3$.",
+            "idea": "$\\ln x^3=3\\ln x$ ، وتكامل $\\ln x$ بالأجزاء هو $x\\ln x-x$ ؛ ثم نعوّض الحدّين، وانتبهي أن الحدّ السفلي لا يعطي صفرًا.",
             "steps": [
-              "## القاعدة",
-              "$\\displaystyle\\int\\tan x\\,dx=-\\ln|\\cos x|+C$ و $\\displaystyle\\int\\cot x\\,dx=\\ln|\\sin x|+C$ (البسط مشتقة المقام أو سالبها)",
-              "## معامل x",
-              "مشتقة $\\sin3x$ هي $3\\cos3x$ ، فنقسم على $3$:",
-              "$\\displaystyle\\int\\cot3x\\,dx=\\int\\frac{\\cos3x}{\\sin3x}\\,dx=\\frac13\\ln|\\sin3x|+C$"
+              "## أولًا: خاصية اللوغاريتم",
+              "$\\ln x^3=3\\ln x$",
+              "## ثانيًا: الاقتران الأصلي",
+              "التكامل بالأجزاء: $\\displaystyle\\int u\\,dv=uv-\\int v\\,du$ ، ونختار $u$ الحدّ الذي يصبح أبسط بالاشتقاق ($\\ln x$ أولًا، ثم كثير الحدود، ثم المثلثي أو الأسّي)",
+              "$u=\\ln x$ ، $dv=dx$: $\\displaystyle\\int\\ln x\\,dx=x\\ln x-\\int x\\cdot\\frac1x\\,dx=x\\ln x-x$",
+              "$F(x)=3(x\\ln x-x)$",
+              "## ثالثًا: التعويض",
+              "$F(e)=3(e\\ln e-e)=3(e-e)=0$",
+              "$F(1)=3(1\\cdot\\ln1-1)=3(0-1)=-3$",
+              "$F(e)-F(1)=0-(-3)=3$"
             ],
-            "quick": "اشتقّي البديل: $\\dfrac{d}{dx}\\left(\\frac13\\ln|\\sin3x|\\right)=\\frac13\\cdot\\dfrac{3\\cos3x}{\\sin3x}=\\cot3x$ ✔",
             "wrong": [
-              "ضُرب في معامل $x$ بدل القسمة عليه: مشتقة $3\\ln|\\sin3x|$ هي $9\\cot3x$.",
-              "$-\\ln|\\cos u|$ هو تكامل $\\tan u$ لا $\\cot u$.",
-              "خطآن: تكامل $\\tan$ بدل $\\cot$ ، والضرب في $3$ بدل القسمة.",
-              null
-            ],
-            "tip": "للتحقّق من أيّ تكامل غير محدود: اشتقّي الناتج، فيجب أن يعطي المقدار الذي داخل التكامل."
+              "هذا $F(e)$ فقط؛ نُسي طرح $F(1)=-3$ (الحدّ السفلي لا يعطي صفرًا).",
+              null,
+              "أُضيف $F(1)$ بدل طرحه: $0+(-3)=-3$؛ ثم إن $\\ln x^3\\ge0$ على $[1,e]$ فلا يكون تكامله سالبًا.",
+              "نُسي العامل $3$ من $\\ln x^3=3\\ln x$."
+            ]
           },
-          "pattern": "تكامل الاقترانات المثلثية"
+          "pattern": "التكامل المحدود بالأجزاء"
         },
         {
           "id": "n9q2",
@@ -8302,184 +8561,38 @@ const mocks: MockSet = {
           "pattern": "تكامل الاقتران الأسي"
         },
         {
-          "id": "n9q3",
-          "lesson": "u5-l1",
-          "difficulty": "medium",
-          "tag": "تكامل الاقترانات الخاصة",
-          "text": "ناتج: $\\displaystyle\\int \\frac{\\cos 2x+\\cos 4x}{\\cos x\\,\\cos 3x}\\,dx$ هو:",
-          "options": [
-            "$-2x+C$",
-            "$x+C$",
-            "$2x+C$",
-            "$-x+C$"
-          ],
-          "answer": 2,
-          "solution": "$\\cos4x+\\cos2x=2\\cos3x\\cos x$ ، فالمقدار يساوي $2$ ، و $\\displaystyle\\int2\\,dx=2x+C$",
-          "explain": {
-            "idea": "لا نكامل الكسر مباشرة ← نحوّل البسط بمتطابقة تحويل المجموع إلى ضرب، فيُختصر مع المقام ويبقى عدد ثابت.",
-            "steps": [
-              "## المتطابقة",
-              "$\\cos A+\\cos B=2\\cos\\dfrac{A+B}{2}\\cos\\dfrac{A-B}{2}$",
-              "$\\cos4x+\\cos2x=2\\cos\\dfrac{6x}{2}\\cos\\dfrac{2x}{2}=2\\cos3x\\cos x$",
-              "## الاختصار",
-              "$\\dfrac{\\cos2x+\\cos4x}{\\cos x\\cos3x}=\\dfrac{2\\cos3x\\cos x}{\\cos x\\cos3x}=2$",
-              "## التكامل",
-              "$\\displaystyle\\int2\\,dx=2x+C$"
-            ],
-            "wrong": [
-              "الإشارة السالبة من صيغة الفرق $\\cos A-\\cos B=-2\\sin\\frac{A+B}{2}\\sin\\frac{A-B}{2}$؛ أما صيغة المجموع فموجبة.",
-              "نُسي العامل $2$ في صيغة تحويل المجموع إلى ضرب، فخرج المقدار $1$.",
-              null,
-              "خطآن: الإشارة السالبة ونسيان العامل $2$."
-            ],
-            "tip": "إذا ظهر مجموع جيبي تمام (أو جيبين) فوق حاصل ضرب، جرّبي متطابقة تحويل المجموع إلى ضرب قبل أيّ شيء."
-          },
-          "pattern": "تكامل باستعمال تحويل المجموع إلى ضرب"
-        },
-        {
-          "id": "n9q4",
-          "lesson": "u5-l1",
-          "difficulty": "medium",
-          "tag": "الاقتران من مشتقته (الشروط الأولية)",
-          "text": "إذا كان: $f'(x)=(e^{x}+3)^{2}$ ، وكان: $f(0)=\\dfrac{13}{2}$ ، فإنّ قاعدة الاقتران $f$ هي:",
-          "options": [
-            "$f(x)=\\frac{1}{2}e^{2x}+6e^{x}+9x$",
-            "$f(x)=e^{2x}+6e^{x}+9x-\\frac{1}{2}$",
-            "$f(x)=\\frac{1}{2}e^{2x}+3e^{x}+9x+3$",
-            "$f(x)=\\frac{1}{2}e^{2x}+9x+6$"
-          ],
-          "answer": 0,
-          "solution": "$(e^x+3)^2=e^{2x}+6e^x+9$ ، إذن $f(x)=\\frac12e^{2x}+6e^x+9x+C$\n$f(0)=\\frac12+6+C=\\frac{13}{2}$ ، إذن $C=0$",
-          "explain": {
-            "idea": "كل البدائل تحقّق $f(0)=\\frac{13}{2}$ ، فالشرط وحده لا يكفي ← نفكّ المربع ونكامل حدًّا حدًّا، ثم نجد الثابت.",
-            "steps": [
-              "## أولًا: فكّ المربع",
-              "$(e^x+3)^2=e^{2x}+2(3)e^x+9=e^{2x}+6e^x+9$",
-              "## ثانيًا: التكامل",
-              "إيجاد الاقتران من مشتقته: نكامل فنحصل على الاقتران مع ثابت $C$ ، ثم نعوّض النقطة المعطاة (أو القيمة الابتدائية) لإيجاد $C$",
-              "$f(x)=\\displaystyle\\int\\left(e^{2x}+6e^x+9\\right)dx=\\frac12e^{2x}+6e^x+9x+C$ (تكامل $e^{2x}$ هو $\\frac12e^{2x}$)",
-              "## ثالثًا: الثابت",
-              "$f(0)=\\frac12e^0+6e^0+0+C=\\frac12+6+C=\\frac{13}{2}$ ، إذن $C=0$",
-              "$f(x)=\\frac12e^{2x}+6e^x+9x$"
-            ],
-            "quick": "تعويض $x=0$ وحده لا يميّز البدائل (كلها تعطي $\\frac{13}{2}$)؛ اشتقّي كل بديل: الصحيح مشتقته $e^{2x}+6e^x+9=(e^x+3)^2$.",
-            "wrong": [
-              null,
-              "تكامل $e^{2x}$ هو $\\frac12e^{2x}$ لا $e^{2x}$ (نقسم على معامل $x$)، ثم عُدّل الثابت ليحقّق الشرط.",
-              "الحدّ الأوسط في المربع $2(3)e^x=6e^x$؛ هنا كُتب $3e^x$ (نُسي العدد $2$).",
-              "فُكّ المربع خطأً: $(e^x+3)^2\\neq e^{2x}+9$ ، فقد سقط الحدّ الأوسط $6e^x$."
-            ]
-          },
-          "pattern": "إيجاد الاقتران بمعلومية مشتقته ونقطة"
-        },
-        {
-          "id": "n9q5",
+          "id": "n9q1",
           "lesson": "u5-l1",
           "difficulty": "easy",
-          "tag": "التكامل المحدود وإيجاد الثوابت",
-          "text": "إذا كان: $f(x)=\\begin{cases}(1-2x)^{2} & ,\\ x<1\\\\ 2x+3 & ,\\ x\\ge 1\\end{cases}$ ، فإنّ قيمة $\\displaystyle\\int_{0}^{3}f(x)\\,dx$ تساوي:",
+          "tag": "تكامل الاقترانات الخاصة",
+          "text": "ناتج: $\\displaystyle\\int \\cot 3x\\,dx$ هو:",
           "options": [
-            "$\\frac{1}{3}$",
-            "$14$",
-            "$\\frac{41}{3}$",
-            "$\\frac{43}{3}$"
+            "$3\\ln|\\sin 3x|+C$",
+            "$-\\frac{1}{3}\\ln|\\cos 3x|+C$",
+            "$-3\\ln|\\cos 3x|+C$",
+            "$\\frac{1}{3}\\ln|\\sin 3x|+C$"
           ],
           "answer": 3,
-          "solution": "$\\displaystyle\\int_0^1(1-2x)^2dx=\\left[-\\frac{(1-2x)^3}{6}\\right]_0^1=\\frac16+\\frac16=\\frac13$ ، و $\\displaystyle\\int_1^3(2x+3)dx=\\big[x^2+3x\\big]_1^3=14$\nالمجموع $\\frac13+14=\\frac{43}{3}$",
+          "solution": "$\\displaystyle\\int\\cot3x\\,dx=\\int\\frac{\\cos3x}{\\sin3x}\\,dx=\\frac13\\ln|\\sin3x|+C$ (نقسم على معامل $x$ وهو $3$)",
           "explain": {
-            "idea": "القاعدة تتغيّر عند $x=1$ ، فنقسم التكامل عند $1$: القاعدة الأولى على $[0,1]$ والثانية على $[1,3]$ ، ثم نجمع.",
+            "idea": "$\\cot u=\\dfrac{\\cos u}{\\sin u}$: البسط مشتقة المقام (مقسومةً على معامل $x$) ← الناتج لوغاريتم $|\\sin3x|$ مقسومًا على $3$.",
             "steps": [
-              "## أولًا: تجزئة التكامل",
-              "$\\displaystyle\\int_0^3f(x)\\,dx=\\int_0^1(1-2x)^2\\,dx+\\int_1^3(2x+3)\\,dx$",
-              "## ثانيًا: القطعة الأولى",
-              "$\\displaystyle\\int(1-2x)^2\\,dx=\\frac{(1-2x)^3}{3\\times(-2)}=-\\frac{(1-2x)^3}{6}$ (نقسم على معامل $x$ وهو $-2$)",
-              "$\\left[-\\dfrac{(1-2x)^3}{6}\\right]_0^1=-\\dfrac{(-1)^3}{6}-\\left(-\\dfrac{1^3}{6}\\right)=\\dfrac16+\\dfrac16=\\dfrac13$",
-              "## ثالثًا: القطعة الثانية",
-              "$\\big[x^2+3x\\big]_1^3=(9+9)-(1+3)=14$",
-              "## رابعًا: الجمع",
-              "$\\dfrac13+14=\\dfrac{43}{3}$"
+              "## القاعدة",
+              "$\\displaystyle\\int\\tan x\\,dx=-\\ln|\\cos x|+C$ و $\\displaystyle\\int\\cot x\\,dx=\\ln|\\sin x|+C$ (البسط مشتقة المقام أو سالبها)",
+              "## معامل x",
+              "مشتقة $\\sin3x$ هي $3\\cos3x$ ، فنقسم على $3$:",
+              "$\\displaystyle\\int\\cot3x\\,dx=\\int\\frac{\\cos3x}{\\sin3x}\\,dx=\\frac13\\ln|\\sin3x|+C$"
             ],
+            "quick": "اشتقّي البديل: $\\dfrac{d}{dx}\\left(\\frac13\\ln|\\sin3x|\\right)=\\frac13\\cdot\\dfrac{3\\cos3x}{\\sin3x}=\\cot3x$ ✔",
             "wrong": [
-              "هذه القطعة الأولى فقط؛ نُسي تكامل $2x+3$ على $[1,3]$.",
-              "هذه القطعة الثانية فقط؛ نُسي تكامل $(1-2x)^2$ على $[0,1]$.",
-              "ضاعت إشارة معامل $x$ ($-2$) في القطعة الأولى فخرجت $-\\frac13$ ، و $14-\\frac13=\\frac{41}{3}$.",
+              "ضُرب في معامل $x$ بدل القسمة عليه: مشتقة $3\\ln|\\sin3x|$ هي $9\\cot3x$.",
+              "$-\\ln|\\cos u|$ هو تكامل $\\tan u$ لا $\\cot u$.",
+              "خطآن: تكامل $\\tan$ بدل $\\cot$ ، والضرب في $3$ بدل القسمة.",
               null
             ],
-            "tip": "يمكنك أيضًا فكّ المربع: $(1-2x)^2=1-4x+4x^2$ ، و $\\big[x-2x^2+\\frac43x^3\\big]_0^1=1-2+\\frac43=\\frac13$."
+            "tip": "للتحقّق من أيّ تكامل غير محدود: اشتقّي الناتج، فيجب أن يعطي المقدار الذي داخل التكامل."
           },
-          "pattern": "التكامل المحدود: اقتران متعدد القاعدة"
-        },
-        {
-          "id": "n9q6",
-          "lesson": "u5-l2",
-          "difficulty": "medium",
-          "tag": "التكامل بالتعويض",
-          "text": "ناتج: $\\displaystyle\\int \\frac{\\sin^{2}4x}{\\cos^{4}4x}\\,dx$ هو:",
-          "options": [
-            "$\\frac{1}{12}\\tan^{3}4x+C$",
-            "$\\frac{4}{3}\\tan^{3}4x+C$",
-            "$\\frac{1}{12}\\sec^{3}4x+C$",
-            "$\\frac{4}{3}\\sec^{3}4x+C$"
-          ],
-          "answer": 0,
-          "solution": "المقدار $=\\tan^24x\\sec^24x$ ، وبالتعويض $u=\\tan4x$ ، $du=4\\sec^24x\\,dx$: $\\displaystyle\\frac14\\int u^2du=\\frac{u^3}{12}=\\frac{1}{12}\\tan^34x+C$",
-          "explain": {
-            "idea": "$\\dfrac{\\sin^24x}{\\cos^44x}=\\tan^24x\\sec^24x$ ، و $\\sec^24x$ هي مشتقة $\\tan4x$ مقسومةً على $4$ ← تعويض $u=\\tan4x$.",
-            "steps": [
-              "## أولًا: إعادة الكتابة",
-              "$\\dfrac{\\sin^24x}{\\cos^44x}=\\dfrac{\\sin^24x}{\\cos^24x}\\cdot\\dfrac{1}{\\cos^24x}=\\tan^24x\\sec^24x$",
-              "## ثانيًا: التعويض",
-              "خطوات التكامل بالتعويض: نختار $u$ (غالبًا ما داخل القوس أو الجذر أو الأس، بحيث تظهر مشتقته في التكامل)، نحسب $du$ ، نحوّل التكامل كله إلى $u$ ، نكامل، ثم نرجع إلى $x$",
-              "$u=\\tan4x$ ، $du=4\\sec^24x\\,dx$ ، إذن $\\sec^24x\\,dx=\\dfrac{du}{4}$",
-              "$\\displaystyle\\int\\tan^24x\\sec^24x\\,dx=\\frac14\\int u^2\\,du=\\frac14\\cdot\\frac{u^3}{3}=\\frac{u^3}{12}$",
-              "## ثالثًا: الرجوع إلى x",
-              "$\\dfrac{1}{12}\\tan^34x+C$"
-            ],
-            "quick": "اشتقّي البديل: $\\dfrac{d}{dx}\\left(\\frac{1}{12}\\tan^34x\\right)=\\frac{1}{12}\\cdot3\\tan^24x\\cdot4\\sec^24x=\\tan^24x\\sec^24x$ ✔",
-            "wrong": [
-              null,
-              "ضُرب في معامل $x$ وهو $4$ بدل القسمة عليه: $4\\times\\frac13=\\frac43$.",
-              "$\\sec^24x\\,dx$ هو $\\frac{du}{4}$ (مشتقة $\\tan4x$)، فالقوة تبقى على $\\tan$: الناتج $\\tan^3$ لا $\\sec^3$.",
-              "خطآن: $\\sec^3$ بدل $\\tan^3$ ، والضرب في $4$ بدل القسمة."
-            ]
-          },
-          "pattern": "التكامل بالتعويض: قوى الاقترانات المثلثية"
-        },
-        {
-          "id": "n9q7",
-          "lesson": "u5-l2",
-          "difficulty": "hard",
-          "tag": "التكامل بالتعويض",
-          "text": "قيمة: $\\displaystyle\\int_{-1}^{0}e^{4x}\\left(1-\\frac{1}{e^{x}}\\right)^{3}\\,dx$ هي:",
-          "options": [
-            "$-\\frac{1}{4}\\left(1-\\frac{1}{e}\\right)^{3}$",
-            "$-\\frac{1}{4}\\left(\\frac{1}{e}-1\\right)^{4}$",
-            "$\\frac{1}{4}\\left(\\frac{1}{e}-1\\right)^{4}$",
-            "$\\frac{1}{4}\\left(1-\\frac{1}{e}\\right)^{3}$"
-          ],
-          "answer": 1,
-          "solution": "$e^{4x}\\left(1-\\frac{1}{e^x}\\right)^3=e^x(e^x-1)^3$ ، وبالتعويض $u=e^x-1$ ، $du=e^xdx$ ، والحدود $\\frac1e-1\\to0$:\n$\\displaystyle\\int_{\\frac1e-1}^{0}u^3du=0-\\frac14\\left(\\frac1e-1\\right)^4=-\\frac14\\left(\\frac1e-1\\right)^4$",
-          "explain": {
-            "idea": "نُدخل $e^{3x}$ إلى القوس: $e^{3x}\\left(1-\\frac{1}{e^x}\\right)^3=(e^x-1)^3$ ، فيبقى $e^x$ وهو مشتقة ما داخل القوس ← تعويض.",
-            "steps": [
-              "## أولًا: التبسيط",
-              "$e^{4x}=e^x\\cdot e^{3x}=e^x\\left(e^x\\right)^3$",
-              "$\\left(e^x\\right)^3\\left(1-\\dfrac{1}{e^x}\\right)^3=\\left(e^x-1\\right)^3$ ، فالمقدار $e^x\\left(e^x-1\\right)^3$",
-              "## ثانيًا: التعويض وتغيير الحدود",
-              "$u=e^x-1$ ، $du=e^x\\,dx$",
-              "$x=-1$ ← $u=\\frac1e-1$ ، و $x=0$ ← $u=e^0-1=0$",
-              "## ثالثًا: التكامل",
-              "$\\displaystyle\\int_{\\frac1e-1}^{0}u^3\\,du=\\left[\\frac{u^4}{4}\\right]_{\\frac1e-1}^{0}=0-\\frac14\\left(\\frac1e-1\\right)^4=-\\frac14\\left(\\frac1e-1\\right)^4$"
-            ],
-            "wrong": [
-              "خطآن: لم تُرفع القوة ($\\frac{u^3}{4}$ بدل $\\frac{u^4}{4}$)، ثم عُكس ترتيب الطرح.",
-              null,
-              "عُكس ترتيب الطرح (السفلي − العلوي)؛ الحدّ العلوي يعطي $0$ ، فالناتج $0-\\frac14\\left(\\frac1e-1\\right)^4$ سالب.",
-              "لم تُرفع القوة: $\\frac{u^3}{4}$ بدل $\\frac{u^4}{4}$ ، فخرج $0-\\frac14\\left(\\frac1e-1\\right)^3=\\frac14\\left(1-\\frac1e\\right)^3$."
-            ],
-            "tip": "عندما يعطي الحدّ العلوي صفرًا، يكون الناتج سالب قيمة الاقتران الأصلي عند الحدّ السفلي؛ فانتبهي للإشارة."
-          },
-          "pattern": "التكامل بالتعويض بعد التبسيط"
+          "pattern": "تكامل الاقترانات المثلثية"
         },
         {
           "id": "n9q8",
@@ -8513,42 +8626,6 @@ const mocks: MockSet = {
             ]
           },
           "pattern": "التكامل بالتعويض: لوغاريتمات"
-        },
-        {
-          "id": "n9q9",
-          "lesson": "u5-l2",
-          "difficulty": "medium",
-          "tag": "تطبيقات الحركة",
-          "text": "يتحرك جُسيم في مسار مستقيم، وتُعطى سرعته المتجهة بالاقتران: $v(t)=\\frac{4t}{t^{2}+3}$ ، حيث $t$ الزمن بالثواني، و $v$ سرعته المتجهة بالمتر لكل ثانية. إزاحة الجُسيم بالأمتار في الفترة $[0,\\,3]$ تساوي:",
-          "options": [
-            "$2\\ln 4$",
-            "$-2\\ln 4$",
-            "$2\\ln 9$",
-            "$-2\\ln 9$"
-          ],
-          "answer": 0,
-          "solution": "$\\displaystyle\\int_0^3\\frac{4t}{t^2+3}dt=\\big[2\\ln(t^2+3)\\big]_0^3=2\\ln12-2\\ln3=2\\ln\\frac{12}{3}=2\\ln4$",
-          "explain": {
-            "idea": "الإزاحة هي $\\displaystyle\\int_0^3v(t)\\,dt$ ، والبسط $4t$ مضاعف لمشتقة المقام $t^2+3$ ← لوغاريتم، ثم نطرح اللوغاريتمين بقسمة ما داخلهما.",
-            "steps": [
-              "## أولًا: التكامل",
-              "إذا كان البسط مشتقة المقام: $\\displaystyle\\int\\frac{g'(x)}{g(x)}\\,dx=\\ln|g(x)|+C$",
-              "مشتقة $t^2+3$ هي $2t$ ، و $4t=2(2t)$: $\\displaystyle\\int\\frac{4t}{t^2+3}\\,dt=2\\ln(t^2+3)$",
-              "## ثانيًا: التعويض",
-              "$\\big[2\\ln(t^2+3)\\big]_0^3=2\\ln12-2\\ln3$",
-              "## ثالثًا: خصائص اللوغاريتم",
-              "$2(\\ln12-\\ln3)=2\\ln\\dfrac{12}{3}=2\\ln4$",
-              "الإزاحة $2\\ln4$ مترًا (موجبة لأن $v>0$ في الفترة)"
-            ],
-            "wrong": [
-              null,
-              "عُكس ترتيب الطرح (الحدّ السفلي − العلوي)؛ والسرعة موجبة على الفترة فالإزاحة موجبة.",
-              "$\\ln12-\\ln3=\\ln\\frac{12}{3}$ وليس $\\ln(12-3)$.",
-              "خطآن: عكس الطرح، و $\\ln(12-3)$ بدل $\\ln\\frac{12}{3}$."
-            ],
-            "tip": "$\\ln a-\\ln b=\\ln\\dfrac ab$ (قسمة لا طرح)."
-          },
-          "pattern": "الحركة: الإزاحة من السرعة"
         },
         {
           "id": "n9q10",
@@ -8621,76 +8698,40 @@ const mocks: MockSet = {
           "pattern": "التكامل بالكسور الجزئية: كسر غير فعلي"
         },
         {
-          "id": "n9q12",
-          "lesson": "u5-l4",
-          "difficulty": "easy",
-          "tag": "التكامل بالأجزاء",
-          "text": "ناتج: $\\displaystyle\\int 4x\\cos 4x\\,dx$ هو:",
-          "options": [
-            "$x\\sin 4x-\\frac{1}{4}\\cos 4x+C$",
-            "$x\\sin 4x+\\frac{1}{4}\\cos 4x+C$",
-            "$x\\cos 4x+\\frac{1}{4}\\sin 4x+C$",
-            "$x\\cos 4x-\\frac{1}{4}\\sin 4x+C$"
-          ],
-          "answer": 1,
-          "solution": "بالأجزاء: $u=x$ ، $dv=4\\cos4x\\,dx$ ، $v=\\sin4x$: $\\displaystyle x\\sin4x-\\int\\sin4x\\,dx=x\\sin4x+\\frac14\\cos4x+C$",
-          "explain": {
-            "idea": "حاصل ضرب كثير حدود في جيب تمام ← بالأجزاء: نشتقّ $x$ ونكامل الجزء المثلثي.",
-            "steps": [
-              "## الاختيار",
-              "التكامل بالأجزاء: $\\displaystyle\\int u\\,dv=uv-\\int v\\,du$ ، ونختار $u$ الحدّ الذي يصبح أبسط بالاشتقاق ($\\ln x$ أولًا، ثم كثير الحدود، ثم المثلثي أو الأسّي)",
-              "$u=x$ ، $du=dx$ ، و $dv=4\\cos4x\\,dx$ ، $v=\\sin4x$ (لأن مشتقة $\\sin4x$ هي $4\\cos4x$)",
-              "## التطبيق",
-              "$\\displaystyle\\int4x\\cos4x\\,dx=x\\sin4x-\\int\\sin4x\\,dx$",
-              "$\\displaystyle\\int\\sin4x\\,dx=-\\frac14\\cos4x$",
-              "$x\\sin4x-\\left(-\\dfrac14\\cos4x\\right)=x\\sin4x+\\dfrac14\\cos4x+C$"
-            ],
-            "quick": "اشتقّي البديل: $\\dfrac{d}{dx}\\left(x\\sin4x+\\frac14\\cos4x\\right)=\\sin4x+4x\\cos4x-\\sin4x=4x\\cos4x$ ✔",
-            "wrong": [
-              "$\\int\\sin4x\\,dx=-\\frac14\\cos4x$ ، وطرحه يعطي $+\\frac14\\cos4x$ (سالب في سالب).",
-              null,
-              "خطآن: أُخذ $v=\\cos4x$ دون تكامل، ثم أُخطئ في إشارة الحدّ الثاني.",
-              "لم يُكامَل $dv$: أُخذ $v=\\cos4x$ فخرج $x\\cos4x-\\int\\cos4x\\,dx=x\\cos4x-\\frac14\\sin4x$؛ والصحيح $v=\\sin4x$."
-            ]
-          },
-          "pattern": "التكامل بالأجزاء"
-        },
-        {
-          "id": "n9q13",
-          "lesson": "u5-l4",
+          "id": "n9q16",
+          "lesson": "u5-l6",
           "difficulty": "medium",
-          "tag": "التكامل بالأجزاء",
-          "text": "قيمة: $\\displaystyle\\int_{1}^{e}\\ln x^{3}\\,dx$ هي:",
+          "tag": "المعادلات التفاضلية",
+          "text": "الحلّ العامّ للمعادلة التفاضلية: $\\dfrac{dy}{dx}=\\frac{1}{xy^{2}}\\ ,\\ x>0,\\ y>0$ هو:",
           "options": [
-            "$0$",
-            "$3$",
-            "$-3$",
-            "$1$"
+            "$y=\\ln x+C$",
+            "$x^{3}=\\ln y^{3}+C$",
+            "$y^{3}=\\ln x^{3}+C$",
+            "$x=\\ln y+C$"
           ],
-          "answer": 1,
-          "solution": "$\\ln x^3=3\\ln x$ ، و $\\displaystyle\\int\\ln x\\,dx=x\\ln x-x$\n$3\\big[x\\ln x-x\\big]_1^e=3\\big[(e-e)-(0-1)\\big]=3$",
+          "answer": 2,
+          "solution": "بفصل المتغيرات: $y^2\\,dy=\\dfrac{dx}{x} \\Rightarrow \\dfrac{y^3}{3}=\\ln x+C \\Rightarrow y^3=3\\ln x+C=\\ln x^3+C$",
           "explain": {
-            "idea": "$\\ln x^3=3\\ln x$ ، وتكامل $\\ln x$ بالأجزاء هو $x\\ln x-x$ ؛ ثم نعوّض الحدّين، وانتبهي أن الحدّ السفلي لا يعطي صفرًا.",
+            "idea": "نفصل المتغيّرات: نضرب في $y^2\\,dx$ فيصبح $y^2\\,dy=\\frac{dx}{x}$ ، ثم نكامل الطرفين.",
             "steps": [
-              "## أولًا: خاصية اللوغاريتم",
-              "$\\ln x^3=3\\ln x$",
-              "## ثانيًا: الاقتران الأصلي",
-              "التكامل بالأجزاء: $\\displaystyle\\int u\\,dv=uv-\\int v\\,du$ ، ونختار $u$ الحدّ الذي يصبح أبسط بالاشتقاق ($\\ln x$ أولًا، ثم كثير الحدود، ثم المثلثي أو الأسّي)",
-              "$u=\\ln x$ ، $dv=dx$: $\\displaystyle\\int\\ln x\\,dx=x\\ln x-\\int x\\cdot\\frac1x\\,dx=x\\ln x-x$",
-              "$F(x)=3(x\\ln x-x)$",
-              "## ثالثًا: التعويض",
-              "$F(e)=3(e\\ln e-e)=3(e-e)=0$",
-              "$F(1)=3(1\\cdot\\ln1-1)=3(0-1)=-3$",
-              "$F(e)-F(1)=0-(-3)=3$"
+              "## أولًا: الفصل",
+              "المعادلة التفاضلية القابلة للفصل: نضع كل ما فيه $y$ مع $dy$ في طرف، وكل ما فيه $x$ مع $dx$ في الطرف الآخر، ثم نكامل الطرفين ونضيف ثابتًا واحدًا $C$",
+              "$\\dfrac{dy}{dx}=\\dfrac{1}{xy^2}$ ، إذن $y^2\\,dy=\\dfrac1x\\,dx$",
+              "## ثانيًا: التكامل",
+              "$\\displaystyle\\int y^2\\,dy=\\int\\frac1x\\,dx$ ، إذن $\\dfrac{y^3}{3}=\\ln x+C$ (و $x>0$)",
+              "## ثالثًا: الصورة المطلوبة",
+              "نضرب في $3$: $y^3=3\\ln x+3C$ ، و $3C$ ثابت جديد نسمّيه $C$",
+              "$3\\ln x=\\ln x^3$ ، إذن $y^3=\\ln x^3+C$"
             ],
+            "quick": "تحقّقي بالاشتقاق الضمني: $3y^2\\dfrac{dy}{dx}=\\dfrac3x$ ، إذن $\\dfrac{dy}{dx}=\\dfrac{1}{xy^2}$ ✔",
             "wrong": [
-              "هذا $F(e)$ فقط؛ نُسي طرح $F(1)=-3$ (الحدّ السفلي لا يعطي صفرًا).",
+              "أُهمل العامل $y^2$ عند الفصل، فكُتب $dy=\\frac{dx}{x}$.",
+              "تبادل المتغيّران: كُتب $x^2\\,dx=\\frac{dy}{y}$ بدل $y^2\\,dy=\\frac{dx}{x}$.",
               null,
-              "أُضيف $F(1)$ بدل طرحه: $0+(-3)=-3$؛ ثم إن $\\ln x^3\\ge0$ على $[1,e]$ فلا يكون تكامله سالبًا.",
-              "نُسي العامل $3$ من $\\ln x^3=3\\ln x$."
+              "خطآن: تبادل المتغيّرين، وإهمال العامل."
             ]
           },
-          "pattern": "التكامل المحدود بالأجزاء"
+          "pattern": "المعادلات التفاضلية: الحل العام"
         },
         {
           "id": "n9q14",
@@ -8729,6 +8770,113 @@ const mocks: MockSet = {
           "pattern": "المساحة تحت منحنى من الشكل"
         },
         {
+          "id": "n9q9",
+          "lesson": "u5-l2",
+          "difficulty": "medium",
+          "tag": "تطبيقات الحركة",
+          "text": "يتحرك جُسيم في مسار مستقيم، وتُعطى سرعته المتجهة بالاقتران: $v(t)=\\frac{4t}{t^{2}+3}$ ، حيث $t$ الزمن بالثواني، و $v$ سرعته المتجهة بالمتر لكل ثانية. إزاحة الجُسيم بالأمتار في الفترة $[0,\\,3]$ تساوي:",
+          "options": [
+            "$2\\ln 4$",
+            "$-2\\ln 4$",
+            "$2\\ln 9$",
+            "$-2\\ln 9$"
+          ],
+          "answer": 0,
+          "solution": "$\\displaystyle\\int_0^3\\frac{4t}{t^2+3}dt=\\big[2\\ln(t^2+3)\\big]_0^3=2\\ln12-2\\ln3=2\\ln\\frac{12}{3}=2\\ln4$",
+          "explain": {
+            "idea": "الإزاحة هي $\\displaystyle\\int_0^3v(t)\\,dt$ ، والبسط $4t$ مضاعف لمشتقة المقام $t^2+3$ ← لوغاريتم، ثم نطرح اللوغاريتمين بقسمة ما داخلهما.",
+            "steps": [
+              "## أولًا: التكامل",
+              "إذا كان البسط مشتقة المقام: $\\displaystyle\\int\\frac{g'(x)}{g(x)}\\,dx=\\ln|g(x)|+C$",
+              "مشتقة $t^2+3$ هي $2t$ ، و $4t=2(2t)$: $\\displaystyle\\int\\frac{4t}{t^2+3}\\,dt=2\\ln(t^2+3)$",
+              "## ثانيًا: التعويض",
+              "$\\big[2\\ln(t^2+3)\\big]_0^3=2\\ln12-2\\ln3$",
+              "## ثالثًا: خصائص اللوغاريتم",
+              "$2(\\ln12-\\ln3)=2\\ln\\dfrac{12}{3}=2\\ln4$",
+              "الإزاحة $2\\ln4$ مترًا (موجبة لأن $v>0$ في الفترة)"
+            ],
+            "wrong": [
+              null,
+              "عُكس ترتيب الطرح (الحدّ السفلي − العلوي)؛ والسرعة موجبة على الفترة فالإزاحة موجبة.",
+              "$\\ln12-\\ln3=\\ln\\frac{12}{3}$ وليس $\\ln(12-3)$.",
+              "خطآن: عكس الطرح، و $\\ln(12-3)$ بدل $\\ln\\frac{12}{3}$."
+            ],
+            "tip": "$\\ln a-\\ln b=\\ln\\dfrac ab$ (قسمة لا طرح)."
+          },
+          "pattern": "الحركة: الإزاحة من السرعة"
+        },
+        {
+          "id": "n9q7",
+          "lesson": "u5-l2",
+          "difficulty": "hard",
+          "tag": "التكامل بالتعويض",
+          "text": "قيمة: $\\displaystyle\\int_{-1}^{0}e^{4x}\\left(1-\\frac{1}{e^{x}}\\right)^{3}\\,dx$ هي:",
+          "options": [
+            "$-\\frac{1}{4}\\left(1-\\frac{1}{e}\\right)^{3}$",
+            "$-\\frac{1}{4}\\left(\\frac{1}{e}-1\\right)^{4}$",
+            "$\\frac{1}{4}\\left(\\frac{1}{e}-1\\right)^{4}$",
+            "$\\frac{1}{4}\\left(1-\\frac{1}{e}\\right)^{3}$"
+          ],
+          "answer": 1,
+          "solution": "$e^{4x}\\left(1-\\frac{1}{e^x}\\right)^3=e^x(e^x-1)^3$ ، وبالتعويض $u=e^x-1$ ، $du=e^xdx$ ، والحدود $\\frac1e-1\\to0$:\n$\\displaystyle\\int_{\\frac1e-1}^{0}u^3du=0-\\frac14\\left(\\frac1e-1\\right)^4=-\\frac14\\left(\\frac1e-1\\right)^4$",
+          "explain": {
+            "idea": "نُدخل $e^{3x}$ إلى القوس: $e^{3x}\\left(1-\\frac{1}{e^x}\\right)^3=(e^x-1)^3$ ، فيبقى $e^x$ وهو مشتقة ما داخل القوس ← تعويض.",
+            "steps": [
+              "## أولًا: التبسيط",
+              "$e^{4x}=e^x\\cdot e^{3x}=e^x\\left(e^x\\right)^3$",
+              "$\\left(e^x\\right)^3\\left(1-\\dfrac{1}{e^x}\\right)^3=\\left(e^x-1\\right)^3$ ، فالمقدار $e^x\\left(e^x-1\\right)^3$",
+              "## ثانيًا: التعويض وتغيير الحدود",
+              "$u=e^x-1$ ، $du=e^x\\,dx$",
+              "$x=-1$ ← $u=\\frac1e-1$ ، و $x=0$ ← $u=e^0-1=0$",
+              "## ثالثًا: التكامل",
+              "$\\displaystyle\\int_{\\frac1e-1}^{0}u^3\\,du=\\left[\\frac{u^4}{4}\\right]_{\\frac1e-1}^{0}=0-\\frac14\\left(\\frac1e-1\\right)^4=-\\frac14\\left(\\frac1e-1\\right)^4$"
+            ],
+            "wrong": [
+              "خطآن: لم تُرفع القوة ($\\frac{u^3}{4}$ بدل $\\frac{u^4}{4}$)، ثم عُكس ترتيب الطرح.",
+              null,
+              "عُكس ترتيب الطرح (السفلي − العلوي)؛ الحدّ العلوي يعطي $0$ ، فالناتج $0-\\frac14\\left(\\frac1e-1\\right)^4$ سالب.",
+              "لم تُرفع القوة: $\\frac{u^3}{4}$ بدل $\\frac{u^4}{4}$ ، فخرج $0-\\frac14\\left(\\frac1e-1\\right)^3=\\frac14\\left(1-\\frac1e\\right)^3$."
+            ],
+            "tip": "عندما يعطي الحدّ العلوي صفرًا، يكون الناتج سالب قيمة الاقتران الأصلي عند الحدّ السفلي؛ فانتبهي للإشارة."
+          },
+          "pattern": "التكامل بالتعويض بعد التبسيط"
+        },
+        {
+          "id": "n9q3",
+          "lesson": "u5-l1",
+          "difficulty": "medium",
+          "tag": "تكامل الاقترانات الخاصة",
+          "text": "ناتج: $\\displaystyle\\int \\frac{\\cos 2x+\\cos 4x}{\\cos x\\,\\cos 3x}\\,dx$ هو:",
+          "options": [
+            "$-2x+C$",
+            "$x+C$",
+            "$2x+C$",
+            "$-x+C$"
+          ],
+          "answer": 2,
+          "solution": "$\\cos4x+\\cos2x=2\\cos3x\\cos x$ ، فالمقدار يساوي $2$ ، و $\\displaystyle\\int2\\,dx=2x+C$",
+          "explain": {
+            "idea": "لا نكامل الكسر مباشرة ← نحوّل البسط بمتطابقة تحويل المجموع إلى ضرب، فيُختصر مع المقام ويبقى عدد ثابت.",
+            "steps": [
+              "## المتطابقة",
+              "$\\cos A+\\cos B=2\\cos\\dfrac{A+B}{2}\\cos\\dfrac{A-B}{2}$",
+              "$\\cos4x+\\cos2x=2\\cos\\dfrac{6x}{2}\\cos\\dfrac{2x}{2}=2\\cos3x\\cos x$",
+              "## الاختصار",
+              "$\\dfrac{\\cos2x+\\cos4x}{\\cos x\\cos3x}=\\dfrac{2\\cos3x\\cos x}{\\cos x\\cos3x}=2$",
+              "## التكامل",
+              "$\\displaystyle\\int2\\,dx=2x+C$"
+            ],
+            "wrong": [
+              "الإشارة السالبة من صيغة الفرق $\\cos A-\\cos B=-2\\sin\\frac{A+B}{2}\\sin\\frac{A-B}{2}$؛ أما صيغة المجموع فموجبة.",
+              "نُسي العامل $2$ في صيغة تحويل المجموع إلى ضرب، فخرج المقدار $1$.",
+              null,
+              "خطآن: الإشارة السالبة ونسيان العامل $2$."
+            ],
+            "tip": "إذا ظهر مجموع جيبي تمام (أو جيبين) فوق حاصل ضرب، جرّبي متطابقة تحويل المجموع إلى ضرب قبل أيّ شيء."
+          },
+          "pattern": "تكامل باستعمال تحويل المجموع إلى ضرب"
+        },
+        {
           "id": "n9q15",
           "lesson": "u5-l5",
           "difficulty": "medium",
@@ -8763,184 +8911,148 @@ const mocks: MockSet = {
           "pattern": "المساحة: إيجاد ثابت"
         },
         {
-          "id": "n9q16",
-          "lesson": "u5-l6",
+          "id": "n9q4",
+          "lesson": "u5-l1",
           "difficulty": "medium",
-          "tag": "المعادلات التفاضلية",
-          "text": "الحلّ العامّ للمعادلة التفاضلية: $\\dfrac{dy}{dx}=\\frac{1}{xy^{2}}\\ ,\\ x>0,\\ y>0$ هو:",
+          "tag": "الاقتران من مشتقته (الشروط الأولية)",
+          "text": "إذا كان: $f'(x)=(e^{x}+3)^{2}$ ، وكان: $f(0)=\\dfrac{13}{2}$ ، فإنّ قاعدة الاقتران $f$ هي:",
           "options": [
-            "$y=\\ln x+C$",
-            "$x^{3}=\\ln y^{3}+C$",
-            "$y^{3}=\\ln x^{3}+C$",
-            "$x=\\ln y+C$"
-          ],
-          "answer": 2,
-          "solution": "بفصل المتغيرات: $y^2\\,dy=\\dfrac{dx}{x} \\Rightarrow \\dfrac{y^3}{3}=\\ln x+C \\Rightarrow y^3=3\\ln x+C=\\ln x^3+C$",
-          "explain": {
-            "idea": "نفصل المتغيّرات: نضرب في $y^2\\,dx$ فيصبح $y^2\\,dy=\\frac{dx}{x}$ ، ثم نكامل الطرفين.",
-            "steps": [
-              "## أولًا: الفصل",
-              "المعادلة التفاضلية القابلة للفصل: نضع كل ما فيه $y$ مع $dy$ في طرف، وكل ما فيه $x$ مع $dx$ في الطرف الآخر، ثم نكامل الطرفين ونضيف ثابتًا واحدًا $C$",
-              "$\\dfrac{dy}{dx}=\\dfrac{1}{xy^2}$ ، إذن $y^2\\,dy=\\dfrac1x\\,dx$",
-              "## ثانيًا: التكامل",
-              "$\\displaystyle\\int y^2\\,dy=\\int\\frac1x\\,dx$ ، إذن $\\dfrac{y^3}{3}=\\ln x+C$ (و $x>0$)",
-              "## ثالثًا: الصورة المطلوبة",
-              "نضرب في $3$: $y^3=3\\ln x+3C$ ، و $3C$ ثابت جديد نسمّيه $C$",
-              "$3\\ln x=\\ln x^3$ ، إذن $y^3=\\ln x^3+C$"
-            ],
-            "quick": "تحقّقي بالاشتقاق الضمني: $3y^2\\dfrac{dy}{dx}=\\dfrac3x$ ، إذن $\\dfrac{dy}{dx}=\\dfrac{1}{xy^2}$ ✔",
-            "wrong": [
-              "أُهمل العامل $y^2$ عند الفصل، فكُتب $dy=\\frac{dx}{x}$.",
-              "تبادل المتغيّران: كُتب $x^2\\,dx=\\frac{dy}{y}$ بدل $y^2\\,dy=\\frac{dx}{x}$.",
-              null,
-              "خطآن: تبادل المتغيّرين، وإهمال العامل."
-            ]
-          },
-          "pattern": "المعادلات التفاضلية: الحل العام"
-        },
-        {
-          "id": "n9q17",
-          "lesson": "u6-l1",
-          "difficulty": "medium",
-          "tag": "التوازي والاستقامة",
-          "text": "إذا كان: $\\vec{\\mathbf{u}}=\\langle -4,\\,2-a,\\,-3\\rangle$ ، $\\vec{\\mathbf{v}}=\\langle b+2,\\,-8,\\,6\\rangle$ ، وكان: $\\vec{\\mathbf{u}}\\parallel\\vec{\\mathbf{v}}$ ، فإنّ قيمة $(a+b)$ هي:",
-          "options": [
-            "$-4$",
-            "$4$",
-            "$-8$",
-            "$6$"
-          ],
-          "answer": 1,
-          "solution": "$\\vec{\\mathbf{v}}=k\\vec{\\mathbf{u}}$: من المركبة الثالثة $6=-3k \\Rightarrow k=-2$\n$b+2=-2(-4)=8 \\Rightarrow b=6$ ، و $-8=-2(2-a) \\Rightarrow 2-a=4 \\Rightarrow a=-2$ ، إذن $a+b=4$",
-          "explain": {
-            "idea": "التوازي يعني $\\vec{\\mathbf{v}}=k\\vec{\\mathbf{u}}$؛ نجد $k$ من المركبتين المعلومتين (الثالثة)، ثم نجد كل مجهول من مركبته.",
-            "steps": [
-              "## أولًا: إيجاد k",
-              "المتجهان متوازيان إذا كان أحدهما مضاعفًا للآخر: $\\vec{\\mathbf{u}}=k\\vec{\\mathbf{v}}$ لعدد حقيقي $k$",
-              "المركبة الثالثة: $6=k(-3)$ ، إذن $k=-2$ ، أي $\\vec{\\mathbf{v}}=-2\\vec{\\mathbf{u}}$",
-              "## ثانيًا: إيجاد b",
-              "المركبة الأولى: $b+2=-2(-4)=8$ ، إذن $b=6$",
-              "## ثالثًا: إيجاد a",
-              "المركبة الثانية: $-8=-2(2-a)$ ، إذن $2-a=4$ ، و $a=-2$",
-              "## رابعًا: المطلوب",
-              "$a+b=-2+6=4$"
-            ],
-            "wrong": [
-              "أُخذ $k=2$ بدل $-2$ (ضاعت الإشارة): يعطي $b=-10$ و $a=6$ ، ومجموعهما $-4$.",
-              null,
-              "هذا $a-b=-2-6$؛ المطلوب المجموع.",
-              "هذا $b$ وحده؛ نُسي إيجاد $a$ وجمعه."
-            ],
-            "tip": "تحقّقي: $\\vec{\\mathbf{u}}=\\langle -4,\\,4,\\,-3\\rangle$ و $\\vec{\\mathbf{v}}=\\langle 8,\\,-8,\\,6\\rangle=-2\\vec{\\mathbf{u}}$ ✔"
-          },
-          "pattern": "توازي المتجهات وإيجاد ثابت"
-        },
-        {
-          "id": "n9q18",
-          "lesson": "u6-l1",
-          "difficulty": "hard",
-          "tag": "المتجهات في الأشكال",
-          "text": "في الشكل الآتي $DEFG$ متوازي أضلاع. إذا كان: $\\overrightarrow{DG}=5\\vec{\\mathbf{b}}$ ، و $\\overrightarrow{DE}=8\\vec{\\mathbf{a}}$ ، وكان: $\\overrightarrow{GF}=k\\,\\overrightarrow{FZ}$ ، وكانت النقطة $Y$ تقع على $\\overline{EF}$ حيث: $EY=4YF$ ، و $\\overrightarrow{YZ}=\\vec{\\mathbf{b}}+2\\vec{\\mathbf{a}}$ ، فإنّ قيمة الثابت $k$ هي:",
-          "options": [
-            "$5$",
-            "$3$",
-            "$2$",
-            "$4$"
-          ],
-          "answer": 3,
-          "solution": "$\\overrightarrow{YF}=\\frac15\\overrightarrow{EF}=\\frac15(5\\vec{\\mathbf{b}})=\\vec{\\mathbf{b}}$ ، إذن $\\overrightarrow{FZ}=\\overrightarrow{YZ}-\\overrightarrow{YF}=2\\vec{\\mathbf{a}}$\n$\\overrightarrow{GF}=\\overrightarrow{DE}=8\\vec{\\mathbf{a}}=4(2\\vec{\\mathbf{a}})=4\\,\\overrightarrow{FZ}$ ، إذن $k=4$",
-          "explain": {
-            "idea": "نكتب $\\overrightarrow{YZ}$ بمسار $Y\\to F\\to Z$: الجزء $\\overrightarrow{YF}$ من النسبة على الضلع، ثم $\\overrightarrow{FZ}$ بالطرح، ونقارنه بـ $\\overrightarrow{GF}$.",
-            "steps": [
-              "## أولًا: المتجه YF",
-              "مسائل النسبة: نكتب كل متجه مطلوب مسارًا عبر أضلاع معلومة (قاعدة المثلث: $\\overrightarrow{XZ}=\\overrightarrow{XY}+\\overrightarrow{YZ}$)، وفي متوازي الأضلاع الضلعان المتقابلان متجهان متساويان، ثم نقارن معاملات $\\vec{\\mathbf{a}}$ و $\\vec{\\mathbf{b}}$",
-              "$\\overrightarrow{EF}=\\overrightarrow{DG}=5\\vec{\\mathbf{b}}$ (ضلعان متقابلان)",
-              "$EY=4YF$ يعني $EY:YF=4:1$ ، فيكون $YF=\\frac15EF$ ، أي $\\overrightarrow{YF}=\\frac15(5\\vec{\\mathbf{b}})=\\vec{\\mathbf{b}}$",
-              "## ثانيًا: المتجه FZ",
-              "$\\overrightarrow{YZ}=\\overrightarrow{YF}+\\overrightarrow{FZ}$ ، إذن $\\overrightarrow{FZ}=(\\vec{\\mathbf{b}}+2\\vec{\\mathbf{a}})-\\vec{\\mathbf{b}}=2\\vec{\\mathbf{a}}$",
-              "## ثالثًا: المقارنة",
-              "$\\overrightarrow{GF}=\\overrightarrow{DE}=8\\vec{\\mathbf{a}}$ (ضلعان متقابلان)",
-              "$\\overrightarrow{GF}=8\\vec{\\mathbf{a}}=4(2\\vec{\\mathbf{a}})=4\\,\\overrightarrow{FZ}$ ، إذن $k=4$"
-            ],
-            "wrong": [
-              "الضلع مقسوم إلى $5$ أجزاء ($4+1$)، لكن $k$ يقارن $\\overrightarrow{GF}=8\\vec{\\mathbf{a}}$ بـ $\\overrightarrow{FZ}=2\\vec{\\mathbf{a}}$: $8\\div2=4$.",
-              "تحقّقي: $k=3$ يعطي $\\overrightarrow{FZ}=\\frac83\\vec{\\mathbf{a}}$ و $\\overrightarrow{YZ}=\\vec{\\mathbf{b}}+\\frac83\\vec{\\mathbf{a}}$ ، لا $\\vec{\\mathbf{b}}+2\\vec{\\mathbf{a}}$.",
-              "هذا معامل $\\vec{\\mathbf{a}}$ في $\\overrightarrow{FZ}=2\\vec{\\mathbf{a}}$؛ بقيت خطوة المقارنة مع $\\overrightarrow{GF}=8\\vec{\\mathbf{a}}$.",
-              null
-            ],
-            "tip": "$YF=\\frac15EF$ لا $\\frac14EF$: النسبة $4:1$ تقسم الضلع إلى $5$ أجزاء متساوية."
-          },
-          "figure": "fig/n9q18.svg",
-          "pattern": "المتجهات في الأشكال الهندسية والنسبة"
-        },
-        {
-          "id": "n9q19",
-          "lesson": "u6-l1",
-          "difficulty": "medium",
-          "tag": "المتجهات: المقدار والوحدة والنقاط",
-          "text": "إذا كانت: $P(5,\\,-1,\\,2)\\ ,\\ Q(3,\\,5,\\,-1)\\ ,\\ R(9,\\,2,\\,k)$ نقاطًا في الفضاء، وكانت $\\overline{PQ}=\\overline{QR}$ ، فإنّ قِيَم $k$ المُمكِنة هي:",
-          "options": [
-            "$-1,\\ 3$",
-            "$-8,\\ 6$",
-            "$-6,\\ 8$",
-            "$-3,\\ 1$"
-          ],
-          "answer": 3,
-          "solution": "$PQ^2=(-2)^2+6^2+(-3)^2=49$ ، و $QR^2=6^2+(-3)^2+(k+1)^2=45+(k+1)^2$\n$45+(k+1)^2=49 \\Rightarrow (k+1)^2=4 \\Rightarrow k=1$ أو $k=-3$",
-          "explain": {
-            "idea": "نساوي مربّعي الطولين: $PQ^2=QR^2$ ، فتنتج معادلة تربيعية في $k$ لها حلّان.",
-            "steps": [
-              "## أولًا: الطول PQ",
-              "المتجه من النقطة $A$ إلى النقطة $B$: $\\overrightarrow{AB}=B-A$ (إحداثيات النهاية ناقص إحداثيات البداية)",
-              "$\\overrightarrow{PQ}=\\langle 3-5,\\ 5-(-1),\\ -1-2\\rangle=\\langle -2,\\,6,\\,-3\\rangle$ ، و $PQ^2=4+36+9=49$",
-              "## ثانيًا: الطول QR",
-              "$\\overrightarrow{QR}=\\langle 9-3,\\ 2-5,\\ k-(-1)\\rangle=\\langle 6,\\,-3,\\,k+1\\rangle$ ، و $QR^2=36+9+(k+1)^2$",
-              "## ثالثًا: المعادلة",
-              "$45+(k+1)^2=49$ ، إذن $(k+1)^2=4$",
-              "$k+1=\\pm2$ ، إذن $k=1$ أو $k=-3$"
-            ],
-            "quick": "تحقّقي بـ $k=1$: $QR^2=36+9+4=49=PQ^2$ ✔",
-            "wrong": [
-              "خطأ في الإشارة: $k-(-1)=k+1$ لا $k-1$ ، فحُلّت $(k-1)^2=4$.",
-              "نُسيت المركبتان الأولى والثانية من $\\overrightarrow{QR}$ ($36+9$)، فحُلّت $(k+1)^2=49$.",
-              "خطآن: $(k-1)$ بدل $(k+1)$ ، ونسيان $36+9$.",
-              null
-            ]
-          },
-          "pattern": "المتجهات: المقدار وإيجاد ثابت"
-        },
-        {
-          "id": "n9q20",
-          "lesson": "u6-l1",
-          "difficulty": "easy",
-          "tag": "المتجهات: المقدار والوحدة والنقاط",
-          "text": "إذا كانت: $A(-3,\\,10,\\,6)\\ ,\\ C(0,\\,-5,\\,2)$ ، فإنّ متجه الإزاحة من النقطة $C$ إلى النقطة $A$ هو:",
-          "options": [
-            "$\\langle -3,\\,15,\\,4\\rangle$",
-            "$\\langle 3,\\,15,\\,4\\rangle$",
-            "$\\langle -3,\\,5,\\,4\\rangle$",
-            "$\\langle 3,\\,5,\\,4\\rangle$"
+            "$f(x)=\\frac{1}{2}e^{2x}+6e^{x}+9x$",
+            "$f(x)=e^{2x}+6e^{x}+9x-\\frac{1}{2}$",
+            "$f(x)=\\frac{1}{2}e^{2x}+3e^{x}+9x+3$",
+            "$f(x)=\\frac{1}{2}e^{2x}+9x+6$"
           ],
           "answer": 0,
-          "solution": "$\\overrightarrow{CA}=A-C=\\langle -3-0,\\ 10-(-5),\\ 6-2\\rangle=\\langle -3,\\,15,\\,4\\rangle$",
+          "solution": "$(e^x+3)^2=e^{2x}+6e^x+9$ ، إذن $f(x)=\\frac12e^{2x}+6e^x+9x+C$\n$f(0)=\\frac12+6+C=\\frac{13}{2}$ ، إذن $C=0$",
           "explain": {
-            "idea": "متجه الإزاحة من $C$ إلى $A$ هو $\\overrightarrow{CA}=A-C$ (النهاية ناقص البداية)، وننتبه لطرح العدد السالب.",
+            "idea": "كل البدائل تحقّق $f(0)=\\frac{13}{2}$ ، فالشرط وحده لا يكفي ← نفكّ المربع ونكامل حدًّا حدًّا، ثم نجد الثابت.",
             "steps": [
-              "## القاعدة",
-              "المتجه من النقطة $A$ إلى النقطة $B$: $\\overrightarrow{AB}=B-A$ (إحداثيات النهاية ناقص إحداثيات البداية)",
-              "## الحساب",
-              "$\\overrightarrow{CA}=\\langle -3-0,\\ 10-(-5),\\ 6-2\\rangle$",
-              "$10-(-5)=10+5=15$",
-              "$\\overrightarrow{CA}=\\langle -3,\\,15,\\,4\\rangle$"
+              "## أولًا: فكّ المربع",
+              "$(e^x+3)^2=e^{2x}+2(3)e^x+9=e^{2x}+6e^x+9$",
+              "## ثانيًا: التكامل",
+              "إيجاد الاقتران من مشتقته: نكامل فنحصل على الاقتران مع ثابت $C$ ، ثم نعوّض النقطة المعطاة (أو القيمة الابتدائية) لإيجاد $C$",
+              "$f(x)=\\displaystyle\\int\\left(e^{2x}+6e^x+9\\right)dx=\\frac12e^{2x}+6e^x+9x+C$ (تكامل $e^{2x}$ هو $\\frac12e^{2x}$)",
+              "## ثالثًا: الثابت",
+              "$f(0)=\\frac12e^0+6e^0+0+C=\\frac12+6+C=\\frac{13}{2}$ ، إذن $C=0$",
+              "$f(x)=\\frac12e^{2x}+6e^x+9x$"
             ],
+            "quick": "تعويض $x=0$ وحده لا يميّز البدائل (كلها تعطي $\\frac{13}{2}$)؛ اشتقّي كل بديل: الصحيح مشتقته $e^{2x}+6e^x+9=(e^x+3)^2$.",
             "wrong": [
               null,
-              "طُرحت المركبة الأولى بالعكس: $0-(-3)=3$؛ والصحيح $-3-0=-3$.",
-              "طرح العدد السالب: $10-(-5)=15$ لا $10+(-5)=5$.",
-              "خطآن: عكس الطرح في المركبة الأولى، و $10+(-5)$ بدل $10-(-5)$."
+              "تكامل $e^{2x}$ هو $\\frac12e^{2x}$ لا $e^{2x}$ (نقسم على معامل $x$)، ثم عُدّل الثابت ليحقّق الشرط.",
+              "الحدّ الأوسط في المربع $2(3)e^x=6e^x$؛ هنا كُتب $3e^x$ (نُسي العدد $2$).",
+              "فُكّ المربع خطأً: $(e^x+3)^2\\neq e^{2x}+9$ ، فقد سقط الحدّ الأوسط $6e^x$."
             ]
           },
-          "pattern": "المتجهات: متجه الإزاحة"
+          "pattern": "إيجاد الاقتران بمعلومية مشتقته ونقطة"
+        },
+        {
+          "id": "n9q12",
+          "lesson": "u5-l4",
+          "difficulty": "easy",
+          "tag": "التكامل بالأجزاء",
+          "text": "ناتج: $\\displaystyle\\int 4x\\cos 4x\\,dx$ هو:",
+          "options": [
+            "$x\\sin 4x-\\frac{1}{4}\\cos 4x+C$",
+            "$x\\sin 4x+\\frac{1}{4}\\cos 4x+C$",
+            "$x\\cos 4x+\\frac{1}{4}\\sin 4x+C$",
+            "$x\\cos 4x-\\frac{1}{4}\\sin 4x+C$"
+          ],
+          "answer": 1,
+          "solution": "بالأجزاء: $u=x$ ، $dv=4\\cos4x\\,dx$ ، $v=\\sin4x$: $\\displaystyle x\\sin4x-\\int\\sin4x\\,dx=x\\sin4x+\\frac14\\cos4x+C$",
+          "explain": {
+            "idea": "حاصل ضرب كثير حدود في جيب تمام ← بالأجزاء: نشتقّ $x$ ونكامل الجزء المثلثي.",
+            "steps": [
+              "## الاختيار",
+              "التكامل بالأجزاء: $\\displaystyle\\int u\\,dv=uv-\\int v\\,du$ ، ونختار $u$ الحدّ الذي يصبح أبسط بالاشتقاق ($\\ln x$ أولًا، ثم كثير الحدود، ثم المثلثي أو الأسّي)",
+              "$u=x$ ، $du=dx$ ، و $dv=4\\cos4x\\,dx$ ، $v=\\sin4x$ (لأن مشتقة $\\sin4x$ هي $4\\cos4x$)",
+              "## التطبيق",
+              "$\\displaystyle\\int4x\\cos4x\\,dx=x\\sin4x-\\int\\sin4x\\,dx$",
+              "$\\displaystyle\\int\\sin4x\\,dx=-\\frac14\\cos4x$",
+              "$x\\sin4x-\\left(-\\dfrac14\\cos4x\\right)=x\\sin4x+\\dfrac14\\cos4x+C$"
+            ],
+            "quick": "اشتقّي البديل: $\\dfrac{d}{dx}\\left(x\\sin4x+\\frac14\\cos4x\\right)=\\sin4x+4x\\cos4x-\\sin4x=4x\\cos4x$ ✔",
+            "wrong": [
+              "$\\int\\sin4x\\,dx=-\\frac14\\cos4x$ ، وطرحه يعطي $+\\frac14\\cos4x$ (سالب في سالب).",
+              null,
+              "خطآن: أُخذ $v=\\cos4x$ دون تكامل، ثم أُخطئ في إشارة الحدّ الثاني.",
+              "لم يُكامَل $dv$: أُخذ $v=\\cos4x$ فخرج $x\\cos4x-\\int\\cos4x\\,dx=x\\cos4x-\\frac14\\sin4x$؛ والصحيح $v=\\sin4x$."
+            ]
+          },
+          "pattern": "التكامل بالأجزاء"
+        },
+        {
+          "id": "n9q6",
+          "lesson": "u5-l2",
+          "difficulty": "medium",
+          "tag": "التكامل بالتعويض",
+          "text": "ناتج: $\\displaystyle\\int \\frac{\\sin^{2}4x}{\\cos^{4}4x}\\,dx$ هو:",
+          "options": [
+            "$\\frac{1}{12}\\tan^{3}4x+C$",
+            "$\\frac{4}{3}\\tan^{3}4x+C$",
+            "$\\frac{1}{12}\\sec^{3}4x+C$",
+            "$\\frac{4}{3}\\sec^{3}4x+C$"
+          ],
+          "answer": 0,
+          "solution": "المقدار $=\\tan^24x\\sec^24x$ ، وبالتعويض $u=\\tan4x$ ، $du=4\\sec^24x\\,dx$: $\\displaystyle\\frac14\\int u^2du=\\frac{u^3}{12}=\\frac{1}{12}\\tan^34x+C$",
+          "explain": {
+            "idea": "$\\dfrac{\\sin^24x}{\\cos^44x}=\\tan^24x\\sec^24x$ ، و $\\sec^24x$ هي مشتقة $\\tan4x$ مقسومةً على $4$ ← تعويض $u=\\tan4x$.",
+            "steps": [
+              "## أولًا: إعادة الكتابة",
+              "$\\dfrac{\\sin^24x}{\\cos^44x}=\\dfrac{\\sin^24x}{\\cos^24x}\\cdot\\dfrac{1}{\\cos^24x}=\\tan^24x\\sec^24x$",
+              "## ثانيًا: التعويض",
+              "خطوات التكامل بالتعويض: نختار $u$ (غالبًا ما داخل القوس أو الجذر أو الأس، بحيث تظهر مشتقته في التكامل)، نحسب $du$ ، نحوّل التكامل كله إلى $u$ ، نكامل، ثم نرجع إلى $x$",
+              "$u=\\tan4x$ ، $du=4\\sec^24x\\,dx$ ، إذن $\\sec^24x\\,dx=\\dfrac{du}{4}$",
+              "$\\displaystyle\\int\\tan^24x\\sec^24x\\,dx=\\frac14\\int u^2\\,du=\\frac14\\cdot\\frac{u^3}{3}=\\frac{u^3}{12}$",
+              "## ثالثًا: الرجوع إلى x",
+              "$\\dfrac{1}{12}\\tan^34x+C$"
+            ],
+            "quick": "اشتقّي البديل: $\\dfrac{d}{dx}\\left(\\frac{1}{12}\\tan^34x\\right)=\\frac{1}{12}\\cdot3\\tan^24x\\cdot4\\sec^24x=\\tan^24x\\sec^24x$ ✔",
+            "wrong": [
+              null,
+              "ضُرب في معامل $x$ وهو $4$ بدل القسمة عليه: $4\\times\\frac13=\\frac43$.",
+              "$\\sec^24x\\,dx$ هو $\\frac{du}{4}$ (مشتقة $\\tan4x$)، فالقوة تبقى على $\\tan$: الناتج $\\tan^3$ لا $\\sec^3$.",
+              "خطآن: $\\sec^3$ بدل $\\tan^3$ ، والضرب في $4$ بدل القسمة."
+            ]
+          },
+          "pattern": "التكامل بالتعويض: قوى الاقترانات المثلثية"
+        },
+        {
+          "id": "n9q5",
+          "lesson": "u5-l1",
+          "difficulty": "easy",
+          "tag": "التكامل المحدود وإيجاد الثوابت",
+          "text": "إذا كان: $f(x)=\\begin{cases}(1-2x)^{2} & ,\\ x<1\\\\ 2x+3 & ,\\ x\\ge 1\\end{cases}$ ، فإنّ قيمة $\\displaystyle\\int_{0}^{3}f(x)\\,dx$ تساوي:",
+          "options": [
+            "$\\frac{1}{3}$",
+            "$14$",
+            "$\\frac{41}{3}$",
+            "$\\frac{43}{3}$"
+          ],
+          "answer": 3,
+          "solution": "$\\displaystyle\\int_0^1(1-2x)^2dx=\\left[-\\frac{(1-2x)^3}{6}\\right]_0^1=\\frac16+\\frac16=\\frac13$ ، و $\\displaystyle\\int_1^3(2x+3)dx=\\big[x^2+3x\\big]_1^3=14$\nالمجموع $\\frac13+14=\\frac{43}{3}$",
+          "explain": {
+            "idea": "القاعدة تتغيّر عند $x=1$ ، فنقسم التكامل عند $1$: القاعدة الأولى على $[0,1]$ والثانية على $[1,3]$ ، ثم نجمع.",
+            "steps": [
+              "## أولًا: تجزئة التكامل",
+              "$\\displaystyle\\int_0^3f(x)\\,dx=\\int_0^1(1-2x)^2\\,dx+\\int_1^3(2x+3)\\,dx$",
+              "## ثانيًا: القطعة الأولى",
+              "$\\displaystyle\\int(1-2x)^2\\,dx=\\frac{(1-2x)^3}{3\\times(-2)}=-\\frac{(1-2x)^3}{6}$ (نقسم على معامل $x$ وهو $-2$)",
+              "$\\left[-\\dfrac{(1-2x)^3}{6}\\right]_0^1=-\\dfrac{(-1)^3}{6}-\\left(-\\dfrac{1^3}{6}\\right)=\\dfrac16+\\dfrac16=\\dfrac13$",
+              "## ثالثًا: القطعة الثانية",
+              "$\\big[x^2+3x\\big]_1^3=(9+9)-(1+3)=14$",
+              "## رابعًا: الجمع",
+              "$\\dfrac13+14=\\dfrac{43}{3}$"
+            ],
+            "wrong": [
+              "هذه القطعة الأولى فقط؛ نُسي تكامل $2x+3$ على $[1,3]$.",
+              "هذه القطعة الثانية فقط؛ نُسي تكامل $(1-2x)^2$ على $[0,1]$.",
+              "ضاعت إشارة معامل $x$ ($-2$) في القطعة الأولى فخرجت $-\\frac13$ ، و $14-\\frac13=\\frac{41}{3}$.",
+              null
+            ],
+            "tip": "يمكنك أيضًا فكّ المربع: $(1-2x)^2=1-4x+4x^2$ ، و $\\big[x-2x^2+\\frac43x^3\\big]_0^1=1-2+\\frac43=\\frac13$."
+          },
+          "pattern": "التكامل المحدود: اقتران متعدد القاعدة"
         },
         {
           "id": "n9q21",
@@ -8977,79 +9089,6 @@ const mocks: MockSet = {
             ]
           },
           "pattern": "متجه بمقدار معلوم في اتجاه معلوم"
-        },
-        {
-          "id": "n9q22",
-          "lesson": "u6-l2",
-          "difficulty": "easy",
-          "tag": "المستقيمات في الفضاء",
-          "text": "إذا كان المستقيم $l$ يوازي المتجه: $\\vec{\\mathbf{a}}=3\\hat{i}-2\\hat{j}+5\\hat{k}$ ، ويمرّ بنقطة متجه الموقع لها: $\\vec{\\mathbf{b}}=-6\\hat{j}+\\hat{k}$ ، فإنّ للمستقيم $l$ معادلة متجهة تُمثّله هي:",
-          "options": [
-            "$\\vec{\\mathbf{n}}=\\langle 0,\\,-6,\\,1\\rangle+t\\langle 3,\\,-2,\\,5\\rangle$",
-            "$\\vec{\\mathbf{r}}=\\langle -6,\\,0,\\,1\\rangle+t\\langle 3,\\,-2,\\,5\\rangle$",
-            "$\\vec{\\mathbf{m}}=\\langle 3,\\,-2,\\,5\\rangle+t\\langle -6,\\,0,\\,1\\rangle$",
-            "$\\vec{\\mathbf{q}}=\\langle 3,\\,-2,\\,5\\rangle+t\\langle 0,\\,-6,\\,1\\rangle$"
-          ],
-          "answer": 0,
-          "solution": "متجه موقع النقطة $-6\\hat{j}+\\hat{k}=\\langle 0,\\,-6,\\,1\\rangle$ (المركبة الأولى صفر)، ومتجه الاتجاه $\\langle 3,\\,-2,\\,5\\rangle$\n$\\vec{\\mathbf{n}}=\\langle 0,-6,1\\rangle+t\\langle 3,-2,5\\rangle$",
-          "explain": {
-            "idea": "المعادلة المتجهة تحتاج متجه موقع نقطة ومتجه اتجاه؛ نحوّل كلًّا منهما إلى الصورة الإحداثية، وننتبه للمركبة الغائبة.",
-            "steps": [
-              "## أولًا: الصورة الإحداثية",
-              "المتجه $a\\hat{i}+b\\hat{j}+c\\hat{k}$ هو نفسه $\\langle a,\\,b,\\,c\\rangle$ ؛ والمركبة الغائبة صفر (مثلًا $4\\hat{j}-3\\hat{k}=\\langle 0,\\,4,\\,-3\\rangle$)",
-              "متجه موقع النقطة: $\\vec{\\mathbf{b}}=-6\\hat{j}+\\hat{k}=\\langle 0,\\,-6,\\,1\\rangle$ (لا يوجد $\\hat{i}$ ، فالمركبة الأولى صفر)",
-              "متجه الاتجاه: $\\vec{\\mathbf{a}}=3\\hat{i}-2\\hat{j}+5\\hat{k}=\\langle 3,\\,-2,\\,5\\rangle$",
-              "## ثانيًا: المعادلة",
-              "المعادلة المتجهة للمستقيم: $\\vec{\\mathbf{r}}=\\vec{\\mathbf{r}}_0+t\\vec{\\mathbf{v}}$ ، حيث $\\vec{\\mathbf{r}}_0$ متجه موقع نقطة على المستقيم، و $\\vec{\\mathbf{v}}$ متجه اتجاهه",
-              "$\\vec{\\mathbf{n}}=\\langle 0,\\,-6,\\,1\\rangle+t\\langle 3,\\,-2,\\,5\\rangle$"
-            ],
-            "wrong": [
-              null,
-              "الصفر في المكان الخطأ: $-6\\hat{j}+\\hat{k}$ هو $\\langle 0,-6,1\\rangle$ لا $\\langle -6,0,1\\rangle$.",
-              "خطآن: تبادل المتجهين، ووضع الصفر في المكان الخطأ.",
-              "تبادل المتجهان دوريهما: المستقيم يوازي $\\vec{\\mathbf{a}}$ ، فهو متجه الاتجاه (معامل $t$)."
-            ],
-            "tip": "اسم المتجه في البديل ($\\vec{\\mathbf{r}}$ أو $\\vec{\\mathbf{n}}$ أو غيرهما) لا يغيّر شيئًا؛ المهمّ النقطة ومتجه الاتجاه."
-          },
-          "pattern": "معادلة المستقيم في الفضاء"
-        },
-        {
-          "id": "n9q23",
-          "lesson": "u6-l2",
-          "difficulty": "hard",
-          "tag": "المستقيمات في الفضاء",
-          "text": "إذا كان الشكل الآتي يُمثّل مكعبًا طول ضلعه $4$ وحدات، وكانت النقطة $M$ تُمثّل مركز المكعب، فإنّ للمستقيم $l$ المارّ بالنقطتين $C$ و $M$ معادلة متجهة تُمثّله هي:",
-          "options": [
-            "$\\vec{\\mathbf{m}}=\\langle 0,\\,4,\\,4\\rangle+t\\langle 1,\\,-1,\\,1\\rangle$",
-            "$\\vec{\\mathbf{n}}=\\langle 2,\\,2,\\,2\\rangle+t\\langle 1,\\,-1,\\,-1\\rangle$",
-            "$\\vec{\\mathbf{r}}=\\langle 4,\\,0,\\,4\\rangle+t\\langle 1,\\,-1,\\,1\\rangle$",
-            "$\\vec{\\mathbf{p}}=\\langle 2,\\,2,\\,2\\rangle+t\\langle -1,\\,-1,\\,1\\rangle$"
-          ],
-          "answer": 2,
-          "solution": "من الشكل $C(4,\\,0,\\,4)$ ، والمركز $M(2,\\,2,\\,2)$ ، و $\\overrightarrow{CM}=\\langle -2,\\,2,\\,-2\\rangle\\parallel\\langle 1,\\,-1,\\,1\\rangle$\n$\\vec{\\mathbf{r}}=\\langle 4,0,4\\rangle+t\\langle 1,-1,1\\rangle$",
-          "explain": {
-            "idea": "نقرأ إحداثيات الرأس $C$ من الشكل، ومركز المكعب منتصف قطره، ثم المستقيم يمرّ بالنقطتين ومتجه اتجاهه $\\overrightarrow{CM}$.",
-            "steps": [
-              "## أولًا: إحداثيات C",
-              "قراءة متوازي المستطيلات: الرأس $O$ نقطة الأصل، والرؤوس على المحاور لها إحداثي واحد غير صفري، والرأس المقابل لـ $O$ إحداثياته الأبعاد الثلاثة؛ وكل رأس آخر نأخذ منه البعدين اللذين يمرّ بهما",
-              "طول الحرف $4$ ، و $C$ هو الرأس العلوي فوق نهاية الحرف الواقع على المحور $x$: $C(4,\\,0,\\,4)$",
-              "## ثانيًا: المركز M",
-              "المركز منتصف القطر من $O(0,0,0)$ إلى الرأس المقابل $(4,4,4)$: $M(2,\\,2,\\,2)$",
-              "## ثالثًا: المعادلة",
-              "$\\overrightarrow{CM}=\\langle 2-4,\\ 2-0,\\ 2-4\\rangle=\\langle -2,\\,2,\\,-2\\rangle=-2\\langle 1,\\,-1,\\,1\\rangle$",
-              "المعادلة المتجهة للمستقيم: $\\vec{\\mathbf{r}}=\\vec{\\mathbf{r}}_0+t\\vec{\\mathbf{v}}$ ، حيث $\\vec{\\mathbf{r}}_0$ متجه موقع نقطة على المستقيم، و $\\vec{\\mathbf{v}}$ متجه اتجاهه",
-              "$\\vec{\\mathbf{r}}=\\langle 4,\\,0,\\,4\\rangle+t\\langle 1,\\,-1,\\,1\\rangle$ ، وعند $t=-2$ نحصل على $M(2,2,2)$ ✔"
-            ],
-            "wrong": [
-              "قُرئ الرأس خطأً $(0,4,4)$ (تبادل $x$ و $y$)؛ الحرف الذي تحت $C$ على المحور $x$ المتّجه نحو الأمام.",
-              "هذا يمرّ بـ $M$ لكن على القطر الآخر الذي يمرّ بـ $(4,0,0)$ و $(0,4,4)$ ، لا بـ $C$.",
-              null,
-              "هذا يمرّ بـ $M$ و $(0,0,4)$ و $(4,4,0)$ ، لا بـ $C$: $\\langle 4,0,4\\rangle-\\langle 2,2,2\\rangle=\\langle 2,-2,2\\rangle$ لا يوازي $\\langle -1,-1,1\\rangle$."
-            ],
-            "tip": "للتأكّد من بديل: عوّضي النقطتين؛ يجب أن يكون الفرق بين كل منهما ونقطة البديل مضاعفًا لمتجه الاتجاه."
-          },
-          "figure": "fig/n9q23.svg",
-          "pattern": "المستقيم المار بنقطتين من شكل ثلاثي الأبعاد"
         },
         {
           "id": "n9q24",
@@ -9120,6 +9159,223 @@ const mocks: MockSet = {
             ]
           },
           "pattern": "الضرب القياسي: إيجاد مقدار متجه"
+        },
+        {
+          "id": "n9q19",
+          "lesson": "u6-l1",
+          "difficulty": "medium",
+          "tag": "المتجهات: المقدار والوحدة والنقاط",
+          "text": "إذا كانت: $P(5,\\,-1,\\,2)\\ ,\\ Q(3,\\,5,\\,-1)\\ ,\\ R(9,\\,2,\\,k)$ نقاطًا في الفضاء، وكانت $\\overline{PQ}=\\overline{QR}$ ، فإنّ قِيَم $k$ المُمكِنة هي:",
+          "options": [
+            "$-1,\\ 3$",
+            "$-8,\\ 6$",
+            "$-6,\\ 8$",
+            "$-3,\\ 1$"
+          ],
+          "answer": 3,
+          "solution": "$PQ^2=(-2)^2+6^2+(-3)^2=49$ ، و $QR^2=6^2+(-3)^2+(k+1)^2=45+(k+1)^2$\n$45+(k+1)^2=49 \\Rightarrow (k+1)^2=4 \\Rightarrow k=1$ أو $k=-3$",
+          "explain": {
+            "idea": "نساوي مربّعي الطولين: $PQ^2=QR^2$ ، فتنتج معادلة تربيعية في $k$ لها حلّان.",
+            "steps": [
+              "## أولًا: الطول PQ",
+              "المتجه من النقطة $A$ إلى النقطة $B$: $\\overrightarrow{AB}=B-A$ (إحداثيات النهاية ناقص إحداثيات البداية)",
+              "$\\overrightarrow{PQ}=\\langle 3-5,\\ 5-(-1),\\ -1-2\\rangle=\\langle -2,\\,6,\\,-3\\rangle$ ، و $PQ^2=4+36+9=49$",
+              "## ثانيًا: الطول QR",
+              "$\\overrightarrow{QR}=\\langle 9-3,\\ 2-5,\\ k-(-1)\\rangle=\\langle 6,\\,-3,\\,k+1\\rangle$ ، و $QR^2=36+9+(k+1)^2$",
+              "## ثالثًا: المعادلة",
+              "$45+(k+1)^2=49$ ، إذن $(k+1)^2=4$",
+              "$k+1=\\pm2$ ، إذن $k=1$ أو $k=-3$"
+            ],
+            "quick": "تحقّقي بـ $k=1$: $QR^2=36+9+4=49=PQ^2$ ✔",
+            "wrong": [
+              "خطأ في الإشارة: $k-(-1)=k+1$ لا $k-1$ ، فحُلّت $(k-1)^2=4$.",
+              "نُسيت المركبتان الأولى والثانية من $\\overrightarrow{QR}$ ($36+9$)، فحُلّت $(k+1)^2=49$.",
+              "خطآن: $(k-1)$ بدل $(k+1)$ ، ونسيان $36+9$.",
+              null
+            ]
+          },
+          "pattern": "المتجهات: المقدار وإيجاد ثابت"
+        },
+        {
+          "id": "n9q18",
+          "lesson": "u6-l1",
+          "difficulty": "hard",
+          "tag": "المتجهات في الأشكال",
+          "text": "في الشكل الآتي $DEFG$ متوازي أضلاع. إذا كان: $\\overrightarrow{DG}=5\\vec{\\mathbf{b}}$ ، و $\\overrightarrow{DE}=8\\vec{\\mathbf{a}}$ ، وكان: $\\overrightarrow{GF}=k\\,\\overrightarrow{FZ}$ ، وكانت النقطة $Y$ تقع على $\\overline{EF}$ حيث: $EY=4YF$ ، و $\\overrightarrow{YZ}=\\vec{\\mathbf{b}}+2\\vec{\\mathbf{a}}$ ، فإنّ قيمة الثابت $k$ هي:",
+          "options": [
+            "$5$",
+            "$3$",
+            "$2$",
+            "$4$"
+          ],
+          "answer": 3,
+          "solution": "$\\overrightarrow{YF}=\\frac15\\overrightarrow{EF}=\\frac15(5\\vec{\\mathbf{b}})=\\vec{\\mathbf{b}}$ ، إذن $\\overrightarrow{FZ}=\\overrightarrow{YZ}-\\overrightarrow{YF}=2\\vec{\\mathbf{a}}$\n$\\overrightarrow{GF}=\\overrightarrow{DE}=8\\vec{\\mathbf{a}}=4(2\\vec{\\mathbf{a}})=4\\,\\overrightarrow{FZ}$ ، إذن $k=4$",
+          "explain": {
+            "idea": "نكتب $\\overrightarrow{YZ}$ بمسار $Y\\to F\\to Z$: الجزء $\\overrightarrow{YF}$ من النسبة على الضلع، ثم $\\overrightarrow{FZ}$ بالطرح، ونقارنه بـ $\\overrightarrow{GF}$.",
+            "steps": [
+              "## أولًا: المتجه YF",
+              "مسائل النسبة: نكتب كل متجه مطلوب مسارًا عبر أضلاع معلومة (قاعدة المثلث: $\\overrightarrow{XZ}=\\overrightarrow{XY}+\\overrightarrow{YZ}$)، وفي متوازي الأضلاع الضلعان المتقابلان متجهان متساويان، ثم نقارن معاملات $\\vec{\\mathbf{a}}$ و $\\vec{\\mathbf{b}}$",
+              "$\\overrightarrow{EF}=\\overrightarrow{DG}=5\\vec{\\mathbf{b}}$ (ضلعان متقابلان)",
+              "$EY=4YF$ يعني $EY:YF=4:1$ ، فيكون $YF=\\frac15EF$ ، أي $\\overrightarrow{YF}=\\frac15(5\\vec{\\mathbf{b}})=\\vec{\\mathbf{b}}$",
+              "## ثانيًا: المتجه FZ",
+              "$\\overrightarrow{YZ}=\\overrightarrow{YF}+\\overrightarrow{FZ}$ ، إذن $\\overrightarrow{FZ}=(\\vec{\\mathbf{b}}+2\\vec{\\mathbf{a}})-\\vec{\\mathbf{b}}=2\\vec{\\mathbf{a}}$",
+              "## ثالثًا: المقارنة",
+              "$\\overrightarrow{GF}=\\overrightarrow{DE}=8\\vec{\\mathbf{a}}$ (ضلعان متقابلان)",
+              "$\\overrightarrow{GF}=8\\vec{\\mathbf{a}}=4(2\\vec{\\mathbf{a}})=4\\,\\overrightarrow{FZ}$ ، إذن $k=4$"
+            ],
+            "wrong": [
+              "الضلع مقسوم إلى $5$ أجزاء ($4+1$)، لكن $k$ يقارن $\\overrightarrow{GF}=8\\vec{\\mathbf{a}}$ بـ $\\overrightarrow{FZ}=2\\vec{\\mathbf{a}}$: $8\\div2=4$.",
+              "تحقّقي: $k=3$ يعطي $\\overrightarrow{FZ}=\\frac83\\vec{\\mathbf{a}}$ و $\\overrightarrow{YZ}=\\vec{\\mathbf{b}}+\\frac83\\vec{\\mathbf{a}}$ ، لا $\\vec{\\mathbf{b}}+2\\vec{\\mathbf{a}}$.",
+              "هذا معامل $\\vec{\\mathbf{a}}$ في $\\overrightarrow{FZ}=2\\vec{\\mathbf{a}}$؛ بقيت خطوة المقارنة مع $\\overrightarrow{GF}=8\\vec{\\mathbf{a}}$.",
+              null
+            ],
+            "tip": "$YF=\\frac15EF$ لا $\\frac14EF$: النسبة $4:1$ تقسم الضلع إلى $5$ أجزاء متساوية."
+          },
+          "figure": "fig/n9q18.svg",
+          "pattern": "المتجهات في الأشكال الهندسية والنسبة"
+        },
+        {
+          "id": "n9q20",
+          "lesson": "u6-l1",
+          "difficulty": "easy",
+          "tag": "المتجهات: المقدار والوحدة والنقاط",
+          "text": "إذا كانت: $A(-3,\\,10,\\,6)\\ ,\\ C(0,\\,-5,\\,2)$ ، فإنّ متجه الإزاحة من النقطة $C$ إلى النقطة $A$ هو:",
+          "options": [
+            "$\\langle -3,\\,15,\\,4\\rangle$",
+            "$\\langle 3,\\,15,\\,4\\rangle$",
+            "$\\langle -3,\\,5,\\,4\\rangle$",
+            "$\\langle 3,\\,5,\\,4\\rangle$"
+          ],
+          "answer": 0,
+          "solution": "$\\overrightarrow{CA}=A-C=\\langle -3-0,\\ 10-(-5),\\ 6-2\\rangle=\\langle -3,\\,15,\\,4\\rangle$",
+          "explain": {
+            "idea": "متجه الإزاحة من $C$ إلى $A$ هو $\\overrightarrow{CA}=A-C$ (النهاية ناقص البداية)، وننتبه لطرح العدد السالب.",
+            "steps": [
+              "## القاعدة",
+              "المتجه من النقطة $A$ إلى النقطة $B$: $\\overrightarrow{AB}=B-A$ (إحداثيات النهاية ناقص إحداثيات البداية)",
+              "## الحساب",
+              "$\\overrightarrow{CA}=\\langle -3-0,\\ 10-(-5),\\ 6-2\\rangle$",
+              "$10-(-5)=10+5=15$",
+              "$\\overrightarrow{CA}=\\langle -3,\\,15,\\,4\\rangle$"
+            ],
+            "wrong": [
+              null,
+              "طُرحت المركبة الأولى بالعكس: $0-(-3)=3$؛ والصحيح $-3-0=-3$.",
+              "طرح العدد السالب: $10-(-5)=15$ لا $10+(-5)=5$.",
+              "خطآن: عكس الطرح في المركبة الأولى، و $10+(-5)$ بدل $10-(-5)$."
+            ]
+          },
+          "pattern": "المتجهات: متجه الإزاحة"
+        },
+        {
+          "id": "n9q22",
+          "lesson": "u6-l2",
+          "difficulty": "easy",
+          "tag": "المستقيمات في الفضاء",
+          "text": "إذا كان المستقيم $l$ يوازي المتجه: $\\vec{\\mathbf{a}}=3\\hat{i}-2\\hat{j}+5\\hat{k}$ ، ويمرّ بنقطة متجه الموقع لها: $\\vec{\\mathbf{b}}=-6\\hat{j}+\\hat{k}$ ، فإنّ للمستقيم $l$ معادلة متجهة تُمثّله هي:",
+          "options": [
+            "$\\vec{\\mathbf{n}}=\\langle 0,\\,-6,\\,1\\rangle+t\\langle 3,\\,-2,\\,5\\rangle$",
+            "$\\vec{\\mathbf{r}}=\\langle -6,\\,0,\\,1\\rangle+t\\langle 3,\\,-2,\\,5\\rangle$",
+            "$\\vec{\\mathbf{m}}=\\langle 3,\\,-2,\\,5\\rangle+t\\langle -6,\\,0,\\,1\\rangle$",
+            "$\\vec{\\mathbf{q}}=\\langle 3,\\,-2,\\,5\\rangle+t\\langle 0,\\,-6,\\,1\\rangle$"
+          ],
+          "answer": 0,
+          "solution": "متجه موقع النقطة $-6\\hat{j}+\\hat{k}=\\langle 0,\\,-6,\\,1\\rangle$ (المركبة الأولى صفر)، ومتجه الاتجاه $\\langle 3,\\,-2,\\,5\\rangle$\n$\\vec{\\mathbf{n}}=\\langle 0,-6,1\\rangle+t\\langle 3,-2,5\\rangle$",
+          "explain": {
+            "idea": "المعادلة المتجهة تحتاج متجه موقع نقطة ومتجه اتجاه؛ نحوّل كلًّا منهما إلى الصورة الإحداثية، وننتبه للمركبة الغائبة.",
+            "steps": [
+              "## أولًا: الصورة الإحداثية",
+              "المتجه $a\\hat{i}+b\\hat{j}+c\\hat{k}$ هو نفسه $\\langle a,\\,b,\\,c\\rangle$ ؛ والمركبة الغائبة صفر (مثلًا $4\\hat{j}-3\\hat{k}=\\langle 0,\\,4,\\,-3\\rangle$)",
+              "متجه موقع النقطة: $\\vec{\\mathbf{b}}=-6\\hat{j}+\\hat{k}=\\langle 0,\\,-6,\\,1\\rangle$ (لا يوجد $\\hat{i}$ ، فالمركبة الأولى صفر)",
+              "متجه الاتجاه: $\\vec{\\mathbf{a}}=3\\hat{i}-2\\hat{j}+5\\hat{k}=\\langle 3,\\,-2,\\,5\\rangle$",
+              "## ثانيًا: المعادلة",
+              "المعادلة المتجهة للمستقيم: $\\vec{\\mathbf{r}}=\\vec{\\mathbf{r}}_0+t\\vec{\\mathbf{v}}$ ، حيث $\\vec{\\mathbf{r}}_0$ متجه موقع نقطة على المستقيم، و $\\vec{\\mathbf{v}}$ متجه اتجاهه",
+              "$\\vec{\\mathbf{n}}=\\langle 0,\\,-6,\\,1\\rangle+t\\langle 3,\\,-2,\\,5\\rangle$"
+            ],
+            "wrong": [
+              null,
+              "الصفر في المكان الخطأ: $-6\\hat{j}+\\hat{k}$ هو $\\langle 0,-6,1\\rangle$ لا $\\langle -6,0,1\\rangle$.",
+              "خطآن: تبادل المتجهين، ووضع الصفر في المكان الخطأ.",
+              "تبادل المتجهان دوريهما: المستقيم يوازي $\\vec{\\mathbf{a}}$ ، فهو متجه الاتجاه (معامل $t$)."
+            ],
+            "tip": "اسم المتجه في البديل ($\\vec{\\mathbf{r}}$ أو $\\vec{\\mathbf{n}}$ أو غيرهما) لا يغيّر شيئًا؛ المهمّ النقطة ومتجه الاتجاه."
+          },
+          "pattern": "معادلة المستقيم في الفضاء"
+        },
+        {
+          "id": "n9q17",
+          "lesson": "u6-l1",
+          "difficulty": "medium",
+          "tag": "التوازي والاستقامة",
+          "text": "إذا كان: $\\vec{\\mathbf{u}}=\\langle -4,\\,2-a,\\,-3\\rangle$ ، $\\vec{\\mathbf{v}}=\\langle b+2,\\,-8,\\,6\\rangle$ ، وكان: $\\vec{\\mathbf{u}}\\parallel\\vec{\\mathbf{v}}$ ، فإنّ قيمة $(a+b)$ هي:",
+          "options": [
+            "$-4$",
+            "$4$",
+            "$-8$",
+            "$6$"
+          ],
+          "answer": 1,
+          "solution": "$\\vec{\\mathbf{v}}=k\\vec{\\mathbf{u}}$: من المركبة الثالثة $6=-3k \\Rightarrow k=-2$\n$b+2=-2(-4)=8 \\Rightarrow b=6$ ، و $-8=-2(2-a) \\Rightarrow 2-a=4 \\Rightarrow a=-2$ ، إذن $a+b=4$",
+          "explain": {
+            "idea": "التوازي يعني $\\vec{\\mathbf{v}}=k\\vec{\\mathbf{u}}$؛ نجد $k$ من المركبتين المعلومتين (الثالثة)، ثم نجد كل مجهول من مركبته.",
+            "steps": [
+              "## أولًا: إيجاد k",
+              "المتجهان متوازيان إذا كان أحدهما مضاعفًا للآخر: $\\vec{\\mathbf{u}}=k\\vec{\\mathbf{v}}$ لعدد حقيقي $k$",
+              "المركبة الثالثة: $6=k(-3)$ ، إذن $k=-2$ ، أي $\\vec{\\mathbf{v}}=-2\\vec{\\mathbf{u}}$",
+              "## ثانيًا: إيجاد b",
+              "المركبة الأولى: $b+2=-2(-4)=8$ ، إذن $b=6$",
+              "## ثالثًا: إيجاد a",
+              "المركبة الثانية: $-8=-2(2-a)$ ، إذن $2-a=4$ ، و $a=-2$",
+              "## رابعًا: المطلوب",
+              "$a+b=-2+6=4$"
+            ],
+            "wrong": [
+              "أُخذ $k=2$ بدل $-2$ (ضاعت الإشارة): يعطي $b=-10$ و $a=6$ ، ومجموعهما $-4$.",
+              null,
+              "هذا $a-b=-2-6$؛ المطلوب المجموع.",
+              "هذا $b$ وحده؛ نُسي إيجاد $a$ وجمعه."
+            ],
+            "tip": "تحقّقي: $\\vec{\\mathbf{u}}=\\langle -4,\\,4,\\,-3\\rangle$ و $\\vec{\\mathbf{v}}=\\langle 8,\\,-8,\\,6\\rangle=-2\\vec{\\mathbf{u}}$ ✔"
+          },
+          "pattern": "توازي المتجهات وإيجاد ثابت"
+        },
+        {
+          "id": "n9q23",
+          "lesson": "u6-l2",
+          "difficulty": "hard",
+          "tag": "المستقيمات في الفضاء",
+          "text": "إذا كان الشكل الآتي يُمثّل مكعبًا طول ضلعه $4$ وحدات، وكانت النقطة $M$ تُمثّل مركز المكعب، فإنّ للمستقيم $l$ المارّ بالنقطتين $C$ و $M$ معادلة متجهة تُمثّله هي:",
+          "options": [
+            "$\\vec{\\mathbf{m}}=\\langle 0,\\,4,\\,4\\rangle+t\\langle 1,\\,-1,\\,1\\rangle$",
+            "$\\vec{\\mathbf{n}}=\\langle 2,\\,2,\\,2\\rangle+t\\langle 1,\\,-1,\\,-1\\rangle$",
+            "$\\vec{\\mathbf{r}}=\\langle 4,\\,0,\\,4\\rangle+t\\langle 1,\\,-1,\\,1\\rangle$",
+            "$\\vec{\\mathbf{p}}=\\langle 2,\\,2,\\,2\\rangle+t\\langle -1,\\,-1,\\,1\\rangle$"
+          ],
+          "answer": 2,
+          "solution": "من الشكل $C(4,\\,0,\\,4)$ ، والمركز $M(2,\\,2,\\,2)$ ، و $\\overrightarrow{CM}=\\langle -2,\\,2,\\,-2\\rangle\\parallel\\langle 1,\\,-1,\\,1\\rangle$\n$\\vec{\\mathbf{r}}=\\langle 4,0,4\\rangle+t\\langle 1,-1,1\\rangle$",
+          "explain": {
+            "idea": "نقرأ إحداثيات الرأس $C$ من الشكل، ومركز المكعب منتصف قطره، ثم المستقيم يمرّ بالنقطتين ومتجه اتجاهه $\\overrightarrow{CM}$.",
+            "steps": [
+              "## أولًا: إحداثيات C",
+              "قراءة متوازي المستطيلات: الرأس $O$ نقطة الأصل، والرؤوس على المحاور لها إحداثي واحد غير صفري، والرأس المقابل لـ $O$ إحداثياته الأبعاد الثلاثة؛ وكل رأس آخر نأخذ منه البعدين اللذين يمرّ بهما",
+              "طول الحرف $4$ ، و $C$ هو الرأس العلوي فوق نهاية الحرف الواقع على المحور $x$: $C(4,\\,0,\\,4)$",
+              "## ثانيًا: المركز M",
+              "المركز منتصف القطر من $O(0,0,0)$ إلى الرأس المقابل $(4,4,4)$: $M(2,\\,2,\\,2)$",
+              "## ثالثًا: المعادلة",
+              "$\\overrightarrow{CM}=\\langle 2-4,\\ 2-0,\\ 2-4\\rangle=\\langle -2,\\,2,\\,-2\\rangle=-2\\langle 1,\\,-1,\\,1\\rangle$",
+              "المعادلة المتجهة للمستقيم: $\\vec{\\mathbf{r}}=\\vec{\\mathbf{r}}_0+t\\vec{\\mathbf{v}}$ ، حيث $\\vec{\\mathbf{r}}_0$ متجه موقع نقطة على المستقيم، و $\\vec{\\mathbf{v}}$ متجه اتجاهه",
+              "$\\vec{\\mathbf{r}}=\\langle 4,\\,0,\\,4\\rangle+t\\langle 1,\\,-1,\\,1\\rangle$ ، وعند $t=-2$ نحصل على $M(2,2,2)$ ✔"
+            ],
+            "wrong": [
+              "قُرئ الرأس خطأً $(0,4,4)$ (تبادل $x$ و $y$)؛ الحرف الذي تحت $C$ على المحور $x$ المتّجه نحو الأمام.",
+              "هذا يمرّ بـ $M$ لكن على القطر الآخر الذي يمرّ بـ $(4,0,0)$ و $(0,4,4)$ ، لا بـ $C$.",
+              null,
+              "هذا يمرّ بـ $M$ و $(0,0,4)$ و $(4,4,0)$ ، لا بـ $C$: $\\langle 4,0,4\\rangle-\\langle 2,2,2\\rangle=\\langle 2,-2,2\\rangle$ لا يوازي $\\langle -1,-1,1\\rangle$."
+            ],
+            "tip": "للتأكّد من بديل: عوّضي النقطتين؛ يجب أن يكون الفرق بين كل منهما ونقطة البديل مضاعفًا لمتجه الاتجاه."
+          },
+          "figure": "fig/n9q23.svg",
+          "pattern": "المستقيم المار بنقطتين من شكل ثلاثي الأبعاد"
         },
         {
           "id": "n9q26",
@@ -9303,6 +9559,38 @@ const mocks: MockSet = {
         8,
         7,
         7
+      ],
+      "sourceOrder": [
+        12,
+        1,
+        0,
+        7,
+        9,
+        10,
+        15,
+        13,
+        8,
+        6,
+        2,
+        14,
+        3,
+        11,
+        5,
+        4,
+        20,
+        23,
+        24,
+        18,
+        17,
+        19,
+        21,
+        16,
+        22,
+        25,
+        26,
+        27,
+        28,
+        29
       ]
     },
     {
@@ -9311,45 +9599,6 @@ const mocks: MockSet = {
       "title": "النموذج (10)",
       "minutes": 90,
       "questions": [
-        {
-          "id": "n10q1",
-          "lesson": "u5-l1",
-          "difficulty": "medium",
-          "tag": "تكامل الاقترانات الخاصة",
-          "text": "ناتج: $\\displaystyle\\int\\frac{1}{\\sin^{2}3x\\cos^{2}3x}\\,dx$ هو:",
-          "options": [
-            "$-\\frac{2}{3}\\cot 6x+C$",
-            "$\\frac{2}{3}\\cot 6x+C$",
-            "$\\frac{2}{3}\\tan 6x+C$",
-            "$-\\frac{2}{3}\\tan 6x+C$"
-          ],
-          "answer": 0,
-          "solution": "$\\sin3x\\cos3x=\\frac12\\sin6x$ ، إذن $\\sin^23x\\cos^23x=\\frac14\\sin^26x$ والمقدار $=4\\csc^26x$\n$\\displaystyle\\int4\\csc^26x\\,dx=-\\frac46\\cot6x+C=-\\frac23\\cot6x+C$",
-          "explain": {
-            "idea": "حاصل ضرب $\\sin$ و $\\cos$ للزاوية نفسها ← ضعف الزاوية: $\\sin\\theta\\cos\\theta=\\frac12\\sin2\\theta$ ، فيصبح المقدار $4\\csc^26x$ ، وتكامل $\\csc^2$ هو $-\\cot$ مقسومًا على معامل $x$.",
-            "steps": [
-              "## أولًا: ضعف الزاوية",
-              "$\\sin2\\theta=2\\sin\\theta\\cos\\theta$ ، إذن $\\sin\\theta\\cos\\theta=\\frac12\\sin2\\theta$",
-              "مع $\\theta=3x$ تكون $2\\theta=6x$: $\\sin3x\\cos3x=\\frac12\\sin6x$",
-              "نربّع الطرفين: $\\sin^23x\\cos^23x=\\frac14\\sin^26x$",
-              "## ثانيًا: تبسيط المقدار",
-              "$\\dfrac{1}{\\frac14\\sin^26x}=\\dfrac{4}{\\sin^26x}=4\\csc^26x$",
-              "## ثالثًا: التكامل",
-              "$\\displaystyle\\int\\csc^26x\\,dx=-\\frac{\\cot6x}{6}$ (نقسم على معامل $x$ وهو $6$)",
-              "$\\displaystyle\\int4\\csc^26x\\,dx=4\\times\\left(-\\frac{\\cot6x}{6}\\right)=-\\frac23\\cot6x+C$",
-              "## تحقّق بالاشتقاق",
-              "$\\left(-\\frac23\\cot6x\\right)'=-\\frac23\\times(-6\\csc^26x)=4\\csc^26x$ ✔"
-            ],
-            "wrong": [
-              null,
-              "تكامل $\\csc^2$ هو $-\\cot$ ، فالإشارة سالبة: اشتقاق $\\frac23\\cot6x$ يعطي $-4\\csc^26x$.",
-              "$\\tan$ تكامل $\\sec^2=\\frac{1}{\\cos^2}$ ، والمقدار هنا $\\frac{4}{\\sin^26x}=4\\csc^26x$.",
-              "اشتقاق $-\\frac23\\tan6x$ هو $-4\\sec^26x=-\\frac{4}{\\cos^26x}$ لا $\\frac{4}{\\sin^26x}$."
-            ],
-            "tip": "تكاملات مثلثية أساسية: $\\displaystyle\\int\\sec^2x\\,dx=\\tan x$ ، $\\displaystyle\\int\\csc^2x\\,dx=-\\cot x$ ، $\\displaystyle\\int\\sec x\\tan x\\,dx=\\sec x$ ، $\\displaystyle\\int\\csc x\\cot x\\,dx=-\\csc x$"
-          },
-          "pattern": "تكامل باستعمال متطابقات ضعف الزاوية"
-        },
         {
           "id": "n10q2",
           "lesson": "u5-l1",
@@ -9425,114 +9674,79 @@ const mocks: MockSet = {
           "pattern": "تكامل باستعمال تقليص القوة"
         },
         {
-          "id": "n10q4",
-          "lesson": "u5-l1",
+          "id": "n10q16",
+          "lesson": "u5-l6",
           "difficulty": "medium",
-          "tag": "الاقتران من مشتقته (الشروط الأولية)",
-          "text": "يُمثّل الاقتران: $\\dfrac{dy}{dx}=e^{4x}-e^{-x}$ ميل المماس لمنحنى الاقتران $y$. إذا كان منحنى $y$ يمرّ بالنقطة $(0,\\,2)$ ، فإنّ قاعدة الاقتران $y$ هي:",
+          "tag": "المعادلات التفاضلية",
+          "text": "حلّ المعادلة التفاضلية: $\\dfrac{dy}{dx}=e^{(2x-y)}$ ، الذي يُحقّق النقطة $(0,\\,0)$ ، هو:",
           "options": [
-            "$y=\\frac{3}{4}e^{4x}-e^{-x}+\\frac{1}{4}$",
-            "$y=\\frac{1}{4}e^{4x}+e^{-x}-\\frac{3}{4}$",
-            "$y=\\frac{3}{4}e^{4x}-e^{-x}-\\frac{1}{4}$",
-            "$y=\\frac{1}{4}e^{4x}+e^{-x}+\\frac{3}{4}$"
+            "$2e^{y}=e^{2x}+1$",
+            "$2e^{y}=e^{2x}-1$",
+            "$e^{y}=2e^{2x}-1$",
+            "$e^{y}=2e^{2x}+1$"
+          ],
+          "answer": 0,
+          "solution": "$e^{2x-y}=\\dfrac{e^{2x}}{e^y} \\Rightarrow e^ydy=e^{2x}dx \\Rightarrow e^y=\\frac12e^{2x}+C$\n$(0,0)$: $1=\\frac12+C \\Rightarrow C=\\frac12$ ، إذن $2e^y=e^{2x}+1$",
+          "explain": {
+            "idea": "نكتب $e^{2x-y}=\\dfrac{e^{2x}}{e^y}$ فتصبح المعادلة قابلة للفصل، ثم نستعمل النقطة لإيجاد الثابت.",
+            "steps": [
+              "## أولًا: الفصل",
+              "المعادلة التفاضلية القابلة للفصل: نضع كل ما فيه $y$ مع $dy$ في طرف، وكل ما فيه $x$ مع $dx$ في الطرف الآخر، ثم نكامل الطرفين ونضيف ثابتًا واحدًا $C$",
+              "$\\dfrac{dy}{dx}=\\dfrac{e^{2x}}{e^y} \\Rightarrow e^y\\,dy=e^{2x}\\,dx$",
+              "## ثانيًا: التكامل",
+              "$\\displaystyle\\int e^y\\,dy=e^y$ ، و $\\displaystyle\\int e^{2x}\\,dx=\\frac12e^{2x}$",
+              "$e^y=\\dfrac12e^{2x}+C$",
+              "## ثالثًا: الثابت",
+              "عند $(0,0)$: $e^0=\\frac12e^0+C \\Rightarrow 1=\\frac12+C \\Rightarrow C=\\frac12$",
+              "$e^y=\\dfrac12e^{2x}+\\dfrac12$ ، ونضرب الطرفين في $2$: $2e^y=e^{2x}+1$"
+            ],
+            "quick": "البديل الصحيح يمرّ بالنقطة $(0,0)$ ، واشتقاقه الضمني يعطي المعادلة: $2e^y\\,y'=2e^{2x} \\Rightarrow y'=\\dfrac{e^{2x}}{e^y}=e^{2x-y}$ ✔",
+            "wrong": [
+              null,
+              "خطأ إشارة في الثابت: عند $(0,0)$ يكون الطرف الأيسر $2$ والأيمن $1-1=0$ ، فلا يمرّ بالنقطة.",
+              "ضُرب في $2$ بدل القسمة: $\\int e^{2x}dx=\\frac12e^{2x}$ لا $2e^{2x}$. هذا البديل يمرّ بالنقطة ($1=2-1$) لكنه لا يحقّق المعادلة: اشتقاقه يعطي $y'=4e^{2x-y}$.",
+              "خطآن: الضرب في $2$ بدل القسمة، وإشارة الثابت؛ ولا يمرّ بالنقطة: $1\\neq3$."
+            ],
+            "tip": "التحقّق من النقطة وحده لا يكفي: البديل $e^y=2e^{2x}-1$ يمرّ بها أيضًا، فتحقّقي من المعادلة كذلك."
+          },
+          "pattern": "المعادلات التفاضلية: الحل الخاص"
+        },
+        {
+          "id": "n10q10",
+          "lesson": "u5-l3",
+          "difficulty": "easy",
+          "tag": "التكامل بالكسور الجزئية",
+          "text": "ناتج: $\\displaystyle\\int\\frac{2x+3}{x^{2}-3x}\\,dx$ هو:",
+          "options": [
+            "$3\\ln|x-3|+\\ln|x|+C$",
+            "$\\ln|x-3|-\\ln|x|+C$",
+            "$\\ln|x-3|+\\ln|x|+C$",
+            "$3\\ln|x-3|-\\ln|x|+C$"
           ],
           "answer": 3,
-          "solution": "$y=\\displaystyle\\int(e^{4x}-e^{-x})dx=\\frac14e^{4x}+e^{-x}+C$ ، و $y(0)=2 \\Rightarrow \\frac14+1+C=2 \\Rightarrow C=\\frac34$",
+          "solution": "$\\dfrac{2x+3}{x(x-3)}=\\dfrac{A}{x}+\\dfrac{B}{x-3}$ ، عند $x=0$: $3=-3A \\Rightarrow A=-1$ ، عند $x=3$: $9=3B \\Rightarrow B=3$\nالناتج: $3\\ln|x-3|-\\ln|x|+C$",
           "explain": {
-            "idea": "ميل المماس هو $\\frac{dy}{dx}$ ← نكامل لنجد $y$ مع ثابت $C$ ، ثم نعوّض النقطة $(0,2)$ لإيجاد $C$. انتبهي إلى $\\int e^{-x}dx=-e^{-x}$.",
+            "idea": "نحلّل المقام $x^2-3x=x(x-3)$ ونجزّئ الكسر إلى كسرين، ثم نكامل كل كسر إلى $\\ln$.",
             "steps": [
-              "## أولًا: التكامل",
-              "$\\displaystyle\\int e^{kx}\\,dx=\\frac{e^{kx}}{k}$ و $\\displaystyle\\int\\cos kx\\,dx=\\frac{\\sin kx}{k}$ و $\\displaystyle\\int\\sin kx\\,dx=-\\frac{\\cos kx}{k}$ (نقسم على معامل $x$)",
-              "$\\displaystyle\\int e^{4x}\\,dx=\\frac14e^{4x}$ ، و $\\displaystyle\\int e^{-x}\\,dx=\\frac{e^{-x}}{-1}=-e^{-x}$",
-              "$y=\\frac14e^{4x}-(-e^{-x})+C=\\frac14e^{4x}+e^{-x}+C$",
-              "## ثانيًا: الثابت",
-              "عند $(0,2)$: $\\frac14e^0+e^0+C=2$ ، أي $\\frac14+1+C=2$ (لأن $e^0=1$)",
-              "$C=2-\\frac54=\\frac34$",
-              "$y=\\frac14e^{4x}+e^{-x}+\\frac34$"
+              "## أولًا: التجزئة",
+              "الكسور الجزئية: نحلّل المقام، نكتب كسرًا لكل عامل، نضرب الطرفين في المقام، ثم نعوّض بأصفار العوامل لإيجاد الثوابت؛ وتكامل $\\dfrac{A}{x-a}$ هو $A\\ln|x-a|$",
+              "$\\dfrac{2x+3}{x(x-3)}=\\dfrac{A}{x}+\\dfrac{B}{x-3} \\Rightarrow 2x+3=A(x-3)+Bx$",
+              "## ثانيًا: الثوابت",
+              "$x=0$: $3=A(-3) \\Rightarrow A=-1$",
+              "$x=3$: $2(3)+3=9=3B \\Rightarrow B=3$",
+              "## ثالثًا: التكامل",
+              "$\\displaystyle\\int\\left(\\frac{-1}{x}+\\frac{3}{x-3}\\right)dx=-\\ln|x|+3\\ln|x-3|+C$",
+              "## تحقّق",
+              "$\\dfrac{-1}{x}+\\dfrac{3}{x-3}=\\dfrac{-(x-3)+3x}{x(x-3)}=\\dfrac{2x+3}{x^2-3x}$ ✔"
             ],
-            "quick": "اشتقّي كل بديل وعوّضي $x=0$: الصحيح وحده مشتقته $e^{4x}-e^{-x}$ وقيمته عند $x=0$ تساوي $2$.",
             "wrong": [
-              "مشتقة هذا البديل $3e^{4x}+e^{-x}$ لا تساوي الميل المعطى (معامل $e^{4x}$ وإشارة $e^{-x}$ خطأ)، ولا يمرّ بالنقطة: $\\frac34-1+\\frac14=0\\neq2$.",
-              "المشتقة صحيحة، لكن خطأ إشارة في الثابت: $\\frac14+1-\\frac34=\\frac12\\neq2$؛ من $\\frac54+C=2$ يكون $C=+\\frac34$.",
-              "مشتقته $3e^{4x}+e^{-x}$ خطأ، ولا يمرّ بالنقطة: $\\frac34-1-\\frac14=-\\frac12\\neq2$.",
+              "إشارة $A$ خطأ: عند $x=0$ يكون $3=-3A$ ، إذن $A=-1$ لا $1$.",
+              "خطأ إشارة عند $x=3$: $2(3)+3=9$ لا $6-3=3$ ، فـ $B=3$ لا $1$.",
+              "خطآن: $B$ من خطأ الإشارة $6-3$ ، وإشارة $A$.",
               null
             ]
           },
-          "pattern": "إيجاد الاقتران بمعلومية مشتقته ونقطة"
-        },
-        {
-          "id": "n10q5",
-          "lesson": "u5-l1",
-          "difficulty": "medium",
-          "tag": "تطبيقات الحركة",
-          "text": "يتحرّك جُسيم في مسار مستقيم، وتُعطى سرعته بالاقتران: $v(t)=3\\cos\\left(\\frac{t}{6}\\right)$ ، حيث $v$ السرعة بالمتر لكل ثانية، و $t$ الزمن بالثواني. إنّ إزاحة الجُسيم بالأمتار في الفترة $[0,\\,4\\pi]$ ، هي:",
-          "options": [
-            "$-9\\sqrt{3}$",
-            "$-9$",
-            "$9\\sqrt{3}$",
-            "$9$"
-          ],
-          "answer": 2,
-          "solution": "$\\displaystyle\\int_0^{4\\pi}3\\cos\\frac t6\\,dt=\\left[18\\sin\\frac t6\\right]_0^{4\\pi}=18\\sin\\frac{2\\pi}{3}-0=18\\cdot\\frac{\\sqrt3}{2}=9\\sqrt3$",
-          "explain": {
-            "idea": "الإزاحة تساوي $\\displaystyle\\int v\\,dt$ (دون قيمة مطلقة) ← نكامل $\\cos\\frac t6$ بالقسمة على $\\frac16$ ، ثم نعوّض الحدّين.",
-            "steps": [
-              "## أولًا: الاقتران الأصلي",
-              "$\\displaystyle\\int e^{kx}\\,dx=\\frac{e^{kx}}{k}$ و $\\displaystyle\\int\\cos kx\\,dx=\\frac{\\sin kx}{k}$ و $\\displaystyle\\int\\sin kx\\,dx=-\\frac{\\cos kx}{k}$ (نقسم على معامل $x$)",
-              "$\\displaystyle\\int3\\cos\\frac t6\\,dt=3\\times\\frac{\\sin\\frac t6}{\\frac16}=18\\sin\\frac t6$ (القسمة على $\\frac16$ ضرب في $6$)",
-              "## ثانيًا: الحدود",
-              "عند $t=4\\pi$: الزاوية $\\frac{4\\pi}{6}=\\frac{2\\pi}{3}$ ، و $\\sin\\frac{2\\pi}{3}=\\sin\\frac{\\pi}{3}=\\frac{\\sqrt3}{2}$",
-              "$18\\times\\frac{\\sqrt3}{2}=9\\sqrt3$",
-              "عند $t=0$: $18\\sin0=0$",
-              "الإزاحة: $9\\sqrt3-0=9\\sqrt3\\ \\text{m}$"
-            ],
-            "wrong": [
-              "خطأ إشارة: تكامل $\\cos$ هو $+\\sin$ (أما تكامل $\\sin$ فهو $-\\cos$).",
-              "هذا $18\\cos\\frac{2\\pi}{3}=18\\left(-\\frac12\\right)=-9$: بقي $\\cos$ دون أن يُكامل إلى $\\sin$.",
-              null,
-              "أُخذت $\\sin\\frac{2\\pi}{3}$ على أنها $\\frac12$؛ والصحيح $\\frac{\\sqrt3}{2}$ ($\\frac12$ هي قيمة $\\sin\\frac{\\pi}{6}$)."
-            ],
-            "tip": "$\\frac{2\\pi}{3}$ في الربع الثاني، و $\\sin$ موجب فيه: $\\sin\\frac{2\\pi}{3}=\\sin\\left(\\pi-\\frac{\\pi}{3}\\right)=\\sin\\frac{\\pi}{3}$."
-          },
-          "pattern": "الحركة: الإزاحة من السرعة"
-        },
-        {
-          "id": "n10q6",
-          "lesson": "u5-l2",
-          "difficulty": "medium",
-          "tag": "التكامل بالتعويض",
-          "text": "ناتج: $\\displaystyle\\int\\frac{(x^{2}+2x+1)^{2}}{x^{6}}\\,dx$ هو:",
-          "options": [
-            "$\\frac{1}{5}\\left(1+\\frac{1}{x}\\right)^{5}+C$",
-            "$-\\frac{1}{5}\\left(1+\\frac{1}{x}\\right)^{5}+C$",
-            "$-\\frac{1}{4}\\left(1+\\frac{1}{x}\\right)^{4}+C$",
-            "$\\frac{1}{4}\\left(1+\\frac{1}{x}\\right)^{4}+C$"
-          ],
-          "answer": 1,
-          "solution": "$\\dfrac{(x+1)^4}{x^6}=\\dfrac{(x+1)^4}{x^4}\\cdot\\dfrac{1}{x^2}=\\left(1+\\dfrac1x\\right)^4\\dfrac{1}{x^2}$ ، و $u=1+\\frac1x \\Rightarrow du=-\\frac{dx}{x^2}$\n$\\displaystyle-\\int u^4du=-\\frac{u^5}{5}+C=-\\frac15\\left(1+\\frac1x\\right)^5+C$",
-          "explain": {
-            "idea": "البسط مربّع كامل: $x^2+2x+1=(x+1)^2$. نوزّع $x^6=x^4\\cdot x^2$ فيظهر $\\left(1+\\frac1x\\right)^4\\cdot\\frac{1}{x^2}$ ، و $\\frac{1}{x^2}$ هي (مع إشارة) مشتقة $1+\\frac1x$.",
-            "steps": [
-              "## أولًا: التبسيط",
-              "$(x^2+2x+1)^2=\\big((x+1)^2\\big)^2=(x+1)^4$",
-              "$\\dfrac{(x+1)^4}{x^6}=\\dfrac{(x+1)^4}{x^4}\\cdot\\dfrac{1}{x^2}=\\left(\\dfrac{x+1}{x}\\right)^4\\dfrac{1}{x^2}=\\left(1+\\dfrac1x\\right)^4\\dfrac{1}{x^2}$",
-              "## ثانيًا: التعويض",
-              "خطوات التكامل بالتعويض: نختار $u$ (غالبًا ما داخل القوس أو الجذر أو الأس، بحيث تظهر مشتقته في التكامل)، نحسب $du$ ، نحوّل التكامل كله إلى $u$ ، نكامل، ثم نرجع إلى $x$",
-              "$u=1+\\dfrac1x \\Rightarrow du=-\\dfrac{1}{x^2}\\,dx \\Rightarrow \\dfrac{dx}{x^2}=-du$",
-              "$\\displaystyle\\int u^4(-du)=-\\frac{u^5}{5}+C$",
-              "نرجع إلى $x$: $-\\dfrac15\\left(1+\\dfrac1x\\right)^5+C$",
-              "## تحقّق بالاشتقاق",
-              "$\\left(-\\frac15u^5\\right)'=-u^4\\cdot u'=-\\left(1+\\frac1x\\right)^4\\left(-\\frac{1}{x^2}\\right)=\\left(1+\\frac1x\\right)^4\\frac{1}{x^2}$ ✔"
-            ],
-            "wrong": [
-              "مشتقة $\\frac1x$ هي $-\\frac{1}{x^2}$ ، فـ $du$ فيها إشارة سالبة نُسيت.",
-              null,
-              "عند التكامل نرفع الأس إلى $5$ ونقسم على $5$؛ هنا بقي الأس $4$.",
-              "خطآن: لم يُرفع الأس، ونُسيت إشارة $du$."
-            ],
-            "tip": "للتحقّق من أيّ تكامل غير محدود: اشتقّي الناتج، فيجب أن يعطي المقدار الذي داخل التكامل."
-          },
-          "pattern": "التكامل بالتعويض بعد التبسيط"
+          "pattern": "التكامل بالكسور الجزئية: عوامل خطية"
         },
         {
           "id": "n10q7",
@@ -9568,40 +9782,6 @@ const mocks: MockSet = {
             "tip": "$\\sec\\frac{\\pi}{3}=2$ لأن $\\cos\\frac{\\pi}{3}=\\frac12$ ، و $\\sec0=1$ لأن $\\cos0=1$."
           },
           "pattern": "التكامل بالتعويض: قوى الاقترانات المثلثية"
-        },
-        {
-          "id": "n10q8",
-          "lesson": "u5-l2",
-          "difficulty": "medium",
-          "tag": "التكامل بالتعويض",
-          "text": "قيمة: $\\displaystyle\\int_{0}^{\\frac{\\pi}{2}}\\frac{\\sin 2x}{4+\\sin^{2}x}\\,dx$ هي:",
-          "options": [
-            "$\\ln 5$",
-            "$\\ln\\frac{5}{4}$",
-            "$\\ln\\frac{4}{5}$",
-            "$0$"
-          ],
-          "answer": 1,
-          "solution": "$u=4+\\sin^2x \\Rightarrow du=2\\sin x\\cos x\\,dx=\\sin2x\\,dx$ ، والحدود: $x=0\\to u=4$ ، $x=\\frac{\\pi}{2}\\to u=5$\n$\\displaystyle\\int_4^5\\frac{du}{u}=\\ln5-\\ln4=\\ln\\frac54$",
-          "explain": {
-            "idea": "البسط $\\sin2x=2\\sin x\\cos x$ هو بالضبط مشتقة المقام $4+\\sin^2x$ ← تعويض يعطي $\\int\\frac{du}{u}$ ، مع تغيير الحدود.",
-            "steps": [
-              "## أولًا: التعويض",
-              "$u=4+\\sin^2x \\Rightarrow du=2\\sin x\\cos x\\,dx=\\sin2x\\,dx$",
-              "في التكامل المحدود بالتعويض نغيّر الحدود أيضًا: نعوّض كل حدّ من حدود $x$ في علاقة $u$ ، فلا نحتاج إلى الرجوع إلى $x$",
-              "الحدود: $x=0\\to u=4+0=4$ ، و $x=\\frac{\\pi}{2}\\to u=4+1^2=5$",
-              "## ثانيًا: التكامل",
-              "$\\displaystyle\\int_4^5\\frac{du}{u}=\\big[\\ln u\\big]_4^5=\\ln5-\\ln4=\\ln\\frac54$"
-            ],
-            "wrong": [
-              "نُسي طرح قيمة الحدّ السفلي: عند $x=0$ يكون $u=4$ لا $1$ ، و $\\ln4\\neq0$.",
-              null,
-              "عُكس ترتيب التعويض: $\\ln4-\\ln5$؛ والمقدار المكامَل موجب في الفترة، فالتكامل موجب.",
-              "$\\ln5-\\ln4=\\ln\\frac54$ (قسمة) لا $\\ln(5-4)=\\ln1=0$."
-            ],
-            "tip": "إذا كان البسط مشتقة المقام: $\\displaystyle\\int\\frac{g'(x)}{g(x)}\\,dx=\\ln|g(x)|+C$"
-          },
-          "pattern": "التكامل المحدود بالتعويض"
         },
         {
           "id": "n10q9",
@@ -9644,76 +9824,78 @@ const mocks: MockSet = {
           "pattern": "إيجاد الاقتران من معدّل تغيّره في سياق حياتي"
         },
         {
-          "id": "n10q10",
-          "lesson": "u5-l3",
-          "difficulty": "easy",
-          "tag": "التكامل بالكسور الجزئية",
-          "text": "ناتج: $\\displaystyle\\int\\frac{2x+3}{x^{2}-3x}\\,dx$ هو:",
+          "id": "n10q6",
+          "lesson": "u5-l2",
+          "difficulty": "medium",
+          "tag": "التكامل بالتعويض",
+          "text": "ناتج: $\\displaystyle\\int\\frac{(x^{2}+2x+1)^{2}}{x^{6}}\\,dx$ هو:",
           "options": [
-            "$3\\ln|x-3|+\\ln|x|+C$",
-            "$\\ln|x-3|-\\ln|x|+C$",
-            "$\\ln|x-3|+\\ln|x|+C$",
-            "$3\\ln|x-3|-\\ln|x|+C$"
+            "$\\frac{1}{5}\\left(1+\\frac{1}{x}\\right)^{5}+C$",
+            "$-\\frac{1}{5}\\left(1+\\frac{1}{x}\\right)^{5}+C$",
+            "$-\\frac{1}{4}\\left(1+\\frac{1}{x}\\right)^{4}+C$",
+            "$\\frac{1}{4}\\left(1+\\frac{1}{x}\\right)^{4}+C$"
           ],
-          "answer": 3,
-          "solution": "$\\dfrac{2x+3}{x(x-3)}=\\dfrac{A}{x}+\\dfrac{B}{x-3}$ ، عند $x=0$: $3=-3A \\Rightarrow A=-1$ ، عند $x=3$: $9=3B \\Rightarrow B=3$\nالناتج: $3\\ln|x-3|-\\ln|x|+C$",
+          "answer": 1,
+          "solution": "$\\dfrac{(x+1)^4}{x^6}=\\dfrac{(x+1)^4}{x^4}\\cdot\\dfrac{1}{x^2}=\\left(1+\\dfrac1x\\right)^4\\dfrac{1}{x^2}$ ، و $u=1+\\frac1x \\Rightarrow du=-\\frac{dx}{x^2}$\n$\\displaystyle-\\int u^4du=-\\frac{u^5}{5}+C=-\\frac15\\left(1+\\frac1x\\right)^5+C$",
           "explain": {
-            "idea": "نحلّل المقام $x^2-3x=x(x-3)$ ونجزّئ الكسر إلى كسرين، ثم نكامل كل كسر إلى $\\ln$.",
+            "idea": "البسط مربّع كامل: $x^2+2x+1=(x+1)^2$. نوزّع $x^6=x^4\\cdot x^2$ فيظهر $\\left(1+\\frac1x\\right)^4\\cdot\\frac{1}{x^2}$ ، و $\\frac{1}{x^2}$ هي (مع إشارة) مشتقة $1+\\frac1x$.",
             "steps": [
-              "## أولًا: التجزئة",
-              "الكسور الجزئية: نحلّل المقام، نكتب كسرًا لكل عامل، نضرب الطرفين في المقام، ثم نعوّض بأصفار العوامل لإيجاد الثوابت؛ وتكامل $\\dfrac{A}{x-a}$ هو $A\\ln|x-a|$",
-              "$\\dfrac{2x+3}{x(x-3)}=\\dfrac{A}{x}+\\dfrac{B}{x-3} \\Rightarrow 2x+3=A(x-3)+Bx$",
-              "## ثانيًا: الثوابت",
-              "$x=0$: $3=A(-3) \\Rightarrow A=-1$",
-              "$x=3$: $2(3)+3=9=3B \\Rightarrow B=3$",
-              "## ثالثًا: التكامل",
-              "$\\displaystyle\\int\\left(\\frac{-1}{x}+\\frac{3}{x-3}\\right)dx=-\\ln|x|+3\\ln|x-3|+C$",
-              "## تحقّق",
-              "$\\dfrac{-1}{x}+\\dfrac{3}{x-3}=\\dfrac{-(x-3)+3x}{x(x-3)}=\\dfrac{2x+3}{x^2-3x}$ ✔"
+              "## أولًا: التبسيط",
+              "$(x^2+2x+1)^2=\\big((x+1)^2\\big)^2=(x+1)^4$",
+              "$\\dfrac{(x+1)^4}{x^6}=\\dfrac{(x+1)^4}{x^4}\\cdot\\dfrac{1}{x^2}=\\left(\\dfrac{x+1}{x}\\right)^4\\dfrac{1}{x^2}=\\left(1+\\dfrac1x\\right)^4\\dfrac{1}{x^2}$",
+              "## ثانيًا: التعويض",
+              "خطوات التكامل بالتعويض: نختار $u$ (غالبًا ما داخل القوس أو الجذر أو الأس، بحيث تظهر مشتقته في التكامل)، نحسب $du$ ، نحوّل التكامل كله إلى $u$ ، نكامل، ثم نرجع إلى $x$",
+              "$u=1+\\dfrac1x \\Rightarrow du=-\\dfrac{1}{x^2}\\,dx \\Rightarrow \\dfrac{dx}{x^2}=-du$",
+              "$\\displaystyle\\int u^4(-du)=-\\frac{u^5}{5}+C$",
+              "نرجع إلى $x$: $-\\dfrac15\\left(1+\\dfrac1x\\right)^5+C$",
+              "## تحقّق بالاشتقاق",
+              "$\\left(-\\frac15u^5\\right)'=-u^4\\cdot u'=-\\left(1+\\frac1x\\right)^4\\left(-\\frac{1}{x^2}\\right)=\\left(1+\\frac1x\\right)^4\\frac{1}{x^2}$ ✔"
             ],
             "wrong": [
-              "إشارة $A$ خطأ: عند $x=0$ يكون $3=-3A$ ، إذن $A=-1$ لا $1$.",
-              "خطأ إشارة عند $x=3$: $2(3)+3=9$ لا $6-3=3$ ، فـ $B=3$ لا $1$.",
-              "خطآن: $B$ من خطأ الإشارة $6-3$ ، وإشارة $A$.",
-              null
-            ]
+              "مشتقة $\\frac1x$ هي $-\\frac{1}{x^2}$ ، فـ $du$ فيها إشارة سالبة نُسيت.",
+              null,
+              "عند التكامل نرفع الأس إلى $5$ ونقسم على $5$؛ هنا بقي الأس $4$.",
+              "خطآن: لم يُرفع الأس، ونُسيت إشارة $du$."
+            ],
+            "tip": "للتحقّق من أيّ تكامل غير محدود: اشتقّي الناتج، فيجب أن يعطي المقدار الذي داخل التكامل."
           },
-          "pattern": "التكامل بالكسور الجزئية: عوامل خطية"
+          "pattern": "التكامل بالتعويض بعد التبسيط"
         },
         {
-          "id": "n10q11",
-          "lesson": "u5-l3",
+          "id": "n10q5",
+          "lesson": "u5-l1",
           "difficulty": "medium",
-          "tag": "التكامل بالكسور الجزئية",
-          "text": "ناتج: $\\displaystyle\\int\\frac{x^{2}-4x+5}{x-4}\\,dx$ هو:",
+          "tag": "تطبيقات الحركة",
+          "text": "يتحرّك جُسيم في مسار مستقيم، وتُعطى سرعته بالاقتران: $v(t)=3\\cos\\left(\\frac{t}{6}\\right)$ ، حيث $v$ السرعة بالمتر لكل ثانية، و $t$ الزمن بالثواني. إنّ إزاحة الجُسيم بالأمتار في الفترة $[0,\\,4\\pi]$ ، هي:",
           "options": [
-            "$\\frac{x^{2}}{2}+5\\ln|x-4|+C$",
-            "$\\frac{x^{2}}{2}-5\\ln|x-4|+C$",
-            "$x^{2}+5\\ln|x-4|+C$",
-            "$x^{2}-5\\ln|x-4|+C$"
+            "$-9\\sqrt{3}$",
+            "$-9$",
+            "$9\\sqrt{3}$",
+            "$9$"
           ],
-          "answer": 0,
-          "solution": "$x^2-4x+5=x(x-4)+5$ ، إذن $\\dfrac{x^2-4x+5}{x-4}=x+\\dfrac{5}{x-4}$\n$\\displaystyle\\int\\left(x+\\frac{5}{x-4}\\right)dx=\\frac{x^2}{2}+5\\ln|x-4|+C$",
+          "answer": 2,
+          "solution": "$\\displaystyle\\int_0^{4\\pi}3\\cos\\frac t6\\,dt=\\left[18\\sin\\frac t6\\right]_0^{4\\pi}=18\\sin\\frac{2\\pi}{3}-0=18\\cdot\\frac{\\sqrt3}{2}=9\\sqrt3$",
           "explain": {
-            "idea": "إذا كانت درجة البسط أكبر من درجة المقام أو تساويها (كسر غير فعلي) نقسم أولًا: البسط = المقام × ناتج القسمة + الباقي. هنا البسط من الدرجة الثانية والمقام من الأولى، وأول حدّين في البسط $x^2-4x$ فيهما العامل $x-4$.",
+            "idea": "الإزاحة تساوي $\\displaystyle\\int v\\,dt$ (دون قيمة مطلقة) ← نكامل $\\cos\\frac t6$ بالقسمة على $\\frac16$ ، ثم نعوّض الحدّين.",
             "steps": [
-              "## أولًا: القسمة",
-              "$x^2-4x=x(x-4)$ ، إذن $x^2-4x+5=x(x-4)+5$",
-              "$\\dfrac{x^2-4x+5}{x-4}=\\dfrac{x(x-4)}{x-4}+\\dfrac{5}{x-4}=x+\\dfrac{5}{x-4}$",
-              "## ثانيًا: التكامل",
-              "$\\displaystyle\\int x\\,dx=\\frac{x^2}{2}$ ، و $\\displaystyle\\int\\frac{5}{x-4}\\,dx=5\\ln|x-4|$",
-              "الناتج: $\\dfrac{x^2}{2}+5\\ln|x-4|+C$",
-              "## تحقّق بالاشتقاق",
-              "$\\left(\\dfrac{x^2}{2}+5\\ln|x-4|\\right)'=x+\\dfrac{5}{x-4}=\\dfrac{x(x-4)+5}{x-4}=\\dfrac{x^2-4x+5}{x-4}$ ✔"
+              "## أولًا: الاقتران الأصلي",
+              "$\\displaystyle\\int e^{kx}\\,dx=\\frac{e^{kx}}{k}$ و $\\displaystyle\\int\\cos kx\\,dx=\\frac{\\sin kx}{k}$ و $\\displaystyle\\int\\sin kx\\,dx=-\\frac{\\cos kx}{k}$ (نقسم على معامل $x$)",
+              "$\\displaystyle\\int3\\cos\\frac t6\\,dt=3\\times\\frac{\\sin\\frac t6}{\\frac16}=18\\sin\\frac t6$ (القسمة على $\\frac16$ ضرب في $6$)",
+              "## ثانيًا: الحدود",
+              "عند $t=4\\pi$: الزاوية $\\frac{4\\pi}{6}=\\frac{2\\pi}{3}$ ، و $\\sin\\frac{2\\pi}{3}=\\sin\\frac{\\pi}{3}=\\frac{\\sqrt3}{2}$",
+              "$18\\times\\frac{\\sqrt3}{2}=9\\sqrt3$",
+              "عند $t=0$: $18\\sin0=0$",
+              "الإزاحة: $9\\sqrt3-0=9\\sqrt3\\ \\text{m}$"
             ],
             "wrong": [
+              "خطأ إشارة: تكامل $\\cos$ هو $+\\sin$ (أما تكامل $\\sin$ فهو $-\\cos$).",
+              "هذا $18\\cos\\frac{2\\pi}{3}=18\\left(-\\frac12\\right)=-9$: بقي $\\cos$ دون أن يُكامل إلى $\\sin$.",
               null,
-              "الباقي $+5$ ، فالحدّ اللوغاريتمي موجب: $\\int\\frac{5}{x-4}\\,dx=+5\\ln|x-4|$.",
-              "نُسيت القسمة على $2$: $\\int x\\,dx=\\frac{x^2}{2}$ لا $x^2$.",
-              "خطآن: نسيان القسمة على $2$ ، وإشارة الباقي."
-            ]
+              "أُخذت $\\sin\\frac{2\\pi}{3}$ على أنها $\\frac12$؛ والصحيح $\\frac{\\sqrt3}{2}$ ($\\frac12$ هي قيمة $\\sin\\frac{\\pi}{6}$)."
+            ],
+            "tip": "$\\frac{2\\pi}{3}$ في الربع الثاني، و $\\sin$ موجب فيه: $\\sin\\frac{2\\pi}{3}=\\sin\\left(\\pi-\\frac{\\pi}{3}\\right)=\\sin\\frac{\\pi}{3}$."
           },
-          "pattern": "التكامل بالكسور الجزئية: كسر غير فعلي"
+          "pattern": "الحركة: الإزاحة من السرعة"
         },
         {
           "id": "n10q12",
@@ -9753,41 +9935,75 @@ const mocks: MockSet = {
           "pattern": "التكامل بالأجزاء"
         },
         {
-          "id": "n10q13",
-          "lesson": "u5-l4",
+          "id": "n10q11",
+          "lesson": "u5-l3",
           "difficulty": "medium",
-          "tag": "التكامل بالأجزاء",
-          "text": "إذا كان: $\\displaystyle\\int_{0}^{1}f(x)\\,dx=2$ ، $f(1)=6$ ، $f(0)=1$ ، فإنّ قيمة $\\displaystyle\\int_{0}^{1}x\\,f'(x)\\,dx$ تساوي:",
+          "tag": "التكامل بالكسور الجزئية",
+          "text": "ناتج: $\\displaystyle\\int\\frac{x^{2}-4x+5}{x-4}\\,dx$ هو:",
           "options": [
-            "$6$",
-            "$5$",
-            "$3$",
-            "$4$"
+            "$\\frac{x^{2}}{2}+5\\ln|x-4|+C$",
+            "$\\frac{x^{2}}{2}-5\\ln|x-4|+C$",
+            "$x^{2}+5\\ln|x-4|+C$",
+            "$x^{2}-5\\ln|x-4|+C$"
           ],
-          "answer": 3,
-          "solution": "بالأجزاء: $u=x$ ، $dv=f'(x)dx \\Rightarrow v=f(x)$: $\\displaystyle\\int_0^1xf'(x)dx=\\big[xf(x)\\big]_0^1-\\int_0^1f(x)dx=(1\\times6-0)-2=4$",
+          "answer": 0,
+          "solution": "$x^2-4x+5=x(x-4)+5$ ، إذن $\\dfrac{x^2-4x+5}{x-4}=x+\\dfrac{5}{x-4}$\n$\\displaystyle\\int\\left(x+\\frac{5}{x-4}\\right)dx=\\frac{x^2}{2}+5\\ln|x-4|+C$",
           "explain": {
-            "idea": "حاصل ضرب $x$ في مشتقة ← بالأجزاء مع $u=x$ و $dv=f'(x)\\,dx$ ، فيكون $v=f(x)$ ، والتكامل الباقي $\\int_0^1f(x)\\,dx$ معطى في السؤال.",
+            "idea": "إذا كانت درجة البسط أكبر من درجة المقام أو تساويها (كسر غير فعلي) نقسم أولًا: البسط = المقام × ناتج القسمة + الباقي. هنا البسط من الدرجة الثانية والمقام من الأولى، وأول حدّين في البسط $x^2-4x$ فيهما العامل $x-4$.",
             "steps": [
-              "## أولًا: الاختيار",
-              "التكامل بالأجزاء: $\\displaystyle\\int u\\,dv=uv-\\int v\\,du$ ، ونختار $u$ الحدّ الذي يصبح أبسط بالاشتقاق ($\\ln x$ أولًا، ثم كثير الحدود، ثم المثلثي أو الأسّي)",
-              "$u=x \\Rightarrow du=dx$ ، و $dv=f'(x)\\,dx \\Rightarrow v=f(x)$",
-              "## ثانيًا: التطبيق",
-              "$\\displaystyle\\int_0^1xf'(x)\\,dx=\\big[xf(x)\\big]_0^1-\\int_0^1f(x)\\,dx$",
-              "## ثالثًا: التعويض بالمعطيات",
-              "$\\big[xf(x)\\big]_0^1=1\\times f(1)-0\\times f(0)=6-0=6$ (لا نحتاج إلى $f(0)$ لأنه مضروب في $0$)",
-              "$\\displaystyle\\int_0^1f(x)\\,dx=2$ (معطى)",
-              "القيمة: $6-2=4$"
+              "## أولًا: القسمة",
+              "$x^2-4x=x(x-4)$ ، إذن $x^2-4x+5=x(x-4)+5$",
+              "$\\dfrac{x^2-4x+5}{x-4}=\\dfrac{x(x-4)}{x-4}+\\dfrac{5}{x-4}=x+\\dfrac{5}{x-4}$",
+              "## ثانيًا: التكامل",
+              "$\\displaystyle\\int x\\,dx=\\frac{x^2}{2}$ ، و $\\displaystyle\\int\\frac{5}{x-4}\\,dx=5\\ln|x-4|$",
+              "الناتج: $\\dfrac{x^2}{2}+5\\ln|x-4|+C$",
+              "## تحقّق بالاشتقاق",
+              "$\\left(\\dfrac{x^2}{2}+5\\ln|x-4|\\right)'=x+\\dfrac{5}{x-4}=\\dfrac{x(x-4)+5}{x-4}=\\dfrac{x^2-4x+5}{x-4}$ ✔"
             ],
             "wrong": [
-              "هذا الحدّ $[xf(x)]_0^1$ وحده؛ نُسي طرح $\\int_0^1f(x)\\,dx$.",
-              "هذا $f(1)-f(0)$ ، أي $\\int_0^1f'(x)\\,dx$؛ المطلوب تكامل $xf'(x)$ لا $f'(x)$.",
-              "هذا $f(1)-f(0)-\\int_0^1f(x)\\,dx$: الحدّ الأوّل في القانون هو $1\\times f(1)$ ، ولا يُطرح منه $f(0)$ لأنه مضروب في $0$.",
-              null
-            ],
-            "tip": "في $\\big[x\\,g(x)\\big]_0^1$ يساوي حدّ الصفر صفرًا دائمًا لأنه مضروب في $x=0$."
+              null,
+              "الباقي $+5$ ، فالحدّ اللوغاريتمي موجب: $\\int\\frac{5}{x-4}\\,dx=+5\\ln|x-4|$.",
+              "نُسيت القسمة على $2$: $\\int x\\,dx=\\frac{x^2}{2}$ لا $x^2$.",
+              "خطآن: نسيان القسمة على $2$ ، وإشارة الباقي."
+            ]
           },
-          "pattern": "التكامل بالأجزاء: من قيم معطاة"
+          "pattern": "التكامل بالكسور الجزئية: كسر غير فعلي"
+        },
+        {
+          "id": "n10q4",
+          "lesson": "u5-l1",
+          "difficulty": "medium",
+          "tag": "الاقتران من مشتقته (الشروط الأولية)",
+          "text": "يُمثّل الاقتران: $\\dfrac{dy}{dx}=e^{4x}-e^{-x}$ ميل المماس لمنحنى الاقتران $y$. إذا كان منحنى $y$ يمرّ بالنقطة $(0,\\,2)$ ، فإنّ قاعدة الاقتران $y$ هي:",
+          "options": [
+            "$y=\\frac{3}{4}e^{4x}-e^{-x}+\\frac{1}{4}$",
+            "$y=\\frac{1}{4}e^{4x}+e^{-x}-\\frac{3}{4}$",
+            "$y=\\frac{3}{4}e^{4x}-e^{-x}-\\frac{1}{4}$",
+            "$y=\\frac{1}{4}e^{4x}+e^{-x}+\\frac{3}{4}$"
+          ],
+          "answer": 3,
+          "solution": "$y=\\displaystyle\\int(e^{4x}-e^{-x})dx=\\frac14e^{4x}+e^{-x}+C$ ، و $y(0)=2 \\Rightarrow \\frac14+1+C=2 \\Rightarrow C=\\frac34$",
+          "explain": {
+            "idea": "ميل المماس هو $\\frac{dy}{dx}$ ← نكامل لنجد $y$ مع ثابت $C$ ، ثم نعوّض النقطة $(0,2)$ لإيجاد $C$. انتبهي إلى $\\int e^{-x}dx=-e^{-x}$.",
+            "steps": [
+              "## أولًا: التكامل",
+              "$\\displaystyle\\int e^{kx}\\,dx=\\frac{e^{kx}}{k}$ و $\\displaystyle\\int\\cos kx\\,dx=\\frac{\\sin kx}{k}$ و $\\displaystyle\\int\\sin kx\\,dx=-\\frac{\\cos kx}{k}$ (نقسم على معامل $x$)",
+              "$\\displaystyle\\int e^{4x}\\,dx=\\frac14e^{4x}$ ، و $\\displaystyle\\int e^{-x}\\,dx=\\frac{e^{-x}}{-1}=-e^{-x}$",
+              "$y=\\frac14e^{4x}-(-e^{-x})+C=\\frac14e^{4x}+e^{-x}+C$",
+              "## ثانيًا: الثابت",
+              "عند $(0,2)$: $\\frac14e^0+e^0+C=2$ ، أي $\\frac14+1+C=2$ (لأن $e^0=1$)",
+              "$C=2-\\frac54=\\frac34$",
+              "$y=\\frac14e^{4x}+e^{-x}+\\frac34$"
+            ],
+            "quick": "اشتقّي كل بديل وعوّضي $x=0$: الصحيح وحده مشتقته $e^{4x}-e^{-x}$ وقيمته عند $x=0$ تساوي $2$.",
+            "wrong": [
+              "مشتقة هذا البديل $3e^{4x}+e^{-x}$ لا تساوي الميل المعطى (معامل $e^{4x}$ وإشارة $e^{-x}$ خطأ)، ولا يمرّ بالنقطة: $\\frac34-1+\\frac14=0\\neq2$.",
+              "المشتقة صحيحة، لكن خطأ إشارة في الثابت: $\\frac14+1-\\frac34=\\frac12\\neq2$؛ من $\\frac54+C=2$ يكون $C=+\\frac34$.",
+              "مشتقته $3e^{4x}+e^{-x}$ خطأ، ولا يمرّ بالنقطة: $\\frac34-1-\\frac14=-\\frac12\\neq2$.",
+              null
+            ]
+          },
+          "pattern": "إيجاد الاقتران بمعلومية مشتقته ونقطة"
         },
         {
           "id": "n10q14",
@@ -9863,113 +10079,114 @@ const mocks: MockSet = {
           "pattern": "المساحة بين منحنى والمحور x"
         },
         {
-          "id": "n10q16",
-          "lesson": "u5-l6",
+          "id": "n10q1",
+          "lesson": "u5-l1",
           "difficulty": "medium",
-          "tag": "المعادلات التفاضلية",
-          "text": "حلّ المعادلة التفاضلية: $\\dfrac{dy}{dx}=e^{(2x-y)}$ ، الذي يُحقّق النقطة $(0,\\,0)$ ، هو:",
+          "tag": "تكامل الاقترانات الخاصة",
+          "text": "ناتج: $\\displaystyle\\int\\frac{1}{\\sin^{2}3x\\cos^{2}3x}\\,dx$ هو:",
           "options": [
-            "$2e^{y}=e^{2x}+1$",
-            "$2e^{y}=e^{2x}-1$",
-            "$e^{y}=2e^{2x}-1$",
-            "$e^{y}=2e^{2x}+1$"
+            "$-\\frac{2}{3}\\cot 6x+C$",
+            "$\\frac{2}{3}\\cot 6x+C$",
+            "$\\frac{2}{3}\\tan 6x+C$",
+            "$-\\frac{2}{3}\\tan 6x+C$"
           ],
           "answer": 0,
-          "solution": "$e^{2x-y}=\\dfrac{e^{2x}}{e^y} \\Rightarrow e^ydy=e^{2x}dx \\Rightarrow e^y=\\frac12e^{2x}+C$\n$(0,0)$: $1=\\frac12+C \\Rightarrow C=\\frac12$ ، إذن $2e^y=e^{2x}+1$",
+          "solution": "$\\sin3x\\cos3x=\\frac12\\sin6x$ ، إذن $\\sin^23x\\cos^23x=\\frac14\\sin^26x$ والمقدار $=4\\csc^26x$\n$\\displaystyle\\int4\\csc^26x\\,dx=-\\frac46\\cot6x+C=-\\frac23\\cot6x+C$",
           "explain": {
-            "idea": "نكتب $e^{2x-y}=\\dfrac{e^{2x}}{e^y}$ فتصبح المعادلة قابلة للفصل، ثم نستعمل النقطة لإيجاد الثابت.",
+            "idea": "حاصل ضرب $\\sin$ و $\\cos$ للزاوية نفسها ← ضعف الزاوية: $\\sin\\theta\\cos\\theta=\\frac12\\sin2\\theta$ ، فيصبح المقدار $4\\csc^26x$ ، وتكامل $\\csc^2$ هو $-\\cot$ مقسومًا على معامل $x$.",
             "steps": [
-              "## أولًا: الفصل",
-              "المعادلة التفاضلية القابلة للفصل: نضع كل ما فيه $y$ مع $dy$ في طرف، وكل ما فيه $x$ مع $dx$ في الطرف الآخر، ثم نكامل الطرفين ونضيف ثابتًا واحدًا $C$",
-              "$\\dfrac{dy}{dx}=\\dfrac{e^{2x}}{e^y} \\Rightarrow e^y\\,dy=e^{2x}\\,dx$",
-              "## ثانيًا: التكامل",
-              "$\\displaystyle\\int e^y\\,dy=e^y$ ، و $\\displaystyle\\int e^{2x}\\,dx=\\frac12e^{2x}$",
-              "$e^y=\\dfrac12e^{2x}+C$",
-              "## ثالثًا: الثابت",
-              "عند $(0,0)$: $e^0=\\frac12e^0+C \\Rightarrow 1=\\frac12+C \\Rightarrow C=\\frac12$",
-              "$e^y=\\dfrac12e^{2x}+\\dfrac12$ ، ونضرب الطرفين في $2$: $2e^y=e^{2x}+1$"
+              "## أولًا: ضعف الزاوية",
+              "$\\sin2\\theta=2\\sin\\theta\\cos\\theta$ ، إذن $\\sin\\theta\\cos\\theta=\\frac12\\sin2\\theta$",
+              "مع $\\theta=3x$ تكون $2\\theta=6x$: $\\sin3x\\cos3x=\\frac12\\sin6x$",
+              "نربّع الطرفين: $\\sin^23x\\cos^23x=\\frac14\\sin^26x$",
+              "## ثانيًا: تبسيط المقدار",
+              "$\\dfrac{1}{\\frac14\\sin^26x}=\\dfrac{4}{\\sin^26x}=4\\csc^26x$",
+              "## ثالثًا: التكامل",
+              "$\\displaystyle\\int\\csc^26x\\,dx=-\\frac{\\cot6x}{6}$ (نقسم على معامل $x$ وهو $6$)",
+              "$\\displaystyle\\int4\\csc^26x\\,dx=4\\times\\left(-\\frac{\\cot6x}{6}\\right)=-\\frac23\\cot6x+C$",
+              "## تحقّق بالاشتقاق",
+              "$\\left(-\\frac23\\cot6x\\right)'=-\\frac23\\times(-6\\csc^26x)=4\\csc^26x$ ✔"
             ],
-            "quick": "البديل الصحيح يمرّ بالنقطة $(0,0)$ ، واشتقاقه الضمني يعطي المعادلة: $2e^y\\,y'=2e^{2x} \\Rightarrow y'=\\dfrac{e^{2x}}{e^y}=e^{2x-y}$ ✔",
             "wrong": [
               null,
-              "خطأ إشارة في الثابت: عند $(0,0)$ يكون الطرف الأيسر $2$ والأيمن $1-1=0$ ، فلا يمرّ بالنقطة.",
-              "ضُرب في $2$ بدل القسمة: $\\int e^{2x}dx=\\frac12e^{2x}$ لا $2e^{2x}$. هذا البديل يمرّ بالنقطة ($1=2-1$) لكنه لا يحقّق المعادلة: اشتقاقه يعطي $y'=4e^{2x-y}$.",
-              "خطآن: الضرب في $2$ بدل القسمة، وإشارة الثابت؛ ولا يمرّ بالنقطة: $1\\neq3$."
+              "تكامل $\\csc^2$ هو $-\\cot$ ، فالإشارة سالبة: اشتقاق $\\frac23\\cot6x$ يعطي $-4\\csc^26x$.",
+              "$\\tan$ تكامل $\\sec^2=\\frac{1}{\\cos^2}$ ، والمقدار هنا $\\frac{4}{\\sin^26x}=4\\csc^26x$.",
+              "اشتقاق $-\\frac23\\tan6x$ هو $-4\\sec^26x=-\\frac{4}{\\cos^26x}$ لا $\\frac{4}{\\sin^26x}$."
             ],
-            "tip": "التحقّق من النقطة وحده لا يكفي: البديل $e^y=2e^{2x}-1$ يمرّ بها أيضًا، فتحقّقي من المعادلة كذلك."
+            "tip": "تكاملات مثلثية أساسية: $\\displaystyle\\int\\sec^2x\\,dx=\\tan x$ ، $\\displaystyle\\int\\csc^2x\\,dx=-\\cot x$ ، $\\displaystyle\\int\\sec x\\tan x\\,dx=\\sec x$ ، $\\displaystyle\\int\\csc x\\cot x\\,dx=-\\csc x$"
           },
-          "pattern": "المعادلات التفاضلية: الحل الخاص"
+          "pattern": "تكامل باستعمال متطابقات ضعف الزاوية"
         },
         {
-          "id": "n10q17",
-          "lesson": "u6-l1",
-          "difficulty": "easy",
-          "tag": "المتجهات: المقدار والوحدة والنقاط",
-          "text": "إذا كانت: $A(-1,\\,4,\\,-5)$ ، وكانت: $N(3,\\,0,\\,-2)$ نقطة منتصف $\\overline{AB}$ ، فإنّ إحداثيات النقطة $B$ هي:",
+          "id": "n10q8",
+          "lesson": "u5-l2",
+          "difficulty": "medium",
+          "tag": "التكامل بالتعويض",
+          "text": "قيمة: $\\displaystyle\\int_{0}^{\\frac{\\pi}{2}}\\frac{\\sin 2x}{4+\\sin^{2}x}\\,dx$ هي:",
           "options": [
-            "$(-7,\\,4,\\,-1)$",
-            "$(-7,\\,-4,\\,1)$",
-            "$(7,\\,-4,\\,-1)$",
-            "$(7,\\,-4,\\,1)$"
+            "$\\ln 5$",
+            "$\\ln\\frac{5}{4}$",
+            "$\\ln\\frac{4}{5}$",
+            "$0$"
+          ],
+          "answer": 1,
+          "solution": "$u=4+\\sin^2x \\Rightarrow du=2\\sin x\\cos x\\,dx=\\sin2x\\,dx$ ، والحدود: $x=0\\to u=4$ ، $x=\\frac{\\pi}{2}\\to u=5$\n$\\displaystyle\\int_4^5\\frac{du}{u}=\\ln5-\\ln4=\\ln\\frac54$",
+          "explain": {
+            "idea": "البسط $\\sin2x=2\\sin x\\cos x$ هو بالضبط مشتقة المقام $4+\\sin^2x$ ← تعويض يعطي $\\int\\frac{du}{u}$ ، مع تغيير الحدود.",
+            "steps": [
+              "## أولًا: التعويض",
+              "$u=4+\\sin^2x \\Rightarrow du=2\\sin x\\cos x\\,dx=\\sin2x\\,dx$",
+              "في التكامل المحدود بالتعويض نغيّر الحدود أيضًا: نعوّض كل حدّ من حدود $x$ في علاقة $u$ ، فلا نحتاج إلى الرجوع إلى $x$",
+              "الحدود: $x=0\\to u=4+0=4$ ، و $x=\\frac{\\pi}{2}\\to u=4+1^2=5$",
+              "## ثانيًا: التكامل",
+              "$\\displaystyle\\int_4^5\\frac{du}{u}=\\big[\\ln u\\big]_4^5=\\ln5-\\ln4=\\ln\\frac54$"
+            ],
+            "wrong": [
+              "نُسي طرح قيمة الحدّ السفلي: عند $x=0$ يكون $u=4$ لا $1$ ، و $\\ln4\\neq0$.",
+              null,
+              "عُكس ترتيب التعويض: $\\ln4-\\ln5$؛ والمقدار المكامَل موجب في الفترة، فالتكامل موجب.",
+              "$\\ln5-\\ln4=\\ln\\frac54$ (قسمة) لا $\\ln(5-4)=\\ln1=0$."
+            ],
+            "tip": "إذا كان البسط مشتقة المقام: $\\displaystyle\\int\\frac{g'(x)}{g(x)}\\,dx=\\ln|g(x)|+C$"
+          },
+          "pattern": "التكامل المحدود بالتعويض"
+        },
+        {
+          "id": "n10q13",
+          "lesson": "u5-l4",
+          "difficulty": "medium",
+          "tag": "التكامل بالأجزاء",
+          "text": "إذا كان: $\\displaystyle\\int_{0}^{1}f(x)\\,dx=2$ ، $f(1)=6$ ، $f(0)=1$ ، فإنّ قيمة $\\displaystyle\\int_{0}^{1}x\\,f'(x)\\,dx$ تساوي:",
+          "options": [
+            "$6$",
+            "$5$",
+            "$3$",
+            "$4$"
           ],
           "answer": 3,
-          "solution": "$N$ منتصف $\\overline{AB}$ ، إذن $B=2N-A=(6-(-1),\\ 0-4,\\ -4-(-5))=(7,\\,-4,\\,1)$",
+          "solution": "بالأجزاء: $u=x$ ، $dv=f'(x)dx \\Rightarrow v=f(x)$: $\\displaystyle\\int_0^1xf'(x)dx=\\big[xf(x)\\big]_0^1-\\int_0^1f(x)dx=(1\\times6-0)-2=4$",
           "explain": {
-            "idea": "$N$ منتصف $\\overline{AB}$ ← $N=\\dfrac{A+B}{2}$ ، فنحلّ لإيجاد $B=2N-A$.",
+            "idea": "حاصل ضرب $x$ في مشتقة ← بالأجزاء مع $u=x$ و $dv=f'(x)\\,dx$ ، فيكون $v=f(x)$ ، والتكامل الباقي $\\int_0^1f(x)\\,dx$ معطى في السؤال.",
             "steps": [
-              "## القانون",
-              "منتصف القطعة بين نقطتين = متوسط إحداثياتهما: $\\left(\\frac{x_1+x_2}{2},\\frac{y_1+y_2}{2},\\frac{z_1+z_2}{2}\\right)$",
-              "$N=\\dfrac{A+B}{2} \\Rightarrow 2N=A+B \\Rightarrow B=2N-A$",
-              "## الحساب مركبةً مركبة",
-              "$2N=(6,\\,0,\\,-4)$",
-              "$x$: $6-(-1)=7$ ، $y$: $0-4=-4$ ، $z$: $-4-(-5)=1$",
-              "$B(7,\\,-4,\\,1)$",
-              "## تحقّق",
-              "منتصف $A(-1,4,-5)$ و $B(7,-4,1)$: $\\left(\\frac{-1+7}{2},\\frac{4-4}{2},\\frac{-5+1}{2}\\right)=(3,0,-2)$ ، وهي $N$ ✔"
+              "## أولًا: الاختيار",
+              "التكامل بالأجزاء: $\\displaystyle\\int u\\,dv=uv-\\int v\\,du$ ، ونختار $u$ الحدّ الذي يصبح أبسط بالاشتقاق ($\\ln x$ أولًا، ثم كثير الحدود، ثم المثلثي أو الأسّي)",
+              "$u=x \\Rightarrow du=dx$ ، و $dv=f'(x)\\,dx \\Rightarrow v=f(x)$",
+              "## ثانيًا: التطبيق",
+              "$\\displaystyle\\int_0^1xf'(x)\\,dx=\\big[xf(x)\\big]_0^1-\\int_0^1f(x)\\,dx$",
+              "## ثالثًا: التعويض بالمعطيات",
+              "$\\big[xf(x)\\big]_0^1=1\\times f(1)-0\\times f(0)=6-0=6$ (لا نحتاج إلى $f(0)$ لأنه مضروب في $0$)",
+              "$\\displaystyle\\int_0^1f(x)\\,dx=2$ (معطى)",
+              "القيمة: $6-2=4$"
             ],
             "wrong": [
-              "هذا $A-2N$: الطرح معكوس في المركبات الثلاث.",
-              "عُكس الطرح في المركبة الأولى: $-1-6=-7$ ، والصحيح $6-(-1)=7$.",
-              "عُكس الطرح في المركبة الثالثة: $-5-(-4)=-1$ ، والصحيح $-4-(-5)=1$.",
+              "هذا الحدّ $[xf(x)]_0^1$ وحده؛ نُسي طرح $\\int_0^1f(x)\\,dx$.",
+              "هذا $f(1)-f(0)$ ، أي $\\int_0^1f'(x)\\,dx$؛ المطلوب تكامل $xf'(x)$ لا $f'(x)$.",
+              "هذا $f(1)-f(0)-\\int_0^1f(x)\\,dx$: الحدّ الأوّل في القانون هو $1\\times f(1)$ ، ولا يُطرح منه $f(0)$ لأنه مضروب في $0$.",
               null
-            ]
-          },
-          "pattern": "المتجهات: منتصف قطعة مستقيمة"
-        },
-        {
-          "id": "n10q18",
-          "lesson": "u6-l1",
-          "difficulty": "easy",
-          "tag": "التوازي والاستقامة",
-          "text": "إذا كان: $\\vec{\\mathbf{a}}=\\langle 4,\\,-1,\\,3\\rangle,\\ \\vec{\\mathbf{b}}=\\langle \\alpha,\\,2,\\,-6\\rangle$ ، فإنّ قيمة الثابت $\\alpha$ التي تجعل المتجهين $\\vec{\\mathbf{a}}$ و $\\vec{\\mathbf{b}}$ متوازيين هي:",
-          "options": [
-            "$8$",
-            "$-2$",
-            "$-8$",
-            "$2$"
-          ],
-          "answer": 2,
-          "solution": "من المركبتين الثانية والثالثة: $2=-2(-1)$ و $-6=-2(3)$ ، إذن $\\vec{\\mathbf{b}}=-2\\vec{\\mathbf{a}}$ و $\\alpha=-2(4)=-8$",
-          "explain": {
-            "idea": "المتجهان متوازيان ← $\\vec{\\mathbf{b}}=k\\vec{\\mathbf{a}}$. نجد $k$ من مركبة معلومة في المتجهين، ثم نضرب.",
-            "steps": [
-              "## الشرط",
-              "المتجهان متوازيان إذا كان أحدهما مضاعفًا للآخر: $\\vec{\\mathbf{u}}=k\\vec{\\mathbf{v}}$ لعدد حقيقي $k$",
-              "## إيجاد k",
-              "من المركبة الثانية: $2=k(-1) \\Rightarrow k=-2$",
-              "وتتحقّق الثالثة: $-6=-2(3)$ ✔",
-              "## إيجاد الثابت",
-              "$\\alpha=k\\times4=-2\\times4=-8$"
             ],
-            "wrong": [
-              "نُسيت إشارة $k$: من $2=k(-1)$ يكون $k=-2$ لا $2$.",
-              "قُسم على $k$ بدل الضرب: $\\frac{4}{-2}=-2$؛ لكن $\\vec{\\mathbf{b}}=-2\\vec{\\mathbf{a}}$ ، أي $\\alpha=-2\\times4$.",
-              null,
-              "خطآن: القسمة بدل الضرب، ونسيان الإشارة."
-            ],
-            "tip": "حدّدي أولًا أيّ المتجهين مضاعف للآخر: هنا مركبات $\\vec{\\mathbf{b}}$ المعلومة ضعف مركبات $\\vec{\\mathbf{a}}$ (بإشارة معاكسة)، فنضرب مركبة $\\vec{\\mathbf{a}}$ في $-2$."
+            "tip": "في $\\big[x\\,g(x)\\big]_0^1$ يساوي حدّ الصفر صفرًا دائمًا لأنه مضروب في $x=0$."
           },
-          "pattern": "توازي المتجهات وإيجاد ثابت"
+          "pattern": "التكامل بالأجزاء: من قيم معطاة"
         },
         {
           "id": "n10q19",
@@ -10005,80 +10222,6 @@ const mocks: MockSet = {
           },
           "figure": "fig/n10q19.svg",
           "pattern": "المتجهات من شكل ثلاثي الأبعاد"
-        },
-        {
-          "id": "n10q20",
-          "lesson": "u6-l1",
-          "difficulty": "easy",
-          "tag": "المتجهات: المقدار والوحدة والنقاط",
-          "text": "إذا كان: $\\vec{\\mathbf{f}}=2\\hat{i}+3\\hat{j}-2\\hat{k},\\ \\vec{\\mathbf{g}}=-3\\hat{i}+9\\hat{j}+5\\hat{k}$ ، فإنّ $3\\vec{\\mathbf{f}}-\\vec{\\mathbf{g}}$ هو:",
-          "options": [
-            "$-9\\hat{i}+11\\hat{k}$",
-            "$9\\hat{i}+18\\hat{j}-11\\hat{k}$",
-            "$-9\\hat{i}+18\\hat{j}+11\\hat{k}$",
-            "$9\\hat{i}-11\\hat{k}$"
-          ],
-          "answer": 3,
-          "solution": "$3\\vec{\\mathbf{f}}-\\vec{\\mathbf{g}}=(6+3)\\hat{i}+(9-9)\\hat{j}+(-6-5)\\hat{k}=9\\hat{i}-11\\hat{k}$",
-          "explain": {
-            "idea": "نضرب $\\vec{\\mathbf{f}}$ في $3$ ثم نطرح $\\vec{\\mathbf{g}}$ مركبةً مركبة، وننتبه إلى المركبة التي تصبح صفرًا.",
-            "steps": [
-              "المتجه $a\\hat{i}+b\\hat{j}+c\\hat{k}$ هو نفسه $\\langle a,\\,b,\\,c\\rangle$ ؛ والمركبة الغائبة صفر (مثلًا $4\\hat{j}-3\\hat{k}=\\langle 0,\\,4,\\,-3\\rangle$)",
-              "## أولًا: الضرب في 3",
-              "$3\\vec{\\mathbf{f}}=6\\hat{i}+9\\hat{j}-6\\hat{k}$",
-              "## ثانيًا: الطرح مركبةً مركبة",
-              "الجمع والطرح والضرب في عدد تتمّ مركبةً مركبة: $k\\langle a_1,a_2,a_3\\rangle\\pm\\langle b_1,b_2,b_3\\rangle=\\langle ka_1\\pm b_1,\\ ka_2\\pm b_2,\\ ka_3\\pm b_3\\rangle$",
-              "$\\hat{i}$: $6-(-3)=9$ ، $\\hat{j}$: $9-9=0$ ، $\\hat{k}$: $-6-5=-11$",
-              "$3\\vec{\\mathbf{f}}-\\vec{\\mathbf{g}}=9\\hat{i}+0\\hat{j}-11\\hat{k}=9\\hat{i}-11\\hat{k}$"
-            ],
-            "wrong": [
-              "هذا $\\vec{\\mathbf{g}}-3\\vec{\\mathbf{f}}$: الطرح معكوس.",
-              "جُمعت مركبتا $\\hat{j}$: $9+9=18$ ، والصحيح $9-9=0$.",
-              "خطآن: الطرح معكوس، وجمع مركبتي $\\hat{j}$.",
-              null
-            ],
-            "tip": "المركبة الصفرية لا تُكتب: $9\\hat{i}-11\\hat{k}$ هو $\\langle 9,\\,0,\\,-11\\rangle$."
-          },
-          "pattern": "العمليات على المتجهات"
-        },
-        {
-          "id": "n10q21",
-          "lesson": "u6-l1",
-          "difficulty": "medium",
-          "tag": "المتجهات: المقدار والوحدة والنقاط",
-          "text": "إذا كان: $\\vec{\\mathbf{v}}=\\hat{i}+4\\hat{j}-8\\hat{k}$ ، فإنّ المتجه الذي له اتجاه $\\vec{\\mathbf{v}}$ نفسه، ومقداره $27$ ، هو:",
-          "options": [
-            "$\\vec{\\mathbf{u}}=\\frac{1}{9}\\hat{i}+\\frac{4}{9}\\hat{j}-\\frac{8}{9}\\hat{k}$",
-            "$\\vec{\\mathbf{r}}=3\\hat{i}+12\\hat{j}-24\\hat{k}$",
-            "$\\vec{\\mathbf{n}}=\\frac{1}{3}\\hat{i}+\\frac{4}{3}\\hat{j}-\\frac{8}{3}\\hat{k}$",
-            "$\\vec{\\mathbf{w}}=\\frac{1}{27}\\hat{i}+\\frac{4}{27}\\hat{j}-\\frac{8}{27}\\hat{k}$"
-          ],
-          "answer": 1,
-          "solution": "$|\\vec{\\mathbf{v}}|=\\sqrt{1+16+64}=9$ ، والمطلوب $27\\cdot\\dfrac{\\vec{\\mathbf{v}}}{9}=3\\vec{\\mathbf{v}}=3\\hat{i}+12\\hat{j}-24\\hat{k}$",
-          "explain": {
-            "idea": "المتجه الذي مقداره $27$ في اتجاه $\\vec{\\mathbf{v}}$ هو $27$ مضروبًا في متجه الوحدة $\\dfrac{\\vec{\\mathbf{v}}}{|\\vec{\\mathbf{v}}|}$.",
-            "steps": [
-              "## أولًا: المقدار",
-              "مقدار المتجه $\\langle a,b,c\\rangle$ هو $\\sqrt{a^2+b^2+c^2}$",
-              "$|\\vec{\\mathbf{v}}|=\\sqrt{1^2+4^2+(-8)^2}=\\sqrt{1+16+64}=\\sqrt{81}=9$",
-              "## ثانيًا: متجه الوحدة",
-              "متجه الوحدة في اتجاه $\\vec{\\mathbf{v}}$ هو $\\dfrac{\\vec{\\mathbf{v}}}{|\\vec{\\mathbf{v}}|}$ (نقسم كل مركبة على المقدار)، ومقداره دائمًا $1$",
-              "$\\dfrac{\\vec{\\mathbf{v}}}{9}=\\dfrac19\\hat{i}+\\dfrac49\\hat{j}-\\dfrac89\\hat{k}$",
-              "## ثالثًا: الضرب في المقدار",
-              "المتجه الذي مقداره $m$ في اتجاه $\\vec{\\mathbf{v}}$ هو $m\\cdot\\dfrac{\\vec{\\mathbf{v}}}{|\\vec{\\mathbf{v}}|}$ ، وفي عكس اتجاهه $-m\\cdot\\dfrac{\\vec{\\mathbf{v}}}{|\\vec{\\mathbf{v}}|}$",
-              "$27\\left(\\dfrac19\\hat{i}+\\dfrac49\\hat{j}-\\dfrac89\\hat{k}\\right)=3\\hat{i}+12\\hat{j}-24\\hat{k}$",
-              "## تحقّق",
-              "$\\sqrt{9+144+576}=\\sqrt{729}=27$ ✔ ، وهو $3\\vec{\\mathbf{v}}$ فاتجاهه اتجاه $\\vec{\\mathbf{v}}$ ✔"
-            ],
-            "quick": "$\\frac{27}{9}=3$ ، فالمطلوب $3\\vec{\\mathbf{v}}$.",
-            "wrong": [
-              "هذا متجه الوحدة (مقداره $1$)؛ توقّف الحلّ قبل الضرب في $27$.",
-              null,
-              "قُسم على مربّع المقدار $81$ بدل المقدار $9$: $\\frac{27}{81}\\vec{\\mathbf{v}}=\\frac13\\vec{\\mathbf{v}}$ ، ومقداره $3$ لا $27$.",
-              "قُسم $\\vec{\\mathbf{v}}$ على $27$ بدل الضرب في $27$ بعد القسمة على $9$؛ مقدار هذا المتجه $\\frac13$."
-            ]
-          },
-          "pattern": "متجه بمقدار معلوم في اتجاه معلوم"
         },
         {
           "id": "n10q22",
@@ -10120,40 +10263,110 @@ const mocks: MockSet = {
           "pattern": "المتجهات: إيجاد معاملين"
         },
         {
-          "id": "n10q23",
-          "lesson": "u6-l2",
-          "difficulty": "medium",
-          "tag": "المستقيمات في الفضاء",
-          "text": "إذا كانت: $\\vec{\\mathbf{r}}=\\langle 1,\\,-3,\\,2\\rangle+t\\,\\langle 2,\\,1,\\,-1\\rangle$ تُمثّل معادلة متجهة للمستقيم $l$ ، وكانت النقطة: $(1-a,\\,a,\\,a+3)$ تقع على المستقيم $l$ ، فإنّ قيمة الثابت $a$ هي:",
+          "id": "n10q25",
+          "lesson": "u6-l3",
+          "difficulty": "easy",
+          "tag": "التعامد والمسقط والبعد",
+          "text": "إذا كان: $\\vec{\\mathbf{u}}=\\langle 5,\\,-6,\\,2\\rangle$ ، $\\vec{\\mathbf{v}}=\\langle 2c,\\,3,\\,-11\\rangle$ متعامدين، فإنّ قيمة الثابت $c$ هي:",
           "options": [
-            "$2$",
-            "$-2$",
-            "$1$",
-            "$-1$"
+            "$-4$",
+            "$4$",
+            "$\\frac{5}{2}$",
+            "$\\frac{2}{5}$"
           ],
           "answer": 1,
-          "solution": "$1+2t=1-a$ ، $-3+t=a$ ، $2-t=a+3$\nمن الثانية والثالثة: $t=a+3$ و $t=-1-a$ ، إذن $a+3=-1-a \\Rightarrow a=-2$ ، $t=1$ ، وتتحقّق الأولى: $3=3$ ✔",
+          "solution": "$\\vec{\\mathbf{u}}\\cdot\\vec{\\mathbf{v}}=10c-18-22=0 \\Rightarrow 10c=40 \\Rightarrow c=4$",
           "explain": {
-            "idea": "النقطة تقع على المستقيم إذا وُجدت قيمة واحدة لـ $t$ تجعل إحداثيات المستقيم مساوية لإحداثياتها: نساوي المركبات، نحلّ معادلتين، ثم نتحقّق في الثالثة.",
+            "idea": "المتجهان متعامدان ← ضربهما القياسي صفر، وهي معادلة من الدرجة الأولى في $c$.",
             "steps": [
-              "## أولًا: المعادلات",
-              "نقطة عامة على المستقيم: $(1+2t,\\ -3+t,\\ 2-t)$",
-              "$1+2t=1-a$ ، $-3+t=a$ ، $2-t=a+3$",
-              "## ثانيًا: الحلّ",
-              "من الثانية: $t=a+3$ ، ومن الثالثة: $t=-1-a$",
-              "$a+3=-1-a \\Rightarrow 2a=-4 \\Rightarrow a=-2$ ، و $t=1$",
-              "## ثالثًا: التحقّق في الأولى",
-              "$1+2(1)=3$ و $1-(-2)=3$ ✔ ، والنقطة $(3,\\,-2,\\,1)$"
+              "## الشرط",
+              "الضرب القياسي: $\\langle a_1,a_2,a_3\\rangle\\cdot\\langle b_1,b_2,b_3\\rangle=a_1b_1+a_2b_2+a_3b_3$ ، وأيضًا $\\vec{\\mathbf{u}}\\cdot\\vec{\\mathbf{v}}=|\\vec{\\mathbf{u}}||\\vec{\\mathbf{v}}|\\cos\\theta$ ، والمتجهان متعامدان إذا كان ضربهما القياسي صفرًا",
+              "## الحساب",
+              "$5(2c)+(-6)(3)+2(-11)=0$",
+              "$10c-18-22=0$",
+              "$10c=40 \\Rightarrow c=4$",
+              "## تحقّق",
+              "$c=4$: $\\langle 5,\\,-6,\\,2\\rangle\\cdot\\langle 8,\\,3,\\,-11\\rangle=40-18-22=0$ ✔"
             ],
             "wrong": [
-              "خطأ إشارة عند الحلّ ($2a=4$). تحقّقي: $a=2$ تعطي النقطة $(-1,2,5)$ ، فمن $y$: $t=5$ ومن $z$: $t=-3$ ، تناقض.",
+              "خطأ عند النقل: $10c-40=0$ يعطي $10c=40$ لا $-40$.",
               null,
-              "تحقّقي: $a=1$ تعطي النقطة $(0,1,4)$ ، فمن $y$: $t=4$ ومن $z$: $t=-2$ ، تناقض.",
-              "تحقّقي: $a=-1$ تعطي النقطة $(2,-1,2)$ ، فمن $y$: $t=2$ ومن $z$: $t=0$ ، تناقض."
-            ],
-            "tip": "نقطة على المستقيم ← نكتب إحداثياتها العامة بدلالة $t$ ، ونستعمل المعلومة المعطاة لإيجاد $t$ ، ثم نعوّض في باقي الإحداثيات"
+              "التعامد لا يعني تساوي المركبات: هذا من $2c=5$.",
+              "خطأ إشارة في أحد الحدود: $(-6)(3)=-18$ لا $+18$ ، فخرجت المعادلة $10c+18-22=0$."
+            ]
           },
-          "pattern": "نقطة على مستقيم وإيجاد ثابت"
+          "pattern": "التعامد وإيجاد ثوابت"
+        },
+        {
+          "id": "n10q18",
+          "lesson": "u6-l1",
+          "difficulty": "easy",
+          "tag": "التوازي والاستقامة",
+          "text": "إذا كان: $\\vec{\\mathbf{a}}=\\langle 4,\\,-1,\\,3\\rangle,\\ \\vec{\\mathbf{b}}=\\langle \\alpha,\\,2,\\,-6\\rangle$ ، فإنّ قيمة الثابت $\\alpha$ التي تجعل المتجهين $\\vec{\\mathbf{a}}$ و $\\vec{\\mathbf{b}}$ متوازيين هي:",
+          "options": [
+            "$8$",
+            "$-2$",
+            "$-8$",
+            "$2$"
+          ],
+          "answer": 2,
+          "solution": "من المركبتين الثانية والثالثة: $2=-2(-1)$ و $-6=-2(3)$ ، إذن $\\vec{\\mathbf{b}}=-2\\vec{\\mathbf{a}}$ و $\\alpha=-2(4)=-8$",
+          "explain": {
+            "idea": "المتجهان متوازيان ← $\\vec{\\mathbf{b}}=k\\vec{\\mathbf{a}}$. نجد $k$ من مركبة معلومة في المتجهين، ثم نضرب.",
+            "steps": [
+              "## الشرط",
+              "المتجهان متوازيان إذا كان أحدهما مضاعفًا للآخر: $\\vec{\\mathbf{u}}=k\\vec{\\mathbf{v}}$ لعدد حقيقي $k$",
+              "## إيجاد k",
+              "من المركبة الثانية: $2=k(-1) \\Rightarrow k=-2$",
+              "وتتحقّق الثالثة: $-6=-2(3)$ ✔",
+              "## إيجاد الثابت",
+              "$\\alpha=k\\times4=-2\\times4=-8$"
+            ],
+            "wrong": [
+              "نُسيت إشارة $k$: من $2=k(-1)$ يكون $k=-2$ لا $2$.",
+              "قُسم على $k$ بدل الضرب: $\\frac{4}{-2}=-2$؛ لكن $\\vec{\\mathbf{b}}=-2\\vec{\\mathbf{a}}$ ، أي $\\alpha=-2\\times4$.",
+              null,
+              "خطآن: القسمة بدل الضرب، ونسيان الإشارة."
+            ],
+            "tip": "حدّدي أولًا أيّ المتجهين مضاعف للآخر: هنا مركبات $\\vec{\\mathbf{b}}$ المعلومة ضعف مركبات $\\vec{\\mathbf{a}}$ (بإشارة معاكسة)، فنضرب مركبة $\\vec{\\mathbf{a}}$ في $-2$."
+          },
+          "pattern": "توازي المتجهات وإيجاد ثابت"
+        },
+        {
+          "id": "n10q17",
+          "lesson": "u6-l1",
+          "difficulty": "easy",
+          "tag": "المتجهات: المقدار والوحدة والنقاط",
+          "text": "إذا كانت: $A(-1,\\,4,\\,-5)$ ، وكانت: $N(3,\\,0,\\,-2)$ نقطة منتصف $\\overline{AB}$ ، فإنّ إحداثيات النقطة $B$ هي:",
+          "options": [
+            "$(-7,\\,4,\\,-1)$",
+            "$(-7,\\,-4,\\,1)$",
+            "$(7,\\,-4,\\,-1)$",
+            "$(7,\\,-4,\\,1)$"
+          ],
+          "answer": 3,
+          "solution": "$N$ منتصف $\\overline{AB}$ ، إذن $B=2N-A=(6-(-1),\\ 0-4,\\ -4-(-5))=(7,\\,-4,\\,1)$",
+          "explain": {
+            "idea": "$N$ منتصف $\\overline{AB}$ ← $N=\\dfrac{A+B}{2}$ ، فنحلّ لإيجاد $B=2N-A$.",
+            "steps": [
+              "## القانون",
+              "منتصف القطعة بين نقطتين = متوسط إحداثياتهما: $\\left(\\frac{x_1+x_2}{2},\\frac{y_1+y_2}{2},\\frac{z_1+z_2}{2}\\right)$",
+              "$N=\\dfrac{A+B}{2} \\Rightarrow 2N=A+B \\Rightarrow B=2N-A$",
+              "## الحساب مركبةً مركبة",
+              "$2N=(6,\\,0,\\,-4)$",
+              "$x$: $6-(-1)=7$ ، $y$: $0-4=-4$ ، $z$: $-4-(-5)=1$",
+              "$B(7,\\,-4,\\,1)$",
+              "## تحقّق",
+              "منتصف $A(-1,4,-5)$ و $B(7,-4,1)$: $\\left(\\frac{-1+7}{2},\\frac{4-4}{2},\\frac{-5+1}{2}\\right)=(3,0,-2)$ ، وهي $N$ ✔"
+            ],
+            "wrong": [
+              "هذا $A-2N$: الطرح معكوس في المركبات الثلاث.",
+              "عُكس الطرح في المركبة الأولى: $-1-6=-7$ ، والصحيح $6-(-1)=7$.",
+              "عُكس الطرح في المركبة الثالثة: $-5-(-4)=-1$ ، والصحيح $-4-(-5)=1$.",
+              null
+            ]
+          },
+          "pattern": "المتجهات: منتصف قطعة مستقيمة"
         },
         {
           "id": "n10q24",
@@ -10194,39 +10407,114 @@ const mocks: MockSet = {
           "pattern": "مساحة مثلث باستعمال الضرب القياسي"
         },
         {
-          "id": "n10q25",
-          "lesson": "u6-l3",
-          "difficulty": "easy",
-          "tag": "التعامد والمسقط والبعد",
-          "text": "إذا كان: $\\vec{\\mathbf{u}}=\\langle 5,\\,-6,\\,2\\rangle$ ، $\\vec{\\mathbf{v}}=\\langle 2c,\\,3,\\,-11\\rangle$ متعامدين، فإنّ قيمة الثابت $c$ هي:",
+          "id": "n10q21",
+          "lesson": "u6-l1",
+          "difficulty": "medium",
+          "tag": "المتجهات: المقدار والوحدة والنقاط",
+          "text": "إذا كان: $\\vec{\\mathbf{v}}=\\hat{i}+4\\hat{j}-8\\hat{k}$ ، فإنّ المتجه الذي له اتجاه $\\vec{\\mathbf{v}}$ نفسه، ومقداره $27$ ، هو:",
           "options": [
-            "$-4$",
-            "$4$",
-            "$\\frac{5}{2}$",
-            "$\\frac{2}{5}$"
+            "$\\vec{\\mathbf{u}}=\\frac{1}{9}\\hat{i}+\\frac{4}{9}\\hat{j}-\\frac{8}{9}\\hat{k}$",
+            "$\\vec{\\mathbf{r}}=3\\hat{i}+12\\hat{j}-24\\hat{k}$",
+            "$\\vec{\\mathbf{n}}=\\frac{1}{3}\\hat{i}+\\frac{4}{3}\\hat{j}-\\frac{8}{3}\\hat{k}$",
+            "$\\vec{\\mathbf{w}}=\\frac{1}{27}\\hat{i}+\\frac{4}{27}\\hat{j}-\\frac{8}{27}\\hat{k}$"
           ],
           "answer": 1,
-          "solution": "$\\vec{\\mathbf{u}}\\cdot\\vec{\\mathbf{v}}=10c-18-22=0 \\Rightarrow 10c=40 \\Rightarrow c=4$",
+          "solution": "$|\\vec{\\mathbf{v}}|=\\sqrt{1+16+64}=9$ ، والمطلوب $27\\cdot\\dfrac{\\vec{\\mathbf{v}}}{9}=3\\vec{\\mathbf{v}}=3\\hat{i}+12\\hat{j}-24\\hat{k}$",
           "explain": {
-            "idea": "المتجهان متعامدان ← ضربهما القياسي صفر، وهي معادلة من الدرجة الأولى في $c$.",
+            "idea": "المتجه الذي مقداره $27$ في اتجاه $\\vec{\\mathbf{v}}$ هو $27$ مضروبًا في متجه الوحدة $\\dfrac{\\vec{\\mathbf{v}}}{|\\vec{\\mathbf{v}}|}$.",
             "steps": [
-              "## الشرط",
-              "الضرب القياسي: $\\langle a_1,a_2,a_3\\rangle\\cdot\\langle b_1,b_2,b_3\\rangle=a_1b_1+a_2b_2+a_3b_3$ ، وأيضًا $\\vec{\\mathbf{u}}\\cdot\\vec{\\mathbf{v}}=|\\vec{\\mathbf{u}}||\\vec{\\mathbf{v}}|\\cos\\theta$ ، والمتجهان متعامدان إذا كان ضربهما القياسي صفرًا",
-              "## الحساب",
-              "$5(2c)+(-6)(3)+2(-11)=0$",
-              "$10c-18-22=0$",
-              "$10c=40 \\Rightarrow c=4$",
+              "## أولًا: المقدار",
+              "مقدار المتجه $\\langle a,b,c\\rangle$ هو $\\sqrt{a^2+b^2+c^2}$",
+              "$|\\vec{\\mathbf{v}}|=\\sqrt{1^2+4^2+(-8)^2}=\\sqrt{1+16+64}=\\sqrt{81}=9$",
+              "## ثانيًا: متجه الوحدة",
+              "متجه الوحدة في اتجاه $\\vec{\\mathbf{v}}$ هو $\\dfrac{\\vec{\\mathbf{v}}}{|\\vec{\\mathbf{v}}|}$ (نقسم كل مركبة على المقدار)، ومقداره دائمًا $1$",
+              "$\\dfrac{\\vec{\\mathbf{v}}}{9}=\\dfrac19\\hat{i}+\\dfrac49\\hat{j}-\\dfrac89\\hat{k}$",
+              "## ثالثًا: الضرب في المقدار",
+              "المتجه الذي مقداره $m$ في اتجاه $\\vec{\\mathbf{v}}$ هو $m\\cdot\\dfrac{\\vec{\\mathbf{v}}}{|\\vec{\\mathbf{v}}|}$ ، وفي عكس اتجاهه $-m\\cdot\\dfrac{\\vec{\\mathbf{v}}}{|\\vec{\\mathbf{v}}|}$",
+              "$27\\left(\\dfrac19\\hat{i}+\\dfrac49\\hat{j}-\\dfrac89\\hat{k}\\right)=3\\hat{i}+12\\hat{j}-24\\hat{k}$",
               "## تحقّق",
-              "$c=4$: $\\langle 5,\\,-6,\\,2\\rangle\\cdot\\langle 8,\\,3,\\,-11\\rangle=40-18-22=0$ ✔"
+              "$\\sqrt{9+144+576}=\\sqrt{729}=27$ ✔ ، وهو $3\\vec{\\mathbf{v}}$ فاتجاهه اتجاه $\\vec{\\mathbf{v}}$ ✔"
             ],
+            "quick": "$\\frac{27}{9}=3$ ، فالمطلوب $3\\vec{\\mathbf{v}}$.",
             "wrong": [
-              "خطأ عند النقل: $10c-40=0$ يعطي $10c=40$ لا $-40$.",
+              "هذا متجه الوحدة (مقداره $1$)؛ توقّف الحلّ قبل الضرب في $27$.",
               null,
-              "التعامد لا يعني تساوي المركبات: هذا من $2c=5$.",
-              "خطأ إشارة في أحد الحدود: $(-6)(3)=-18$ لا $+18$ ، فخرجت المعادلة $10c+18-22=0$."
+              "قُسم على مربّع المقدار $81$ بدل المقدار $9$: $\\frac{27}{81}\\vec{\\mathbf{v}}=\\frac13\\vec{\\mathbf{v}}$ ، ومقداره $3$ لا $27$.",
+              "قُسم $\\vec{\\mathbf{v}}$ على $27$ بدل الضرب في $27$ بعد القسمة على $9$؛ مقدار هذا المتجه $\\frac13$."
             ]
           },
-          "pattern": "التعامد وإيجاد ثوابت"
+          "pattern": "متجه بمقدار معلوم في اتجاه معلوم"
+        },
+        {
+          "id": "n10q20",
+          "lesson": "u6-l1",
+          "difficulty": "easy",
+          "tag": "المتجهات: المقدار والوحدة والنقاط",
+          "text": "إذا كان: $\\vec{\\mathbf{f}}=2\\hat{i}+3\\hat{j}-2\\hat{k},\\ \\vec{\\mathbf{g}}=-3\\hat{i}+9\\hat{j}+5\\hat{k}$ ، فإنّ $3\\vec{\\mathbf{f}}-\\vec{\\mathbf{g}}$ هو:",
+          "options": [
+            "$-9\\hat{i}+11\\hat{k}$",
+            "$9\\hat{i}+18\\hat{j}-11\\hat{k}$",
+            "$-9\\hat{i}+18\\hat{j}+11\\hat{k}$",
+            "$9\\hat{i}-11\\hat{k}$"
+          ],
+          "answer": 3,
+          "solution": "$3\\vec{\\mathbf{f}}-\\vec{\\mathbf{g}}=(6+3)\\hat{i}+(9-9)\\hat{j}+(-6-5)\\hat{k}=9\\hat{i}-11\\hat{k}$",
+          "explain": {
+            "idea": "نضرب $\\vec{\\mathbf{f}}$ في $3$ ثم نطرح $\\vec{\\mathbf{g}}$ مركبةً مركبة، وننتبه إلى المركبة التي تصبح صفرًا.",
+            "steps": [
+              "المتجه $a\\hat{i}+b\\hat{j}+c\\hat{k}$ هو نفسه $\\langle a,\\,b,\\,c\\rangle$ ؛ والمركبة الغائبة صفر (مثلًا $4\\hat{j}-3\\hat{k}=\\langle 0,\\,4,\\,-3\\rangle$)",
+              "## أولًا: الضرب في 3",
+              "$3\\vec{\\mathbf{f}}=6\\hat{i}+9\\hat{j}-6\\hat{k}$",
+              "## ثانيًا: الطرح مركبةً مركبة",
+              "الجمع والطرح والضرب في عدد تتمّ مركبةً مركبة: $k\\langle a_1,a_2,a_3\\rangle\\pm\\langle b_1,b_2,b_3\\rangle=\\langle ka_1\\pm b_1,\\ ka_2\\pm b_2,\\ ka_3\\pm b_3\\rangle$",
+              "$\\hat{i}$: $6-(-3)=9$ ، $\\hat{j}$: $9-9=0$ ، $\\hat{k}$: $-6-5=-11$",
+              "$3\\vec{\\mathbf{f}}-\\vec{\\mathbf{g}}=9\\hat{i}+0\\hat{j}-11\\hat{k}=9\\hat{i}-11\\hat{k}$"
+            ],
+            "wrong": [
+              "هذا $\\vec{\\mathbf{g}}-3\\vec{\\mathbf{f}}$: الطرح معكوس.",
+              "جُمعت مركبتا $\\hat{j}$: $9+9=18$ ، والصحيح $9-9=0$.",
+              "خطآن: الطرح معكوس، وجمع مركبتي $\\hat{j}$.",
+              null
+            ],
+            "tip": "المركبة الصفرية لا تُكتب: $9\\hat{i}-11\\hat{k}$ هو $\\langle 9,\\,0,\\,-11\\rangle$."
+          },
+          "pattern": "العمليات على المتجهات"
+        },
+        {
+          "id": "n10q23",
+          "lesson": "u6-l2",
+          "difficulty": "medium",
+          "tag": "المستقيمات في الفضاء",
+          "text": "إذا كانت: $\\vec{\\mathbf{r}}=\\langle 1,\\,-3,\\,2\\rangle+t\\,\\langle 2,\\,1,\\,-1\\rangle$ تُمثّل معادلة متجهة للمستقيم $l$ ، وكانت النقطة: $(1-a,\\,a,\\,a+3)$ تقع على المستقيم $l$ ، فإنّ قيمة الثابت $a$ هي:",
+          "options": [
+            "$2$",
+            "$-2$",
+            "$1$",
+            "$-1$"
+          ],
+          "answer": 1,
+          "solution": "$1+2t=1-a$ ، $-3+t=a$ ، $2-t=a+3$\nمن الثانية والثالثة: $t=a+3$ و $t=-1-a$ ، إذن $a+3=-1-a \\Rightarrow a=-2$ ، $t=1$ ، وتتحقّق الأولى: $3=3$ ✔",
+          "explain": {
+            "idea": "النقطة تقع على المستقيم إذا وُجدت قيمة واحدة لـ $t$ تجعل إحداثيات المستقيم مساوية لإحداثياتها: نساوي المركبات، نحلّ معادلتين، ثم نتحقّق في الثالثة.",
+            "steps": [
+              "## أولًا: المعادلات",
+              "نقطة عامة على المستقيم: $(1+2t,\\ -3+t,\\ 2-t)$",
+              "$1+2t=1-a$ ، $-3+t=a$ ، $2-t=a+3$",
+              "## ثانيًا: الحلّ",
+              "من الثانية: $t=a+3$ ، ومن الثالثة: $t=-1-a$",
+              "$a+3=-1-a \\Rightarrow 2a=-4 \\Rightarrow a=-2$ ، و $t=1$",
+              "## ثالثًا: التحقّق في الأولى",
+              "$1+2(1)=3$ و $1-(-2)=3$ ✔ ، والنقطة $(3,\\,-2,\\,1)$"
+            ],
+            "wrong": [
+              "خطأ إشارة عند الحلّ ($2a=4$). تحقّقي: $a=2$ تعطي النقطة $(-1,2,5)$ ، فمن $y$: $t=5$ ومن $z$: $t=-3$ ، تناقض.",
+              null,
+              "تحقّقي: $a=1$ تعطي النقطة $(0,1,4)$ ، فمن $y$: $t=4$ ومن $z$: $t=-2$ ، تناقض.",
+              "تحقّقي: $a=-1$ تعطي النقطة $(2,-1,2)$ ، فمن $y$: $t=2$ ومن $z$: $t=0$ ، تناقض."
+            ],
+            "tip": "نقطة على المستقيم ← نكتب إحداثياتها العامة بدلالة $t$ ، ونستعمل المعلومة المعطاة لإيجاد $t$ ، ثم نعوّض في باقي الإحداثيات"
+          },
+          "pattern": "نقطة على مستقيم وإيجاد ثابت"
         },
         {
           "id": "n10q26",
@@ -10413,6 +10701,38 @@ const mocks: MockSet = {
         8,
         7,
         7
+      ],
+      "sourceOrder": [
+        1,
+        2,
+        15,
+        9,
+        6,
+        8,
+        5,
+        4,
+        11,
+        10,
+        3,
+        13,
+        14,
+        0,
+        7,
+        12,
+        18,
+        21,
+        24,
+        17,
+        16,
+        23,
+        20,
+        19,
+        22,
+        25,
+        26,
+        27,
+        28,
+        29
       ]
     }
   ]

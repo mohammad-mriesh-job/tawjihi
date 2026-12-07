@@ -23,8 +23,13 @@ Papers read item by item (all multiple-choice items, plus a one-line summary of 
 - 2026 (the format the next exam follows): one paper of 50 items for both semesters; semester 2 = items 26–50:
   unit 5 items 26–37, unit 6 items 38–45, unit 7 items 46–50. 2023–2025: a 25-item multiple-choice part per paper in the
   same unit order (12–13 · 7–8 · 5), followed by essay questions.
+- Inside a unit the ministry mixes the lessons (checked item by item, 2026-12-04): unit 5 in most papers (2025: l1 l3 l5
+  l1 l1 l2 l2 l1 l2 l3 l1 l6; the v–t graph item is #11 or #12, near the end of the unit, in seven papers), unit 6 a little
+  (2026 #38 lines before the vectors items 39–42, #44 vectors after #43 dot product). Unit 7 is in lesson order in all
+  eight papers: geometric and binomial, then the normal items, with the shared table last.
 - Our semester-2 mocks follow the official half-year trial (30 items / 90 minutes): unit 5 items 1–16, unit 6 items
-  17–25, unit 7 items 26–30, in lesson order inside each unit.
+  17–25, unit 7 items 26–30. They are written lesson by lesson and printed with the lessons of units 5 and 6 mixed,
+  unit 7 in order (`printed_paper` in `qb.py`, since 2026-12-04).
 - Devices: one shared ❖ stem for two items (2026 #39–40: points A, B, C(α, 3, −4) with AB = BD); one ❖ normal table for
   the last three items (2026 #48–50); `ملحوظة: يمكنك الاستفادة من القاعدة التجريبية …` with the empirical-rule curve;
   a table inside a single item (2023 #25, 2024s #25, 2025 #25).
@@ -530,6 +535,8 @@ Pattern → new exams (model = official item; E = expected: an essay part or an 
 
 ## 11. The full-year papers (both semesters in one paper, added 2026-12-02)
 
+Since 2026-12-04 every paper is printed with the lessons of each unit mixed and unit 7 in order (section 1); item numbers and ids in this section are the written order.
+
 Ten 50-item papers in `src/semesters/full-year/mock-exams` follow the 2026 paper itself: semester 2 = items 26–50 (unit 5 → 26–37 with the
 lesson mix 5·2·1·1·2·1, unit 6 → 38–45, unit 7 → 46–50), the normal table shared by the last items that need it (or inside the one item
 that does), a shared vector stem (2026 #39–40 and three other forms) in four papers. Unit 5 uses the 95 pattern codes of section 10 with
@@ -546,3 +553,31 @@ expected codes from the book, the angle between two lines (`D12`) and the cumula
 (`G6`), and repeat the 2026 items and the frequent patterns in other forms (the Z form and the X form of 2026 #49, the empirical rule
 as a percentage, a count or σ, μ instead of σ in 2026 #50). The twenty papers use 164 semester-2 codes; any two of papers 11–20 share
 at most 6 codes (semesters together).
+
+Papers 21–30 (added 2026-12-04, the user's request: cover the ideas papers 1–20 did not, in the ministry's style) keep the layout and
+add 59 semester-2 ideas no item of the twenty asks (unit 5: 29, unit 6: 18, unit 7: 12; `[n<k>-<item>]`, each once in the ten):
+the old-curriculum candidates of section 10 (product-to-sum and sin 3x/sin x before integrating, an initial condition read from a
+figure, an unknown limit from an area, the separable ds/dt = 2√s), identities and laws first (1 − cos 2x in a numerator or a
+denominator, (cos x − sin x)², e^{3 ln x}, 5^x·2^x), the velocity from the acceleration, an
+integral read as part of a circle, the fundamental theorem with given values of f, substitutions with a trig or ln inner (sin x e^{cos x},
+e^{tan x} sec²x, 1/(x ln x), cos(ln x)/x), the u-integral after a substitution, three linear factors, parts twice, a sphere as a solid of
+revolution, an unknown limit from a volume, areas split at a crossing or between two curves and the axis, the coefficient of a curve
+from the area between it and a line, the line x = k halving an area, k in dN/dt = kN from two values, which function satisfies a
+differential equation, a particular solution as a root whose sign the point decides; vectors in a trapezium and in the box drawing, the point of an axis equidistant
+from two points, |kv| = m, lines parallel to an axis or to a given line, parametric equations, the same line in another form, a point
+of a line at a given distance, parallel and perpendicular lines with unknowns, the type of a triangle, a vector perpendicular to two
+vectors, the angle with an axis, between two face diagonals of a cube, k for an obtuse angle, a dot product from the definition in a
+regular figure; n from P(X = 0), the distribution and its parameters from a context, n and p read from the formula, p from P(all
+succeed), μ and σ from two tails, μ from symmetry, the mark with the same z and comparing two marks, the expected count from the table,
+standardising an interval. The other items use 139 semester-2 codes, each in a form different from every earlier use.
+
+On 2026-12-07 (the user's request: a student who finished papers 1–10 found the papers repeating the same ideas; "each paper must
+cover ideas the paper before it did not") papers 11–20 and 21–30 were re-dealt for variety. Measured by idea = pattern code in its
+lesson, papers 11–20 had 365 distinct ideas in 480 items (115 repeats, 35 ideas in two consecutive papers, only 91 items with an idea
+papers 1–10 did not ask) and papers 21–30 411 (69 repeats, 17 consecutive). 200 items were rewritten in place (123 in 11–20, 77 in
+21–30): inside a group an idea at most once (a second use, in another form, only in u5-l3, u5-l5, u6-l1, u6-l2, u7-l1 and u7-l2, at
+least two papers apart), no idea in two consecutive papers, no family twice in a paper, one unit-3 graph item and one geometric and one
+binomial item per paper, every 2026 item modelled in each group. Papers 11–20 now hold 440 ideas, 190 of their items asking an idea
+papers 1–10 did not (18–20 per paper; 94 of these ideas were first written for papers 21–30, in another form, marked
+`NEW idea (not in papers 1-10; first form f<k>q<i>)`); papers 21–30 hold 441. Together papers 11–30 practise 550 of the 563 ideas
+of the thirty papers (the other 13 are in papers 1–10).

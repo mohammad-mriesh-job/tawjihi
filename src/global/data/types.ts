@@ -69,8 +69,11 @@ export interface MockPaper {
   model: number;
   title: string;
   minutes: number;
+  /** in the printed order: the lessons of each unit mixed, as in the ministry paper (since 2026-12-04) */
   questions: MockQuestion[];
   answerSpread: number[];
+  /** for each printed item, its index in the generator files (lesson by lesson), the order printed until 2026-12-04 */
+  sourceOrder: number[];
 }
 
 export interface MockSet {

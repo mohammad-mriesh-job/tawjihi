@@ -74,16 +74,18 @@ Q('f18q1', U1[1], 'medium',
   r"$x=3$ صفر: $27+54-21-60=0$ ، والناتج $x^2+9x+20=(x+4)(x+5)$ ، فالجذران $-4$ و $-5$ مرفوضان (الطول لا يكون سالبًا)، إذن $x=3\ \text{m}$",
   truth=lambda: [r_ for r_ in solve(x*(x+7)*(x-1)-60, x) if r_.is_real and r_ > 1][0],
   figure=figure('f18q1', fig_tank18(), 3.4, 2.4), tag='تطبيق حياتي على نظرية العوامل'),
-# [p1] 2026 #2: (ax + b)/(x - c)^2 with BOTH constants negative, (-3x - 5)/(x - 1)^2 = -3/(x - 1) - 8/(x - 1)^2 (use 1 of 2; published: A < 0 only
-# with (11 - 2x)/(x - 3)^2, B < 0 only with (2x - 13)/(x - 5)^2, both positive elsewhere); options = B from the wrong zero x = -1 (3 - 5 = -2),
-# A and B swapped, the constant term -5 taken as B
-Q('f18q2', U1[2], 'easy',
-  F(r"أيُّ الآتية يُمثِّل تجزئة المقدار النسبي $«0»$ إلى كسور جزئية؟", (r'\frac{-3x-5}{(x-1)^{2}}', (-3*x-5)/(x-1)**2)),
-  [O(r'-\frac{3}{x-1}-\frac{8}{(x-1)^{2}}', -3/(x-1)-8/(x-1)**2), O(r'-\frac{3}{x-1}-\frac{2}{(x-1)^{2}}', -3/(x-1)-2/(x-1)**2),
-   O(r'-\frac{8}{x-1}-\frac{3}{(x-1)^{2}}', -8/(x-1)-3/(x-1)**2), O(r'-\frac{3}{x-1}-\frac{5}{(x-1)^{2}}', -3/(x-1)-5/(x-1)**2)],
-  r"$-3x-5=A(x-1)+B$" "\n"
-  r"عند $x=1$: $B=-3-5=-8$ ، ومقارنة معامل $x$: $A=-3$ ، إذن التجزئة: $-\dfrac{3}{x-1}-\dfrac{8}{(x-1)^2}$",
-  truth=(-3*x-5)/(x-1)**2, tag='تجزئة: عامل خطي مكرر'),
+# [n28-3] NEW idea (not in papers 1-10; first form f28q3): partial fractions whose CUBIC denominator must first be factored by the factor
+# theorem; source: WB u1-l2 with u1-l1 (a rational zero by trial, one synthetic division), as f28q3; template 2026 #2 «أيُّ الآتية»: here a cubic
+# with all four terms, x^3 + x^2 - 10x + 8 = (x - 1)(x - 2)(x + 4) (x = 1 is a zero at the first trial), over a LINEAR numerator 7x - 2
+# (f28q3: x^3 - 7x - 6 with the zero -1 and a quadratic numerator); options = the quotient x^2 + 2x - 8 factored right or with its signs
+# swapped ((x + 2)(x - 4)) x the sign of the constant over (x - 1) (the cover-up product (1 - 2)(1 + 4) = -5 taken positive)
+Q('f18q2', U1[2], 'medium',
+  F(r"أيُّ الآتية يُمثِّل تجزئة المقدار النسبي $«0»$ إلى كسور جزئية؟", (r'\frac{7x-2}{x^{3}+x^{2}-10x+8}', (7*x-2)/(x**3+x**2-10*x+8))),
+  [O(r'-\frac{1}{x-1}+\frac{2}{x-2}-\frac{1}{x+4}', -1/(x-1)+2/(x-2)-1/(x+4)), O(r'\frac{1}{x-1}+\frac{2}{x-2}-\frac{1}{x+4}', 1/(x-1)+2/(x-2)-1/(x+4)),
+   O(r'-\frac{1}{x-1}+\frac{2}{x+2}-\frac{1}{x-4}', -1/(x-1)+2/(x+2)-1/(x-4)), O(r'\frac{1}{x-1}+\frac{2}{x+2}-\frac{1}{x-4}', 1/(x-1)+2/(x+2)-1/(x-4))],
+  r"$x=1$ صفر للمقام: $1+1-10+8=0$ ، وبالقسمة التركيبية: $x^3+x^2-10x+8=(x-1)(x^2+2x-8)=(x-1)(x-2)(x+4)$" "\n"
+  r"$A=\dfrac{7-2}{(1-2)(1+4)}=-1$ ، $B=\dfrac{14-2}{(2-1)(2+4)}=2$ ، $C=\dfrac{-28-2}{(-4-1)(-4-2)}=-1$",
+  truth=(7*x-2)/(x**3+x**2-10*x+8), tag='تجزئة: عوامل خطية مختلفة'),
 # [p14] E (expected; WB u1-l2 #16), template 2026 #2: reverse, which rational expression has the decomposition 2/(x - 2) - 1/(x - 2)^2 + 1/(x + 3)
 # (published: all plus with (x + 1)^2; a subtracted LAST fraction with x^2); here the MIDDLE fraction is subtracted;
 # options = numerators: the minus distributed on (x + 3) or not x (x - 2)^2 expanded correctly or as x^2 - 4
@@ -132,15 +134,18 @@ Q('f18q7', U2[3], 'hard',
   r"بالتجميع: $2\sin x(\cos x+1)-\sqrt3(\cos x+1)=0$ ، أي $(\cos x+1)(2\sin x-\sqrt3)=0$" "\n"
   r"$\cos x=-1$ تعطي $x=\pi$ ، و $\sin x=\frac{\sqrt3}{2}$ تعطي $x=\frac{\pi}{3},\ \frac{2\pi}{3}$",
   truth=lambda: sols(2*sin(x)*cos(x)+2*sin(x)-sqrt(3)*cos(x)-sqrt(3), 0, 2*pi), tag='معادلة مثلثية بالتجميع'),
-# [e17] E (expected), template 2026 #7: the number of solutions (use 1 of 2) of the double-angle equation sin 2x + 2 sin x = 0 in the CLOSED interval
-# [0, 2 pi]: 2 sin x (cos x + 1) = 0, sin x = 0 gives 0, pi, 2 pi and cos x = -1 gives pi again (published: sin x cos x = 0 -> 5, sin x tan x = sin x -> 4);
-# options = small integers (4 = pi counted twice; 2 = x = 2 pi not counted; 1 = divided by sin x, only cos x = -1 left)
-Q('f18q8', U2[3], 'easy',
-  F(r"عدد حلول المعادلة: $«0»=0$ في الفترة $[0,\,2\pi]$ هو:", (r'\sin 2x+2\sin x', sin(2*x)+2*sin(x))),
-  [O('3', 3), O('4', 4), O('2', 2), O('1', 1)],
-  r"$\sin2x+2\sin x=2\sin x\cos x+2\sin x=2\sin x(\cos x+1)=0$" "\n"
-  r"$\sin x=0$ تعطي $x=0,\ \pi,\ 2\pi$ ، و $\cos x=-1$ تعطي $x=\pi$ (مكرّرة)، فعدد الحلول المختلفة $3$",
-  truth=lambda: len(sols(sin(2*x)+2*sin(x), 0, 2*pi, closed_hi=True)), tag='عدد الحلول في فترة مغلقة'),
+# [n26-7] NEW idea (not in papers 1-10; first form f26q7): a trig equation solved by sum-to-product; source: 2008 book u2-l3 (equations solved
+# with the identities of u2-l2), as f26q7; template 2026 #8 (an identity first, solutions in an interval, the plural stem): here a DIFFERENCE of
+# SINES written as an equation not set to zero, sin 5x = sin 3x on [0, pi/2] -> 2 cos 4x sin x = 0 (f26q7: the sum of cosines cos 3x + cos x = 0
+# on [0, pi]); cos 4x = 0 with 4x in [0, 2 pi] gives pi/8, 3pi/8, sin x = 0 gives 0; options = the sine-difference formula (2 cos 4x sin x) or the
+# sine-sum one (2 sin 4x cos x: 0, pi/4, pi/2) x the solution x = 0 of the factor sin x kept or lost
+Q('f18q8', U2[3], 'medium',
+  F(r"حلول المعادلة: $«0»=«1»$ في الفترة $\left[0,\,\frac{\pi}{2}\right]$ هي:", (r'\sin 5x', sin(5*x)), (r'\sin 3x', sin(3*x))),
+  [O(st('0', r'\frac{\pi}{8}', r'\frac{3\pi}{8}'), S_(0, P/8, 3*P/8), 'set'), O(st(r'\frac{\pi}{8}', r'\frac{3\pi}{8}'), S_(P/8, 3*P/8), 'set'),
+   O(st('0', r'\frac{\pi}{4}', r'\frac{\pi}{2}'), S_(0, P/4, P/2), 'set'), O(st(r'\frac{\pi}{4}', r'\frac{\pi}{2}'), S_(P/4, P/2), 'set')],
+  r"$\sin5x-\sin3x=2\cos\dfrac{5x+3x}{2}\sin\dfrac{5x-3x}{2}=2\cos4x\sin x=0$" "\n"
+  r"$\cos4x=0$ و $4x\in[0,\,2\pi]$: $4x=\frac{\pi}{2},\ \frac{3\pi}{2} \Rightarrow x=\frac{\pi}{8},\ \frac{3\pi}{8}$ ، أو $\sin x=0 \Rightarrow x=0$",
+  truth=lambda: sols(sin(5*x)-sin(3*x), 0, pi/2, closed_hi=True), tag='معادلة باستعمال تحويل المجموع إلى ضرب'),
 # ---------------- unit 3
 # [6a6] 2023 #4 (k/sin x at pi/4: the derivative of a reciprocal function at a special angle): the twin with cosine, y = 3/cos x at x = pi/6
 # (published: 3 sqrt2/sin x at pi/4); options = sign (the derivative of 1/cos x taken as -sin x/cos^2 x) x cos^2 x in the denominator or cos x
@@ -199,24 +204,28 @@ Q('f18q14', U3[3], 'medium',
   r"مشتقة الزاوية: $2\left(\dfrac{x}{2}\right)\cdot\dfrac12=\dfrac{x}{2}$" "\n"
   r"$f'(x)=5-6\cdot\left(-\sin\left(\left(\frac{x}{2}\right)^2\right)\right)\cdot\dfrac{x}{2}=5+3x\sin\left(\left(\frac{x}{2}\right)^2\right)$",
   truth=Dx(5*x-6*cos((x/2)**2)), tag='قاعدة السلسلة مع الاقترانات المثلثية'),
-# [l3h] E (expected; essays 2023-2025: the second derivative of a parametric curve), template 2026 #15: trig equations this time, x = 2 cos t, y = 4 sin t
-# at t = pi/6, one division (published: x = t^2 + 1, y = 2t^3; x = ln t, y = t^2); options = the value, d/dt(dy/dx) not divided by dx/dt (= -1 here,
-# so only the sign changes), y''(t)/x'(t) (dy/dt differentiated instead of dy/dx), (dy/dx)^2
+# [n23-14] NEW idea (not in papers 1-10; first form f23q14): the derivative of a logarithm with a VARIABLE base (change of base first, then the
+# chain rule on (ln u)^-1); source: 2008 book u3-l3 (the chain rule) with the change of base of logarithms, as f23q14; template 2026 #13 (f'(e),
+# one logarithm, ln in the options): here the base is 2x, not x itself: log_2x 3 = ln 3 (ln 2x)^-1 at x = e/2, where ln 2x = 1 and the inner
+# derivative (ln 2x)' = 2/(2x) = 1/x = 2/e -> -2 ln 3/e (f23q14: log_x 8 at x = 2); options = sign of the derivative of 1/u x the inner
+# derivative 1/x (right) or 1/(2x) (the factor 2 of 2x lost: -ln 3/e)
 Q('f18q15', U3[3], 'medium',
-  F(r"إذا كان: $x=«0»$ ، $y=«1»$ ، فإنّ $\dfrac{d^{2}y}{dx^{2}}$ عندما $t=\frac{\pi}{6}$ تساوي:", (r'2\cos t', 2*cos(t)), (r'4\sin t', 4*sin(t))),
-  [O('-8', -8), O('8', 8), O('2', 2), O('12', 12)],
-  r"$\dfrac{dy}{dx}=\dfrac{4\cos t}{-2\sin t}=-2\cot t$ ، و $\dfrac{d}{dt}\left(\dfrac{dy}{dx}\right)=2\csc^2t$" "\n"
-  r"$\dfrac{d^2y}{dx^2}=\dfrac{2\csc^2t}{-2\sin t}$ ، وعند $t=\frac{\pi}{6}$: $\dfrac{2(4)}{-1}=-8$",
-  truth=(diff(diff(4*sin(t), t)/diff(2*cos(t), t), t)/diff(2*cos(t), t)).subs(t, pi/6), tag='المشتقة الثانية للمعادلات الوسيطية'),
-# [9b2] 2024 #10: dy/dx of (2x)^x by logarithmic differentiation (use 1 of 2: the product rule after ln; published: x^(1/x^2), x^(3/x), x^(sin x),
-# x^(sqrt x), x^(ln x); x^(3x) is a unit-3 exam item, so no x^(kx) here; f11q16 has (ln x)^x), answer in x and y; options = factor y kept/forgotten x
-# the second term of the product rule, x(2/(2x)) = 1, kept or dropped (dropping it = the exponential rule used as if the base were constant)
+  r"إذا كان: $f(x)=\log_{2x}3\ ,\ x>\frac{1}{2}$ ، فإنّ $f'\left(\frac{e}{2}\right)$ هي:",
+  [O(r'-\frac{2\ln 3}{e}', -2*log(3)/E), O(r'\frac{2\ln 3}{e}', 2*log(3)/E), O(r'-\frac{\ln 3}{e}', -log(3)/E), O(r'\frac{\ln 3}{e}', log(3)/E)],
+  r"بتغيير الأساس: $f(x)=\dfrac{\ln3}{\ln2x}=\ln3\,(\ln2x)^{-1}$" "\n"
+  r"$f'(x)=-\ln3\,(\ln2x)^{-2}\cdot\dfrac{2}{2x}=-\dfrac{\ln3}{x(\ln2x)^2}$ ، و $\ln\left(2\cdot\frac e2\right)=\ln e=1$ ، إذن $f'\left(\frac e2\right)=-\dfrac{\ln3}{\frac e2}=-\dfrac{2\ln3}{e}$",
+  truth=diff(log(3)/log(2*x), x).subs(x, E/2), tag='مشتقة اللوغاريتم لأساس غير e'),
+# [n21-17] NEW idea (not in papers 1-10; first form f21q17): x given explicitly as a function of y, dy/dx at a point by differentiating both sides
+# with respect to x, i.e. the reciprocal of dx/dy; source: the implicit-differentiation lesson of the 2008 book (a relation solved for x), as f21q17;
+# template 2026 #16 (implicit slope at a point, unit-fraction options): here a LOGARITHMIC relation x = 3y + ln y at (3, 1): 1 = (3 + 1/y) dy/dx
+# -> 1/4 (f21q17: the cubic x = y^3 + 2y - 1 at (2, 1)); options = dy/dx vs its reciprocal dx/dy x y = 1 (right) or the x-coordinate 3 put
+# for y (3 + 1/3 = 10/3)
 Q('f18q16', U3[4], 'medium',
-  F(r"إذا كانت: $y=«0»\ ,\ x>0$ ، فإنّ $\dfrac{dy}{dx}$ هي:", (r'(2x)^{x}', (2*x)**x)),
-  [O(r'y\left(\ln(2x)+1\right)', y*(log(2*x)+1)), O(r'\ln(2x)+1', log(2*x)+1), O(r'y\ln(2x)', y*log(2*x)), O(r'\ln(2x)', log(2*x))],
-  r"$\ln y=x\ln(2x)$ ، فباشتقاق الطرفين: $\dfrac1y\dfrac{dy}{dx}=\ln(2x)+x\cdot\dfrac{2}{2x}=\ln(2x)+1$" "\n"
-  r"$\dfrac{dy}{dx}=y\left(\ln(2x)+1\right)$",
-  truth=y*diff(x*log(2*x), x), tag='الاشتقاق اللوغاريتمي'),
+  F(r"إذا كانت: $x=«0»\ ,\ y>0$ ، فإنّ $\dfrac{dy}{dx}$ عند النقطة $(3,\,1)$ هي:", (r'3y+\ln y', 3*y+log(y))),
+  [O(r'\frac{1}{4}', R(1, 4)), O('4', 4), O(r'\frac{3}{10}', R(3, 10)), O(r'\frac{10}{3}', R(10, 3))],
+  r"باشتقاق الطرفين بالنسبة إلى $x$: $1=3\dfrac{dy}{dx}+\dfrac1y\dfrac{dy}{dx}=\left(3+\dfrac1y\right)\dfrac{dy}{dx}$" "\n"
+  r"عند $(3,\,1)$ (أي $y=1$): $1=4\dfrac{dy}{dx} \Rightarrow \dfrac{dy}{dx}=\dfrac14$",
+  truth=imp(x-(3*y+log(y)), (3, 1)), tag='مشتقة علاقة x فيها بدلالة y'),
 # [l4i] E (expected; WB u3-l4 #12), template 2026 #16: d2y/dx2 of the hyperbola x^2 - y^2 = 3 at (2, 1) (published: the circles x^2 + y^2 = 5, 10; here a
 # MINUS, so y' = x/y and (y')^2 enters with a minus); options = list (the term (y')^2 dropped, its sign, the overall sign)
 Q('f18q17', U3[4], 'hard',
@@ -236,15 +245,17 @@ Q('f18q18', U3[5], 'medium',
   truth=diff(atan(H18_/15), H18_).subs(H18_, 20)*12,
   figure=figure('f18q18', fig_crane18(), 3.2, 3.0), tag='معدلات مرتبطة: معدل تغير زاوية'),
 # ---------------- unit 4
-# [11o] 2026 #24: smaller angle between two numbers in the fourth and second quadrants (use 1 of 2; the difference of the arguments 2 pi/3 - (-pi/4) = 11 pi/12
-# is below pi; the published Q2-Q4 pairs use the arguments (2 pi/3, -pi/6) and (3 pi/4, -pi/6)); options = the sizes subtracted (2 pi/3 - pi/4),
-# Arg z2 taken as tan^-1(-sqrt3) = -pi/3 without the quadrant correction (pi/12), the larger angle 2 pi - 11 pi/12 (Arg z1 written 7 pi/4)
-Q('f18q19', U4[1], 'medium',
-  r"إذا كان: $z_1=2-2i$ ، $z_2=-\sqrt{3}+3i$ ، فإنّ قياس الزاوية الصغرى المحصورة بين $z_1$ و $z_2$ هو:",
-  [O(r'\frac{11\pi}{12}', 11*P/12), O(r'\frac{5\pi}{12}', 5*P/12), O(r'\frac{\pi}{12}', P/12), O(r'\frac{13\pi}{12}', 13*P/12)],
-  r"$\text{Arg}(z_1)=-\frac{\pi}{4}$ (الربع الرابع) ، $\text{Arg}(z_2)=\pi-\frac{\pi}{3}=\frac{2\pi}{3}$ (الربع الثاني)" "\n"
-  r"الزاوية الصغرى: $\frac{2\pi}{3}-\left(-\frac{\pi}{4}\right)=\frac{11\pi}{12}$ (وهي أقل من $\pi$)",
-  truth=smaller_angle(2-2*I, -sqrt(3)+3*I), tag='الزاوية بين عددين مركبين', lead=NOTE_I(19, 25)),
+# [n23-19] NEW idea (not in papers 1-10; first form f23q19): the solutions of a real quadratic with a negative discriminant; source: book u4-l1
+# (solving quadratics in the complex numbers), as f23q19; template 2026 #23 (the reverse: the equation from a complex root): here a leading
+# coefficient 4 and the equation set to zero, 4x^2 - 4x + 5 = 0 -> (4 +- 8i)/8 = 1/2 +- i, a fractional real part (f23q19: x^2 + 34 = 6x ->
+# 3 +- 5i with a = 1); options = sign of the real part (b used for -b) x the denominator 2a = 8 (right) or 2 (a forgotten: 2 +- 4i)
+Q('f18q19', U4[1], 'easy',
+  F(r"حلول المعادلة: $«0»=0$ هي:", (r'4x^{2}-4x+5', 4*x**2-4*x+5)),
+  [O(st(r'\frac{1}{2}+i', r'\frac{1}{2}-i'), S_(R(1, 2)+I, R(1, 2)-I), 'set'), O(st(r'-\frac{1}{2}+i', r'-\frac{1}{2}-i'), S_(-R(1, 2)+I, -R(1, 2)-I), 'set'),
+   O(st('2+4i', '2-4i'), S_(2+4*I, 2-4*I), 'set'), O(st('-2+4i', '-2-4i'), S_(-2+4*I, -2-4*I), 'set')],
+  r"المميّز: $(-4)^2-4(4)(5)=16-80=-64$ ، و $\sqrt{-64}=8i$" "\n"
+  r"$x=\dfrac{4\pm8i}{2(4)}=\dfrac{4\pm8i}{8}=\dfrac12\pm i$",
+  truth=lambda: FiniteSet(*solve(4*x**2-4*x+5, x)), tag='حل معادلة تربيعية في الأعداد المركبة', lead=NOTE_I(19, 25)),
 # [11f] 2024s #22: r(cos t + i sin t) with a quadrantal t -> standard form, here the negative angle -3 pi/2 (sin(-3 pi/2) = +1; published: pi, 3 pi/2,
 # -pi/2); options = imaginary vs real axis (cos and sin values swapped) x sign (sin(-3 pi/2) taken as -1, as sin(3 pi/2))
 Q('f18q20', U4[1], 'easy',
@@ -275,13 +286,18 @@ Q('f18q23', U4[2], 'medium',
   r"$z=-25+25bi+bi-b^2i^2=(b^2-25)+26bi$" "\n" r"تخيلي بحت: $b^2-25=0$ ، إذن $b=\pm5$ (والجزء التخيلي $26b\ne0$)",
   truth=lambda: FiniteSet(*[r_ for r_ in solve(re(expand((-25+X*I)*(1-X*I))), X) if im(expand((-25+X*I)*(1-X*I))).subs(X, r_) != 0]),
   tag='قيمة ثابت تجعل العدد حقيقيًا أو تخيليًا'),
-# [12c] 2023 #23: a - 3i is a square root of 16 - 30i -> a (the given part with a MINUS; published: a + 6i of -35 - 12i, a + 5i of -21 - 20i, 3 + bi of 5 - 12i);
-# options = sign (a^2 = 25 alone gives +-5) x the 2 of the middle term 2(a)(-3i) kept or forgotten (5 vs 10)
+# [n23-24] NEW idea (not in papers 1-10; first form f23q24): the multiplicative inverse 1/z of a number in trig form (1 = cos 0 + i sin 0: divide
+# the moduli, subtract the arguments); source: book u4-l2 (division in trig form), as f23q24; template 2023 #22 (a quotient in trig form) with the
+# "minus" form of 2024 #23: here z = 3(cos 3pi/10 - i sin 3pi/10) = 3(cos(-3pi/10) + i sin(-3pi/10)), so 1/z = (1/3)(cos 3pi/10 + i sin 3pi/10) has
+# a POSITIVE angle (f23q24: 4(cos 2pi/7 + i sin 2pi/7) -> the angle -2pi/7); options = modulus 1/3 or 3 (1/z confused with conj z) x the angle
+# 3pi/10 (right) or -3pi/10 (the printed angle negated, the minus of the form ignored)
 Q('f18q24', U4[2], 'medium',
-  r"إذا كان: $a-3i$ هو أحد الجذرين التربيعيين للعدد المركّب $16-30i$ ، فإنّ قيمة الثابت الحقيقي $a$ هي:",
-  [O('5', 5), O('-5', -5), O('10', 10), O('-10', -10)],
-  r"$(a-3i)^2=a^2-6ai+9i^2=(a^2-9)-6ai=16-30i$" "\n" r"الجزء التخيلي: $-6a=-30$ ، إذن $a=5$ (ويتحقّق الجزء الحقيقي: $25-9=16$)",
-  truth=lambda: [r_ for r_ in solve(im(expand((X-3*I)**2))+30, X) if expand((r_-3*I)**2) == 16-30*I][0], tag='الجذور التربيعية للعدد المركب'),
+  r"إذا كان: $z=3\left(\cos\frac{3\pi}{10}-i\sin\frac{3\pi}{10}\right)$ ، فإنّ الصورة المثلثية للعدد $\dfrac{1}{z}$ هي:",
+  [O(trig(r'\frac{1}{3}', r'\frac{3\pi}{10}'), R(1, 3)*(cos(3*P/10)+I*sin(3*P/10))), O(trig(r'\frac{1}{3}', r'-\frac{3\pi}{10}'), R(1, 3)*(cos(-3*P/10)+I*sin(-3*P/10))),
+   O(trig('3', r'\frac{3\pi}{10}'), 3*(cos(3*P/10)+I*sin(3*P/10))), O(trig('3', r'-\frac{3\pi}{10}'), 3*(cos(-3*P/10)+I*sin(-3*P/10)))],
+  r"$\cos\theta-i\sin\theta=\cos(-\theta)+i\sin(-\theta)$ ، إذن $z=3\left(\cos\left(-\frac{3\pi}{10}\right)+i\sin\left(-\frac{3\pi}{10}\right)\right)$" "\n"
+  r"$\dfrac1z=\dfrac{\cos0+i\sin0}{z}=\dfrac13\left(\cos\left(0+\frac{3\pi}{10}\right)+i\sin\left(0+\frac{3\pi}{10}\right)\right)=\dfrac13\left(\cos\frac{3\pi}{10}+i\sin\frac{3\pi}{10}\right)$",
+  truth=1/(3*(cos(3*P/10)-I*sin(3*P/10))), tag='الضرب والقسمة بالصورة المثلثية'),
 # [l3i] E (expected), template 2023 #24 (an extreme on a circle): the GREATEST |z| on |z + 8 - 6i| = 3 (published: the least |z| on |z - 5 + 12i| = 4);
 # options = |c| - r (the least), |c| alone (the distance to the centre), |c| + 2r (the diameter added instead of the radius)
 IndexQ('f18q25', U4[3], 'medium',

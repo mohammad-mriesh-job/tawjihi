@@ -1,6 +1,9 @@
-"""Ten full-year mock papers in the format of the ministry paper of 2 July 2026: 50 multiple-choice items in 3 hours,
+"""Thirty full-year mock papers in the format of the ministry paper of 2 July 2026: 50 multiple-choice items in 3 hours,
 both semesters in one paper. Per paper: U1 items 1-3, U2 4-8, U3 9-18, U4 19-25 (fy_p<k>_a.py) and U5 26-37, U6 38-45,
-U7 46-50 (fy_p<k>_b.py), lesson by lesson inside each unit. Every item names its model in the comment above it.
+U7 46-50 (fy_p<k>_b.py), written lesson by lesson inside each unit and printed with the lessons of U1-U6 mixed,
+U7 in order, as in the ministry paper (qb.printed_paper, since 2026-12-04). Every item names its model in the comment above it.
+Papers 21-30 (2026-12-04: ideas the first twenty did not ask) were written in four parts each, fy_p<k>_a1.py (U1, U2, U4),
+_a2.py (U3), _b1.py (U5), _b2.py (U6, U7), joined by fy_p<k>_a.py / fy_p<k>_b.py; their new ideas are marked [n<k>-<item>].
 New papers are appended after the existing ones (the seeded answer positions are consumed paper by paper)."""
 import os
 from importlib import import_module
@@ -8,7 +11,7 @@ from qb import build_mock
 
 ONLY = [int(n_) for n_ in os.environ.get('FY_PAPERS', '').split(',') if n_]      # development: build some papers only
 papers = []
-for n_ in ONLY or range(1, 21):
+for n_ in ONLY or range(1, 31):
     qs_ = getattr(import_module(f'fy_p{n_}_a'), f'A{n_}') + getattr(import_module(f'fy_p{n_}_b'), f'B{n_}')
     assert [q_.id for q_ in qs_] == [f'f{n_}q{i_}' for i_ in range(1, 51)], f'paper {n_}: ids must be f{n_}q1..f{n_}q50 in order'
     papers.append(dict(id=f'fy-m{n_}', model=n_, title=f'النموذج ({n_})', minutes=180, questions=qs_))
@@ -72,6 +75,32 @@ NEW_PATTERNS = {
   'الاشتقاق الضمني': ['المشتقة بالاشتقاق الضمني'],
 }
 for sk_, pts_ in NEW_PATTERNS.items():
+    SKILLS[sk_] = SKILLS[sk_] + pts_
+# pattern names first used by papers 21-30
+NEW_PATTERNS_21 = {
+  'حل المعادلات المثلثية': ['معادلة مثلثية ليس لها حلّ', 'معادلة باستعمال تحويل المجموع إلى ضرب', 'معادلة مثلثية بإخراج عامل مشترك'],
+  'المماس والعمودي': ['ثابتان من مماس معلوم', 'مماس يمرّ بنقطة الأصل', 'زاوية ميل المماس'],
+  'الاشتقاق الضمني': ['مشتقة علاقة x فيها بدلالة y', 'إيجاد ثابت بالاشتقاق الضمني'],
+  'المعادلات التفاضلية': ['المعادلات التفاضلية: تطبيق على الحركة', 'المعادلات التفاضلية: التحقق من الحل'],
+  'تكامل الاقترانات الخاصة': ['تكامل باستعمال تحويل الضرب إلى مجموع'],
+  'الضرب القياسي والزوايا': ['الضرب القياسي بمعلومية المقدارين والزاوية', 'تحديد الزاوية القائمة في مثلث من رؤوسه', 'الزاوية بين متجهين من شكل ثلاثي الأبعاد'],
+  'التوزيع الطبيعي': ['التوزيع الطبيعي: مقارنة منحنيين', 'التوزيع الطبيعي: القيمة المعيارية والمقارنة', 'التوزيع الطبيعي: العدد المتوقع من الجدول', 'التوزيع الطبيعي: المقارنة بالقيم المعيارية'],
+  'تطبيقات الحركة': ['الحركة: السرعة المتجهة من التسارع'],
+  'المساحات والحجوم': ['الحجوم الدورانية: حجم الكرة', 'الحجوم الدورانية: إيجاد ثابت', 'الحجوم الدورانية حول المحور x'],
+  'نظريتا الباقي والعوامل وإيجاد الثوابت': ['نظرية الباقي: تساوي باقيين'],
+  'العمليات والجذور والمعادلات المركبة': ['حل معادلة تربيعية في الأعداد المركبة', 'معادلة خطية في العدد المركب'],
+  'المستقيمات في الفضاء': ['نقطة على مستقيم على بعد معلوم', 'المعادلات الوسيطية للمستقيم', 'المستقيم نفسه بمعادلة متجهة أخرى'],
+  'التوزيع الهندسي وتوزيع ذي الحدين': ['تمييز تجربة ذات الحدين', 'تحديد توزيع المتغير العشوائي ومعلمتيه', 'توزيع ذي الحدين: p من احتمال معلوم'],
+  'الصورة القياسية والقوى والمرافق': ['مجموع قوى متتالية للعدد i'],
+  'المعدلات المرتبطة': ['معدلات مرتبطة: حوض مقطعه مثلث', 'معدلات مرتبطة: الظل وتشابه المثلثات'],
+  'التكامل المحدود وإيجاد الثوابت': ['التكامل المحدود: مساحة جزء من دائرة'],
+  'المتجهات: المقدار والوحدة والنقاط': ['نقطة على محور متساوية البعد عن نقطتين', 'المسافة بين نقطتين: نوع المثلث'],
+  'ضعف الزاوية ونصفها وتقليص القوة': ['متطابقة ضعف الزاوية بدلالة الظل', 'ثلاثة أمثال الزاوية بمعلومية نسبة', 'مجموع القوى الرابعة بمعلومية ضعف الزاوية'],
+  'قاعدة السلسلة والتطبيقات الحياتية': ['قاعدة السلسلة بمعلومية قاعدة المشتقة'],
+  'التعامد والمسقط والبعد': ['متجه يعامد متجهين معلومين'],
+  'المتطابقات الأساسية والتبسيط': ['قيمة مقدار مثلثي بمعلومية الظل'],
+}
+for sk_, pts_ in NEW_PATTERNS_21.items():
     SKILLS[sk_] = SKILLS[sk_] + pts_
 PATTERN_TO_SKILL = {pt: sk for sk, pts in SKILLS.items() for pt in pts}
 assert len(PATTERN_TO_SKILL) == sum(len(v_) for v_ in SKILLS.values())

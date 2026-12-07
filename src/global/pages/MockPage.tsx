@@ -671,6 +671,7 @@ export default function MockPage() {
       answers: paper.questions.map(() => null),
       answeredAt: paper.questions.map(() => null),
       announced: [],
+      mixed: true,
     };
     raw.set(key.session(paperId), s);
     setSession(s);

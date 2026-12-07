@@ -14,8 +14,29 @@ k18 = Symbol('k', positive=True)
 mu18 = Symbol('mu', positive=True)
 pp18 = Symbol('p', positive=True)
 n18, c18, s18 = Symbol('n'), Symbol('c'), Symbol('s')
-pw30_18 = [(0, -2), (1, -2), (2, 0), (3, 2), (5, 2), (6, 0), (7, -2)]   # item 30: below, above, below the x-axis
+c30_18 = Symbol('c')                                                    # item 30: a sample f(x) = 3 + c x^2 (f(0) = 3), c from the given integral
 rate32_18 = -R(2, 5)*exp(-R(2, 5)*t)/(1 + exp(-R(2, 5)*t))**2
+TZ42_18 = plane_pts((0, 0), (3.6, 0), (0.9, 1.9), {'A': 0, 'B': va, 'C': vb + va/2, 'D': vb, 'N': vb + va/4})   # item 42: AB = 2 DC, N the midpoint of DC
+
+
+def fig_pow35_18(fig, ax):
+    """item 35: the increasing curve f(x) = 2^x crossing the y-axis (arrowheads at both ends), the region under it from x = 0 to x = a
+    shaded; a is drawn schematically and only 0 and a are marked, so the figure does not give the answer away"""
+    axes_style(ax, (-1.9, 2.7), (-0.45, 6.6), grid=False)
+    xs = np.linspace(-1.75, 2.55, 400)
+    ys = 2.0**xs
+    ax.plot(xs, ys, color='#1f5fbf', lw=1.8)
+    for i_, j_ in ((5, 0), (-6, -1)):
+        ax.annotate('', xy=(xs[j_], ys[j_]), xytext=(xs[i_], ys[i_]),
+                    arrowprops=dict(arrowstyle='-|>', color='#1f5fbf', lw=1.4, mutation_scale=12))
+    a_ = 1.7
+    xr = np.linspace(0, a_, 200)
+    ax.fill_between(xr, 2.0**xr, 0*xr, color='#9cc3ef', alpha=0.85)
+    ax.plot([a_, a_], [0, 2.0**a_], color='#444', lw=1)
+    ax.set_xticks([a_]); ax.set_xticklabels(['$a$'])
+    ax.set_yticks([])
+    ax.text(-0.08, -0.12, '$0$', ha='right', va='top', fontsize=11)
+    ax.text(-1.75, 2.3, r'$f(x)=2^{x}$', color='#1f5fbf', fontsize=12)
 
 B18 = [
 # ---------------- unit 5
@@ -61,18 +82,18 @@ Q('f18q29', U5[1], 'medium',
   r"$v=0$ عندما $\sin(\pi t)=0$ ، أي عند $t=1$ داخل الفترة، و $\displaystyle\int\pi\sin(\pi t)\,dt=-\cos(\pi t)$" "\n"
   r"المسافة: $\displaystyle\left|\int_0^1v\,dt\right|+\left|\int_1^2v\,dt\right|=|1+1|+|-1-1|=2+2=4$",
   truth=num(Integral(Abs(pi*sin(pi*t)), (t, 0, 2))), tag='الحركة: المسافة الكلية من السرعة'),
-# [o4] E (old curriculum: 2022s #3, 2021s #16: the integral of f and of |f| from a piecewise-linear graph; 2023o #8),
-# template 2024 #4: the published two ask the signed integral, so here the AREA between the graph and the x-axis on
-# [0, 7] (parts below, above and below the axis: 3, 6 and 1); options = the area (10), the signed integral (6 - 4 = 2),
-# the part above the axis only (6), the parts below it only (4)
-Q('f18q30', U5[1], 'medium',
-  r"معتمدًا على الشكل الآتي الذي يُمثّل منحنى الاقتران $f$ في الفترة $[0,\,7]$ ، فإنّ مساحة المنطقة المحصورة بين منحنى الاقتران $f$ والمحور $x$ والمستقيمين: $x=0\ ,\ x=7$ (بالوحدات المربعة) هي:",
-  [O('10', 10), O('2', 2), O('6', 6), O('4', 4)],
-  r"تحت المحور $x$: على $[0,\,2]$ مستطيل ومثلث مساحتهما $2+1=3$ ، وعلى $[6,\,7]$ مثلث مساحته $1$" "\n"
-  r"فوق المحور $x$: على $[2,\,6]$ شبه منحرف مساحته $1+4+1=6$ ، والمساحة الكلية $3+6+1=10$",
-  truth=pw_integral(pw30_18, 0, 7, absolute=True),
-  figure=figure('f18q30', pw_graph(pw30_18, (-0.6, 7.8), (-2.8, 2.9), range(0, 8), (-2, -1, 1, 2), (3.3, 2.3)), 3.9, 2.9),
-  tag='التكامل المحدود: اقتران متعدد القاعدة'),
+# [n28-30] NEW idea (not in papers 1-10; first form f28q30): the fundamental theorem alone with given values of f, the integral of f'(x)
+# from a to b is f(b) - f(a), inside a combination f'(x) + m; source: the 2008 book (the definite integral, the fundamental theorem) and the
+# old-curriculum items with given values, as f28q30; template 2023s #11 (an integral from given values of f): here the REVERSE question, the
+# integral and f(0) = 3 given and f(4) asked: (f(4) - 3) + 4 = 9 -> f(4) = 8 (f28q30: the value of the integral of 2f'(x) - 3 from f(1), f(4));
+# options = 2x2 grid: f(4) - f(0) or the reversed f(0) - f(4) (-2) x the constant 1 integrated (4) or left as 1 (11)
+Q('f18q30', U5[1], 'easy',
+  r"إذا كان: $f(0)=3$ ، و $\displaystyle\int_{0}^{4}\big(f'(x)+1\big)\,dx=9$ ، حيث $f'$ اقتران متصل، فإنّ قيمة $f(4)$ هي:",
+  [O('8', 8), O('-2', -2), O('11', 11), O('-5', -5)],
+  r"$\displaystyle\int_0^4\big(f'(x)+1\big)\,dx=\big[f(x)\big]_0^4+\big[x\big]_0^4=\big(f(4)-f(0)\big)+4$" "\n"
+  r"$f(4)-3+4=9 \Rightarrow f(4)=8$",
+  truth=lambda: (lambda c_: (3 + c_*x**2).subs(x, 4))(solve(ig(diff(3 + c30_18*x**2, x) + 1, (x, 0, 4)) - 9, c30_18)[0]),
+  tag='خصائص التكامل المحدود'),
 # [l1] 2023 #7: (ln x)^4 / x -> (1/5)(ln x)^5 by u = ln x; every power 2-6 is published with ln x, so here ln 5x:
 # (ln 5x)^3 / x (u = ln 5x, du = dx/x: the 5 cancels in the derivative); options = 2x2 grid: divided by the new power 4
 # or by the old one 3 x the 5 kept out of du or divided (du taken as 5 dx/x)
@@ -114,16 +135,19 @@ Q('f18q34', U5[4], 'medium',
   r"بالأجزاء: $u=x$ ، $dv=e^{4x}dx \Rightarrow v=\dfrac{e^{4x}}{4}$: $\displaystyle\int xe^{4x}dx=\frac{xe^{4x}}{4}-\frac{e^{4x}}{16}$" "\n"
   r"$\left[\dfrac{xe^{4x}}{4}-\dfrac{e^{4x}}{16}\right]_0^1=\left(\dfrac{e^4}{4}-\dfrac{e^4}{16}\right)-\left(0-\dfrac{1}{16}\right)=\dfrac{3e^4+1}{16}$",
   truth=ig(x*exp(4*x), (x, 0, 1)), tag='التكامل المحدود بالأجزاء'),
-# [a1] 2026r #6: the shaded area under k/x from 1 to a (figure) equals m -> a; second use (the figure; f16q35 is 1/(2x),
-# stem only): 10/x and 50 -> ln a = 5 (published coefficients 2-9 and 1/2; published ratios m/k: 2, 3, 4, 6); options =
-# powers of e: the coefficient as the exponent (e^10), ln 1 taken as 1 (10(ln a - 1) = 50: e^6), the area as the exponent
-Q('f18q35', U5[5], 'easy',
-  F(r"يُبيّن التمثيل البياني الآتي مُنحنى الاقتران: $f(x)=«0»\ ,\ x\neq 0$ . إذا كانت مساحة المنطقة المُظلَّلة هي $50$ وحدة مربعة، فإنّ قيمة الثابت $a$ هي:", (r'\frac{10}{x}', 10/x)),
-  [O(r'e^{5}', E**5), O(r'e^{10}', E**10), O(r'e^{6}', E**6), O(r'e^{50}', E**50)],
-  r"$\displaystyle\int_1^a\frac{10}{x}\,dx=10\big[\ln x\big]_1^a=10\ln a-10\ln1=10\ln a$" "\n"
-  r"$10\ln a=50 \Rightarrow \ln a=5 \Rightarrow a=e^5$",
-  truth=lambda: solve(ig(10/x, (x, 1, ap18)) - 50, ap18)[0],
-  figure=figure('f18q35', kx_fig(10/x, 1, 4.6, (-0.5, 6.4), (-1.3, 11.6), {0: '$0$', 1: '$1$', 4.6: '$a$'}, (2.1, 5.7, r'$f(x)=\frac{10}{x}$')), 3.8, 2.8),
+# [n21-36] NEW idea (not in papers 1-10; first form f21q36): an unknown limit from an area under an exponential curve (papers 1-20 ask
+# it only for k/x and k/(x + c)); source: old-curriculum candidates (semester-2 ANALYSIS section 10, sources 3: an unknown limit from an
+# area), as f21q36; template 2026 #35 / 2026r #6 (the shaded area under 4/x from 1 to a equals 12 -> a = e^3; the figure): here a base
+# OTHER than e, the shaded area under 2^x from 0 to a equals 7/ln 2 -> (2^a - 1)/ln 2 = 7/ln 2 -> 2^a = 8 -> a = 3 (f21q36: e^(2x), area 4,
+# stem only; 3/ln 2 avoided: it is the integral of 2^x on [0, 2] inside u5e6q10); options = 2x2 grid: the lower value 2^0 = 1 subtracted or
+# forgotten (2^a = 7: ln 7/ln 2) x 2^a = 8 solved in base 2 or with ln as if the base were e (ln 8; both: ln 7)
+Q('f18q35', U5[5], 'medium',
+  F(r"يُبيّن الشكل الآتي مُنحنى الاقتران: $f(x)=«0»$ . إذا كانت مساحة المنطقة المُظلَّلة تساوي $\frac{7}{\ln 2}$ وحدة مربعة، حيث $a>0$ ، فإنّ قيمة الثابت $a$ هي:", (r'2^{x}', 2**x)),
+  [O('3', 3), O(r'\ln 8', log(8)), O(r'\frac{\ln 7}{\ln 2}', log(7)/log(2)), O(r'\ln 7', log(7))],
+  r"$\displaystyle\int_0^a2^x\,dx=\left[\frac{2^x}{\ln2}\right]_0^a=\frac{2^a}{\ln2}-\frac{2^0}{\ln2}=\frac{2^a-1}{\ln2}$" "\n"
+  r"$\dfrac{2^a-1}{\ln2}=\dfrac{7}{\ln2} \Rightarrow 2^a-1=7 \Rightarrow 2^a=8=2^3 \Rightarrow a=3$",
+  truth=lambda: solve(ig(2**x, (x, 0, ap18)) - 7/log(2), ap18)[0],
+  figure=figure('f18q35', fig_pow35_18, 3.8, 2.8),
   tag='المساحة: إيجاد ثابت'),
 # [a2] 2024s #8: the area under k/(x + 3) on [0, 9] equals ln 16 -> k = 2 (the rule printed on the figure only); use 1:
 # k/(x + 16) on [0, 16] and ln 8 -> k ln 2 = 3 ln 2 (the ratio 32 : 16 = 2; published ratios 3, 4, 5, 9 and divisors
@@ -185,17 +209,23 @@ Q('f18q41', U6[1], 'medium',
   r"من الشكل: $E(6,\,0,\,0)$ (على المحور $x$ تحت $A$)" "\n"
   r"منتصف $\overline{BE}$: $\left(\dfrac{6+6}{2},\ \dfrac{2+0}{2},\ \dfrac{4+0}{2}\right)=(6,\,1,\,2)$",
   truth=T3((V(6, 2, 4) + V(6, 0, 0))/2), figure=figure('f18q41', iso_box(6, 2, 4), 3.6, 3.2), tag='المتجهات من شكل ثلاثي الأبعاد'),
-# [v15] E (expected: showing that three points are collinear, essays 2023-2025), template 2026 #42: three points given
-# and the unknown is the FIRST coordinate of the third point (f8q42: the second); DE = <2, -1, 2>, DF = <n - 1, -4, 8>,
-# the second component gives the ratio 4; options as 2026 #42: the right value (9), the constant moved with the wrong
-# sign (7), the ratio forgotten (DF = DE: 3), n - 1 matched with the neighbouring component -4 (-3)
+# [n21-39] NEW idea (not in papers 1-10; first form f21q39): vectors in a TRAPEZIUM, the parallel sides in a given ratio (parallel vectors
+# in the same direction are multiples of each other); source: the 2008 book (vectors in geometric figures, parallel vectors) and its
+# exercises on trapezia, as f21q39; template 2024 #14 (triangle OAB, D the midpoint of AB -> OD = (1/2)(a + b)): here the LONGER side is
+# AB = 2 DC, so DC = (1/2)a, and N is the midpoint of the parallel side DC (not of a leg): AN = AD + DN = b + (1/2)(1/2)a = (1/4)a + b
+# (f21q39: DC = 3 AB, M the midpoint of the leg BC); options = 2x2 grid: DC = (1/2)a or the ratio inverted (DC = 2a) x DN halved or
+# DN taken as the whole DC ((1/2)a + b; both: 2a + b; inverted and halved: a + b)
 Q('f18q42', U6[1], 'medium',
-  r"إذا كانت: $D(1,\,3,\,-2)$ ، $E(3,\,2,\,0)$ ، $F(n,\,-1,\,6)$ ثلاث نقاط في الفضاء، فإنّ قيمة $n$ التي تجعل النقاط $D,\ E,\ F$ تقع على استقامة واحدة هي:",
-  [O('9', 9), O('7', 7), O('3', 3), O('-3', -3)],
-  r"$\overrightarrow{DE}=\langle 2,\,-1,\,2\rangle$ ، $\overrightarrow{DF}=\langle n-1,\,-4,\,8\rangle$ ، و $\overrightarrow{DF}=k\,\overrightarrow{DE}$: من المركبة الثانية $-4=-k \Rightarrow k=4$" "\n"
-  r"(والثالثة $8=2\times4$ ✔) ، و $n-1=2k=8 \Rightarrow n=9$",
-  truth=lambda: solve(list((V(n18, -1, 6) - V(1, 3, -2)).cross(V(3, 2, 0) - V(1, 3, -2))), n18)[n18],
-  tag='النقاط على استقامة واحدة'),
+  r"في الشكل الآتي $ABCD$ شبه منحرف، فيه: $\overline{AB}\parallel\overline{DC}$ ، و $AB=2DC$. إذا كان: $\overrightarrow{AB}=\vec{\mathbf{a}}$ ، $\overrightarrow{AD}=\vec{\mathbf{b}}$ ، وكانت $N$ نقطة منتصف $\overline{DC}$ ، فإنّ $\overrightarrow{AN}$ بدلالة $\vec{\mathbf{a}}$ و $\vec{\mathbf{b}}$ هو:",
+  [vopt(va/4 + vb), vopt(va + vb), vopt(va/2 + vb), vopt(2*va + vb)],
+  r"$\overrightarrow{DC}$ يوازي $\overrightarrow{AB}$ وفي اتجاهه وطوله نصف طوله، فإنّ $\overrightarrow{DC}=\dfrac12\vec{\mathbf{a}}$" "\n"
+  r"$N$ منتصف $\overline{DC}$: $\overrightarrow{DN}=\dfrac12\overrightarrow{DC}=\dfrac14\vec{\mathbf{a}}$ ، و $\overrightarrow{AN}=\overrightarrow{AD}+\overrightarrow{DN}=\vec{\mathbf{b}}+\dfrac14\vec{\mathbf{a}}$",
+  truth=(lambda D_, C_: (D_ + C_)/2)(vb, vb + va/2),
+  figure=figure('f18q42', poly_fig(TZ42_18, [('B', 'C'), ('D', 'C')],
+                                   [('A', 'B', r'$\vec{\mathbf{a}}$', (-0.1, -0.36)), ('A', 'D', r'$\vec{\mathbf{b}}$', (-0.44, 0.0))],
+                                   {'A': (-0.26, -0.12), 'B': (0.06, -0.12), 'C': (0.06, 0.06), 'D': (-0.26, 0.06), 'N': (-0.08, 0.1)},
+                                   dashed=[('A', 'N')]), 3.6, 2.4),
+  tag='المتجهات في الأشكال الهندسية والنسبة'),
 # [L8] E (expected; essays: the point of intersection of two lines), template 2024 #19 (one coordinate equation gives the
 # parameter at once): here l1 has a zero x-component (f10q43: l2 with a zero z-component), so x = 3 on it and 1 + s = 3
 # gives s = 2 at once; options = 2x2 grid: s = 2 or the sign slip s = 4 (1 moved without its sign changed) x put in l2
@@ -237,16 +267,19 @@ Q('f18q46', U7[1], 'easy',
   truth=geo(R(1, 3), 3),
   figure=figure('f18q46', spinner_fig([str(i_) for i_ in range(1, 7)], pointer_deg=200), 2.6, 2.6),
   tag='التوزيع الهندسي: تجربة حتى أول نجاح'),
-# [G4] 2026 #46: a ratio of two geometric probabilities -> E(X); second use: P(X = 5)/P(X = 8) = 512/343 (three apart,
-# (1 - p)^3 = 343/512, 1 - p = 7/8, p = 1/8 (the sets of 1 - p = 5/8 and 7/10 are u7e8q6's and f2q46's); published 1 - p: 5/6, 4/5, 5/7, 3/7, 9/10, 3/4, 3/5, 2/3, 6/7 and the
-# pairs (4, 7), (5, 7), (1, 4), (2, 5), (3, 5), (2, 4), (6, 3)); options = 1/p, p, 1 - p, 1/(1 - p)
+# [n22-47] NEW idea (not in papers 1-10; first form f22q47): the number of trials n of a binomial variable from a given P(X = 0) = (1 - p)^n,
+# then E(X); source: the 2008 book (binomial distribution, exercises) and the unit bank's idea (u7e3q4), as f22q47; template 2024 #22 (a
+# parameter from a condition on the probabilities, then the mean): here in a context with decimals, parcels delivered the same day with
+# p = 0.7 and P(none of the n) = 0.3^n = 0.027 -> n = 3 -> E(X) = 2.1 (f22q47: B(n, 1/4) and 81/256, no context); options = the list
+# of f22q47: np (right), n(1 - p) (p and 1 - p swapped: 0.9), n itself (3), np(1 - p) (the variance: 0.63)
 Q('f18q47', U7[1], 'medium',
-  r"إذا كان: $X\sim Geo(p)$ ، وكان: $\dfrac{P(X=5)}{P(X=8)}=\dfrac{512}{343}$ ، فإنّ التوقّع للمتغيّر العشوائي $X$ هو:",
-  [O('8', 8), O(r'\frac{1}{8}', R(1, 8)), O(r'\frac{7}{8}', R(7, 8)), O(r'\frac{8}{7}', R(8, 7))],
-  r"$\dfrac{P(X=5)}{P(X=8)}=\dfrac{(1-p)^4p}{(1-p)^7p}=\dfrac{1}{(1-p)^3}=\dfrac{512}{343} \Rightarrow (1-p)^3=\dfrac{343}{512} \Rightarrow 1-p=\dfrac78 \Rightarrow p=\dfrac18$" "\n"
-  r"$E(X)=\dfrac1p=8$",
-  truth=lambda: 1/[s_ for s_ in solve(Eq(geo(pp18, 5)/geo(pp18, 8), R(512, 343)), pp18) if s_.is_real and 0 < s_ < 1][0],
-  tag='التوزيع الهندسي: نسبة احتمالين والتوقع'),
+  r"تُوصِل شركةٌ طرودًا، واحتمال أن يُسلَّم الطرد في اليوم نفسه $0.7$ بشكل مستقل عن غيره. إذا أرسلت الشركة $n$ من الطرود، وكان احتمال ألّا يُسلَّم أيٌّ منها في اليوم نفسه $0.027$ ، فإنّ العدد المتوقَّع للطرود التي تُسلَّم في اليوم نفسه هو:",
+  [D('2.1'), D('0.9'), O('3', 3), D('0.63')],
+  r"$X$: عدد الطرود التي تُسلَّم في اليوم نفسه، و $X\sim B(n,\,0.7)$" "\n"
+  r"$P(X=0)=\binom n0(0.7)^0(0.3)^n=(0.3)^n=0.027=(0.3)^3 \Rightarrow n=3$" "\n"
+  r"$E(X)=np=3\times0.7=2.1$",
+  truth=(lambda n_: n_*R(7, 10))(next(k_ for k_ in range(1, 40) if R(3, 10)**k_ == R(27, 1000))),
+  tag='توزيع ذي الحدين: التوقع والتباين'),
 # [B4] 2024 #22: X ~ B(4, p), P(X = 1) = P(X = 2) -> p = 0.4, then the VARIANCE (0.96; options 0.4, 1.6, 0.96, 2.4); use 5
 # (form 5), asked as the model asks it (f5q48 asked E(X)); the pair (1, 2) is in u7e4q5 and n5q27 and (0, 1) in f5q48,
 # so here P(X = 2) = P(X = 3) with B(8, p): 28 q = 56 p -> p = 1/3; options = the model's list: npq, p, np, nq

@@ -10,15 +10,56 @@ from fy_helpers import *
 import numpy as np
 
 al13 = Symbol('alpha')
-pq13 = Symbol('p')
-Nf13 = Function('N')
-N37_13 = dsolve(Eq(Nf13(t).diff(t), Nf13(t)*(3 - t)), Nf13(t), ics={Nf13(0): 50}).rhs
-f32_13 = interpolate([(1, 7), (2, 1), (4, 12), (7, 2)], x)         # item 32: any f with these values (only f(4), f(7) matter)
+k13 = Symbol('k13', positive=True)                                  # item 36: the unknown limit k
+kk13 = Symbol('kk13')                                               # item 37: the rate constant k
+mq13 = Symbol('mq13', real=True)                                    # item 44: the constant m
+aq13 = Symbol('aq13')                                               # item 45: the constant a
 # item 40: parallelogram CDEF (C bottom left, D bottom right, E top right, F top left), CD = 6a, CF = 4b, Y the midpoint of
 # the diagonal DF, Z on FE produced beyond E with FE:EZ = 3:1 (EZ = 2a)
 pg40_13 = plane_pts((0.0, 0.0), (0.6, 0.0), (0.2, 0.5),
                     {'C': 0, 'D': 6*va, 'E': 6*va + 4*vb, 'F': 4*vb, 'Y': 3*va + 2*vb, 'Z': 8*va + 4*vb})
-ZS13 = (R(4, 10), R(12, 10), R(147, 100), R(148, 100), R(149, 100))  # the one table of items 49-50
+MU49_13, SG49_13 = {'A': 30, 'B': 30}, {'A': 0.6, 'B': 1.4}        # item 49: the two curves drawn (one centre; A narrow and tall, B wide)
+ZS13 = (R(147, 100), R(148, 100), R(149, 100))                      # the table of item 50, the only normal item that reads a table
+# the ❖ table note, now over item 50 alone (item 49 became a two-curves item): ztable_note's wording for one item
+ZNOTE13 = ztable_note([50], *ZS13).replace('الفقرات (50) الآتية', 'الفقرة (50) الآتية')
+
+
+def fig_vol13(fig, ax):
+    """item 36: the region under e^(x/4) between the y-axis and the line x = k, shaded (2026 #36 style); no numbers but 0, so k is not read off."""
+    xlim, ylim = (-5.4, 6.5), (-0.45, 4.6)
+    axes_style(ax, xlim, ylim, ticks=False)
+    xs = np.linspace(-5.2, 5.6, 300)
+    ax.plot(xs, np.exp(xs/4), color='#1f5fbf', lw=1.8)
+    ax.annotate('', xy=(xs[-1], np.exp(xs[-1]/4)), xytext=(xs[-12], np.exp(xs[-12]/4)),
+                arrowprops=dict(arrowstyle='-|>', color='#1f5fbf', lw=1.6))
+    k_ = float(2*log(7))
+    xr = np.linspace(0, k_, 200)
+    ax.fill_between(xr, np.exp(xr/4), 0*xr, color='#9cc3ef', alpha=0.85, lw=0)
+    ax.annotate('', xy=(k_, ylim[1] - 0.1*(ylim[1] - ylim[0])), xytext=(k_, ylim[0] + 0.03*(ylim[1] - ylim[0])),
+                arrowprops=dict(arrowstyle='<->', color='#444', lw=1))
+    ax.text(k_, ylim[1] - 0.07*(ylim[1] - ylim[0]), r'$x=k$', fontsize=11, ha='center', color='#444')
+    ax.text(-4.9, 0.55, r'$f(x)$', color='#1f5fbf', fontsize=11)
+    ax.text(-0.02*(xlim[1] - xlim[0]), -0.025*(ylim[1] - ylim[0]), '$0$', ha='right', va='top', fontsize=11)
+
+
+def fig_curves13(fig, ax):
+    """item 49: two normal curves on one axis with ONE centre (equal means), no numbers: A narrow and tall, B wide and low."""
+    c_, w_ = MU49_13['A'], 3.57*SG49_13['B']
+    xs = np.linspace(c_ - w_, c_ + w_, 500)
+    hA = 1/(SG49_13['A']*np.sqrt(2*np.pi))                          # the top of the taller curve A
+    for nm, col, lx, ly in (('A', '#1f5fbf', 0.75, 0.88), ('B', '#d04a1a', 1.25, 0.6)):
+        m_, s_ = MU49_13[nm], SG49_13[nm]
+        ys = np.exp(-(xs - m_)**2/(2*s_**2))/(s_*np.sqrt(2*np.pi))
+        ax.plot(xs, ys, color=col, lw=1.8)
+        top = 1/(s_*np.sqrt(2*np.pi))
+        ax.text(m_ + lx*s_, ly*top, f'${nm}$', fontsize=13, color=col)
+    ax.plot([c_, c_], [0, hA], color='#555555', lw=0.9, ls='--')
+    ax.axhline(0, color='black', lw=0.8)
+    ax.set_xticks([]); ax.set_yticks([])
+    for side in ('top', 'right', 'left', 'bottom'):
+        ax.spines[side].set_visible(False)
+    ax.text(c_ + 0.94*w_, -0.053*hA, '$x$', fontsize=12)
+    ax.set_xlim(c_ - w_, c_ + w_); ax.set_ylim(-0.018*hA, 1.083*hA)
 
 B13 = [
 # ---------------- unit 5
@@ -65,16 +106,19 @@ IndexQ('f13q29', U5[1], 'medium',
   r"$a=3$ أو $a=9$ ، والشرط $a<6$ يعطي $a=3$",
   truth=lambda vals: only(vals, lambda v_: bool(v_ < 6) and same(integrate(1/(6 - x), (x, 0, v_)), log(2))),
   tag='التكامل المحدود: إيجاد ثابت'),
-# [o6] E (expected: the antiderivative definition, old curriculum 2023o #2, 2022 #1, 2021s #1: differentiate a given
-# indefinite integral), template 2026 #29: here the integral of f = x^2 sin x + C -> f(pi) (published: x ln x - x -> f(x),
-# x e^(2x) -> f(1)); options = the product rule (-pi^2), the product rule with a minus as in the quotient rule (pi^2), each
-# factor differentiated (2x cos x: -2 pi), F itself evaluated (pi^2 sin pi = 0)
+# [n26-30] NEW idea (not in papers 1-10; first form f26q30): the square of a trigonometric sum or difference expanded first (sin^2 + cos^2 = 1, and
+# 2 sin cos = the sine of the double angle), then integrated; source: as f26q30 (2008 book, lesson 1 exercises, integrals after an identity); template
+# 2024s #2 (an integrand turned into a double angle first): here a DIFFERENCE of TRIPLE angles, indefinite: (cos 3x - sin 3x)^2 = 1 - sin 6x, so the
+# chain divisor is 6 (u5e4q2: (sin x + cos x)^2 indefinite; f25q26: (sin 2x + cos 2x)^2 on [0, pi/8]; the first form: (cos x - sin x)^2 on
+# [0, pi/4]); options = 2x2 grid: the antiderivative of -sin 6x right (+cos 6x / 6) or with the sign slipped x the 2 of the middle term 2ab kept
+# (sin 6x) or lost ((1/2) sin 6x: 1/12)
 Q('f13q30', U5[1], 'easy',
-  F(r"إذا كان: $\displaystyle\int f(x)\,dx=«0»+C$ ، فإنّ قيمة $f(\pi)$ هي:", (r'x^{2}\sin x', x**2*sin(x))),
-  [O(r'-\pi^{2}', -pi**2), O(r'\pi^{2}', pi**2), O(r'-2\pi', -2*pi), O('0', 0)],
-  r"$f(x)=\big(x^2\sin x\big)'=2x\sin x+x^2\cos x$" "\n"
-  r"$f(\pi)=2\pi\sin\pi+\pi^2\cos\pi=0+\pi^2(-1)=-\pi^2$",
-  truth=diff(x**2*sin(x), x).subs(x, pi), tag='الاقتران من تكامله غير المحدود'),
+  F(r"ناتج: $\displaystyle\int «0»\,dx$ هو:", (r'\left(\cos 3x-\sin 3x\right)^{2}', (cos(3*x) - sin(3*x))**2)),
+  [A(r'x+\frac{1}{6}\cos 6x+C', x + cos(6*x)/6), A(r'x-\frac{1}{6}\cos 6x+C', x - cos(6*x)/6),
+   A(r'x+\frac{1}{12}\cos 6x+C', x + cos(6*x)/12), A(r'x-\frac{1}{12}\cos 6x+C', x - cos(6*x)/12)],
+  r"$(\cos3x-\sin3x)^2=\cos^23x+\sin^23x-2\sin3x\cos3x=1-\sin6x$" "\n"
+  r"$\displaystyle\int(1-\sin6x)\,dx=x+\frac16\cos6x+C$",
+  truth=(cos(3*x) - sin(3*x))**2, tag='تكامل باستعمال متطابقات ضعف الزاوية'),
 # [l4] 2024s #9: e^x/(1 - e^x)^3, the inner derivative with a minus (du = -e^x dx); here sin x/(5 - cos x)^3, where the
 # minus of the bracket makes du = +sin x dx (published: sin x/(4 + cos x)^3 with du = -sin x dx, cos x/(2 - sin x)^4,
 # e^x/(2 + e^x)^4, e^(-x)/(2 + e^(-x))^3); options = the model's grid: the sign of du right or slipped (du taken as
@@ -86,30 +130,30 @@ Q('f13q31', U5[2], 'medium',
   r"$u=5-\cos x \Rightarrow du=\sin x\,dx$ (مشتقة $-\cos x$ هي $+\sin x$)" "\n"
   r"$\displaystyle\int u^{-3}du=\frac{u^{-2}}{-2}+C=\frac{-1}{2(5-\cos x)^2}+C$",
   truth=sin(x)/(5 - cos(x))**3, tag='التكامل بالتعويض: اقترانات مثلثية'),
-# [o5] E (old curriculum: 2023o #14), template 2023s #11: x f'(x^2 - 1) on [1, 2] from given values of f; here x f'(x^2 + 3)
-# on [1, 2] (u runs from 4 to 7) from f(1), f(2), f(4), f(7), a negative answer (published: x f'(x^2 - 2) on [2, 3] and
-# x f'(x^2 + 1) on [1, 2], options 4, 8, 3, 6 and 5, 10, 1, 2); options = the 1/2 of du = 2x dx kept or lost x f taken at
-# the new limits 4, 7 or at the original limits 1, 2
+# [n26-32] NEW idea (not in papers 1-10; first form f26q32): 1/(x ln x), the power -1 case of (ln x)^n / x, integrates to a logarithm of the logarithm
+# (not by the power rule); source: as f26q32 (2008 book, lesson 2, substitution u = ln x); template 2023 #7 ((ln x)^n / x by u = ln x): here a SHIFTED and
+# scaled logarithm, indefinite: 1/(x(1 + 2 ln x)), u = 1 + 2 ln x, du = 2 dx/x -> (1/2) ln|1 + 2 ln x| + C (f26q32: 1/(x ln(x^2)) definite on [e, e^2]; the
+# semester-2 mocks have the bare 1/(x ln x)); options = 2x2 grid: the 2 of du divided (1/2) or multiplied (2) x the logarithm of u or of the whole
+# denominator x(1 + 2 ln x) (the fake ln of the denominator, as 2024 #9)
 Q('f13q32', U5[2], 'medium',
-  r"إذا كان: $f(1)=7$ ، $f(2)=1$ ، $f(4)=12$ ، $f(7)=2$ ، فإنّ قيمة $\displaystyle\int_{1}^{2}x\,f'(x^{2}+3)\,dx$ هي:",
-  [O('-5', -5), O('-10', -10), O('-3', -3), O('-6', -6)],
-  r"$u=x^2+3 \Rightarrow du=2x\,dx$ ، والحدود: $x=1\to u=4$ ، $x=2\to u=7$" "\n"
-  r"$\displaystyle\int_1^2x\,f'(x^2+3)\,dx=\frac12\int_4^7f'(u)\,du=\frac12\big(f(7)-f(4)\big)=\frac12(2-12)=-5$",
-  truth=ig(x*diff(f32_13, x).subs(x, x**2 + 3), (x, 1, 2)), tag='التكامل المحدود بالتعويض'),
-# [f2] 2026r #7: two distinct linear factors, the plain form (use 1; the 1 - x form and the fake ln of the denominator are the
-# other uses); here a difference of squares below, (x + 20)/(x^2 - 16) = 3/(x - 4) - 2/(x + 4) (published: x^2 + cx,
-# x - x^2, a trinomial x^2 + 3x - 10 and (x - 1)(x + 5)); options = the model's grid: which ln carries which coefficient
-# (the cover-up values swapped) x the sign of the second (x - 4 at x = -4 taken as +8)
+  F(r"ناتج: $\displaystyle\int «0»\,dx$ هو:", (r'\frac{1}{x(1+2\ln x)}', 1/(x*(1 + 2*log(x))))),
+  [A(r'\frac{1}{2}\ln\left|1+2\ln x\right|+C', log(1 + 2*log(x))/2), A(r'2\ln\left|1+2\ln x\right|+C', 2*log(1 + 2*log(x))),
+   A(r'\frac{1}{2}\ln\left|x(1+2\ln x)\right|+C', log(x*(1 + 2*log(x)))/2), A(r'2\ln\left|x(1+2\ln x)\right|+C', 2*log(x*(1 + 2*log(x))))],
+  r"$u=1+2\ln x \Rightarrow du=\dfrac{2}{x}\,dx \Rightarrow \dfrac{dx}{x}=\dfrac{du}{2}$" "\n"
+  r"$\displaystyle\int\frac{dx}{x(1+2\ln x)}=\frac12\int\frac{du}{u}=\frac12\ln|u|+C=\frac12\ln\left|1+2\ln x\right|+C$",
+  truth=1/(x*(1 + 2*log(x))), tag='التكامل بالتعويض: لوغاريتمات'),
+# [f1] 2026 #33: (x^2 + 3)/(x^3 + x) = 3/x - 2x/(x^2 + 1); here A NEGATIVE: (5x^2 - 8)/(x^3 + 8x) = -1/x + 6x/(x^2 + 8) -> -ln|x| + 3 ln(x^2 + 8)
+# (the full-year uses all have A > 0: x^3 + bx with b = 1, 4, 5, 7, 9 and the grouping forms; b = 8 is used nowhere, and the one negative A in the
+# banks, u5e5q8, is (x^2 - 4)/(x^3 + 2x)); B a multiple of 2x, no constant, as in the model; options = 2x2 grid: the 1/2 of the integral of
+# 6x/(x^2 + 8) kept or lost (6 ln(x^2 + 8)) x the sign of A right or lost (A = 1, then B = 5 - 1 = 4)
 Q('f13q33', U5[3], 'easy',
-  F(r"ناتج: $\displaystyle\int «0»\,dx$ هو:", (r'\frac{x+20}{x^{2}-16}', (x + 20)/(x**2 - 16))),
-  [A(r'3\ln\left|x-4\right|-2\ln\left|x+4\right|+C', 3*log(x - 4) - 2*log(x + 4)),
-   A(r'2\ln\left|x-4\right|-3\ln\left|x+4\right|+C', 2*log(x - 4) - 3*log(x + 4)),
-   A(r'3\ln\left|x-4\right|+2\ln\left|x+4\right|+C', 3*log(x - 4) + 2*log(x + 4)),
-   A(r'2\ln\left|x-4\right|+3\ln\left|x+4\right|+C', 2*log(x - 4) + 3*log(x + 4))],
-  r"$x^2-16=(x-4)(x+4)$ ، و $\dfrac{x+20}{(x-4)(x+4)}=\dfrac{A}{x-4}+\dfrac{B}{x+4}$" "\n"
-  r"عند $x=4$: $24=8A \Rightarrow A=3$ ، وعند $x=-4$: $16=-8B \Rightarrow B=-2$" "\n"
-  r"$\displaystyle\int\left(\frac{3}{x-4}-\frac{2}{x+4}\right)dx=3\ln|x-4|-2\ln|x+4|+C$",
-  truth=(x + 20)/(x**2 - 16), tag='التكامل بالكسور الجزئية: عوامل خطية'),
+  F(r"ناتج: $\displaystyle\int «0»\,dx$ هو:", (r'\frac{5x^{2}-8}{x^{3}+8x}', (5*x**2 - 8)/(x**3 + 8*x))),
+  [A(r'-\ln|x|+3\ln\left(x^{2}+8\right)+C', -log(x) + 3*log(x**2 + 8)), A(r'-\ln|x|+6\ln\left(x^{2}+8\right)+C', -log(x) + 6*log(x**2 + 8)),
+   A(r'\ln|x|+2\ln\left(x^{2}+8\right)+C', log(x) + 2*log(x**2 + 8)), A(r'\ln|x|+4\ln\left(x^{2}+8\right)+C', log(x) + 4*log(x**2 + 8))],
+  r"$x^3+8x=x(x^2+8)$ ، و $\dfrac{5x^2-8}{x(x^2+8)}=\dfrac{A}{x}+\dfrac{Bx}{x^2+8} \Rightarrow 5x^2-8=A(x^2+8)+Bx^2$" "\n"
+  r"عند $x=0$: $-8=8A \Rightarrow A=-1$ ، ومعامل $x^2$: $5=A+B \Rightarrow B=6$" "\n"
+  r"$\displaystyle\int\left(-\frac1x+\frac{6x}{x^2+8}\right)dx=-\ln|x|+3\ln\left(x^2+8\right)+C$",
+  truth=(5*x**2 - 8)/(x**3 + 8*x), tag='التكامل بالكسور الجزئية: عامل تربيعي'),
 # [h3] 2024 #10: ln of a root -> k ln x, then the integral of ln x by parts; definite on [1, e] here: ln cbrt(x^2) = (2/3) ln x
 # (published: ln sqrt(x^5) on [1, 2], ln x^3 on [1, e], ln x^4 on [1, 2], ln sqrt(x^3) and ln cbrt(x) indefinite); options =
 # n9q13's design: the lower-limit value 1 ln 1 - 1 = -1 dropped (taken as 0 because ln 1 = 0) or added, the factor 2/3 lost
@@ -130,30 +174,29 @@ Q('f13q35', U5[5], 'medium',
   truth=ig(x*(4 - 3*x)**2, (x, 0, R(4, 3))),
   figure=figure('f13q35', bare(region5(x*(4 - 3*x)**2, 0*x, 0, R(4, 3), (-0.3, 1.75), (-0.8, 4.2), [(0.62, 3.45, r'$f(x)$', '#1f5fbf')])), 3.6, 3.0),
   tag='المساحة تحت منحنى من الشكل'),
-# [a7] E (expected; essays 2023 Q2b, 2024 Q2b, 2024s Q2b), template 2025 #3: figure without numbers; use 2: an upward parabola
-# cut by a horizontal line above its vertex, x^2 - 2x and y = 8 (meeting at x = -2, 4; published: x^2 - 4 and 2 - x, 2 - x^2
-# and x, the hump 6x - x^2 and y = 5, 2x^2 - 4x and 2x, two cubics with lines); options = the published design: curves in
-# the wrong order (-36), a wrong intersection (x^2 - 2x - 8 factored as (x + 4)(x - 2): limits -4, 2 -> 12), the parabola's
-# own zeros 0, 2 taken as the limits (52/3)
+# [n24-36] NEW idea (not in papers 1-10; first form f24q36): an unknown limit from a given VOLUME of revolution; source: as f24q36 (2008 book, volumes about
+# the x-axis; old-curriculum "a limit from an area"); template 2026 #35 (the area under 4/x from 1 to a equals 12 -> a = e^3) with the volume and the figure of
+# 2026 #36: here the QUARTER exponent e^(x/4), whose square is e^(x/2), from the y-axis to x = k: pi int_0^k e^(x/2) dx = 2 pi(e^(k/2) - 1) = 12 pi ->
+# e^(k/2) = 7 -> k = 2 ln 7 (f24q36: the power 3 sqrt x from 0, no figure; f21q36: the AREA under e^(2x) equal to 4 -> ln 3; u5e6q11: the volume of e^x on
+# [0, ln 3], 4 pi; n1q14: the AREA under e^(x/2) from 0 to ln a equal to 4 -> a = 9); options = 2x2 grid: f squared or not (pi int e^(x/4) dx =
+# 4 pi(e^(k/4) - 1) = 12 pi: k = 4 ln 4 = 8 ln 2) x the lower value e^0 = 1 subtracted or forgotten (e^(k/2) = 6: k = 2 ln 6; both: e^(k/4) = 3, k = 4 ln 3)
 Q('f13q36', U5[5], 'medium',
-  F(r"اعتمادًا على الشكل الآتي الذي يُبيّن منحنيي الاقترانين: $f(x)=«0»$ و $g(x)=«1»$ ، فإنّ مساحة المنطقة المُظلَّلة (بالوحدات المربعة) هي:", (r'x^{2}-2x', x**2 - 2*x), (r'8', Integer(8))),
-  [O('36', 36), O('-36', -36), O('12', 12), O(r'\frac{52}{3}', R(52, 3))],
-  r"التقاطع: $x^2-2x=8 \Rightarrow x^2-2x-8=0 \Rightarrow (x-4)(x+2)=0$ ، أي $x=-2$ و $x=4$ ، والمستقيم فوق القطع بينهما" "\n"
-  r"$\displaystyle\int_{-2}^{4}\left(8+2x-x^2\right)dx=\left[8x+x^2-\frac{x^3}{3}\right]_{-2}^{4}=\frac{80}{3}-\left(-\frac{28}{3}\right)=36$",
-  truth=(lambda r_: Abs(ig(8 - (x**2 - 2*x), (x, r_[0], r_[1]))))(sorted(solve(Eq(x**2 - 2*x, 8), x))),
-  figure=figure('f13q36', bare_fill([(x**2 - 2*x, '#1f5fbf'), (Integer(8) + 0*x, '#d04a1a')], (Integer(8) + 0*x, x**2 - 2*x, -2, 4),
-                                    (-3.2, 5.4), (-2.6, 11.5), labels=[(-2.75, 3.6, r'$f(x)$', '#1f5fbf'), (4.45, 8.5, r'$g(x)$', '#d04a1a')]), 3.8, 3.4),
-  tag='المساحة بين منحنيين'),
-# [e7] E (expected: a population model, 2025 essay Q3b: dN/dt = N(1 - t/2), N(0) = 202 -> N(2)), template 2026r #12
-# (separable, through a point): here birds on an island, N(3 - t), N(0) = 50 -> N(2) = 50e^4 (published: butterflies
-# N(2 - t/2), rabbits 3N - 2tN); options = 2x2 grid: the exponent right or with the power-rule slip (the integral of t taken
-# as t^2: 6 - 4 = 2) x the constant used as a factor (50 e^...) or written outside the exponential (N = e^(...) + C, C = 49)
+  F(r"إذا كان حجم المُجسَّم الناتج من دوران المنطقة المُظلَّلة في الشكل الآتي، المحصورة بين منحنى الاقتران: $f(x)=«0»$ والمحورين الإحداثيين والمستقيم $x=k$ ، حول المحور $x$ يساوي $12\pi$ وحدة مكعبة، حيث $k>0$ ، فإنّ قيمة الثابت $k$ هي:", (r'e^{\frac{x}{4}}', exp(x/4))),
+  [O(r'2\ln 7', 2*log(7)), O(r'8\ln 2', 8*log(2)), O(r'2\ln 6', 2*log(6)), O(r'4\ln 3', 4*log(3))],
+  r"$V=\pi\displaystyle\int_0^k\left(e^{\frac x4}\right)^2dx=\pi\int_0^ke^{\frac x2}dx=\pi\Big[2e^{\frac x2}\Big]_0^k=2\pi\left(e^{\frac k2}-1\right)$" "\n"
+  r"$2\pi\left(e^{\frac k2}-1\right)=12\pi \Rightarrow e^{\frac k2}=7 \Rightarrow \frac k2=\ln7 \Rightarrow k=2\ln7$",
+  truth=lambda: solve(pi*ig(exp(x/4)**2, (x, 0, k13)) - 12*pi, k13)[0],
+  figure=figure('f13q36', fig_vol13, 3.6, 3.2), tag='الحجوم الدورانية: إيجاد ثابت'),
+# [n26-37] NEW idea (not in papers 1-10; first form f26q37): exponential change dN/dt = kN with the rate constant k unknown, found from two values; source:
+# as f26q37 (2008 book, lesson 6, separable equations, growth applications); template 2026r #12 (dy/dx = y times a function of x through a point): here
+# DECAY (k < 0) of a medicine in the blood, A(0) = 90 mg, A(4) = 10 mg -> e^(4k) = 1/9 -> k = -(1/2) ln 3 (f26q37: bacteria growing, k = ln 2); options =
+# the 2x2 grid of f26q37: the ratio A(4)/A(0) = 1/9 or inverted (9: a positive k) x ln(1/9) = -2 ln 3 divided by 4 or not
 Q('f13q37', U5[6], 'medium',
-  F(r"يُمكن نمذجة مُعدّل تغيّر عدد الطيور في إحدى الجزر بالمعادلة التفاضلية: $\dfrac{dN}{dt}=N\left(«0»\right)$ ، حيث $N$ عدد الطيور في الجزيرة بعد $t$ سنة من بدء دراسة عليها. إذا كان عدد الطيور عند بدء الدراسة $50$ طائرًا، فإنّ عددها بعد سنتين من بدء الدراسة هو:", (r'3-t', 3 - t)),
-  [O(r'50e^{4}', 50*E**4), O(r'50e^{2}', 50*E**2), O(r'e^{4}+49', E**4 + 49), O(r'e^{2}+49', E**2 + 49)],
-  r"$\dfrac{dN}{N}=(3-t)\,dt \Rightarrow \ln N=3t-\dfrac{t^2}{2}+C$ ، و $N(0)=50 \Rightarrow C=\ln50$ ، إذن $N=50e^{3t-\frac{t^2}{2}}$" "\n"
-  r"$N(2)=50e^{6-2}=50e^4$",
-  truth=N37_13.subs(t, 2), tag='المعادلات التفاضلية: الحل الخاص'),
+  r"يتناقص مقدار دواء في دم مريض وَفق المعادلة التفاضلية: $\dfrac{dA}{dt}=kA$ ، حيث $A$ مقدار الدواء في الدم (بالملّيغرام) بعد $t$ ساعة من تناوله، و $k$ ثابت. إذا تناول المريض $90\ \text{mg}$ من الدواء، وبقي منه في دمه $10\ \text{mg}$ بعد $4$ ساعات، فإنّ قيمة الثابت $k$ هي:",
+  [O(r'-\frac{1}{2}\ln 3', -log(3)/2), O(r'\frac{1}{2}\ln 3', log(3)/2), O(r'-2\ln 3', -2*log(3)), O(r'2\ln 3', 2*log(3))],
+  r"بفصل المتغيّرات: $\dfrac{dA}{A}=k\,dt \Rightarrow \ln A=kt+C \Rightarrow A=A_0e^{kt}$ ، ومن $A(0)=90$: $A=90e^{kt}$" "\n"
+  r"$90e^{4k}=10 \Rightarrow e^{4k}=\frac19 \Rightarrow 4k=\ln\frac19=-2\ln3 \Rightarrow k=-\frac12\ln3$",
+  truth=lambda: [s_ for s_ in solve(90*exp(4*kk13) - 10, kk13) if s_.is_real][0], tag='المعادلات التفاضلية: الحل الخاص'),
 # ---------------- unit 6
 # [v1c] 2025s #13: midpoint with unknowns in both ends (one coordinate gives the first unknown at once, then the second);
 # here A(2a, 5, b), B(-2, -1, a), M(3, 2, 3): a = 4 from x, then b = 2 from z (published: a + b with A(-3, 4, 2a),
@@ -210,37 +253,40 @@ Q('f13q42', U6[1], 'medium',
   r"$2a^2+33=51 \Rightarrow a^2=9 \Rightarrow a=\pm3$",
   truth=lambda: FiniteSet(*solve(Eq(V(a + 4, -1, a - 4).dot(V(a + 4, -1, a - 4)), 51), a)),
   tag='المتجهات: المقدار وإيجاد ثابت'),
-# [L1] 2026 #38: line parallel to v through a position vector with a missing component; use 1: the missing j (-3i + 2k),
-# v = 4i - j + 5k with no zero component (n6q22 is 5i - 4k with -3i + 2j + 6k; f9q42 has v with a zero i), the four lines
-# named r, m, n, p as the model; options = point and direction swapped x the missing component put in the wrong slot
-# (-3i + 2k read as <-3, 2, 0>)
+# [n22-43] NEW idea (not in papers 1-10; first form f22q43): the line through a point parallel to a coordinate axis (its direction is the unit vector of the
+# axis); source: as f22q43 (the 2008 book, lines in space, lines parallel to the axes); template 2026 #38 (a line through a point given by a position vector
+# with a missing component, the four options naming their own lines r, m, n, p): here the x-axis (direction i) and the point 5j - 2k with the MISSING i
+# component (f22q43: the y-axis through A(4, -3, 2) in coordinates); options = the model's grid: point and direction swapped x the missing component put in
+# the wrong slot (5j - 2k read as <5, -2, 0>)
 Q('f13q43', U6[2], 'easy',
-  r"إذا كان المستقيم $l$ يوازي المتجه: $\vec{\mathbf{v}}=4\hat{i}-\hat{j}+5\hat{k}$ ، ويمرّ بالنقطة $A$ التي متجه موقعها: $-3\hat{i}+2\hat{k}$ ، فإنّ للمستقيم $l$ معادلة متجهة هي:",
-  [named_line('m', (-3, 0, 2), (4, -1, 5)), named_line('r', (4, -1, 5), (-3, 0, 2)),
-   named_line('n', (-3, 2, 0), (4, -1, 5)), named_line('p', (4, -1, 5), (-3, 2, 0))],
-  r"النقطة: $\langle -3,\,0,\,2\rangle$ (مركبة $\hat{j}$ صفر)، والاتجاه: $\langle 4,\,-1,\,5\rangle$" "\n"
-  r"$\vec{\mathbf{m}}=\langle -3,\,0,\,2\rangle+t\langle 4,\,-1,\,5\rangle$",
-  truth=Tuple(Tuple(-3, 0, 2), Tuple(4, -1, 5)), tag='معادلة المستقيم في الفضاء'),
-# [D2] 2023 #20: which figure shows u . v > 0 (the sign of the dot product from the angle); use 1: u . v > 0, the only acute
-# angle (60) in panel (4) among an obtuse 120, a straight 180 and a right angle (published: < 0 with 90, 50, 150, 70 and
-# = 0 with 135, 90, 30, 180); options = the four panels
+  r"إذا كان المستقيم $l$ يوازي المحور $x$ ، ويمرّ بالنقطة $B$ التي متجه موقعها: $5\hat{j}-2\hat{k}$ ، فإنّ للمستقيم $l$ معادلة متجهة هي:",
+  [named_line('n', (0, 5, -2), (1, 0, 0)), named_line('p', (1, 0, 0), (0, 5, -2)),
+   named_line('m', (5, -2, 0), (1, 0, 0)), named_line('r', (1, 0, 0), (5, -2, 0))],
+  r"المحور $x$ يوازي متجه الوحدة $\hat{i}=\langle 1,\,0,\,0\rangle$ ، فهو متجه اتجاه للمستقيم، والنقطة $B(0,\,5,\,-2)$ (مركبة $\hat{i}$ صفر)" "\n"
+  r"المعادلة: $\vec{\mathbf{n}}=\langle 0,\,5,\,-2\rangle+t\langle 1,\,0,\,0\rangle$",
+  truth=Tuple(Tuple(0, 5, -2), Tuple(1, 0, 0)), tag='معادلة المستقيم في الفضاء'),
+# [n27-44] NEW idea (not in papers 1-10; first form f27q44): the values of a constant that make the angle between two vectors of a given kind (the sign of
+# u . v, an inequality); source: as f27q44 (the 2008 book, the sign of the dot product and the kind of the angle); template 2023 #19 (u . v linear in the
+# unknown) with the sign of 2023 #20: here an ACUTE angle (u . v > 0; f27q44: obtuse), the vectors written with i, j, k: 3m - 6 > 0 -> m > 2 (u is never
+# parallel to v); options = 2x2 grid: the inequality of the acute angle (> 0) or of the obtuse one (< 0) x strict or with the right angle (u . v = 0) let in
 IndexQ('f13q44', U6[3], 'easy',
-  r"إذا كان: $\vec{\mathbf{u}},\ \vec{\mathbf{v}}$ متجهين غير صفريين، فأيُّ الأشكال الآتية يكون فيه $\vec{\mathbf{u}}\cdot\vec{\mathbf{v}}>0$؟",
-  [T('الشكل (4)', pi/3), T('الشكل (1)', 2*pi/3), T('الشكل (2)', pi), T('الشكل (3)', pi/2)],
-  r"$\vec{\mathbf{u}}\cdot\vec{\mathbf{v}}=|\vec{\mathbf{u}}||\vec{\mathbf{v}}|\cos\theta$ ، فإشارته إشارة $\cos\theta$: موجبة للزاوية الحادّة فقط." "\n"
-  r"في الشكل (4) الزاوية $60^\circ$ حادّة، أمّا $120^\circ$ و $180^\circ$ فجيب تمامهما سالب، و $90^\circ$ تعطي صفرًا.",
-  truth=lambda vals: only(vals, lambda th: bool(cos(th) > 0)),
-  figure=figure('f13q44', sign_panels([120, 180, 90, 60]), 4.4, 3.0), tag='إشارة الضرب القياسي من الشكل'),
-# [D4] 2026 #43: three points, two side vectors given (one pointing into the common vertex) -> a dot product; use 1 (the
-# directive's RS and TS -> RS . RT arrangement) with new letters, because u6e8q12 already has R, S, T in exactly this form:
-# LM and NM given -> LM . LN, where LN = LM + MN = LM - NM; options = the model's: +-(right value) (LN vs NL), +-(LM . NM
-# used directly)
+  r"إذا كان: $\vec{\mathbf{u}}=2\hat{i}+m\hat{j}-\hat{k}$ ، $\vec{\mathbf{v}}=-\hat{i}+3\hat{j}+4\hat{k}$ ، فإنّ قِيَم الثابت $m$ التي تجعل الزاوية بين المتجهين $\vec{\mathbf{u}}$ و $\vec{\mathbf{v}}$ حادّة هي:",
+  [T(r'$m>2$', Interval.open(2, oo)), T(r'$m\ge2$', Interval(2, oo)), T(r'$m<2$', Interval.open(-oo, 2)), T(r'$m\le2$', Interval(-oo, 2))],
+  r"تكون الزاوية بين متجهين غير متوازيين حادّة إذا كان ضربهما القياسي موجبًا (والصفر يعني زاوية قائمة):" "\n"
+  r"$\vec{\mathbf{u}}\cdot\vec{\mathbf{v}}=2(-1)+m(3)+(-1)(4)=3m-6>0 \Rightarrow 3m>6 \Rightarrow m>2$",
+  truth=lambda vals: only(vals, lambda S_: S_ == solveset(V(2, mq13, -1).dot(V(-1, 3, 4)) > 0, mq13, S.Reals)),
+  tag='الزاوية بين متجهين: إيجاد ثابت'),
+# [n30-45] NEW idea (not in papers 1-10; first form f30q45): two PERPENDICULAR LINES with an unknown in a direction -> the constant (the directions' dot product
+# is 0); source: as f30q45 (the 2008 book, u6-l3, the angle between two lines: perpendicular lines); template 2023 #19 (perpendicular vectors, linear in the
+# unknown): here l1 is given by TWO POINTS A(1, 0, -1), B(3, 1, 1), so its direction AB = <2, 1, 2> comes first, and the unknown is in l2 only, <3, a, -4>:
+# 6 + a - 8 = 0 -> a = 2 (the lines then meet at B; f30q45: both lines in vector form with k in both directions); options = 2x2 grid: the direction AB or
+# the position vector of B taken as the direction of l1 (9 + a - 4 = 0) x the sign when solving
 Q('f13q45', U6[3], 'medium',
-  r"إذا كانت $L,\ M,\ N$ ثلاث نقاط في الفضاء، وكان: $\overrightarrow{LM}=\langle 4,\,1,\,-2\rangle$ ، $\overrightarrow{NM}=\langle 1,\,3,\,1\rangle$ ، فإنّ $\overrightarrow{LM}\cdot\overrightarrow{LN}$ يساوي:",
-  [O('16', 16), O('-16', -16), O('5', 5), O('-5', -5)],
-  r"$\overrightarrow{LN}=\overrightarrow{LM}+\overrightarrow{MN}=\overrightarrow{LM}-\overrightarrow{NM}=\langle 4-1,\ 1-3,\ -2-1\rangle=\langle 3,\,-2,\,-3\rangle$" "\n"
-  r"$\overrightarrow{LM}\cdot\overrightarrow{LN}=4(3)+1(-2)+(-2)(-3)=12-2+6=16$",
-  truth=lambda: (lambda LM_, NM_: LM_.dot(LM_ - NM_))(V(4, 1, -2), V(1, 3, 1)), tag='الضرب القياسي ومتجهات بين نقاط'),
+  r"إذا كان المستقيم $l_1$ يمرّ بالنقطتين $A(1,\,0,\,-1)$ و $B(3,\,1,\,1)$ ، وكان المستقيم $l_2$: $\vec{\mathbf{r}}=\langle 0,\,-1,\,5\rangle+t\langle 3,\,a,\,-4\rangle$ عموديًّا على $l_1$ ، فإنّ قيمة الثابت $a$ هي:",
+  [O('2', 2), O('-2', -2), O('-5', -5), O('5', 5)],
+  r"متجه اتجاه $l_1$: $\overrightarrow{AB}=\langle 3-1,\ 1-0,\ 1+1\rangle=\langle 2,\,1,\,2\rangle$" "\n"
+  r"المستقيمان متعامدان إذا تعامد متجها اتجاههما: $\langle 2,\,1,\,2\rangle\cdot\langle 3,\,a,\,-4\rangle=6+a-8=0 \Rightarrow a=2$",
+  truth=lambda: solve((V(3, 1, 1) - V(1, 0, -1)).dot(V(3, aq13, -4)), aq13)[0], tag='التعامد وإيجاد ثوابت'),
 # ---------------- unit 7
 # [G2] 2025 #22: P(X > k) = q^k; use 2: P(X > 3) given as a cube, here 0.512 = 0.8^3 (published: 0.729, 0.216, 0.343) -> E(X);
 # options = 1/p, 1/q (p and q swapped), q/p, p itself (as f5q46)
@@ -250,15 +296,27 @@ Q('f13q46', U7[1], 'medium',
   r"$P(X>3)=(1-p)^3=0.512=(0.8)^3 \Rightarrow 1-p=0.8 \Rightarrow p=0.2$" "\n"
   r"$E(X)=\dfrac1p=\dfrac{1}{0.2}=5$",
   truth=1/(1 - R(512, 1000)**R(1, 3)), tag='التوزيع الهندسي: احتمال «أكبر من»'),
-# [B4] 2023 #23: Var(X) given -> p; use 4: p known to be below 1/2 (f6q47 has p > 0.5): B(150, p), Var = 36,
-# p(1 - p) = 0.24 -> p = 0.4; options = 0.4, 0.6 (the other root: the condition ignored), 0.24 (Var/n taken as p: Var = np,
-# the 1 - p forgotten), 0.76 (Var/n taken as 1 - p)
-Q('f13q47', U7[1], 'medium',
-  r"إذا كان: $X\sim B(150,\,p)$ ، حيث $p<0.5$ ، وكان التباين للمتغيّر العشوائي $X$ يساوي $36$ ، فإنّ قيمة $p$ هي:",
-  [D('0.4'), D('0.6'), D('0.24'), D('0.76')],
-  r"$\text{Var}(X)=np(1-p) \Rightarrow 150p(1-p)=36 \Rightarrow p(1-p)=0.24 \Rightarrow p^2-p+0.24=0$" "\n"
-  r"$(p-0.4)(p-0.6)=0$ ، أي $p=0.4$ أو $p=0.6$ ، وبما أنّ $p<0.5$ فإنّ $p=0.4$",
-  truth=lambda: [s_ for s_ in solve(150*pq13*(1 - pq13) - 36, pq13) if s_ < R(1, 2)][0], tag='توزيع ذي الحدين: التوقع والتباين'),
+# [n23-47] NEW idea (not in papers 1-10; first form f23q47): which experiment is binomial (a fixed number of independent
+# trials, two outcomes, a constant probability of success, X counts the successes); source: as f23q47 (the 2008 book, the
+# conditions of a binomial experiment); template 2025 #21 (which experiment is geometric): here the NEGATIVE ask, which is
+# NOT binomial (f23q47: which is; u7e3q5 asks NOT binomial with the geometric draw as the answer, a die, lamps WITH
+# replacement and a guessed quiz as the binomial ones): the answer draws WITHOUT replacement from a small box (the trials
+# are dependent, p changes from 4/12 to 3/11), the three binomial experiments in new contexts (a printer, the lights on a
+# car's route (f23's light is a geometric count of cars), the children of a family); options = one experiment per context, three binomial and one with dependent trials;
+# each value = (fixed n, two outcomes, P(success) at the 1st trial, P(success) at the 2nd given a success at the 1st)
+IndexQ('f13q47', U7[1], 'easy',
+  r"أيُّ التجارب الآتية **لا** تُمثّل تجربة احتمالية ذات حدّين؟",
+  [T('سحب $3$ قطع واحدة تلو الأخرى دون إرجاع من علبة فيها $12$ قطعة شوكولاتة، منها $4$ قطع بالبندق، ثم تسجيل عدد القطع التي بالبندق',
+     (True, True, R(4, 12), R(3, 11))),
+   T('طباعة $20$ صفحة بطابعة، احتمال أن تخرج كلّ صفحة غير واضحة $0.05$ باستقلال، ثم تسجيل عدد الصفحات غير الواضحة',
+     (True, True, R(5, 100), R(5, 100))),
+   T('مرور سيارة بـ $5$ إشارات ضوئية مستقلّة، احتمال أن تكون كلّ منها خضراء $0.4$ ، ثم تسجيل عدد الإشارات الخضراء',
+     (True, True, R(4, 10), R(4, 10))),
+   T('اختيار أسرة لديها $4$ أطفال، احتمال أن يكون كلّ مولود أنثى $0.5$ باستقلال، ثم تسجيل عدد الإناث بين أطفالها',
+     (True, True, R(1, 2), R(1, 2)))],
+  r"تجربة ذات الحدّين: عدد **ثابت** من المحاولات المستقلّة، لكلّ منها نتيجتان (نجاح أو فشل) واحتمال النجاح ثابت، والمتغيّر يعدّ مرّات النجاح." "\n"
+  r"في السحب دون إرجاع تتغيّر العلبة بعد كلّ سحبة: احتمال البندق في السحبة الأولى $\dfrac{4}{12}$ ، وفي الثانية بعد سحب قطعة بالبندق $\dfrac{3}{11}$ ، فالمحاولات غير مستقلّة.",
+  truth=lambda vals: only(vals, lambda v_: not (v_[0] and v_[1] and v_[2] == v_[3])), tag='تمييز تجربة ذات الحدين'),
 # [N4] 2024s #24: the shaded area between two negative z values (-2.25 and -1, P(Z < 2.25) and P(Z < 1) given; figure); use 1
 # as the model (full-year papers 2 and 8 shade between a negative and a positive value and the two tails): between -1.62 and
 # -0.45; options = 2x2 grid: symmetry used for both bounds or for one only (P(Z < -0.45) read as 0.6736) x the shaded area or
@@ -270,15 +328,21 @@ Q('f13q48', U7[2], 'medium',
   r"(وبالتماثل هي نفسها $P(0.45<Z<1.62)=0.9474-0.6736=0.2738$)",
   truth=Ph(-R(45, 100)) - Ph(-R(162, 100)),
   figure=figure('f13q48', bell([(-1.62, -0.45)], [-1.62, -0.45]), 4.0, 2.4), tag='التوزيع الطبيعي: مساحة من الشكل'),
-# [N1] 2024 #25: P(-a < Z < b) with the table (the model for this use); P(-0.4 < Z < 1.2) (f10q49 is P(-0.6 < Z < 1.4)), the
-# table shared by items 49-50; options = the model's grid: the sign of -0.4 kept or ignored (0.8849 - 0.6554) x the value or
-# its complement
-Q('f13q49', U7[2], 'medium',
-  r"إذا كان $Z$ متغيّرًا عشوائيًّا طبيعيًّا معياريًّا، فإنّ $P(-0.4<Z<1.2)$ يساوي:",
-  [D('0.5403'), D('0.2295'), D('0.4597'), D('0.7705')],
-  r"$P(-0.4<Z<1.2)=P(Z<1.2)-P(Z<-0.4)=0.8849-(1-0.6554)=0.8849-0.3446=0.5403$",
-  truth=Ph(R(12, 10)) - Ph(-R(4, 10)),
-  lead=ztable_note([49, 50], *ZS13), group=2, tag='التوزيع الطبيعي: حساب احتمال'),
+# [n21-48] NEW idea (not in papers 1-10; first form f21q48): two normal curves drawn on one axis -> compare the means and the
+# standard deviations (the mean is where the curve peaks, the standard deviation its spread); source: as f21q48 (the 2008
+# book, the effect of mu and sigma on the normal curve); template 2024s #24 / 2026r #23 (an item read from a drawn normal
+# curve) with the ministry's "which of the following is right" stem: here the two curves share ONE centre (equal means;
+# f21q48: different centres, the taller on the left), the times of two swimmers, A narrow and tall (consistent), B wide
+# and low; options = 2x2 grid: mu read from the position (equal) or from the height (the taller has the larger mean) x
+# sigma read from the spread (A smaller) or from the height (the taller has the larger sigma)
+IndexQ('f13q49', U7[2], 'easy',
+  r"يُبيّن الشكل الآتي منحنيي التوزيع الطبيعي للأزمنة (بالثواني) التي يقطع فيها كلٌّ من السبّاحَين $A$ و $B$ مسافة $50\ \text{m}$ في التدريبات، حيث: $X_A\sim N(\mu_A,\,\sigma_A^2)$ ، $X_B\sim N(\mu_B,\,\sigma_B^2)$. أيُّ الآتية صحيحة؟",
+  [T(r'$\mu_A=\mu_B$ ، $\sigma_A<\sigma_B$', (0, -1)), T(r'$\mu_A=\mu_B$ ، $\sigma_A>\sigma_B$', (0, 1)),
+   T(r'$\mu_A>\mu_B$ ، $\sigma_A<\sigma_B$', (1, -1)), T(r'$\mu_A>\mu_B$ ، $\sigma_A>\sigma_B$', (1, 1))],
+  r"الوسط هو موقع قمّة المنحنى على المحور الأفقي: للمنحنيين القمّة نفسها، إذن $\mu_A=\mu_B$" "\n"
+  r"الانحراف المعياري يحدّد انتشار المنحنى: المنحنى $A$ أضيق (وأكثر ارتفاعًا لأن المساحة تحت كلّ منحنى $1$)، إذن $\sigma_A<\sigma_B$",
+  truth=lambda vals: only(vals, lambda v_: v_ == (sign(MU49_13['A'] - MU49_13['B']), sign(SG49_13['A'] - SG49_13['B']))),
+  figure=figure('f13q49', fig_curves13, 4.2, 2.4), tag='التوزيع الطبيعي: مقارنة منحنيين'),
 # [N7] 2026 #50: sigma from the percentage above a value (closest table entry, two decimals); use 2: a percentage BELOW a
 # value under the mean, in a new context: juice cans N(330, sigma^2) mL, 7 % below 321 mL, P(Z < z) = 0.93 -> the closest
 # entry 1.48 (0.9306; 1.47 gives 0.9292); options = sigma, the z itself, d z, z/d
@@ -287,5 +351,5 @@ Q('f13q50', U7[2], 'hard',
   [D('6.08', 'mL'), D('1.48', 'mL'), D('13.32', 'mL'), D('0.16', 'mL')],
   r"$P(X<321)=0.07$ ، و $321$ أقل من الوسط، فقيمة $z$ سالبة: $P(Z<-z)=0.07 \Rightarrow P(Z<z)=0.93$ ، وأقرب قيمة في الجدول $P(Z<1.48)=0.9306$" "\n"
   r"$\dfrac{321-330}{\sigma}=-1.48 \Rightarrow \sigma=\dfrac{9}{1.48}\approx6.08\ \text{mL}$",
-  truth=lambda: R(str(round(float(9/zclosest(R(93, 100), ZS13)), 2))), tag='التوزيع الطبيعي: إيجاد الانحراف المعياري'),
+  truth=lambda: R(str(round(float(9/zclosest(R(93, 100), ZS13)), 2))), lead=ZNOTE13, group=1, tag='التوزيع الطبيعي: إيجاد الانحراف المعياري'),
 ]

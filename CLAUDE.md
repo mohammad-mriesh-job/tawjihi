@@ -31,6 +31,8 @@ src/
     index.ts                   the full-year mock set (both semesters in one paper, as the ministry paper since 2026)
     mock-exams/                mock_fy.py (entry) · fy_p<k>_a.py (items 1–25) · fy_p<k>_b.py (items 26–50) · fy_helpers.py ·
                                explain_fy_p<k>_a/b.py · fy.ts (GENERATED) · fig/ · PAPERS.md (item → model, generated)
+                               (papers 21–30: fy_p<k>_a/b.py only join the parts fy_p<k>_a1.py (U1, U2, U4), _a2.py (U3),
+                               _b1.py (U5), _b2.py (U6, U7), each with its explain_fy_p<k>_<part>.py)
 ```
 
 Nothing content-related lives outside `src/` (only `public/favicon.svg`). `previous-ministry/` PDFs are reference
@@ -57,8 +59,14 @@ change a figure, restore it with `git checkout -- <svg>` so diffs stay clean.
   appended after existing ones; never insert, reorder or remove a published paper**, and never change a published
   question's options — a saved attempt stores the chosen option index. Before committing, confirm the old papers in
   the generated `sN.ts` are byte-identical to the previous commit.
+- Mock papers print the lessons of each unit mixed, as the ministry paper does (units in fixed ranges, unit 7 in lesson
+  order; the user's request on 2026-12-04): `printed_paper` in `qb.py`, seeded by the paper id, after the answer
+  positions. A ❖ stem stays with its items (their numbers in it are rewritten) and the `i` note moves to the first item of
+  unit 4. The order follows from each item's lesson, answer and lead, so a published paper keeps it; generator files stay
+  lesson by lesson. Saved answers are by printed position: those saved before the mix are carried over once at start-up
+  (`carryOverWrittenOrder` in `mockStore.ts`, from `sourceOrder`; new sessions carry `mixed`).
 - If a published paper or unit exam must be rewritten anyway (semester-1 papers 6–10 on 2026-10-15; exams of units
-  5–7 on 2026-11-02; all ten semester-1 papers on 2026-11-03, at the user's request), add it to `REVISION` in `src/global/lib/mockStore.ts` (papers) or `src/global/lib/storage.ts`
+  5–7 on 2026-11-02; all ten semester-1 papers on 2026-11-03; full-year papers 11–20 on 2026-12-07, at the user's request), add it to `REVISION` in `src/global/lib/mockStore.ts` (papers) or `src/global/lib/storage.ts`
   (unit exams), or bump its number, so saved sessions/results of the old questions are not replayed against the new
   ones.
 - Do not modify published papers when asked to improve "new" ones (the user's explicit rule: e.g. restyle semester-1
@@ -101,7 +109,7 @@ In short:
    spread the other 2023–2026 patterns over the five
    (the variety rule above applied to mock papers; the few left out are in the unit exams; mapping in semester-2
    ANALYSIS.md section 9). The ten full-year papers (`full-year/mock-exams`, added 2026-12-02) are the 2026 paper itself:
-   50 items in 3 hours, U1–U7 = 3 · 5 · 10 · 7 · 12 · 8 · 5 in the paper's order, item 19 with the `i` note, one shared
+   50 items in 3 hours, U1–U7 = 3 · 5 · 10 · 7 · 12 · 8 · 5 in the paper's order (lessons mixed inside each unit when printed), item 19 with the `i` note, one shared
    z, w stem per paper (and a shared vector stem in four papers), the normal table shared by the last items; every
    2026 item is modelled in at least one paper, every other pattern of the two ANALYSIS files spread over the ten (a code
    at most once per paper, any two papers share at most 6 codes), and expected items with the same limits. Papers 11–20
@@ -109,7 +117,19 @@ In short:
    bring) keep the layout and carry what 1–10 left out: every semester-1 code of ANALYSIS section 11 and unit-5 code of
    semester-2 section 10 not yet used, the 2026 patterns again in new forms, and second uses of the frequent patterns —
    never the function of the model or of another ministry item of the same pattern, not even rescaled (k·f, the same angle
-   at the point) or with one number changed. `PAPERS.md` there lists every item with its model (generated from the comments).
+   at the point) or with one number changed. Papers 21–30 (added 2026-12-04, the user's request: the new ones cover the ideas the
+   twenty did not, in the ministry's style, so no exam item surprises the student) keep the layout; each carries 11–14 ideas no item
+   of papers 1–20 asks (`# [n<k>-<item>] NEW (not in papers 1-20): <idea>; source: …; template <ministry item>`; from the 2008 book
+   and workbook, the essays, the old curriculum, unit-bank ideas absent from the papers), each idea once in the ten, and the codes
+   papers 1–20 practised least for the other items, in forms different from every earlier use. `PAPERS.md` there lists every item
+   with its model (generated from the comments). On 2026-12-07 (the user's request: a student who finished papers 1–10 found them
+   repetitive, "each paper must cover ideas the one before it did not") both groups were re-dealt for variety, and new papers keep
+   these rules: inside a group of ten an idea (a pattern code in its lesson) at most once — a second use, in another form, only in the
+   lessons with fewer ideas than slots (u5-l3, u5-l5, u6-l1, u6-l2, u7-l1, u7-l2) and at least two papers apart — no idea in two
+   consecutive papers, no two codes of one family (6a1, 6a2) in a paper, one unit-3 graph item and one geometric and one binomial
+   item per paper, every 2026 item modelled in each group. Papers 11–20 take first the ideas papers 1–10 did not ask (18–20 per
+   paper, many of them ideas first written for papers 21–30, in another form: `# [n<k>-<i>] NEW idea (not in papers 1-10; first
+   form f<k>q<i>)`). 200 items were rewritten in place (same id, lesson and slot; the other items byte-identical).
 2. **Stay inside the 2008 curriculum.** Lesson ids are in each `uN.py` `meta`. Extrema, monotonicity, concavity,
    optimisation, limits/continuity appear in 2023–2025 papers but are NOT in the 2008 semester-1 units.
 3. **Phrase like the ministry**: `إذا كان: …، فإنّ … هو/هي:` · `أيُّ الآتية …؟` · `حلول المعادلة … في الفترة … هي:`;

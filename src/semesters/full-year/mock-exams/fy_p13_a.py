@@ -8,8 +8,8 @@ from s1_helpers import *
 from fy_helpers import *
 
 # ------------------------------------------------------------------ figures and helpers of this half
-F13Q12 = [(0, 2), (4, 6), (7, 0)]                # f13q12: graph of f; x = 5 lies on the falling piece of slope -2
-G13Q12 = [(0, 5), (4, 1), (7, 4)]                # f13q12: graph of g; x = 5 lies on the rising piece of slope 1, g(5) = 2
+S13_10 = [(0, 3), (4, -3), (8, 3), (10, 1)]      # f13q10: knots of s(t); the curve is flat at each knot (turning points), zeros at t = 2, 6
+Z13_23 = {2: 6 + 3*I, 3: 2 + 2*I}                # f13q23: the two given adjacent vertices of the square (labelled clockwise)
 LNA13 = Symbol('lna13')                          # f13q15: ln a
 C13_25 = -1 + 0j                                 # f13q25: centre of the disc (the wedge starts at O)
 R13_25 = both(disk(C13_25, 3), sector(0j, -3*math.pi/4, -math.pi/4, hi_open=True))
@@ -21,6 +21,59 @@ class OptC13(O):
     """option with the product c(x - c) (f13q3): c( is read as c times (, not as a function named c."""
     def parsed(self):
         return parse_tex(self.tex.replace('c(', r'c\cdot('))
+
+
+def s13(ts):
+    """s(t) of f13q10: smooth steps s0 + (s1 - s0)(3u^2 - 2u^3) between the knots of S13_10."""
+    ts = np.asarray(ts, dtype=float)
+    out = np.zeros_like(ts)
+    for (t0, v0), (t1, v1) in zip(S13_10, S13_10[1:]):
+        m_ = (ts >= t0) & (ts <= t1)
+        u_ = (ts[m_] - t0)/(t1 - t0)
+        out[m_] = v0 + (v1 - v0)*(3*u_**2 - 2*u_**3)
+    return out
+
+
+def falling13():
+    """the intervals of [0, 10] where the plotted curve falls (motion in the negative direction), read numerically from the curve (f13q10)."""
+    ts = np.linspace(0, 10, 2001)
+    down = np.diff(s13(ts)) < 0
+    edges = [0] + [i + 1 for i in range(len(down) - 1) if down[i] != down[i + 1]] + [len(down)]
+    return FiniteSet(*[Tuple(int(round(ts[p_])), int(round(ts[q_]))) for p_, q_ in zip(edges, edges[1:]) if down[p_]])
+
+
+def fig_st13():
+    """graph of s(t) on a grid (2024s #16 style): falls, rises, falls, below the t-axis between t = 2 and t = 6 (f13q10)."""
+    def draw(fig, ax):
+        axes_style(ax, (-0.5, 10.7), (-3.7, 3.9), xlabel='t', ylabel='s(t)', grid=True)
+        # no 0 ticks (the axes cross there: one 0 at the corner), and the t labels lower, clear of the steep crossings at 2 and 6
+        ax.set_xticks(range(1, 11)); ax.set_yticks([-3, -2, -1, 1, 2, 3]); ax.tick_params(labelsize=8)
+        ax.tick_params(axis='x', pad=9)
+        ax.text(-0.12, -0.12, '0', fontsize=8, ha='right', va='top')
+        ts = np.linspace(0, 10, 500)
+        ax.plot(ts, s13(ts), color='#1f5fbf', lw=2)
+    return draw
+
+
+def square13():
+    """the vertices of f13q23's square, labelled clockwise: the side z3 -> z4 is the side z2 -> z3 turned through -pi/2, z1 = z2 + (z4 - z3)."""
+    s_ = expand(-I*(Z13_23[3] - Z13_23[2]))
+    return {1: expand(Z13_23[2] + s_), 2: Z13_23[2], 3: Z13_23[3], 4: expand(Z13_23[3] + s_)}
+
+
+def fig_square13():
+    """the square z1 z2 z3 z4 in the complex plane, labelled clockwise (f13q23); no ticks, so the vertices are not read off."""
+    def draw(fig, ax):
+        zs = {k_: complex(v_) for k_, v_ in square13().items()}
+        axes_style(ax, (-0.9, 7.6), (-0.9, 8.3), xlabel=r'\mathrm{Re}', ylabel=r'\mathrm{Im}', grid=False)
+        ax.set_xticks([]); ax.set_yticks([]); ax.set_aspect('equal')
+        pts = [zs[k_] for k_ in (1, 2, 3, 4, 1)]
+        ax.plot([p_.real for p_ in pts], [p_.imag for p_ in pts], color=LINE, lw=1.8)
+        for k_, off in ((1, (0.1, 0.25)), (2, (0.22, -0.2)), (3, (-0.15, -0.62)), (4, (-0.78, 0.05))):
+            ax.plot(zs[k_].real, zs[k_].imag, 'o', color=LINE, ms=4)
+            ax.text(zs[k_].real + off[0], zs[k_].imag + off[1], rf'$z_{k_}$', fontsize=11)
+        ax.text(-0.5, -0.5, r'$O$', fontsize=10)
+    return draw
 
 
 A13 = [
@@ -73,24 +126,30 @@ Q('f13q5', U2[1], 'medium',
   r"$\tan(A+B)=\dfrac{\tan A+\tan B}{1-\tan A\tan B}=\dfrac{\frac23+\frac34}{1-\frac23\cdot\frac34}$" "\n"
   r"$\tan(A+B)=\dfrac{17/12}{1/2}=\dfrac{17}{6}$",
   truth=lambda: simplify(expand_trig(tan(atan(R(2, 3))+atan(R(3, 4))))), tag='ظل المجموع بمعلومية قيمتي الظل'),
-# [d14] E (expected), template 2026 #4: sin 2x by squaring sin x + cos x = 4/3 (a value above 1, the answer positive; published: the sum 3/4 -> -7/16,
-# the difference 2/5 -> 21/25); options = sign ((sin x + cos x)^2 = 1 + sin 2x vs 1 - sin 2x) x sin 2x vs sin x cos x (factor 2)
+# [n28-6] NEW idea (not in papers 1-10; first form f28q6): sin^4 x + cos^4 x from a given double-angle ratio, (sin^2 x + cos^2 x)^2 - 2 sin^2 x cos^2 x
+# = 1 - (1/2) sin^2 2x; source: as f28q6 (WB u2-l2, double angle and power reduction); template 2026 #4 (a given ratio -> a value, a fraction answer):
+# here COS 2x = 3/5 is given (f28q6 gives sin 2x), so sin^2 2x = 1 - cos^2 2x = 16/25 comes first -> 17/25; options = 2x2 grid: sin^2 2x or the given
+# cos^2 2x put in its place (41/50) x the 1/2 of (1/2) sin^2 2x kept or lost (9/25; both slips: 16/25)
 Q('f13q6', U2[2], 'medium',
-  r"إذا كان: $\sin x+\cos x=\frac{4}{3}$ ، فإنّ قيمة $\sin 2x$ هي:",
-  [O(r'\frac{7}{9}', R(7, 9)), O(r'-\frac{7}{9}', -R(7, 9)), O(r'\frac{7}{18}', R(7, 18)), O(r'-\frac{7}{18}', -R(7, 18))],
-  r"بتربيع الطرفين: $\sin^2x+2\sin x\cos x+\cos^2x=\frac{16}{9}$" "\n"
-  r"$1+\sin2x=\frac{16}{9} \Rightarrow \sin2x=\frac{7}{9}$",
-  truth=lambda: simplify(sin(2*(pi/4-acos(R(4, 3)/sqrt(2))))), tag='ضعف الزاوية بالتربيع'),
-# [e2] 2026 #8 (4 sin x + sqrt2 sec x = 0 on (pi, 2pi)): use 1, cos with csc on a new half-period interval (-pi, 0): 4 sqrt3 cos x - 3 csc x = 0, multiplied
-# by sin x (one step, as the model's cos x) -> sin 2x = sqrt3/2 with 2x in (-2pi, 0) (published cos-csc: 2 sqrt2 cos x + csc x on (0, pi), 4 cos x + csc x and
-# 4 cos x + sqrt3 csc x on (pi, 2pi)); options = halved or not x sign of sin 2x (f2q7's grid)
+  r"إذا كان: $\cos2x=\frac{3}{5}$ ، فإنّ قيمة $\sin^{4}x+\cos^{4}x$ هي:",
+  [O(r'\frac{17}{25}', R(17, 25)), O(r'\frac{41}{50}', R(41, 50)), O(r'\frac{9}{25}', R(9, 25)), O(r'\frac{16}{25}', R(16, 25))],
+  r"$\sin^4x+\cos^4x=\left(\sin^2x+\cos^2x\right)^2-2\sin^2x\cos^2x=1-\frac12\sin^22x$" "\n"
+  r"$\sin^22x=1-\cos^22x=1-\frac{9}{25}=\frac{16}{25}$ ، إذن $\sin^4x+\cos^4x=1-\frac12\times\frac{16}{25}=\frac{17}{25}$",
+  truth=lambda: nsimplify(N(sin(acos(R(3, 5))/2)**4 + cos(acos(R(3, 5))/2)**4, 40), tolerance=1e-25),
+  tag='مجموع القوى الرابعة بمعلومية ضعف الزاوية'),
+# [n27-8] NEW idea (not in papers 1-10; first form f27q8): the equation tan x + cot x = k, where tan x + cot x = 1/(sin x cos x) = 2/sin 2x gives sin 2x = 2/k;
+# source: as f27q8 (book u2-l1 quotient identities + u2-l2 double angle); template 2026 #8 (a reciprocal ratio and a double angle on a half-period interval,
+# options shifted out of the interval): here k = 2 sqrt2 (sin 2x = sqrt2/2) on (-pi, 0), so 2x in (-2pi, 0) needs the first-turn angles moved back by 2pi
+# and both solutions lie in the third quadrant (f27q8: k = 4 on (0, pi), no shift; k = -4 on (pi, 2pi) would repeat m7q10's answers, and every other
+# standard k on (pi, 2pi) or (-pi, 0) is the model's, u2e9q9's, u2e7q9's, f8q7's or the replaced item's set); options = the model's design: halved or not
+# x moved back by 2pi or not
 Q('f13q7', U2[3], 'hard',
-  F(r"حلول المعادلة: $«0»=0$ في الفترة $(-\pi,\,0)$ هي:", (r'4\sqrt{3}\cos x-3\csc x', 4*sqrt(3)*cos(x)-3*csc(x))),
-  [O(st(r'-\frac{5\pi}{6}', r'-\frac{2\pi}{3}'), S_(-5*P/6, -2*P/3), 'set'), O(st(r'-\frac{\pi}{3}', r'-\frac{\pi}{6}'), S_(-P/3, -P/6), 'set'),
-   O(st(r'-\frac{5\pi}{3}', r'-\frac{4\pi}{3}'), S_(-5*P/3, -4*P/3), 'set'), O(st(r'-\frac{2\pi}{3}', r'-\frac{\pi}{3}'), S_(-2*P/3, -P/3), 'set')],
-  r"نضرب في $\sin x\ne0$: $4\sqrt3\sin x\cos x-3=0 \Rightarrow 2\sqrt3\sin2x=3 \Rightarrow \sin2x=\dfrac{\sqrt3}{2}$" "\n"
-  r"$x\in(-\pi,0) \Rightarrow 2x\in(-2\pi,0)$: $2x=-\frac{5\pi}{3},\ -\frac{4\pi}{3} \Rightarrow x=-\frac{5\pi}{6},\ -\frac{2\pi}{3}$",
-  truth=lambda: sols(4*sqrt(3)*cos(x)-3*csc(x), -pi, 0, closed_lo=False), tag='معادلة فيها مقلوب نسبة وزاوية مضاعفة'),
+  F(r"حلول المعادلة: $«0»=2\sqrt{2}$ في الفترة $(-\pi,\,0)$ هي:", (r'\tan x+\cot x', tan(x)+cot(x))),
+  [O(st(r'-\frac{7\pi}{8}', r'-\frac{5\pi}{8}'), S_(-7*P/8, -5*P/8), 'set'), O(st(r'\frac{\pi}{8}', r'\frac{3\pi}{8}'), S_(P/8, 3*P/8), 'set'),
+   O(st(r'-\frac{7\pi}{4}', r'-\frac{5\pi}{4}'), S_(-7*P/4, -5*P/4), 'set'), O(st(r'\frac{\pi}{4}', r'\frac{3\pi}{4}'), S_(P/4, 3*P/4), 'set')],
+  r"$\tan x+\cot x=\dfrac{\sin^2x+\cos^2x}{\sin x\cos x}=\dfrac{1}{\sin x\cos x}=\dfrac{2}{\sin2x}$ ، إذن $\dfrac{2}{\sin2x}=2\sqrt2 \Rightarrow \sin2x=\dfrac{1}{\sqrt2}=\dfrac{\sqrt2}{2}$" "\n"
+  r"$-\pi<x<0 \Rightarrow -2\pi<2x<0$: $2x=\frac{\pi}{4}-2\pi=-\frac{7\pi}{4}$ أو $2x=\frac{3\pi}{4}-2\pi=-\frac{5\pi}{4}$ ، إذن $x=-\frac{7\pi}{8}$ أو $x=-\frac{5\pi}{8}$",
+  truth=lambda: sols(sin(x)**2+cos(x)**2-2*sqrt(2)*sin(x)*cos(x), -pi, 0, closed_lo=False), tag='معادلة فيها مقلوب نسبة وزاوية مضاعفة'),
 # [e24] E (expected), template 2026 #8: 4 cos x = 3 sec x -> cos^2 x = 3/4 -> cos x = +-sqrt3/2 on the half-period interval (0, pi), where each sign gives one
 # solution (published on [0, 2pi): 3 tan x = cot x, sec x = 4 cos x; m4q9 2 sin x = csc x); options = both signs kept or not x reference angle (pi/6 for
 # cos = sqrt3/2, pi/3 as for sin = sqrt3/2)
@@ -110,15 +169,17 @@ Q('f13q9', U3[1], 'medium',
   r"$f'(x)=-5\sin(x+\pi)-\dfrac{4x}{\pi}$" "\n"
   r"$f'\left(\frac{\pi}{2}\right)=-5\sin\frac{3\pi}{2}-\dfrac{4}{\pi}\cdot\dfrac{\pi}{2}=-5(-1)-2=3$",
   truth=Dx(5*cos(x+pi)-2*x**2/pi).subs(x, pi/2), tag='مشتقات الاقترانات المثلثية'),
-# [6m] 2024 #3: velocity when the particle returns to its starting position, s = 5t^2 - t^3 + 36 (published: t^3 - 6t^2 + 5, 3t^2 - t^3 + 7); options = list of
-# the same kind (s(t) = 0 solved instead of s(t) = s(0): v(6) = -48; the acceleration at t = 5; the sign lost)
+# [6n2] 2024s #16: graph of s(t) on a grid (figure), the intervals of motion in a given direction; here the NEGATIVE direction (the other question on the same
+# graph, asked for a cubic in 2023 #15), on the model's shape: the curve falls, rises, falls, and is below the t-axis between t = 2 and t = 6 (published: falls,
+# rises, falls, all above the axis, asked the positive direction); options = the falling parts (right), the rising part (the positive direction), the part
+# below the t-axis (negative position taken for negative direction), the part both below the axis and falling
 Q('f13q10', U3[1], 'medium',
-  F(r"يُمثّل الاقتران: $s(t)=«0»\ ,\ t\ge0$ موقع جسم يتحرّك في مسار مستقيم، حيث $s$ الموقع بالأمتار، و $t$ الزمن بالثواني، فإنّ سرعة الجسم المتجهة في اللحظة التي يعود فيها إلى موقعه الابتدائي هي:",
-    (r'5t^{2}-t^{3}+36', 5*t**2-t**3+36)),
-  [O('-25', -25, units='m/s'), O('-48', -48, units='m/s'), O('-20', -20, units='m/s'), O('25', 25, units='m/s')],
-  r"الموقع الابتدائي $s(0)=36$ ؛ $s(t)=36 \Rightarrow 5t^2-t^3=0 \Rightarrow t^2(5-t)=0 \Rightarrow t=5$" "\n"
-  r"$v(t)=10t-3t^2 \Rightarrow v(5)=50-75=-25\ \text{m/s}$",
-  truth=lambda: diff(5*t**2-t**3+36, t).subs(t, [r_ for r_ in solve(5*t**2-t**3, t) if r_ > 0][0]), tag='الحركة: السرعة والتسارع'),
+  r"يُبيّن الشكل الآتي منحنى الاقتران $s(t)$ الذي يُمثّل موقع جسم يتحرّك في مسار مستقيم في الفترة الزمنية $[0,\,10]$ ، حيث $s$ الموقع بالأمتار، و $t$ الزمن بالثواني. الفترات الزمنية التي يتحرّك فيها الجسم في الاتجاه السالب هي:",
+  [O(r'(0,\ 4),\ (8,\ 10)', S_(Tuple(0, 4), Tuple(8, 10)), 'tset'), O(r'(4,\ 8)', S_(Tuple(4, 8)), 'tset'),
+   O(r'(2,\ 6)', S_(Tuple(2, 6)), 'tset'), O(r'(2,\ 4)', S_(Tuple(2, 4)), 'tset')],
+  r"الاتجاه السالب يعني $v(t)=s'(t)<0$ ، أي أنّ منحنى $s(t)$ نازل" "\n"
+  r"المنحنى نازل في $(0,\,4)$ ، صاعد في $(4,\,8)$ ، نازل في $(8,\,10)$ ؛ إذن الفترتان $(0,\,4)$ و $(8,\,10)$",
+  truth=falling13, figure=figure('f13q10', fig_st13(), 4.0, 3.0), tag='الحركة: اتجاه الحركة والسكون'),
 # [7b2] 2024s #7: f'''(x) of a cubic plus a reciprocal, 2x^3 + 1/x (the constant 12 of the cubic stays in f'''; published: 3x^2 - 2/x, 4x - 3/x, where the
 # polynomial vanishes); options = sign of the reciprocal's third derivative x the constant 12 kept or dropped
 Q('f13q11', U3[2], 'easy',
@@ -126,15 +187,15 @@ Q('f13q11', U3[2], 'easy',
   [O(r'12-\frac{6}{x^{4}}', 12-6/x**4), O(r'12+\frac{6}{x^{4}}', 12+6/x**4), O(r'-\frac{6}{x^{4}}', -6/x**4), O(r'\frac{6}{x^{4}}', 6/x**4)],
   r"$f'(x)=6x^2-x^{-2}$ ، $f''(x)=12x+2x^{-3}$" "\n" r"$f'''(x)=12-6x^{-4}=12-\dfrac{6}{x^4}$",
   truth=diff(2*x**3+1/x, x, 3), tag='المشتقات العليا'),
-# [7c2] 2025 #3: two piecewise-linear graphs, u = f + 8/g at 5 (f falling with slope -2, g rising with slope 1, g(5) = 2; published: f + 2/g at 3, f + 4/g at 2,
-# f + 3/g at 3); options = sign of the quotient term x the square of g(5) kept or forgotten (m10q16's grid)
-Q('f13q12', U3[2], 'medium',
-  r"يُبيّن الشكل الآتي منحنيي الاقترانين $f(x)$ و $g(x)$. إذا كان: $u(x)=f(x)+\dfrac{8}{g(x)}$ ، فإنّ $u'(5)$ هي:",
-  [O('-4', -4), O('0', 0), O('-6', -6), O('2', 2)],
-  r"من الشكل: $f'(5)=-2$ (ميل القطعة من $(4,6)$ إلى $(7,0)$) ، $g(5)=2$ ، $g'(5)=1$" "\n"
-  r"$u'(5)=f'(5)-\dfrac{8g'(5)}{(g(5))^2}=-2-\dfrac{8}{4}=-4$",
-  truth=lambda: (lambda fv, fs, gv, gs: fs(5)-8*gs(5)/gv(5)**2)(*pw(F13Q12), *pw(G13Q12)),
-  figure=figure('f13q12', draw_two(F13Q12, G13Q12, 7, 6, (2.3, 5.2), (6.1, 4.3))), tag='المشتقة من التمثيل البياني'),
+# [7a] 2023 #2: f'(x) of a linear factor times cos x, the answer written cos x + (a - x) sin x; here a coefficient on x with the model's positive slope,
+# (2x - 5) cos x -> 2cos x + (5 - 2x) sin x (published: (x - 3) cos x, e^x(cos x - sin x); f3q12 (2 - x) cos x and f21q11 (4 - x) sin x have the slope
+# -1); options = 2x2 grid: (cos x)' taken as +sin x x the derivative 2 of (2x - 5) kept or taken as 1
+Q('f13q12', U3[2], 'easy',
+  F(r"إذا كان: $f(x)=«0»$ ، فإنّ $f'(x)$ هي:", (r'(2x-5)\cos x', (2*x-5)*cos(x))),
+  [O(r'2\cos x+(5-2x)\sin x', 2*cos(x)+(5-2*x)*sin(x)), O(r'2\cos x+(2x-5)\sin x', 2*cos(x)+(2*x-5)*sin(x)),
+   O(r'\cos x+(5-2x)\sin x', cos(x)+(5-2*x)*sin(x)), O(r'\cos x+(2x-5)\sin x', cos(x)+(2*x-5)*sin(x))],
+  r"$f'(x)=(2x-5)'\cos x+(2x-5)(\cos x)'=2\cos x+(2x-5)(-\sin x)$" "\n" r"$f'(x)=2\cos x+(5-2x)\sin x$",
+  truth=Dx((2*x-5)*cos(x)), tag='مشتقة الضرب'),
 # [l3d] E (expected; WB u3-l3 #19-20), template 2025s #7 (a point where f' has a given value): the normal x + y = k to y = e^(x/3) -> the tangent slope is 1 at
 # the point -> k = x0 + y0 (the other form of the code; published: the point of y = e^(2x) with slope 1, u3e7q7); options = 2 x 2: e^(x/3) = 3 vs 1/3 (the 1/3
 # moved to the wrong side) x x0 = 3 ln 3 vs ln 3 (x/3 = ln 3 not multiplied by 3)
@@ -222,15 +283,18 @@ Q('f13q22', U4[2], 'medium',
   r"نضرب البسط والمقام في مرافق المقام $(1-i)$: $\dfrac{(5+i)(1-i)}{(1+i)(1-i)}=\dfrac{5-5i+i-i^2}{1-i^2}$" "\n"
   r"$\dfrac{5-4i+1}{2}=\dfrac{6-4i}{2}=3-2i$",
   truth=simplify((5+I)/(1+I)), tag='العمليات على الأعداد المركبة (نص مشترك)'),
-# [12k] 2026 #22: use 1, a quotient with b in both parts made real, (b - 50i)/(2 - bi) (the minus in both parts; published: (b + 16i)/(1 + bi), (64 + bi)/(b + i),
-# (a + 8i)/(2 + ai), (-9 + bi)/(1 + bi) imaginary, (b + 18i)(2 - bi)); options = +- list (the root forgotten: 100; the 2 of 2(-50i) dropped: b^2 = 50;
-# the root taken twice: sqrt10)
+# [12g] 2025 #23: square in the plane from two adjacent vertices (figure) -> a value of the other two vertices; here the vertices are labelled CLOCKWISE,
+# so the side z3 -> z4 is the side z2 -> z3 turned through -pi/2 (times -i; the model and the published uses are labelled counterclockwise, times i), both
+# given vertices off the axes (published: z3 on the real or the imaginary axis), and the value asked is z1 + z4 (published: z1 z4, z4 alone); options =
+# 2x2 grid: the turn -i (as drawn) or +i (the counterclockwise habit) x i^2 = -1 or +1 inside the turn (u4e1q5 has z = 3 + 2i, w = -1 + 4i ->
+# 7 + 3i, so neither given vertex is one of its numbers)
 Q('f13q23', U4[2], 'medium',
-  F(r"إذا كان: $z=«0»$ ، فإنّ القيمتين المُمكنتين للثابت $b$ اللتين تجعلان $z$ عددًا حقيقيًّا هما:", (r'\dfrac{b-50i}{2-bi}', (b-50*I)/(2-b*I))),
-  [O(r'\pm 10', S_(10, -10), 'set'), O(r'\pm 100', S_(100, -100), 'set'), O(r'\pm 5\sqrt{2}', S_(5*sqrt(2), -5*sqrt(2)), 'set'),
-   O(r'\pm\sqrt{10}', S_(sqrt(10), -sqrt(10)), 'set')],
-  r"نضرب في مرافق المقام: $(b-50i)(2+bi)=2b+b^2i-100i-50bi^2=52b+(b^2-100)i$" "\n" r"حقيقي: $b^2-100=0 \Rightarrow b=\pm10$",
-  truth=lambda: FiniteSet(*solve(im(expand((X-50*I)*(2+X*I))), X)), tag='قيمة ثابت تجعل العدد حقيقيًا أو تخيليًا'),
+  r"يظهر في المستوى المركّب الآتي مربّع رؤوسه الأعداد المركّبة $z_1,\ z_2,\ z_3,\ z_4$. إذا علمت أنّ: $z_2=6+3i$ ، و $z_3=2+2i$ ، فإنّ ناتج $z_1+z_4$ هو:",
+  [O('6+13i', 6+13*I), O('10+13i', 10+13*I), O('10-3i', 10-3*I), O('6-3i', 6-3*I)],
+  r"$z_3-z_2=-4-i$ ، والضلع التالي عمودي عليه وبطوله، والرؤوس مرتّبة مع عقارب الساعة (دوران بزاوية $-\frac{\pi}{2}$): $z_4-z_3=-i(-4-i)=4i+i^2=-1+4i$" "\n"
+  r"$z_4=(2+2i)+(-1+4i)=1+6i$ ، $z_1=z_2+(z_4-z_3)=(6+3i)+(-1+4i)=5+7i$ ، إذن $z_1+z_4=6+13i$",
+  truth=lambda: (lambda zs: expand(zs[1] + zs[4]))(square13()),
+  figure=figure('f13q23', fig_square13(), 3.2, 3.2), tag='تمثيل العمليات في المستوى المركب'),
 # [12a2] 2024 #22: (a - i)/(1 - 2i) = b + 3i with real a, b -> a (cross-multiply, equate the parts; published: (a - 4i)/(1 + 2i) = b - 2i, (a + 5i)/(2 + i) = b + 3i,
 # (a - 8i)/(1 - 3i) = b + i); options = list of actual mistakes (i^2 = +1: -4; b given instead of a: 2; the factor (1 - 2i) multiplied as (1 + 2i): -8)
 Q('f13q24', U4[2], 'medium',

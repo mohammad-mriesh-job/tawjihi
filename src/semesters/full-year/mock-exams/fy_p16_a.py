@@ -6,16 +6,19 @@ from s1_helpers import *
 from fy_helpers import *
 
 # ------------------------------------------------------------------ figures and helpers of this half
-F16Q13 = [(0, 2), (2, 0), (4, 4), (6, 3)]         # f16q13: graph of f; x = 3 lies on the rising piece of slope 2, f(3) = 2
-G16Q13 = [(0, 5), (1, 6), (5, 2), (6, 4)]         # f16q13: graph of g; x = 3 lies on the falling piece of slope -1
+F16Q12 = [(0, 3), (1, 1), (3, 5), (6, 5)]         # f16q12: graph of f; x = 2 lies on the rising piece of slope 2
+G16Q12 = [(0, 5), (1, 5), (5, 1), (6, 2)]         # f16q12: graph of g; x = 2 lies on the falling piece of slope -1, g(2) = 4
 F16Q15 = sqrt(2 + 3*log(x))                       # f16q15: f(x)
 B16 = symbols('B')                                # f16q4: the angle B of the options
+TH16 = arg(4 + 3*I)                               # f16q19: a sample first-quadrant z = 4 + 3i for the check (theta = Arg z)
 U16_25, V16_25 = 3 - 3*I, -3 - 3*I                # f16q25: the points u, v (the angle uOv is pi/2)
 
 
-def pol16(r_, th_):
-    """r(cos th + i sin th) as a number (f16q19)"""
-    return r_*(cos(th_) + I*sin(th_))
+def par16(xt_, yt_, pt_, lo_, hi_):
+    """f16q13: dy/dx of x = xt_(t), y = yt_(t) at the point pt_; t in [lo_, hi_] is found from BOTH coordinates (x alone gives two values)"""
+    ts_ = [r_ for r_ in solveset(xt_ - pt_[0], t, Interval(lo_, hi_)) if simplify(yt_.subs(t, r_) - pt_[1]) == 0]
+    assert len(ts_) == 1, ts_
+    return (diff(yt_, t)/diff(xt_, t)).subs(t, ts_[0])
 
 
 def slope16():
@@ -144,23 +147,29 @@ Q('f16q11', U3[2], 'medium',
   [O(r'(-1,\ 10)', Tuple(-1, 10), 'tuple'), O(r'(-1,\ -10)', Tuple(-1, -10), 'tuple'), O(r'(-5,\ -10)', Tuple(-5, -10), 'tuple'), O(r'(-5,\ 10)', Tuple(-5, 10), 'tuple')],
   r"$f'(x)=-\dfrac{20}{(x+3)^2}=-5 \Rightarrow (x+3)^2=4 \Rightarrow x=-1$ أو $x=-5$" "\n" r"$x>-3$ يعطي $x=-1$ ، و $f(-1)=\dfrac{20}{2}=10$",
   truth=lambda: [Tuple(r_, R(20)/(r_+3)) for r_ in solve(Dx(20/(x+3))+5, x) if r_ > -3][0], tag='نقطة بمعلومية قيمة المشتقة'),
-# [l2b] E (expected; WB u3-l2 #21: a rectangle with length 6t + 5 and width sqrt t), template 2026 #12 (rate of change in context, units in the options):
-# a triangle with base 4t + 8 and height sqrt t at t = 4 (published: a rectangle, a parallelogram); options = list (the 1/2 of the triangle's area
-# forgotten, the 1/2 of the root's derivative lost, one term of the product rule only)
+# [7c2] 2025 #3: two piecewise-linear graphs, u = f + k/g, u'(a); here u = f + 16/g at 2 with g on a FALLING piece and the quotient
+# term ADDED: g(2) = 4, g'(2) = -1, so (16/g)' = -16g'/g^2 = +1, and f rising with slope 2 (published: f + 2/g at 3, f + 4/g at 2,
+# f + 3/g at 3, f + 8/g at 5, all with g rising; f - 4/g at 4 with g falling; g(a) = 2 or 3 in every one); options = sign of the
+# quotient term x the square of g(2) kept or forgotten (m10q16's grid)
 Q('f16q12', U3[2], 'medium',
-  F(r"يُعطى طول قاعدة مثلث بالمقدار $«0»$ ، ويُعطى ارتفاعه بالمقدار $«1»$ ، حيث $t$ الزمن بالثواني، والأبعاد بالسنتيمترات، فإنّ معدّل تغيّر مساحة المثلث بالنسبة إلى الزمن عندما $t=4$ هو:", (r'4t+8', 4*t+8), (r'\sqrt{t}', sqrt(t))),
-  [O('7', 7, units='cm^2/s'), O('14', 14, units='cm^2/s'), O('10', 10, units='cm^2/s'), O('4', 4, units='cm^2/s')],
-  r"$A=\dfrac12(4t+8)\sqrt t=(2t+4)\sqrt t \Rightarrow A'(t)=2\sqrt t+(2t+4)\cdot\dfrac{1}{2\sqrt t}$" "\n"
-  r"$A'(4)=2(2)+\dfrac{12}{4}=4+3=7\ \text{cm}^2\text{/s}$",
-  truth=diff(R(1, 2)*(4*t+8)*sqrt(t), t).subs(t, 4), tag='معدل التغير في سياق حياتي'),
-# [8k1] 2026 #14: two piecewise-linear graphs (figure), h = f^2 + 3g (use 3 of the second set; paper 11: (f - g)^2; published: f^2 - g, g^2 + 3f,
-# f^2 + g^2, g^2 + 2f); x = 3 lies inside a piece of both graphs; options = sign of f'(3) x sign of g'(3)
+  r"يُبيّن الشكل الآتي منحنيي الاقترانين $f(x)$ و $g(x)$. إذا كان: $u(x)=f(x)+\dfrac{16}{g(x)}$ ، فإنّ $u'(2)$ هي:",
+  [O('3', 3), O('1', 1), O('6', 6), O('-2', -2)],
+  r"من الشكل: $f'(2)=2$ (ميل القطعة من $(1,1)$ إلى $(3,5)$) ، $g(2)=4$ ، $g'(2)=-1$ (ميل القطعة من $(1,5)$ إلى $(5,1)$)" "\n"
+  r"$u'(x)=f'(x)-\dfrac{16g'(x)}{\big(g(x)\big)^2} \Rightarrow u'(2)=2-\dfrac{16(-1)}{4^2}=2+1=3$",
+  truth=lambda: (lambda fv, fs, gv, gs: fs(2)-16*gs(2)/gv(2)**2)(*pw(F16Q12), *pw(G16Q12)),
+  figure=figure('f16q12', draw_two(F16Q12, G16Q12, 6, 6, (4.3, 5.25), (0.15, 5.3)), 3.6, 3.4), tag='المشتقة من التمثيل البياني'),
+# [n28-15] NEW idea (not in papers 1-10; first form f28q15): the slope of a parametric curve at a given POINT (x, y), the parameter found
+# first; source: as f28q15 (2008 book u3-l3, parametric, «جد ميل المماس عند النقطة»); template 2026 #15 (dy/dx of a parametric curve) with the
+# step of 2026 #16 (the point gives the variable first): here a TRIG pair on [0, pi] (f28q15: the polynomials t^2 + 2t, t^3 - 2),
+# x = 4 sin t, y = 2 sin 2t at (2, sqrt3): sin t = 1/2 gives t = pi/6 or 5pi/6, and y = sqrt3 keeps pi/6 only (5pi/6 gives -sqrt3);
+# options = the rejected 5pi/6 vs pi/6 x dy/dx vs dx/dy
 Q('f16q13', U3[3], 'medium',
-  r"يُبيّن الشكل الآتي منحنيي الاقترانين $f(x)$ و $g(x)$. إذا كان: $h(x)=f^{2}(x)+3g(x)$ ، فإنّ $h'(3)$ هي:",
-  [O('5', 5), O('11', 11), O('-11', -11), O('-5', -5)],
-  r"من الشكل: $f(3)=2$ ، $f'(3)=2$ ، $g'(3)=-1$" "\n" r"$h'(3)=2f(3)f'(3)+3g'(3)=2(2)(2)+3(-1)=5$",
-  truth=lambda: (lambda fv, fs, gv, gs: 2*fv(3)*fs(3)+3*gs(3))(*pw(F16Q13), *pw(G16Q13)),
-  figure=figure('f16q13', draw_two(F16Q13, G16Q13, 6, 6, (4.3, 4.25), (1.4, 6.15)), 3.6, 3.4), tag='المشتقة من التمثيل البياني'),
+  F(r"إذا أُعطي منحنى بالمعادلتين الوسيطيتين: $x=«0»$ ، $y=«1»$ ، $0\le t\le\pi$ ، فإنّ ميل المماس لهذا المنحنى عند النقطة $(2,\,\sqrt{3})$ هو:",
+    (r'4\sin t', 4*sin(t)), (r'2\sin 2t', 2*sin(2*t))),
+  [O(r'\frac{\sqrt{3}}{3}', sqrt(3)/3), O(r'-\frac{\sqrt{3}}{3}', -sqrt(3)/3), O(r'\sqrt{3}', sqrt(3)), O(r'-\sqrt{3}', -sqrt(3))],
+  r"$4\sin t=2 \Rightarrow t=\frac{\pi}{6}$ أو $t=\frac{5\pi}{6}$ ، و $y=\sqrt3$ عند $t=\frac{\pi}{6}$ فقط ($2\sin\frac{5\pi}{3}=-\sqrt3$)" "\n"
+  r"$\dfrac{dy}{dx}=\dfrac{4\cos2t}{4\cos t}=\dfrac{\cos2t}{\cos t}$ ، وعند $t=\frac{\pi}{6}$: $\dfrac{dy}{dx}=\dfrac{\frac12}{\frac{\sqrt3}{2}}=\dfrac{1}{\sqrt3}=\dfrac{\sqrt3}{3}$",
+  truth=par16(4*sin(t), 2*sin(2*t), (2, sqrt(3)), 0, pi), tag='مشتقة المعادلات الوسيطية'),
 # [8i] 2025 #10 (k^(cot x), f'(5 pi/4) = 2 ln(1/27) -> k = 3): another exponent, k^(cos 2x): at pi/4 the factor k^0 = 1 and the chain factor
 # -2 sin 2x = -2 (published: k^(cot x) at pi/4 twice, k^(tan x) at pi/4); options = the chain factor 2 kept or lost x the minus of (cos 2x)'
 Q('f16q14', U3[3], 'medium',
@@ -177,15 +186,17 @@ Q('f16q15', U3[3], 'medium',
    OptF(r'\frac{3x}{2f(x)}', 3*x/(2*F16Q15), F16Q15), OptF(r'\frac{x}{2f(x)}', x/(2*F16Q15), F16Q15)],
   r"$f'(x)=\dfrac{1}{2\sqrt{2+3\ln x}}\cdot\dfrac{3}{x}=\dfrac{3}{2x\sqrt{2+3\ln x}}=\dfrac{3}{2x\,f(x)}$",
   truth=Dx(F16Q15), tag='قاعدة السلسلة مع اللوغاريتم'),
-# [9c] 2026 #17 (sqrt x + sqrt y = 5 at a lattice point: the y-intercept of the tangent): use 2 of the second set, the quadratic relation
-# x^2 - xy + 2y^2 = 4 at (2, 1) (published: x^2 - xy + y^2 = 7, x^2 + xy = 15, x^3 + y^3, roots); options = values from slips (the x-intercept 8/3,
-# the sign of the slope, the product rule forgotten in xy: slope -2)
+# [n28-17] NEW idea (not in papers 1-10; first form f28q17): an unknown constant k in an implicit relation from the given slope at a point;
+# source: as f28q17 (2008 book u3-l4, implicit slope at a point, with the «find the constant» step of 2026 #10); template 2026 #16 (implicit
+# slope at a point): here a TRIG term (f28q17: k ln x at x = 1), x^2 + k sin y = 2xy + 4 at (2, 0): sin 0 = 0, so the point lies on the curve
+# for every k, and cos 0 = 1 leaves k y' in the derivative: 4 + k y' = 4y', y' = 4/(4 - k) = 2 -> k = 2; options = +-2, +-4: the chain
+# factor y' of (sin y)' kept or lost x the derivative of sin taken as cos (right) or -cos
 Q('f16q16', U3[4], 'medium',
-  F(r"إذا مثّل المستقيم $l$ مماسًّا لمنحنى العلاقة: $«0»=4$ عند النقطة $(2,\,1)$ ، فإنّ المقطع $y$ للمستقيم $l$ هو:", (r'x^{2}-xy+2y^{2}', x**2-x*y+2*y**2)),
-  [O('4', 4), O(r'\frac{8}{3}', R(8, 3)), O('-2', -2), O('5', 5)],
-  r"$2x-y-x\dfrac{dy}{dx}+4y\dfrac{dy}{dx}=0$ ، وعند $(2,\,1)$: $3+2\dfrac{dy}{dx}=0 \Rightarrow \dfrac{dy}{dx}=-\dfrac32$" "\n"
-  r"$y-1=-\dfrac32(x-2)$ ، وعند $x=0$: $y=1+3=4$",
-  truth=lambda: (lambda m_: 1-2*m_)(imp(x**2-x*y+2*y**2-4, (2, 1))), tag='مماس منحنى علاقة ضمنية'),
+  F(r"إذا كان ميل المماس لمنحنى العلاقة: $«0»=«1»$ عند النقطة $(2,\,0)$ يساوي $2$ ، فإنّ قيمة الثابت $k$ هي:", (r'x^{2}+k\sin y', x**2+k*sin(y)), (r'2xy+4', 2*x*y+4)),
+  [O('2', 2), O('4', 4), O('-2', -2), O('-4', -4)],
+  r"$2x+k\cos y\dfrac{dy}{dx}=2y+2x\dfrac{dy}{dx}$" "\n"
+  r"عند $(2,\,0)$: $4+k\dfrac{dy}{dx}=4\dfrac{dy}{dx} \Rightarrow \dfrac{dy}{dx}=\dfrac{4}{4-k}=2 \Rightarrow 4-k=2 \Rightarrow k=2$",
+  truth=solve(imp(x**2+k*sin(y)-2*x*y-4, (2, 0)) - 2, k)[0], tag='إيجاد ثابت بالاشتقاق الضمني'),
 # [l4h] E (expected; WB u3-l4 #16: x^2 + xy + y^2 = 7), template 2026 #17: the x-intercepts of 4x^2 + 3xy + 2y^2 = 16 (x = -2, 2), the common slope -8/3
 # of the tangents there (published: 2x^2 + 3xy + 2y^2 = 8 -> -4/3; 3x^2 + xy + y^2 = 12 -> -6); options = sign x reciprocal
 Q('f16q17', U3[4], 'medium',
@@ -204,24 +215,28 @@ Q('f16q18', U3[5], 'medium',
   truth=lambda: (lambda D0, h0, rate: D0*rate/sqrt(D0**2-h0**2))(13, 5, 60),
   figure=figure('f16q18', fig_boat16(), 3.6, 2.5), tag='معدلات مرتبطة: نظرية فيثاغورس'),
 # ---------------- unit 4
-# [11n] 2026 #19 (z = 2 + ib, b < 0, |z| = 4 -> -pi/3): z = 6 + ib with b < 0 and |z| = 4 sqrt3 -> trig form (use 1 of the second set: the 4th
-# quadrant with the real part given, as the model, but the reference angle pi/6, so not a rescaled model; 2024s #21 is 3 + ik with |z| = 6;
-# published 4th quadrant: a - 6i -> -pi/6; paper 13: a - 3i, |z| = 2 sqrt3, the 3rd quadrant); options = sign of the angle (b < 0 ignored) x
-# reference angle (pi/6 vs pi/3 from the tangent ratio flipped)
+# [n25-20] NEW idea (not in papers 1-10; first form f25q20): the principal argument of z multiplied by a fixed number, in terms of theta = Arg(z)
+# for z in the 1st quadrant; source: as f25q20 (2008 book u4-l2, the argument of a product: the arguments add); template 2024 #20 (Arg of a
+# related number in terms of the argument): here the factor 1 + sqrt3 i, of argument pi/3, instead of i (f25q20: Arg(iz) = alpha + pi/2):
+# Arg((1 + sqrt3 i) z) = theta + pi/3, which stays in (pi/3, 5pi/6); options = Arg(1 + sqrt3 i) = pi/3 or pi/6 (the tangent ratio flipped) x
+# the arguments added or subtracted (the quotient rule)
 Q('f16q19', U4[1], 'medium',
-  F(r"إذا كان: $z=«0»$ ، حيث $b<0$ ، وكان: $|z|=4\sqrt{3}$ ، فإنّ الصورة المثلثية للعدد المركّب $z$ هي:", (r'6+ib', 6+I*b)),
-  [O(trig(r'4\sqrt{3}', r'-\frac{\pi}{6}'), pol16(4*sqrt(3), -P/6)), O(trig(r'4\sqrt{3}', r'\frac{\pi}{6}'), pol16(4*sqrt(3), P/6)),
-   O(trig(r'4\sqrt{3}', r'-\frac{\pi}{3}'), pol16(4*sqrt(3), -P/3)), O(trig(r'4\sqrt{3}', r'\frac{\pi}{3}'), pol16(4*sqrt(3), P/3))],
-  r"$36+b^2=48 \Rightarrow b^2=12 \Rightarrow b=-2\sqrt3$ (لأنّ $b<0$) ، فـ $z=6-2\sqrt3\,i$ في الربع الرابع" "\n"
-  r"زاوية الإسناد: $\tan\alpha=\dfrac{2\sqrt3}{6}=\dfrac{1}{\sqrt3} \Rightarrow \alpha=\frac{\pi}{6}$ ، و $\text{Arg}(z)=-\frac{\pi}{6}$",
-  truth=lambda: 6+I*[r_ for r_ in solve(36+X**2-48, X) if r_ < 0][0], tag='الصورة المثلثية بشروط', lead=NOTE_I(19, 25)),
-# [11g] 2024s #23: z = 6 - 2i, Arg(-1 + ia + z) = pi/4 -> a (published: z = -3 - 7i, c = 8 -> 12; z = -1 + 9i, c = 5 -> -5); options = list as the
-# model: imaginary = -real (-3), the real part -1 + 6 taken as 7 (9), a = the real part with the -2i of z forgotten (5)
+  r"إذا كان $z$ عددًا مركّبًا يقع في الربع الأول، وكان: $\text{Arg}(z)=\theta$ ، فإنّ $\text{Arg}\big((1+\sqrt{3}\,i)\,z\big)$ هي:",
+  [O(r'\theta+\frac{\pi}{3}', TH16+P/3, sym={'theta': TH16}), O(r'\theta+\frac{\pi}{6}', TH16+P/6, sym={'theta': TH16}),
+   O(r'\theta-\frac{\pi}{3}', TH16-P/3, sym={'theta': TH16}), O(r'\theta-\frac{\pi}{6}', TH16-P/6, sym={'theta': TH16})],
+  r"$1+\sqrt3\,i$ في الربع الأول: $\tan\alpha=\dfrac{\sqrt3}{1}=\sqrt3 \Rightarrow \text{Arg}(1+\sqrt3\,i)=\frac{\pi}{3}$" "\n"
+  r"$\text{Arg}\big((1+\sqrt3\,i)z\big)=\text{Arg}(1+\sqrt3\,i)+\text{Arg}(z)=\theta+\frac{\pi}{3}$ ، وهي بين $\frac{\pi}{3}$ و $\frac{5\pi}{6}$",
+  truth=arg((1 + sqrt(3)*I)*(4 + 3*I)), tag='السعة الرئيسة', lead=NOTE_I(19, 25)),
+# [n24-20] NEW idea (not in papers 1-10; first form f24q20): the SUM of consecutive powers of i (every four consecutive powers add up to 0); source:
+# as f24q20 (book u4-l1, powers of i); template 2024 #18 (a power of i from the remainder of its exponent on division by 4): here the sum STARTS AT
+# i^0 = 1 (f24q20: i + ... + i^50, 50 terms): 1 + i + ... + i^30 has 31 terms = 4 x 7 + 3, so i^28 + i^29 + i^30 = 1 + i - 1 = i is left; options =
+# 31 terms vs 30 (the first term 1 overlooked: i^29 + i^30 = -1 + i) x i^30 = -1 vs +1
 Q('f16q20', U4[1], 'medium',
-  r"إذا كان: $z=6-2i$ ، وكان: $\text{Arg}(-1+ia+z)=\frac{\pi}{4}$ ، فإنّ قيمة الثابت $a$ هي:",
-  [O('7', 7), O('-3', -3), O('9', 9), O('5', 5)],
-  r"$-1+ia+6-2i=5+(a-2)i$" "\n" r"السعة $\frac{\pi}{4}$: الجزء التخيلي يساوي الحقيقي الموجب: $a-2=5 \Rightarrow a=7$",
-  truth=lambda: (lambda e_: [r_ for r_ in solve(im(e_)-re(e_), X) if re(e_).subs(X, r_) > 0][0])(expand(-1+I*X+6-2*I)), tag='السعة الرئيسة'),
+  r"ناتج: $1+i+i^{2}+i^{3}+\cdots+i^{30}$ هو:",
+  [O('i', I), O('-1+i', -1 + I), O('2+i', 2 + I), O('1+i', 1 + I)],
+  r"عدد الحدود $31$ (من $i^{0}$ إلى $i^{30}$) ، وكل أربع قوى متتالية مجموعها صفر: $1+i+i^2+i^3=1+i-1-i=0$" "\n"
+  r"$31=4\times7+3$ ، فتبقى الحدود الثلاثة الأخيرة: $i^{28}+i^{29}+i^{30}=1+i-1=i$",
+  truth=lambda: expand(sum(I**k_ for k_ in range(0, 31))), tag='مجموع قوى متتالية للعدد i'),
 # [12F] 2025s #22 (z + k conj(w)): first item of the shared stem, conj(z) + 2w (form 4 of the ten pairs); options = real part x imaginary part from
 # the conjugate: not taken (7 + 9i), the real part negated instead (-3 + 9i), both parts negated, i.e. -z (-3 - i)
 Q('f16q21', U4[2], 'easy',

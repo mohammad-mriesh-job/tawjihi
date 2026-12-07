@@ -7,38 +7,8 @@ from s1_helpers import *
 from fy_helpers import *
 
 # ------------------------------------------------------------------ figures and helpers of this half
-S12_9 = [(0, -3), (2, 3), (6, -3), (8, 3)]       # f12q9: knots of s(t); the curve is flat at each knot (turning points), zeros at t = 1, 4, 7
 F12Q12 = [(0, -1), (2, -5), (6, -1), (7, 2)]     # f12q12: graph of f; x = 4 lies on the rising piece of slope 1, f(4) = -3
 PT12_20 = {'A': 3 - 4*I, 'B': -3 - 4*I, 'C': -1 - 4*I, 'D': -4 + 3*I}    # f12q20: the labelled points (B is the answer)
-
-
-def s12(ts):
-    """s(t) of f12q9: smooth steps s0 + (s1 - s0)(3u^2 - 2u^3) between the knots of S12_9."""
-    ts = np.asarray(ts, dtype=float)
-    out = np.zeros_like(ts)
-    for (t0, v0), (t1, v1) in zip(S12_9, S12_9[1:]):
-        m_ = (ts >= t0) & (ts <= t1)
-        u_ = (ts[m_] - t0)/(t1 - t0)
-        out[m_] = v0 + (v1 - v0)*(3*u_**2 - 2*u_**3)
-    return out
-
-
-def rising12():
-    """the intervals of [0, 8] where the plotted curve rises, read numerically from the curve itself (f12q9)."""
-    ts = np.linspace(0, 8, 1601)
-    up = np.diff(s12(ts)) > 0
-    edges = [0] + [i + 1 for i in range(len(up) - 1) if up[i] != up[i + 1]] + [len(up)]
-    return FiniteSet(*[Tuple(int(round(ts[p_])), int(round(ts[q_]))) for p_, q_ in zip(edges, edges[1:]) if up[p_]])
-
-
-def fig_st12():
-    """graph of s(t) on a grid (2024s #16 style): rises, falls, rises, crossing the t-axis at 1, 4, 7 (f12q9)."""
-    def draw(fig, ax):
-        axes_style(ax, (-0.5, 8.7), (-3.7, 3.9), xlabel='t', ylabel='s(t)', grid=True)
-        ax.set_xticks(range(0, 9)); ax.set_yticks(range(-3, 4)); ax.tick_params(labelsize=8)
-        ts = np.linspace(0, 8, 400)
-        ax.plot(ts, s12(ts), color='#1f5fbf', lw=2)
-    return draw
 
 
 def fig_pts12(pts, lim):
@@ -95,22 +65,29 @@ Q('f12q4', U2[1], 'easy',
   r"$\cot^2\theta=\csc^2\theta-1=\frac{289}{64}-1=\frac{225}{64} \Rightarrow \cot\theta=\pm\frac{15}{8}$" "\n"
   r"في الربع الثالث الظل وظل التمام موجبان، إذن $\cot\theta=\frac{15}{8}$",
   truth=cot(pi+asin(R(8, 17))), tag='المتطابقات الأساسية'),
-# [d2] 2026 #4: cos(theta/2) from cos theta = -5/9, theta in the 2nd quadrant (theta/2 in the 1st: positive; use 1 of 2; published cos theta: -1/9, -17/25,
-# -7/9, -1/8, 23/25, 7/8); options = sign (quadrant of theta/2) x the 1 + cos vs 1 - cos formula, as the model
+# [n28-5] NEW idea (not in papers 1-10; first form f28q5): the value of a triple angle from one ratio, through (2theta + theta); here the
+# other function, cos 3theta = cos 2theta cos theta - sin 2theta sin theta = 4cos^3 theta - 3cos theta from cos theta = 2/3 in the 4th quadrant
+# (sin theta appears squared, so its negative sign does not matter; f28q5: sin 3theta from sin theta = 1/3; cos theta = 1/4 in this quadrant is
+# the given of u2e1q7, so not used); source: as f28q5 (unit bank u2e3q7: cos 3x = 4cos^3 x - 3cos x as an identity; WB u2-l2); template 2026 #4
+# (one ratio given -> the ratio of a multiple angle, a fraction answer): options = sign (3cos - 4cos^3, the shape of the sin 3theta formula)
+# x power (cos^2 theta for cos^3 theta: 16/9 - 2 = -2/9)
 Q('f12q5', U2[2], 'medium',
-  r"إذا كان: $\frac{\pi}{2}<\theta<\pi$ ، $\cos\theta=-\frac{5}{9}$ ، فإنّ قيمة $\cos\frac{\theta}{2}$ تساوي:",
-  [O(r'\frac{\sqrt{2}}{3}', sqrt(2)/3), O(r'-\frac{\sqrt{2}}{3}', -sqrt(2)/3), O(r'\frac{\sqrt{7}}{3}', sqrt(7)/3), O(r'-\frac{\sqrt{7}}{3}', -sqrt(7)/3)],
-  r"$\frac{\pi}{4}<\frac{\theta}{2}<\frac{\pi}{2}$ (الربع الأول) فجيب التمام موجب" "\n"
-  r"$\cos\frac{\theta}{2}=\sqrt{\dfrac{1+\cos\theta}{2}}=\sqrt{\dfrac{4/9}{2}}=\sqrt{\dfrac{2}{9}}=\dfrac{\sqrt2}{3}$",
-  truth=cos(acos(-R(5, 9))/2), tag='نصف الزاوية مع تحديد الربع'),
-# [d3] E (expected), template 2026 #4: sin 2theta from sin theta = -1/3 in the 4th quadrant, a surd cosine (use 2 of 2; published: sin theta = 5/13,
-# tan theta = -1/4, sin theta = -8/17, cos theta = -2/3); options = sign (cos theta taken negative) x sin 2theta vs cos 2theta, as the published uses
+  r"إذا كان: $\cos\theta=\frac{2}{3}$ ، $\frac{3\pi}{2}<\theta<2\pi$ ، فإنّ قيمة $\cos3\theta$ هي:",
+  [O(r'-\frac{22}{27}', -R(22, 27)), O(r'\frac{22}{27}', R(22, 27)), O(r'-\frac{2}{9}', -R(2, 9)), O(r'\frac{2}{9}', R(2, 9))],
+  r"$\cos3\theta=\cos(2\theta+\theta)=(2\cos^2\theta-1)\cos\theta-2\sin^2\theta\cos\theta=4\cos^3\theta-3\cos\theta$" "\n"
+  r"$\cos3\theta=4\times\frac{8}{27}-3\times\frac23=\frac{32}{27}-\frac{54}{27}=-\frac{22}{27}$",
+  truth=cos(3*(2*pi-acos(R(2, 3)))), tag='ثلاثة أمثال الزاوية بمعلومية نسبة'),
+# [n22-5] NEW idea (not in papers 1-10; first form f22q5): two quotients of a triple and a single angle collapse: one fraction, the numerator
+# by a compound-angle formula, the denominator sin x cos x = (1/2) sin 2x; here the cosine form, cos 3x/sin x + sin 3x/cos x, whose numerator
+# cos 3x cos x + sin 3x sin x = cos(3x - x) = cos 2x leaves a function, 2cot 2x (f22q5: sin 3x/sin x - cos 3x/cos x = sin 2x/(sin x cos x) = 2);
+# source: as f22q5 (old-curriculum identity exercise sin 3x/sin x, semester-2 ANALYSIS section 10 source 3); template 2026 #5 (simplest form,
+# a coefficient times a function): options = coefficient (the 2 of the double angle lost: sin x cos x read as sin 2x) x reciprocal (cot vs tan)
 Q('f12q6', U2[2], 'medium',
-  r"إذا كان: $\sin\theta=-\frac{1}{3}$ ، $\frac{3\pi}{2}<\theta<2\pi$ ، فإنّ قيمة $\sin2\theta$ هي:",
-  [O(r'-\frac{4\sqrt{2}}{9}', -4*sqrt(2)/9), O(r'\frac{4\sqrt{2}}{9}', 4*sqrt(2)/9), O(r'\frac{7}{9}', R(7, 9)), O(r'-\frac{7}{9}', -R(7, 9))],
-  r"$\cos\theta=\sqrt{1-\frac19}=\frac{2\sqrt2}{3}$ (موجب في الربع الرابع)" "\n"
-  r"$\sin2\theta=2\sin\theta\cos\theta=2\left(-\frac13\right)\left(\frac{2\sqrt2}{3}\right)=-\frac{4\sqrt2}{9}$",
-  truth=sin(2*(2*pi-asin(R(1, 3)))), tag='ضعف الزاوية بمعلومية نسبة'),
+  F(r"أبسط صورة للمقدار: $«0»$ هي:", (r'\frac{\cos 3x}{\sin x}+\frac{\sin 3x}{\cos x}', cos(3*x)/sin(x)+sin(3*x)/cos(x))),
+  [O(r'2\cot 2x', 2*cot(2*x)), O(r'\cot 2x', cot(2*x)), O(r'2\tan 2x', 2*tan(2*x)), O(r'\tan 2x', tan(2*x))],
+  r"$\dfrac{\cos3x\cos x+\sin3x\sin x}{\sin x\cos x}=\dfrac{\cos(3x-x)}{\sin x\cos x}=\dfrac{\cos2x}{\frac12\sin2x}$" "\n"
+  r"$\dfrac{2\cos2x}{\sin2x}=2\cot2x$",
+  truth=cos(3*x)/sin(x)+sin(3*x)/cos(x), tag='التبسيط بمتطابقات ضعف الزاوية'),
 # [e1] 2026 #7: quadratic in sin x on [0, pi] (use 2 of 2), (2 sin x + 1)(sin x - 1) = 0: sin x = -1/2 is rejected by the interval (sin x >= 0 on [0, pi]),
 # single answer pi/2 (published: [0, 2 pi) with a root beyond 1; f6q7: cos x on [0, pi]); options = sign slip in the factors x sin/cos confusion,
 # each computed on [0, pi] (a single answer only for sin x = 1, so the wrong ones come in pairs; the stem is the ministry's plural form)
@@ -132,24 +109,26 @@ Q('f12q8', U2[3], 'medium',
   r"$\cos2x=0 \Rightarrow 2x=\frac{\pi}{2}$ ؛ $\sin2x=\frac{\sqrt2}{2} \Rightarrow 2x=\frac{\pi}{4},\ \frac{3\pi}{4}$ ؛ إذن $x=\frac{\pi}{8},\ \frac{\pi}{4},\ \frac{3\pi}{8}$",
   truth=lambda: sols(2*sin(2*x)*cos(2*x)-sqrt(2)*cos(2*x), 0, pi/2, closed_lo=False), tag='معادلة بزاوية مضاعفة في فترة'),
 # ---------------- unit 3
-# [6n2] 2024s #16: graph of s(t) (figure), the intervals of motion in the positive direction; here the curve rises, falls, rises and crosses the t-axis
-# (published: falls, rises, falls, all above the axis); options = the rising parts, the falling part (negative direction), the parts above the t-axis
-# (positive position taken for positive direction), the parts both above the axis and rising
+# [6m] 2024 #3: velocity when the particle returns to its starting position (solve s(t) = s(0), t > 0); the published forms are all a t^2 -+ t^3 + c
+# (t^3 - 6t^2 + 5, 3t^2 - t^3 + 7, 5t^2 - t^3 + 36), where t^2 factors out; here the other cubic family, a linear term and no t^2 term,
+# s = 16t - t^3 + 10: s(t) = s(0) gives t(16 - t^2) = 0, so t = 4 (t = -4 rejected with t = 0); options = list of the same kind, as u3e15q3
+# (the acceleration at that instant: -24; v(0) = 16; the sign lost: 32)
 Q('f12q9', U3[1], 'medium',
-  r"يُبيّن الشكل الآتي منحنى الاقتران $s(t)$ الذي يُمثّل موقع جُسيم يتحرّك على خطّ مستقيم في الفترة الزمنية $[0,\,8]$ ، حيث $s$ الموقع بالسنتيمترات، و $t$ الزمن بالثواني. الفترات الزمنية التي يتحرّك فيها الجُسيم في الاتجاه الموجب هي:",
-  [O(r'(0,\ 2),\ (6,\ 8)', S_(Tuple(0, 2), Tuple(6, 8)), 'tset'), O(r'(2,\ 6)', S_(Tuple(2, 6)), 'tset'),
-   O(r'(1,\ 4),\ (7,\ 8)', S_(Tuple(1, 4), Tuple(7, 8)), 'tset'), O(r'(1,\ 2),\ (7,\ 8)', S_(Tuple(1, 2), Tuple(7, 8)), 'tset')],
-  r"الاتجاه الموجب يعني $v(t)=s'(t)>0$ ، أي أنّ منحنى $s(t)$ صاعد" "\n"
-  r"المنحنى صاعد في $(0,\,2)$ ، نازل في $(2,\,6)$ ، صاعد في $(6,\,8)$ ؛ إذن الفترتان $(0,\,2)$ و $(6,\,8)$",
-  truth=rising12, figure=figure('f12q9', fig_st12(), 3.8, 3.0), tag='الحركة: اتجاه الحركة والسكون'),
-# [6o] 2026 #9: f(x) x f'(x) for f = -4(sin x + cos x) collapses to 16 cos 2x (use 2 of 2: the sum times a NEGATIVE constant; published factors 1, 2, 1/2,
-# sqrt2, 3); options = sign (the two negative factors) x sin/cos, as the model
+  F(r"يُمثّل الاقتران: $s(t)=«0»\ ,\ t\ge0$ موقع جسم يتحرّك في مسار مستقيم، حيث $s$ الموقع بالأمتار، و $t$ الزمن بالثواني، فإنّ سرعة الجسم المتجهة في اللحظة التي يعود فيها إلى موقعه الابتدائي هي:",
+    (r'16t-t^{3}+10', 16*t-t**3+10)),
+  [O('-32', -32, units='m/s'), O('32', 32, units='m/s'), O('16', 16, units='m/s'), O('-24', -24, units='m/s')],
+  r"الموقع الابتدائي $s(0)=10$ ؛ $s(t)=10 \Rightarrow 16t-t^3=0 \Rightarrow t(16-t^2)=0 \Rightarrow t=4$ (لأنّ $t>0$)" "\n"
+  r"$v(t)=16-3t^2 \Rightarrow v(4)=16-48=-32\ \text{m/s}$",
+  truth=lambda: diff(16*t-t**3+10, t).subs(t, [r_ for r_ in solve(16*t-t**3, t) if r_ > 0][0]), tag='الحركة: السرعة والتسارع'),
+# [6f1] 2025 #5: slope of the normal to a^(-kx) at x = log_a b, where a^(-kx) = b^(-k); here 7^(-2x) at x = log_7 2, where 7^(-2x) = 2^(-2) = 1/4
+# (published: 2^(-4x) at log_2 3 (the model), 3^(-2x) at log_3 5, 2^(-3x) at log_2 3, 3^(1-2x) at 1); options = the model's grid: sign (negative
+# reciprocal vs plain reciprocal) x the value of 7^(-2x) there (1/4 vs 4)
 Q('f12q10', U3[1], 'medium',
-  F(r"إذا كان: $f(x)=«0»$ ، فإنّ $f(x)\times f'(x)$ هو:", (r'-4(\sin x+\cos x)', -4*(sin(x)+cos(x)))),
-  [O(r'16\cos 2x', 16*cos(2*x)), O(r'-16\cos 2x', -16*cos(2*x)), O(r'16\sin 2x', 16*sin(2*x)), O(r'-16\sin 2x', -16*sin(2*x))],
-  r"$f'(x)=-4(\cos x-\sin x)$" "\n"
-  r"$f(x)\times f'(x)=16(\sin x+\cos x)(\cos x-\sin x)=16(\cos^2x-\sin^2x)=16\cos2x$",
-  truth=(-4*(sin(x)+cos(x)))*Dx(-4*(sin(x)+cos(x))), tag='مشتقات الاقترانات المثلثية'),
+  F(r"إذا كان: $f(x)=«0»$ ، فإنّ ميل العمودي على المماس لمنحنى الاقتران $f(x)$ عندما $x=\log_{7}2$ هو:", (r'7^{-2x}', 7**(-2*x))),
+  [O(r'\frac{2}{\ln 7}', 2/log(7)), O(r'-\frac{2}{\ln 7}', -2/log(7)), O(r'\frac{1}{8\ln 7}', 1/(8*log(7))), O(r'-\frac{1}{8\ln 7}', -1/(8*log(7)))],
+  r"$f'(x)=-2\ln7\cdot7^{-2x}$ ، و $7^{-2\log_7 2}=2^{-2}=\frac{1}{4}$" "\n"
+  r"ميل المماس $-\dfrac{2\ln7}{4}=-\dfrac{\ln7}{2}$ ، وميل العمودي $\dfrac{2}{\ln7}$",
+  truth=-1/Dx(7**(-2*x)).subs(x, log(2, 7)), tag='معادلة العمودي على المماس'),
 # [l2d] E (expected; WB u3-l2 #11), template 2026 #17 (y-intercept of a tangent): tangent to (2 - sin x)/cos x at (pi, -2), slope -1 (published:
 # (1 + 2 sin x)/cos x at (pi, -1)); options = sign of the slope x sign of the point's y
 Q('f12q11', U3[2], 'medium',
@@ -193,15 +172,18 @@ Q('f12q15', U3[3], 'easy',
   r"$\sqrt[3]{x^5}=x^{\frac53} \Rightarrow \left(x^{\frac53}\right)'=\frac53x^{\frac23}=\frac53\sqrt[3]{x^2}$" "\n"
   r"$f'(x)=e^{\sqrt[3]{x^5}}\cdot\dfrac{5\sqrt[3]{x^2}}{3}$",
   truth=Dx(exp(x**R(5, 3))), tag='مشتقة الاقتران الأسي'),
-# [9b1] 2023 #10: d/dx(ln y) for y = (x^2 + 1)^x (use 2 of 2: a polynomial base; published: x^(e^x), x^(cos x), (sin x)^x, x^(x^n), x^(3x));
-# options = sign of the product rule x the chain factor 2x of ln(x^2 + 1) kept or lost
+# [n25-17] NEW idea (not in papers 1-10; first form f25q17): logarithmic differentiation of a QUOTIENT with fixed exponents, the log laws first;
+# here an exponential over a power of a linear, y = e^(3x)/(2x + 1)^4: ln y = 3x - 4 ln(2x + 1) (ln e^(3x) = 3x), so d/dx(ln y) = 3 - 8/(2x + 1)
+# (f25q17: (2x - 1)^3 / sqrt(x^2 + 3), two powers); source: as f25q17 (the 2008 book's logarithmic differentiation of products and quotients);
+# template 2023 #10 (d/dx(ln y) asked): options = the chain factor 2 of (2x + 1) kept or lost x the minus of the quotient's log kept or turned
+# into a plus
 Q('f12q16', U3[4], 'easy',
-  F(r"إذا كان: $y=«0»$ ، فإنّ $\dfrac{d}{dx}(\ln y)$ هي:", (r'(x^{2}+1)^{x}', (x**2+1)**x)),
-  [O(r'\ln(x^{2}+1)+\frac{2x^{2}}{x^{2}+1}', log(x**2+1)+2*x**2/(x**2+1)), O(r'\ln(x^{2}+1)-\frac{2x^{2}}{x^{2}+1}', log(x**2+1)-2*x**2/(x**2+1)),
-   O(r'\ln(x^{2}+1)+\frac{x}{x^{2}+1}', log(x**2+1)+x/(x**2+1)), O(r'\ln(x^{2}+1)-\frac{x}{x^{2}+1}', log(x**2+1)-x/(x**2+1))],
-  r"$\ln y=x\ln(x^2+1)$" "\n"
-  r"$\dfrac{d}{dx}(\ln y)=1\cdot\ln(x^2+1)+x\cdot\dfrac{2x}{x^2+1}=\ln(x^2+1)+\dfrac{2x^2}{x^2+1}$",
-  truth=Dx(x*log(x**2+1)), tag='الاشتقاق اللوغاريتمي'),
+  F(r"إذا كان: $y=«0»\ ,\ x>-\frac{1}{2}$ ، فإنّ $\dfrac{d}{dx}(\ln y)$ هي:", (r'\frac{e^{3x}}{(2x+1)^{4}}', exp(3*x)/(2*x+1)**4)),
+  [O(r'3-\frac{8}{2x+1}', 3-8/(2*x+1)), O(r'3+\frac{8}{2x+1}', 3+8/(2*x+1)),
+   O(r'3-\frac{4}{2x+1}', 3-4/(2*x+1)), O(r'3+\frac{4}{2x+1}', 3+4/(2*x+1))],
+  r"$\ln y=\ln e^{3x}-\ln(2x+1)^4=3x-4\ln(2x+1)$" "\n"
+  r"$\dfrac{d}{dx}(\ln y)=3-4\cdot\dfrac{2}{2x+1}=3-\dfrac{8}{2x+1}$",
+  truth=Dx(log(exp(3*x)/(2*x+1)**4)), tag='الاشتقاق اللوغاريتمي'),
 # [l4b] E (expected; WB u3-l4 #2), template 2026 #16: xy = cos(x + y) at (0, pi/2) (published: xy = sin(y - x) at (0, pi), xy = sin(x + 2y) at (pi, 0));
 # options = sign of (cos)' (-sin vs +sin) x inner derivative (1 + y') vs y' alone
 Q('f12q17', U3[4], 'medium',

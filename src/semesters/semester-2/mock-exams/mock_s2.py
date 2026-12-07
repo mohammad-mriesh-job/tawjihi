@@ -1,6 +1,7 @@
 """Ten full mock papers for semester 2 (units 5-7), in the format of the official half-year trial of
 19 May 2026: 30 items / 90 minutes, U5 (integration) items 1-16, U6 (vectors) items 17-25, U7 (statistics)
-items 26-30. Papers 6-10 are appended after 1-5 so the seeded answer positions of papers 1-5 never change
+items 26-30, written lesson by lesson and printed with the lessons of U5 and U6 mixed, U7 in order, as in the ministry
+paper (qb.printed_paper, since 2026-12-04). Papers 6-10 are appended after 1-5 so the seeded answer positions of papers 1-5 never change
 (students' saved attempts refer to them)."""
 from qb import build_mock
 from s2_papers_1_5 import P1, P2, P3, P4, P5

@@ -11,14 +11,14 @@ import numpy as np
 
 al12 = Symbol('alpha')
 pp12 = Symbol('p')
-nn12 = Symbol('n', positive=True)
 DEG12 = {'circ': 1}
+u12 = Symbol('u')                                               # item 32: the variable of the substituted integrals
 vt29_12 = [(0, 4), (1, 4), (2, 0), (3, 0), (4, -2), (6, -2)]   # item 29: above the axis, at rest on [2, 3], below it
 cf34_12 = symbols('c0:3')                                       # item 34: f = c0 + c1 x + c2 x^2 through the given data
 f34_12 = cf34_12[0] + cf34_12[1]*x + cf34_12[2]*x**2
 f34s_12 = f34_12.subs(solve([f34_12.subs(x, 1) - 4, f34_12.subs(x, 4) - 3, integrate(f34_12, (x, 1, 4)) - 2], cf34_12, dict=True)[0])
-A38_12, B38_12 = V(1, -2, 4), V(3, 2, 1)                       # items 38-39 (shared stem), C(alpha, 1, 6)
-C38_12 = V(al12, 1, 6)
+n38_12, k39_12 = Symbol('n'), Symbol('k', real=True)          # items 38-39 (shared stem): C(n, 4, 4) lies between A and B
+A38_12, B38_12, C38_12 = V(-1, 5, 2), V(5, 2, 8), V(n38_12, 4, 4)
 # item 40: parallelogram KLMN (K top left, L bottom left, M bottom right, N top right), KN = 6b, KL = 10a, Y on LM with
 # LY = 5YM, Z on NM produced with NM = 5MZ (K, Y, Z collinear, as in the ministry's figure)
 pg40_12 = plane_pts((0.5, 2.6), (-0.08, -0.26), (0.75, 0.0),
@@ -27,6 +27,21 @@ P41_12, Q41_12 = V(-10, -3, 5), V(14, 9, -7)
 k41_12 = Matrix(symbols('k1:4'))
 d45a_12, d45b_12 = V(1, 1, 2), V(-2, 1, -1)                    # item 45: the direction vectors of l1 and l2
 ZS12 = (R(123, 100), R(3, 2), R(8, 5), R(17, 10))               # the one table of items 49-50
+
+
+def fig_ic12():
+    """item 28: the curve y = x^3 + cos x + 2 on a grid, its y-intercept (0, 3) marked (the initial condition is read here)"""
+    def draw(fig, ax):
+        axes_style(ax, (-2.5, 2.1), (-2.7, 5.7), grid=True)
+        xs = np.linspace(-1.62, 1.36, 400)
+        ax.plot(xs, xs**3 + np.cos(xs) + 2, color='#1f5fbf', lw=2)
+        ax.plot([0], [3], 'o', color='#d04a1a', ms=5, zorder=5)
+        ax.text(-0.12, 3.22, r'$(0,\,3)$', fontsize=11, color='#d04a1a', ha='right', va='bottom')
+        ax.set_xticks([-2, -1, 1, 2]); ax.set_yticks([-2, -1, 1, 2, 3, 4, 5])
+        ax.set_yticklabels(['−2', '−1', '1', '2', '', '4', '5'])      # the label 3 would sit on the curve; the point is labelled
+        ax.tick_params(axis='y', pad=7)
+    return draw
+
 
 B12 = [
 # ---------------- unit 5
@@ -49,17 +64,19 @@ Q('f12q27', U5[1], 'easy',
   [O('30', 30), O('18', 18), O('24', 24), O('60', 60)],
   r"$9-3x=0$ عند $x=3$: $\displaystyle\int_{-1}^{3}(9-3x)\,dx+\int_{3}^{5}(3x-9)\,dx=\left[9x-\frac{3x^2}{2}\right]_{-1}^{3}+\left[\frac{3x^2}{2}-9x\right]_{3}^{5}=24+6=30$",
   truth=num(Integral(Abs(9 - 3*x), (x, -1, 5))), tag='التكامل المحدود: القيمة المطلقة'),
-# [m1] 2026r #5: total distance for v = 2 cos t on [0, 3pi/2] (one interior zero, unequal stretches); use 2: a cosine
-# with the chain factor 3, 3 cos 3t on [0, pi/2] (zero at pi/6: stretches of 1 m and 2 m; published: 4 sin 2t, 4 cos(t/3),
-# 5 cos(t/2), 6 sin 3t, 3 sin(t/2), 3 cos t, 4 cos t); options = a list of nameable slips: the displacement taken
-# (|1 - 2| = 1, also the first stretch), the stretch after the turn only (2), the chain factor 3 not divided
-# (3 sin 3t: 3 + 6 = 9)
+# [n27-29] NEW idea (not in papers 1-10; first form f27q29): the curve from its slope, the point read from a figure (the y-intercept on a
+# grid); here a trigonometric slope, dy/dx = 3x^2 - sin x (f27q29: e^(-x) + 2x), whose antiderivative cos x is 1 at x = 0, the curve drawn
+# meeting the y-axis at (0, 3); source: as f27q29 (old curriculum: an initial condition read from a figure, semester-2 ANALYSIS section 10,
+# source 3); template 2026 #29 (the curve from dy/dx through (0, 2)): options = the model's grid: the sign of the cos x term (the integral of
+# -sin x taken as -cos x) x the constant (the 1 of cos 0 moved to the other side with its sign kept: 3 + 1 instead of 3 - 1)
 Q('f12q28', U5[1], 'medium',
-  F(r"إذا تحرّك جُسيم في مسار مستقيم، وكانت سرعته تُعطى بالاقتران: $v(t)=«0»$ ، حيث $v$ سرعته بالمتر لكل ثانية، و $t$ الزمن بالثواني، فإنّ المسافة الكلية بالأمتار التي قطعها الجُسيم في الفترة $\left[0,\,\frac{\pi}{2}\right]$ هي:", (r'3\cos 3t', 3*cos(3*t))),
-  [O('3', 3), O('1', 1), O('2', 2), O('9', 9)],
-  r"$v=0$ عندما $3t=\dfrac\pi2$ ، أي $t=\dfrac\pi6$ ، و $\displaystyle\int3\cos3t\,dt=\sin3t$" "\n"
-  r"$\Big[\sin3t\Big]_0^{\frac\pi6}=1-0=1$ ، $\Big[\sin3t\Big]_{\frac\pi6}^{\frac\pi2}=-1-1=-2$ ، والمسافة $1+|-2|=3\ \text{m}$",
-  truth=ig(3*cos(3*t), (t, 0, pi/6)) - ig(3*cos(3*t), (t, pi/6, pi/2)), tag='الحركة: المسافة الكلية من السرعة'),
+  F(r"يُمثّل الاقتران: $\dfrac{dy}{dx}=«0»$ ميل المماس لمنحنى الاقتران $y$ المُبيَّن في الشكل الآتي. معتمدًا على الشكل، فإنّ قاعدة الاقتران $y$ هي:", (r'3x^{2}-\sin x', 3*x**2 - sin(x))),
+  [O(r'y=x^{3}+\cos x+2', x**3 + cos(x) + 2, 'eq'), O(r'y=x^{3}-\cos x+4', x**3 - cos(x) + 4, 'eq'),
+   O(r'y=x^{3}+\cos x+4', x**3 + cos(x) + 4, 'eq'), O(r'y=x^{3}-\cos x+2', x**3 - cos(x) + 2, 'eq')],
+  r"من الشكل: المنحنى يقطع المحور $y$ عند النقطة $(0,\,3)$" "\n"
+  r"$y=\displaystyle\int\left(3x^2-\sin x\right)dx=x^3+\cos x+C$ ، و $3=0+\cos0+C=1+C \Rightarrow C=2$ ، إذن $y=x^3+\cos x+2$",
+  truth=(lambda F_: F_ + 3 - F_.subs(x, 0))(ig(3*x**2 - sin(x), x)),
+  figure=figure('f12q28', fig_ic12(), 3.6, 3.6), tag='إيجاد الاقتران بمعلومية مشتقته ونقطة'),
 # [v2] 2024s #12: v-t graph, the start given -> the total distance; a new shape: a plateau v = 4, a fall to rest at t = 2,
 # rest on [2, 3] (v = 0: no area), then a fall below the axis to a plateau v = -2 (f10q30 rises from 0 and crosses the
 # axis, f11q30 is a triangle above and a trapezoid below, f3q30/n8q14 start below the axis); start x = 3; options =
@@ -91,18 +108,18 @@ Q('f12q31', U5[2], 'hard',
   r"$e^{4x}\left(1-\frac{2}{e^x}\right)^3=e^{4x}\left(\frac{e^x-2}{e^x}\right)^3=e^x(e^x-2)^3$ ، و $u=e^x-2 \Rightarrow du=e^x\,dx$ ، والحدود: $x=0\to u=-1$ ، $x=\ln2\to u=0$" "\n"
   r"$\displaystyle\int_{-1}^{0}u^3\,du=\left[\frac{u^4}{4}\right]_{-1}^{0}=0-\frac14=-\frac14$",
   truth=ig(exp(4*x)*(1 - 2/exp(x))**3, (x, 0, log(2))), tag='التكامل المحدود بالتعويض'),
-# [r3] 2023 #8: an odd power alone, the integral of sin^3 x (sin^2 = 1 - cos^2, then u = cos x); here sin^3(x/2) (published:
-# sin^3 x, 6 sin^3 2x, cos^3 2x), the chain factor 1/2 inside: du = -(1/2) sin(x/2) dx, so the integral is multiplied by 2
-# (-2); options = 2x2 grid: the sign from du = -sin dx kept or lost x the chain factor right (2) or inverted (1/2)
+# [n28-32] NEW idea (not in papers 1-10; first form f28q32): which integral in u equals a given definite integral after a substitution (the
+# new limits and the factor from du), asked before any value is computed; here a trigonometric integrand, (1 + sin 2x)^3 cos 2x on [0, pi/4]
+# with u = 1 + sin 2x (du = 2cos 2x dx, u from 1 to 2; f28q32: x^2 sqrt(x^3 + 1) with u = x^3 + 1); source: as f28q32 (the 2008 book: definite
+# integrals by substitution, changing the limits; the old-curriculum items "using u = ..., the integral becomes"); template 2024 #8 (a definite
+# integral by substitution): options = 2x2 grid: the factor 1/2 of du or its reciprocal 2 x the limits changed to 1, 2 or kept 0, pi/4
 Q('f12q32', U5[2], 'medium',
-  F(r"ناتج: $\displaystyle\int «0»\,dx$ هو:", (r'\sin^{3}\left(\frac{x}{2}\right)', sin(x/2)**3)),
-  [A(r'\frac{2}{3}\cos^{3}\left(\frac{x}{2}\right)-2\cos\left(\frac{x}{2}\right)+C', R(2, 3)*cos(x/2)**3 - 2*cos(x/2)),
-   A(r'2\cos\left(\frac{x}{2}\right)-\frac{2}{3}\cos^{3}\left(\frac{x}{2}\right)+C', 2*cos(x/2) - R(2, 3)*cos(x/2)**3),
-   A(r'\frac{1}{6}\cos^{3}\left(\frac{x}{2}\right)-\frac{1}{2}\cos\left(\frac{x}{2}\right)+C', R(1, 6)*cos(x/2)**3 - cos(x/2)/2),
-   A(r'\frac{1}{2}\cos\left(\frac{x}{2}\right)-\frac{1}{6}\cos^{3}\left(\frac{x}{2}\right)+C', cos(x/2)/2 - R(1, 6)*cos(x/2)**3)],
-  r"$\sin^3\frac x2=\left(1-\cos^2\frac x2\right)\sin\frac x2$ ، ونفرض $u=\cos\frac x2 \Rightarrow du=-\frac12\sin\frac x2\,dx$ ، أي $\sin\frac x2\,dx=-2\,du$" "\n"
-  r"$\displaystyle\int\left(1-u^2\right)(-2)\,du=-2u+\frac{2u^3}{3}+C=\frac23\cos^3\frac x2-2\cos\frac x2+C$",
-  truth=sin(x/2)**3, tag='التكامل بالتعويض: قوى الاقترانات المثلثية'),
+  F(r"باستخدام التعويض: $u=«0»$ ، فإنّ $\displaystyle\int_{0}^{\frac{\pi}{4}}«1»\,dx$ يساوي:", (r'1+\sin 2x', 1 + sin(2*x)), (r'(1+\sin 2x)^{3}\cos 2x', (1 + sin(2*x))**3*cos(2*x))),
+  [O(r'\frac{1}{2}\int_{1}^{2}u^{3}\,du', R(1, 2)*ig(u12**3, (u12, 1, 2))), O(r'2\int_{1}^{2}u^{3}\,du', 2*ig(u12**3, (u12, 1, 2))),
+   O(r'\frac{1}{2}\int_{0}^{\frac{\pi}{4}}u^{3}\,du', R(1, 2)*ig(u12**3, (u12, 0, pi/4))), O(r'2\int_{0}^{\frac{\pi}{4}}u^{3}\,du', 2*ig(u12**3, (u12, 0, pi/4)))],
+  r"$u=1+\sin2x \Rightarrow du=2\cos2x\,dx \Rightarrow \cos2x\,dx=\dfrac12\,du$ ، والحدود: $x=0\to u=1$ ، $x=\frac{\pi}{4}\to u=1+\sin\frac{\pi}{2}=2$" "\n"
+  r"$\displaystyle\int_0^{\frac{\pi}{4}}(1+\sin2x)^3\cos2x\,dx=\frac12\int_1^2u^3\,du$",
+  truth=ig((1 + sin(2*x))**3*cos(2*x), (x, 0, pi/4)), tag='التكامل المحدود بالتعويض'),
 # [f2] 2024s #11: (2x + 1)/(x - x^2), a factor 1 - x (use 2 of this set's three); here (x + 8)/(4x - x^2) = 2/x + 3/(4 - x)
 # (published c - x: 1 - x, 2 - x, 3 - x, 5 - x); options = the model's grid: constants swapped x sign of the second term
 # (the chain factor -1 of the integral of 1/(4 - x) forgotten)
@@ -163,25 +180,31 @@ IndexQ('f12q37', U5[6], 'medium',
   r"$\cos^2y\,dy=\sec x\tan x\,dx$ ، و $\cos^2y=\dfrac{1+\cos2y}{2}$ ، إذن $\dfrac12y+\dfrac14\sin2y=\sec x+C$",
   truth=lambda vals: only(vals, lambda F_: ode_gen_ok(F_, sec(x)*tan(x)/cos(y)**2)), tag='المعادلات التفاضلية: الحل العام'),
 # ---------------- unit 6
-# [VP] 2026 #39-40 (two items under one shared stem), form 3 of this set: A, B, C(alpha, ., .) given -> the vector
-# AB + AC ; alpha > 0 from |AC| = sqrt 22. Item 1 is answerable without alpha's value: its options carry alpha.
-# Item 1: options = 2x2 grid: AB or BA (end minus start reversed) x AC or CA
-Q('f12q38', U6[1], 'easy',
-  r"الصورة الإحداثية للمتجه $\overrightarrow{AB}+\overrightarrow{AC}$ هي:",
-  [vec_opt(al12 + 1, 7, -1), vec_opt(al12 - 3, -1, 5), vec_opt(3 - al12, 1, -5), vec_opt(-al12 - 1, -7, 1)],
-  r"$\overrightarrow{AB}=\langle 3-1,\ 2+2,\ 1-4\rangle=\langle 2,\,4,\,-3\rangle$ ، $\overrightarrow{AC}=\langle \alpha-1,\ 1+2,\ 6-4\rangle=\langle \alpha-1,\,3,\,2\rangle$" "\n"
-  r"$\overrightarrow{AB}+\overrightarrow{AC}=\langle 2+\alpha-1,\ 4+3,\ -3+2\rangle=\langle \alpha+1,\,7,\,-1\rangle$",
-  truth=T3((B38_12 - A38_12) + (C38_12 - A38_12)), tag='العمليات على المتجهات',
-  lead=shared(r"إذا كانت: $A(1,\,-2,\,4)$ ، $B(3,\,2,\,1)$ ، $C(\alpha,\,1,\,6)$ ثلاث نقاط في الفضاء، حيث $\alpha$ ثابت", 38, 39)),
-# [VP] 2026 #40, item 2: |AC| = sqrt 22 with alpha > 0 -> alpha; options = positive values (as f8q39): the right root, the
-# (alpha + 1) sign slip (alpha + 1 = 3: 2), the root before adding 1 (alpha - 1 = 3 read as alpha: 3), no square root
-# taken (alpha - 1 = 9: 10)
-Q('f12q39', U6[1], 'medium',
-  r"إذا كان: $|\overrightarrow{AC}|=\sqrt{22}$ ، فإنّ قيمة الثابت $\alpha$ ، حيث $\alpha>0$ ، هي:",
-  [O('4', 4), O('2', 2), O('3', 3), O('10', 10)],
-  r"$\overrightarrow{AC}=\langle \alpha-1,\,3,\,2\rangle$ ، و $(\alpha-1)^2+9+4=22 \Rightarrow (\alpha-1)^2=9 \Rightarrow \alpha-1=\pm3$" "\n"
-  r"أي $\alpha=4$ أو $\alpha=-2$ ، وبما أنّ $\alpha>0$ فإنّ $\alpha=4$",
-  truth=lambda: [s_ for s_ in solve(((C38_12 - A38_12).T*(C38_12 - A38_12))[0] - 22, al12) if s_ > 0][0],
+# [v15] E (expected: showing that three points are collinear, essays 2023-2025), template 2026 #42 (AB and AC given, the unknown in AB);
+# first item of a shared stem in the VP layout of 2026 #39-40 (the points given once, two items; the lead was rewritten for this pair);
+# published: the unknown point beyond the other two (ratios 3 in f8q42 and 4 in f18q42) or on the other side (-2 in f21q41); here C lies
+# BETWEEN A and B, AC = (1/3) AB, and the unknown is the first coordinate of C after a negative coordinate of A (AC = <n + 1, -1, 2>,
+# AB = <6, -3, 6>); options = 2x2 grid: the ratio 1/3 or inverted to 3 (-1 = -3t solved as t = -3/-1: n + 1 = 18) x A's coordinate -1
+# subtracted right or as +1 (n - 1 instead of n + 1)
+Q('f12q38', U6[1], 'medium',
+  r"قيمة $n$ التي تجعل النقاط $A,\ B,\ C$ تقع على استقامة واحدة هي:",
+  [O('1', 1), O('17', 17), O('3', 3), O('19', 19)],
+  r"$\overrightarrow{AB}=\langle 5-(-1),\ 2-5,\ 8-2\rangle=\langle 6,\,-3,\,6\rangle$ ، $\overrightarrow{AC}=\langle n+1,\ -1,\ 2\rangle$ ، والمطلوب $\overrightarrow{AC}=t\,\overrightarrow{AB}$" "\n"
+  r"من المركبة الثانية: $-1=-3t \Rightarrow t=\frac13$ (والثالثة: $2=\frac13(6)$ ✔) ، ومن الأولى: $n+1=\frac13(6)=2 \Rightarrow n=1$",
+  truth=lambda: solve(list((C38_12 - A38_12).cross(B38_12 - A38_12)), n38_12)[n38_12], tag='النقاط على استقامة واحدة',
+  lead=shared(r"إذا كانت: $A(-1,\,5,\,2)$ ، $B(5,\,2,\,8)$ ، $C(n,\,4,\,4)$ ثلاث نقاط في الفضاء، حيث $n$ ثابت", 38, 39)),
+# [n30-41] NEW idea (not in papers 1-10; first form f30q41): the magnitude of a scalar multiple, |k v| = |k||v| = m -> the two values of k; here
+# the second item of the shared stem, v = AB formed from the given points, without n (f30q41: v given in components, |v| = 6, |kv| = 18):
+# AB = <6, -3, 6>, |AB| = 9, |k AB| = 36 -> k = +-4; source: as f30q41 (the 2008 book, u6-l1, properties of the magnitude); template 2024s #15 /
+# 2024 #15 (a magnitude with an unknown, the options mirrored pairs): options = +- pairs from nameable slips: 36/9 (right), the division
+# inverted (9/36: +-1/4), 36 divided by |AB|^2 = 81 (+-4/9), |AB| ignored (+-36)
+Q('f12q39', U6[1], 'easy',
+  r"إذا كان: $|k\,\overrightarrow{AB}|=36$ ، حيث $k$ ثابت، فإنّ قِيَم $k$ هي:",
+  [pair_opt(r'-4,\ 4', -4, 4), pair_opt(r'-\frac{1}{4},\ \frac{1}{4}', -R(1, 4), R(1, 4)), pair_opt(r'-\frac{4}{9},\ \frac{4}{9}', -R(4, 9), R(4, 9)),
+   pair_opt(r'-36,\ 36', -36, 36)],
+  r"$\overrightarrow{AB}=\langle 6,\,-3,\,6\rangle$ ، و $|\overrightarrow{AB}|=\sqrt{36+9+36}=\sqrt{81}=9$" "\n"
+  r"$|k\,\overrightarrow{AB}|=|k|\,|\overrightarrow{AB}|=9|k|=36 \Rightarrow |k|=4 \Rightarrow k=4$ أو $k=-4$",
+  truth=lambda: FiniteSet(*solve((k39_12*(B38_12 - A38_12)).dot(k39_12*(B38_12 - A38_12)) - 36**2, k39_12)),
   tag='المتجهات: المقدار وإيجاد ثابت (نص مشترك)'),
 # [v3b] 2026r #18: parallelogram, Y on a side in a given ratio, Z on a produced side, k from the given YZ; here KLMN with
 # KN = 6b, KL = 10a, LY = 5YM, NM = k MZ, YZ = 2a + b -> k = 5 (published: QY = 3YR, k = 3; EY = 4YF, k = 4; DE = 2EC,
@@ -254,25 +277,30 @@ Q('f12q46', U7[1], 'medium',
   r"$\dfrac{P(X=6)}{P(X=3)}=\dfrac{(1-p)^5p}{(1-p)^2p}=(1-p)^3=\dfrac{27}{64} \Rightarrow 1-p=\dfrac34 \Rightarrow p=\dfrac14$",
   truth=lambda: [s_ for s_ in solve(geo(pp12, 6)/geo(pp12, 3) - R(27, 64), pp12) if s_.is_real and 0 < s_ < 1][0],
   tag='التوزيع الهندسي: نسبة احتمالين والتوقع'),
-# [B4] 2026r #22: n from E(X) and Var(X) (form 2, use 2 of 5); here E = 12, Var = 7.2 (1 - p = 0.6, p = 0.4, n = 30;
-# f7q47 is E = 4, Var = 3.2); options = n, E/(1 - p) (p and 1 - p swapped: 20), Var/p (18), E/(p(1 - p)) (50)
-Q('f12q47', U7[1], 'medium',
-  r"إذا كان: $X\sim B(n,\,p)$ ، وكان: $E(X)=12$ ، $\text{Var}(X)=7.2$ ، فإنّ قيمة $n$ هي:",
-  [O('30', 30), O('20', 20), O('18', 18), O('50', 50)],
-  r"$\dfrac{\text{Var}(X)}{E(X)}=1-p=\dfrac{7.2}{12}=0.6 \Rightarrow p=0.4$ ، و $np=12 \Rightarrow n=\dfrac{12}{0.4}=30$",
-  truth=lambda: solve([nn12*pp12 - 12, nn12*pp12*(1 - pp12) - R(36, 5)], [nn12, pp12], dict=True)[0][nn12],
+# [n27-47] NEW idea (not in papers 1-10; first form f27q47): n and p read from the given formula of a binomial distribution; here the
+# VARIANCE is asked (f27q47: E(X) from C(12, x)(1/4)^x(3/4)^(12 - x)), the formula in the book's order p^x (1 - p)^(n - x):
+# P(X = x) = C(100, x)(0.1)^x(0.9)^(100 - x) -> n = 100, p = 0.1, Var(X) = np(1 - p) = 9 (parameters of no published binomial item);
+# source: as f27q47 (the 2008 book, the binomial probability function); template 2024s #22 (the variance of a given B(n, p); options the
+# model's list, as u7e5q5): Var = npq (9), E = np taken for the variance (10), sigma (3), p(1 - p) with n forgotten (0.09)
+Q('f12q47', U7[1], 'easy',
+  r"إذا كان $X$ متغيّرًا عشوائيًّا ذا حدّين، وكان: $P(X=x)=\binom{100}{x}(0.1)^{x}(0.9)^{100-x}$ ، حيث $x=0,\,1,\,2,\,\dots,\,100$ ، فإنّ التباين للمتغيّر العشوائي $X$ هو:",
+  [O('9', 9), O('10', 10), O('3', 3), D('0.09')],
+  r"صيغة توزيع ذي الحدين $P(X=x)=\binom{n}{x}p^{x}(1-p)^{n-x}$ ، فمن الصيغة المعطاة: $n=100$ ، $p=0.1$" "\n"
+  r"$\text{Var}(X)=np(1-p)=100\times0.1\times0.9=9$",
+  truth=(lambda P_: sum(x_**2*P_(x_) for x_ in range(101)) - sum(x_*P_(x_) for x_ in range(101))**2)(
+      lambda x_: binomial(100, x_)*R(1, 10)**x_*R(9, 10)**(100 - x_)),
   tag='توزيع ذي الحدين: التوقع والتباين'),
-# [N2] 2023 #24 / 2024 #23: the empirical rule with the curve figure and the note; use 2 (form 2): a percentage in words on
-# one side of the mean, the directive's own wording: more than the mean by more than two sigma (X > mu + 2 sigma = 2.5 %;
-# f10q48 took "less than the mean by no more than two sigma", f6q48 the same tail with numbers); a new context (pine-tree
-# heights); options = neighbouring band sums: 2.35 % (the tail beyond 3 sigma forgotten), 97.5 % (the complement, below
-# mu + 2 sigma), 5 % (both sides of the mean)
-Q('f12q48', U7[2], 'easy',
-  r"تتوزّع أطوال أشجار الصنوبر في إحدى الغابات توزيعًا طبيعيًّا. النسبة المئوية للأشجار التي تزيد أطوالها على الوسط الحسابي بأكثر من انحرافين معياريين هي:" "\n"
-  r"ملحوظة: يمكنك الاستفادة من القاعدة التجريبية المبيّنة في الشكل الآتي.",
-  [O(r'2.5\%', R(5, 2)), O(r'2.35\%', R(235, 100)), O(r'97.5\%', R(195, 2)), O(r'5\%', 5)],
-  r"تزيد على الوسط بأكثر من انحرافين معياريين: $X>\mu+2\sigma$ ، ونسبتها من الشكل: $2.35\%+0.15\%=2.5\%$",
-  truth=100*(R(1, 2) - emp(0, 2)), figure=figure('f12q48', emp_fig, 4.4, 2.4), tag='التوزيع الطبيعي: القاعدة التجريبية'),
+# [n24-48] NEW idea (not in papers 1-10; first form f24q48): the value with the same standard value z in a second normal distribution; here a
+# value BELOW the mean (z = -1.4; f24q48: a mark above it, z = 1.5) in a growth context, a child's height at 6 and at 9 years, N(115, 25) and
+# N(132, 36): 108 cm -> z = (108 - 115)/5 = -1.4 -> 132 - 1.4(6) = 123.6 cm; source: as f24q48 (the 2008 book: the standard value
+# z = (x - mu)/sigma, comparing two values); template 2024 #24 (the standard value of a given x): options = 2x2 grid: the sign of z kept or lost
+# (the child placed above the mean: 140.4) x the distance from the mean scaled by the sigmas (8.4) or kept (7: 125, 139)
+Q('f12q48', U7[2], 'medium',
+  r"تتبع أطوال الأطفال في عمر $6$ سنوات التوزيع الطبيعي $N(115,\,25)$ ، وتتبع أطوالهم في عمر $9$ سنوات التوزيع الطبيعي $N(132,\,36)$ ، حيث الطول بالسنتيمتر. إذا كان طول طفل في عمر $6$ سنوات $108\ \text{cm}$ ، فإنّ طوله في عمر $9$ سنوات إذا حافظ على القيمة المعيارية $z$ نفسها هو:",
+  [D('123.6', 'cm'), D('140.4', 'cm'), D('125', 'cm'), D('139', 'cm')],
+  r"في عمر $6$ سنوات: $\sigma=\sqrt{25}=5$ ، و $z=\dfrac{108-115}{5}=-1.4$" "\n"
+  r"في عمر $9$ سنوات: $\sigma=\sqrt{36}=6$ ، و $x=\mu+z\sigma=132+(-1.4)(6)=132-8.4=123.6\ \text{cm}$",
+  truth=lambda: solve(Eq((x - 132)/sqrt(36), (108 - 115)/sqrt(25)), x)[0], tag='التوزيع الطبيعي: القيمة المعيارية والمقارنة'),
 # [N5] 2024s #25: x from a given probability with the table; use 2 of this set, an upper-tail probability, and (as the
 # model 2024s #25) x below the mean: N(32, 4), P(X > x) = 0.9332 -> P(Z < z) = 0.0668, z = -1.5 -> x = 29 (f10q50 took an
 # upper tail below 0.5, x above the mean); options = the model's list: mu - z sigma, mu + z sigma (the sign of z lost),

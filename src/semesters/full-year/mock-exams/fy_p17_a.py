@@ -10,6 +10,13 @@ from fy_helpers import *
 # ------------------------------------------------------------------ figures and helpers of this half
 F17Q13 = [(0, 3), (3, 6), (6, 3)]               # f17q13: graph of f; x = 4 lies on the falling piece of slope -1
 G17Q13 = [(0, 4), (3, 1), (5, 5), (6, 4)]       # f17q13: graph of g; x = 4 lies on the rising piece of slope 2, g(4) = 3
+EQ17_7 = [3*sin(x) - 4, 3*csc(x) - 4, 4*sin(x) - 3, 4*cot(x) - 3]   # f17q7: the four equations (= 0)
+G17, H17 = Function('g'), Function('h')         # f17q11: the two factors known only by their values at x = 3
+
+
+def no_sol17(e_):
+    """f17q7: True when the equation e_ = 0 has no solution in [0, 2 pi) (csc, sec, cot written through sin, cos for sampling)."""
+    return len(sols(e_.subs({csc(x): 1/sin(x), sec(x): 1/cos(x), cot(x): cos(x)/sin(x)}), 0, 2*pi)) == 0
 
 
 A17 = [
@@ -60,35 +67,40 @@ Q('f17q5', U2[2], 'medium',
   r"$\cot2x+\tan2x=\dfrac{\cos^22x+\sin^22x}{\sin2x\cos2x}=\dfrac{1}{\sin2x\cos2x}$" "\n"
   r"$\dfrac{2}{\cot2x+\tan2x}=2\sin2x\cos2x=\sin4x$",
   truth=2/(cot(2*x)+tan(2*x)), tag='التبسيط بمتطابقات ضعف الزاوية'),
-# [d9] E (expected; WB u2-l2 #10-12), template 2026 #5: product to sum with cos cos (published: sin cos, sin sin, cos sin, 2 sin sin),
-# cos 127.5 cos 7.5 = (1/2)(cos 120 + cos 135); options = sign (the sin sin formula with the minus, or cos 135 taken positive) x factor 1/2
+# [n30-6] NEW idea (not in papers 1-10; first form f30q6): the double angle read as a difference of squares, cos 2x = (cos x - sin x)(cos x + sin x),
+# then a factor cancels; here the common factor is hidden in the denominator, cos^2 x + sin x cos x = cos x (cos x + sin x), so the quotient
+# leaves (cos x - sin x)/cos x = 1 - tan x (f30q6: cos 2x/(cos x - sin x) = cos x + sin x); source: as f30q6 (2008 book u2-l2, simplifying with
+# the double-angle identities); template 2026 #6 «أيُّ الآتية مكافئ» ((cot 3x - tan 3x)/(cot 3x + tan 3x), several steps to one ratio): options =
+# the cos 2x formula the right way round or reversed (sin^2 x - cos^2 x: overall sign) x the factor left (cos x - sin x) or the one cancelled
+# (cos x + sin x: 1 + tan x)
 Q('f17q6', U2[2], 'medium',
-  r"قيمة المقدار: $\cos127.5^\circ\cos7.5^\circ$ هي:",
-  [O(r'-\frac{1+\sqrt{2}}{4}', -(1+sqrt(2))/4), O(r'\frac{\sqrt{2}-1}{4}', (sqrt(2)-1)/4),
-   O(r'-\frac{1+\sqrt{2}}{2}', -(1+sqrt(2))/2), O(r'\frac{\sqrt{2}-1}{2}', (sqrt(2)-1)/2)],
-  r"$\cos A\cos B=\frac12\left[\cos(A-B)+\cos(A+B)\right]=\frac12\left[\cos120^\circ+\cos135^\circ\right]$" "\n"
-  r"$\frac12\left(-\frac12-\frac{\sqrt2}{2}\right)=-\dfrac{1+\sqrt2}{4}$",
-  truth=cos(deg(R(255, 2)))*cos(deg(R(15, 2))), tag='تحويل الضرب إلى مجموع'),
-# [e1] 2026 #7: quadratic in a trig ratio with one root rejected, single answer; use 1 of 2: a quadratic in tan x, tan x (tan x + 1) = 0 on the
-# OPEN interval (0, pi), where tan x = 0 has no solution (x = 0, pi excluded) and tan x = -1 gives 3 pi/4 (published: cos x, sin x quadratics);
-# options = sign slip in the factor (tan x = 1: pi/4) x the excluded endpoints 0, pi taken
+  F(r"أيُّ الآتية مكافئ للمقدار: $«0»$ ؟", (r'\frac{\cos 2x}{\cos^{2}x+\sin x\cos x}', cos(2*x)/(cos(x)**2+sin(x)*cos(x)))),
+  [O(r'1-\tan x', 1-tan(x)), O(r'\tan x-1', tan(x)-1), O(r'1+\tan x', 1+tan(x)), O(r'-1-\tan x', -1-tan(x))],
+  r"$\cos^2x+\sin x\cos x=\cos x(\cos x+\sin x)$ ، و $\cos2x=\cos^2x-\sin^2x=(\cos x-\sin x)(\cos x+\sin x)$" "\n"
+  r"$\dfrac{(\cos x-\sin x)(\cos x+\sin x)}{\cos x(\cos x+\sin x)}=\dfrac{\cos x-\sin x}{\cos x}=1-\tan x$",
+  truth=cos(2*x)/(cos(x)**2+sin(x)*cos(x)), tag='التبسيط بمتطابقات ضعف الزاوية'),
+# [n21-8] NEW idea (not in papers 1-10; first form f21q8): «أيُّ المعادلات الآتية ليس لها حلّ» from the RANGES of the ratios (-1 <= sin x <= 1,
+# |csc x| >= 1, cot x any value); here the equation without a solution is a BASIC ratio pushed outside [-1, 1], sin x = 4/3 (f21q8: a reciprocal
+# ratio pushed inside, sec x = 2/3); source: as f21q8 (the range facts the book uses when a root is rejected, WB u2-l3 #7-8); template 2026 #7
+# (cos x = 4 rejected) with the «أيُّ الآتية» stem of 2026 #6: options = the basic ratio or its reciprocal x the value 4/3 or 3/4 (3 sin x = 4:
+# no solution; csc x = 4/3 and sin x = 3/4 have solutions; csc x = 3/4 would have none too, so the fourth is cot x = 3/4, a ratio with every value)
 IndexQ('f17q7', U2[3], 'easy',
-  F(r"حلّ المعادلة: $«0»=0$ في الفترة $(0,\,\pi)$ هو:", (r'\tan^{2}x+\tan x', tan(x)**2+tan(x))),
-  [O(st(r'\frac{3\pi}{4}'), S_(3*P/4), 'set'), O(st(r'\frac{\pi}{4}'), S_(P/4), 'set'),
-   O(st('0', r'\frac{3\pi}{4}', r'\pi'), S_(0, 3*P/4, P), 'set'), O(st('0', r'\frac{\pi}{4}', r'\pi'), S_(0, P/4, P), 'set')],
-  r"$\tan x(\tan x+1)=0$: $\tan x=0$ مرفوض (حلوله $0,\ \pi$ خارج الفترة المفتوحة)" "\n"
-  r"$\tan x=-1 \Rightarrow x=\pi-\frac{\pi}{4}=\frac{3\pi}{4}$",
-  truth=lambda vals: only(vals, lambda v_: v_ == sols(tan(x)**2+tan(x), 0, pi, closed_lo=False)), tag='معادلة تربيعية في نسبة مثلثية مع رفض حل'),
-# [e22] E (expected), template 2026 #7: use 2 of 2, cos 2x with sin x on [0, pi]: cos 2x - 3 sin x = -1 -> (2 sin x - 1)(sin x + 2) = 0,
-# sin x = -2 rejected (published: cos 2x - 5 sin x = 3, cos 2x + 7 sin x = 4, cos 2x - 3 cos x = 1; f11q7: cos 2x + 5 cos x = 2);
-# options = list: cos 2x written 2 sin^2 x - 1 (s(2s - 3) = 0: 0, pi), the reference angle of cos 1/2 (pi/3, 2pi/3), the second solution in [0, pi] forgotten
-Q('f17q8', U2[3], 'medium',
-  F(r"حلول المعادلة: $«0»=-1$ في الفترة $[0,\,\pi]$ هي:", (r'\cos 2x-3\sin x', cos(2*x)-3*sin(x))),
-  [O(st(r'\frac{\pi}{6}', r'\frac{5\pi}{6}'), S_(P/6, 5*P/6), 'set'), O(st('0', r'\pi'), S_(0, P), 'set'),
-   O(st(r'\frac{\pi}{3}', r'\frac{2\pi}{3}'), S_(P/3, 2*P/3), 'set'), O(st(r'\frac{\pi}{6}'), S_(P/6), 'set')],
-  r"$1-2\sin^2x-3\sin x=-1 \Rightarrow 2\sin^2x+3\sin x-2=0 \Rightarrow (2\sin x-1)(\sin x+2)=0$" "\n"
-  r"$\sin x=-2$ مرفوض، و $\sin x=\frac12 \Rightarrow x=\frac{\pi}{6},\ \frac{5\pi}{6}$",
-  truth=lambda: sols(cos(2*x)-3*sin(x)+1, 0, pi, closed_hi=True), tag='معادلة باستعمال متطابقة ضعف الزاوية'),
+  r"أيُّ المعادلات الآتية ليس لها حلّ؟",
+  [O(r'3\sin x-4=0', EQ17_7[0], 'rel'), O(r'3\csc x-4=0', EQ17_7[1], 'rel'), O(r'4\sin x-3=0', EQ17_7[2], 'rel'), O(r'4\cot x-3=0', EQ17_7[3], 'rel')],
+  r"$3\sin x-4=0 \Rightarrow \sin x=\frac{4}{3}$ ، لكنّ $-1\le\sin x\le1$ دائمًا، فلا حلّ لها" "\n"
+  r"أمّا $\csc x=\frac43$ (و $|\csc x|\ge1$) ، $\sin x=\frac34$ ، $\cot x=\frac34$ فلكلٍّ منها حلول",
+  truth=lambda vals: only(vals, no_sol17), tag='معادلة مثلثية ليس لها حلّ'),
+# [e18] E (expected), template 2026 #6: which value is NOT a solution; here through a reciprocal ratio, sqrt3 sec x + 2 = 0 -> sec x = -2/sqrt3
+# -> cos x = -sqrt3/2, general solution x = +-5pi/6 + 2n pi (f8q8: 2 cos x - 1 = 0; published: sqrt2 sin x + 1 = 0; f23q7: tan x + sqrt3 = 0);
+# options = two angles beyond 2 pi and one negative angle that ARE solutions (17pi/6, 19pi/6, -7pi/6); the answer 23pi/6 = -pi/6 + 4pi is the
+# reference angle left in the fourth quadrant, where the cosine is positive
+IndexQ('f17q8', U2[3], 'medium',
+  F(r"أيُّ الآتية **ليس** حلًّا للمعادلة: $«0»=0$ ؟", (r'\sqrt{3}\sec x+2', sqrt(3)*sec(x)+2)),
+  [O(r'\frac{23\pi}{6}', 23*P/6), O(r'\frac{17\pi}{6}', 17*P/6), O(r'\frac{19\pi}{6}', 19*P/6), O(r'-\frac{7\pi}{6}', -7*P/6)],
+  r"$\sec x=-\frac{2}{\sqrt3} \Rightarrow \cos x=-\frac{\sqrt3}{2}$ ، فالحل العام: $x=\frac{5\pi}{6}+2n\pi$ أو $x=-\frac{5\pi}{6}+2n\pi$" "\n"
+  r"$\frac{17\pi}{6}=\frac{5\pi}{6}+2\pi$ ✔ ، $\frac{19\pi}{6}=-\frac{5\pi}{6}+4\pi$ ✔ ، $-\frac{7\pi}{6}=\frac{5\pi}{6}-2\pi$ ✔" "\n"
+  r"أما $\frac{23\pi}{6}=-\frac{\pi}{6}+4\pi$ فجيب تمامها $\frac{\sqrt3}{2}$ ، إذن ليست حلًّا.",
+  truth=lambda vals: only(vals, lambda v_: not same(sqrt(3)*sec(v_)+2, 0)), tag='الحل العام: أيّ القيم ليست حلًّا'),
 # ---------------- unit 3
 # [6a4] 2024s #3: f'(0) of k sin(x/a) + a trig value that is a constant, here 3 sin(x/4) + tan(pi/4) (the model's sin(x/2) + cos(pi/2) gives 1/2; published: sin(x/3) + cos(pi/3));
 # options = chain factor 1/4 kept or dropped x the constant tan(pi/4) differentiated (sec^2(pi/4) = 2) or not
@@ -106,15 +118,18 @@ Q('f17q10', U3[1], 'easy',
   r"$f'(x)=2^{3x-6}\cdot\ln2\cdot3$ ، و $f'(2)=2^0\cdot3\ln2=3\ln2$ (ميل المماس)" "\n"
   r"ميل العمودي $=-\dfrac{1}{3\ln2}$",
   truth=-1/Dx(2**(3*x-6)).subs(x, 2), tag='مشتقة الاقتران الأسي'),
-# [7g] 2026 #10: root times a polynomial with the constant b, f'(a) given -> b; use 1 of 2: the FIFTH root times a quadratic, at 1 (published:
-# cube roots at -1, square roots at 4 and 9, the fourth root at 1; f14q11: cube root at -8); options = small integers (the 1/5 of the root
-# dropped: 2; the second term of the product rule dropped: -4; the 2 not multiplied by 5 when clearing the fraction: -2)
+# [n30-12] NEW idea (not in papers 1-10; first form f30q12): the product rule for THREE factors (applied twice); here in the values form,
+# f(x) = x g(x) h(x) with g(3), g'(3), h(3), h'(3) given -> f'(3) = g h + x g' h + x g h' = -2 - 3 + 24 = 19 (f30q12: x e^x cos x by its
+# formula, at pi); source: as f30q12 (the 2008 book, product rule for a product of more than two functions); template 2024s #5 (the product
+# rule at a point from the values of the factors and their derivatives; the values listed as 2025s #9): options = the term g h from (x)' = 1
+# kept or dropped (21) x (g h)' right or written g' h' (10; both slips: 12)
 Q('f17q11', U3[2], 'medium',
-  F(r"إذا كان: $f(x)=«0»$ ، وكان: $f'(1)=1$ ، فإنّ قيمة الثابت $b$ هي:", (r'\sqrt[5]{x}\,(x^{2}-b)', x**R(1, 5)*(x**2-b))),
-  [O('6', 6), O('2', 2), O('-4', -4), O('-2', -2)],
-  r"$f'(x)=\dfrac{1}{5\sqrt[5]{x^4}}(x^2-b)+\sqrt[5]{x}\cdot2x$" "\n"
-  r"$f'(1)=\dfrac{1-b}{5}+2=1 \Rightarrow 1-b=-5 \Rightarrow b=6$",
-  truth=lambda: solve(Dx(x**R(1, 5)*(x**2-b)).subs(x, 1)-1, b)[0], tag='إيجاد ثابت بمعلومية قيمة المشتقة'),
+  r"إذا كان: $f(x)=x\,g(x)\,h(x)$ ، وكان: $g(3)=2$ ، $g'(3)=1$ ، $h(3)=-1$ ، $h'(3)=4$ ، فإنّ $f'(3)$ هي:",
+  [O('19', 19), O('21', 21), O('10', 10), O('12', 12)],
+  r"$f'(x)=1\cdot g(x)h(x)+x\,g'(x)h(x)+x\,g(x)h'(x)$" "\n"
+  r"$f'(3)=(2)(-1)+3(1)(-1)+3(2)(4)=-2-3+24=19$",
+  truth=lambda: diff(x*G17(x)*H17(x), x).subs({Derivative(G17(x), x): 1, Derivative(H17(x), x): 4}).subs({G17(x): 2, H17(x): -1}).subs(x, 3),
+  tag='مشتقة الضرب'),
 # [7b1] 2023 #5: f'''(x) when f'(x) is a rational expression to split first, here a quotient by 2x (published: by x^2 and x^3);
 # options = sign x one derivative too many (f^(4) = -18/x^4)
 Q('f17q12', U3[2], 'medium',
@@ -164,16 +179,17 @@ Q('f17q17', U3[4], 'hard',
   r"$y^2+2xyy'=0 \Rightarrow y'=-\dfrac{y}{2x}$ ، وعند $(1,\,2)$: $y'=-1$" "\n"
   r"$2yy'+2yy'+2x(y')^2+2xyy''=0 \Rightarrow -8+2+4y''=0 \Rightarrow y''=\dfrac32$",
   truth=imp(x*y**2-4, (1, 2), 2), tag='المشتقة الثانية بالاشتقاق الضمني'),
-# [10h] 2026 #18: use 1 of 2, a cylindrical water heater (figure with height and diameter) drained in L/min, constant dh/dt in cm/min
-# (published contexts: pool, milk vessel, tanks, a well, an oil barrel); options = L -> cm^3 conversion done or not x radius vs diameter
+# [10a] 2023 #11: two perpendicular roads, an object moving toward the intersection, a fixed point on the other road; here the model asked
+# BACKWARDS: the rate of change of the distance between them is given (decreasing at 60 km/h when the motorcycle is 20 km from C, the
+# factory 15 km from C) and the motorcycle's SPEED is asked, dx/dt = (D/x) dD/dt (every earlier use asks dD/dt from the speed: f10q18 a bus
+# and a school, u3e8q11, u3e12q11, m9q22); options = 2x2 grid: the ratio D/x right or inverted when dx/dt is isolated (x/D: 48) x the moving
+# leg x = 20 or the fixed distance 15 used in its place (the model's trap: 100; both: 36)
 Q('f17q18', U3[5], 'medium',
-  r"يُبيّن الشكل الآتي سخّان ماء أسطوانيَّ الشكل، ارتفاعه $100\ \text{cm}$ ، وطول قُطر قاعدته $40\ \text{cm}$. فُرِّغ الماء من السخّان بمعدّل $8\ \text{L/min}$ ، فإنّ معدّل تغيّر ارتفاع الماء في السخّان عند أيّ لحظة هو:",
-  [O(r'-\frac{20}{\pi}', -20/pi, units='cm/min'), O(r'-\frac{5}{\pi}', -5/pi, units='cm/min'),
-   O(r'-\frac{1}{50\pi}', -1/(50*pi), units='cm/min'), O(r'-\frac{1}{200\pi}', -1/(200*pi), units='cm/min')],
-  r"$8\ \text{L/min}=8000\ \text{cm}^3\text{/min}$ ، و $r=20\ \text{cm}$" "\n"
-  r"$V=\pi r^2h=400\pi h \Rightarrow -8000=400\pi\dfrac{dh}{dt} \Rightarrow \dfrac{dh}{dt}=-\dfrac{20}{\pi}\ \text{cm/min}$",
-  truth=-R(8000)/(pi*20**2),
-  figure=figure('f17q18', fig_tank(r'$40\ \mathrm{cm}$', r'$100\ \mathrm{cm}$'), 3.0, 3.2), tag='معدلات مرتبطة مع تحويل الوحدات'),
+  r"$l$ و $m$ طريقان مستقيمان متعامدان في النقطة $C$. يقع مصنع على الطريق $m$ ويبعد $15\ \text{km}$ عن نقطة التقاطع $C$ ، وتتحرّك درّاجة نارية على الطريق $l$ في اتجاه نقطة التقاطع $C$. إذا كانت المسافة بين الدرّاجة النارية والمصنع تتناقص بمعدّل $60\ \text{km/h}$ لحظة كانت الدرّاجة النارية على بُعد $20\ \text{km}$ من نقطة التقاطع، فإنّ سرعة الدرّاجة النارية في تلك اللحظة هي:",
+  [O('75', 75, units='km/h'), O('48', 48, units='km/h'), O('100', 100, units='km/h'), O('36', 36, units='km/h')],
+  r"$D^2=x^2+15^2$ ، وعند $x=20$: $D=\sqrt{400+225}=25$" "\n"
+  r"$2D\dfrac{dD}{dt}=2x\dfrac{dx}{dt} \Rightarrow 25(-60)=20\dfrac{dx}{dt} \Rightarrow \dfrac{dx}{dt}=-75$ ، فسرعة الدرّاجة النارية $75\ \text{km/h}$",
+  truth=lambda: solve(diff(sqrt((20 - v*t)**2 + 225), t).subs(t, 0) + 60, v)[0], tag='معدلات مرتبطة: نظرية فيثاغورس'),
 # ---------------- unit 4
 # [l1a] E (expected; WB u4-l1 #1-6), template 2024s #18: a coefficient times the root of a negative integer, 2 sqrt(-45) (published: sqrt(-50/9));
 # options = the root of 9 taken or not (6 vs 18) x the factor i kept or lost
@@ -206,15 +222,17 @@ Q('f17q22', U4[2], 'medium',
   [O(r'2\sqrt{13}', 2*sqrt(13)), O(r'2\sqrt{10}', 2*sqrt(10)), O(r'2\sqrt{5}', 2*sqrt(5)), O(r'2\sqrt{2}', 2*sqrt(2))],
   r"$z-w=(1-4i)-(-3+2i)=4-6i$" "\n" r"$|z-w|=\sqrt{4^2+(-6)^2}=\sqrt{52}=2\sqrt{13}$",
   truth=Abs((1-4*I)-(-3+2*I)), tag='المقياس والعمليات (نص مشترك)'),
-# [12j1] 2026 #23: quadratic with a given complex root, use 2 of 2: a root with fractions, 3/2 + i/2, so the equation is written 2x^2 + ... = 0
-# (published roots 1 + 3i, -2 + i, 3 - i, -1 + 2i, 3 - 2i, -5 + 2i, 2 - 5i; f11q24: -4 + i); options = sign of the sum x sum and product swapped
-Q('f17q23', U4[2], 'easy',
-  r"المعادلة التربيعية ذات المعاملات الحقيقية التي أحد جذريها العدد المركّب $\left(\frac{3}{2}+\frac{1}{2}i\right)$ هي:",
-  [O(r'2x^{2}-6x+5=0', 2*x**2-6*x+5, 'rel'), O(r'2x^{2}+6x+5=0', 2*x**2+6*x+5, 'rel'),
-   O(r'2x^{2}-5x+6=0', 2*x**2-5*x+6, 'rel'), O(r'2x^{2}+5x+6=0', 2*x**2+5*x+6, 'rel')],
-  r"الجذر الآخر المرافق $\frac32-\frac12i$: المجموع $3$ ، والضرب $\frac94+\frac14=\frac52$" "\n"
-  r"$x^2-3x+\frac52=0$ ، وبالضرب في $2$: $2x^2-6x+5=0$",
-  truth=lambda: expand(2*(x-(R(3, 2)+I/2))*(x-(R(3, 2)-I/2))), tag='معادلة تربيعية بمعلومية جذر مركب'),
+# [n21-24] NEW idea (not in papers 1-10; first form f21q24): an equation with the modulus, a real number; here a PRODUCT, conj(z)|z| =
+# -20 - 15i: the modulus of both sides gives |z|^2 = |-20 - 15i| = 25, so |z| = 5, conj z = (-20 - 15i)/5 = -4 - 3i and z = -4 + 3i
+# (f21q24: the sum z + |z| = 8 + 4i, the modulus joining the real part); source: as f21q24 (the old-curriculum equations with |z|);
+# template 2025 #19 (an equation in z -> z): options = 2x2 grid: the conjugate taken at the end or forgotten (-4 - 3i) x divided by
+# |z| = 5 or by |z|^2 = 25 (the square forgotten: -4/5 + 3/5 i)
+Q('f17q23', U4[2], 'medium',
+  r"إذا كان $z$ عددًا مركّبًا يحقّق المعادلة: $\bar{z}\,|z|=-20-15i$ ، فإنّ $z$ هو:",
+  [O('-4+3i', -4+3*I), O('-4-3i', -4-3*I), O(r'-\frac{4}{5}+\frac{3}{5}i', -R(4, 5)+R(3, 5)*I), O(r'-\frac{4}{5}-\frac{3}{5}i', -R(4, 5)-R(3, 5)*I)],
+  r"بأخذ مقياس الطرفين: $|\bar z|\,|z|=|z|^2=|-20-15i|=\sqrt{400+225}=25 \Rightarrow |z|=5$" "\n"
+  r"$5\bar z=-20-15i \Rightarrow \bar z=-4-3i$ ، إذن $z=-4+3i$",
+  truth=lambda: expand_complex(sqrt(Abs(-20-15*I))*exp(-I*arg(-20-15*I))), tag='تساوي عددين مركبين'),
 # [12b1] 2023 #22: the quotient of two numbers in trig form whose argument comes out NEGATIVE (pi/3 - 3pi/4 = -5pi/12; published quotients
 # give pi/3, 5pi/12, 7pi/12); options = moduli divided vs subtracted x arguments subtracted vs added (13pi/12)
 Q('f17q24', U4[2], 'easy',

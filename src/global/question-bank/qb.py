@@ -446,9 +446,101 @@ def F(tpl, *items):
     return tpl
 
 
+# The ministry paper keeps the units in the book's order with fixed item ranges, but inside a unit it mixes the lessons
+# (every paper 2023-2026; in 2026: #2 partial fractions between two remainder items, #4 a half angle before identities 1,
+# #24 a basic complex item after the operations, #38 lines before the vectors). Mock papers are written lesson by lesson
+# (ids q1..qN in that order) and printed in a seeded mixed order inside each unit (decided 2026-12-04, at the user's
+# request). A shared ❖ stem keeps its items together and in order, with its item numbers rewritten to the printed ones;
+# the `i` note (ملحوظة) moves to the first printed item of its unit, which is then a single item; unit 7 keeps the book
+# order, as in every ministry paper (geometric and binomial, then the normal items with the shared table last). Every
+# mixed unit leaves the lesson order, and no answer letter comes three times in a row.
+KEEP_ORDER = ('u7',)
+
+
+def _blocks(items):
+    """Runs of items printed together: an item with a ❖ lead starts a block of `group` (default 2) items."""
+    out, i = [], 0
+    while i < len(items):
+        lead = items[i].get('lead', '')
+        size = items[i].get('group') or (2 if lead.startswith('❖') else 1)
+        out.append(list(range(i, i + size)))
+        i += size
+    return out
+
+
+def print_order(items, key):
+    """The printed order of a paper: indexes into items, which are in the written order."""
+    unit = lambda j: items[j]['lesson'].split('-')[0]
+    units = []
+    for b in _blocks(items):
+        assert len({unit(j) for j in b}) == 1, f'{key}: a shared stem spans two units'
+        if units and units[-1][0] == unit(b[0]):
+            units[-1][1].append(b)
+        else:
+            units.append((unit(b[0]), [b]))
+    assert len({u for u, _ in units}) == len(units), f'{key}: the items of a unit must be consecutive'
+    noted = {unit(j) for j, it in enumerate(items) if it.get('lead', '').startswith('ملحوظة')}
+    rnd = random.Random(f'print-order:{key}')
+    best, fewest = None, len(items)
+    for _ in range(20000):
+        order, ok = [], True
+        for u, bs in units:
+            bs = list(bs)
+            if u not in KEEP_ORDER:
+                rnd.shuffle(bs)
+                lessons = [items[j]['lesson'] for b in bs for j in b]
+                ok &= len(set(lessons)) == 1 or lessons != sorted(lessons)
+                ok &= u not in noted or (len(bs[0]) == 1 and not items[bs[0][0]].get('lead', '').startswith('❖'))
+            order += [j for b in bs for j in b]
+        letters = [items[j]['answer'] for j in order]
+        runs = sum(letters[k] == letters[k + 1] == letters[k + 2] for k in range(len(letters) - 2))
+        if ok and runs < fewest:     # a unit whose answers are one letter (fy-m5 unit 1: b, b, b) forces a run
+            best, fewest = order, runs
+            if not runs:
+                break
+    assert best, f'{key}: no printed order found'
+    return best
+
+
+def _lead_numbers(lead, shift=0):
+    """The item numbers «(n)» written outside math in a lead, and the lead with every one of them moved by shift."""
+    parts, nums = _re.split(r'(\$\$.*?\$\$|\$[^$]*\$)', lead, flags=_re.S), []
+    for k in range(0, len(parts), 2):
+        nums += [int(n_) for n_ in _re.findall(r'\((\d+)\)', parts[k])]
+        parts[k] = _re.sub(r'\((\d+)\)', lambda m: f'({int(m.group(1)) + shift})', parts[k])
+    return nums, ''.join(parts)
+
+
+def printed_paper(items, key):
+    """items (written order) -> (items in the printed order, the written index of each printed item)."""
+    order = print_order(items, key)
+    unit = lambda it: it['lesson'].split('-')[0]
+    notes = {}
+    for it in items:
+        if it.get('lead', '').startswith('ملحوظة'):
+            assert unit(it) not in notes, f'{key}: two notes in {unit(it)}'
+            notes[unit(it)] = it.pop('lead')
+    printed = [items[j] for j in order]
+    for t, (j, it) in enumerate(zip(order, printed)):
+        if it.get('lead', '').startswith('❖'):
+            size = it.get('group') or 2
+            assert order[t:t + size] == list(range(j, j + size)), f'{key}: shared stem split'
+            nums, it['lead'] = _lead_numbers(it['lead'], t - j)
+            new = [n_ + t - j for n_ in nums]
+            assert new and min(new) == t + 1 and max(new) == t + size, f"{it['id']}: item numbers in the shared stem {nums}"
+    for u, note in notes.items():
+        pos = [t for t, it in enumerate(printed) if unit(it) == u]
+        assert _lead_numbers(note)[0] == [pos[0] + 1, pos[-1] + 1], f'{key}: the note of {u} names other items'
+        assert 'lead' not in printed[pos[0]], f'{key}: the note of {u} meets a shared stem'
+        printed[pos[0]]['lead'] = note
+    return printed, order
+
+
 def build_mock(meta, exams, fname, seed=2026):
     """Mock papers: options keep a FIXED order (like a printed paper) with the correct answer
-    placed so that a/b/c/d are used equally often in every paper."""
+    placed so that a/b/c/d are used equally often in every paper. The items are printed in a seeded
+    mixed order inside each unit (printed_paper); `sourceOrder` keeps each printed item's written index,
+    which carries over a session saved before the papers were mixed (2026-12-04)."""
     stats = {'checked': 0, 'manual': 0}
     ids, out = set(), []
     rnd = random.Random(seed)
@@ -488,7 +580,8 @@ def build_mock(meta, exams, fname, seed=2026):
                 d_['group'] = q.group
             items.append(d_)
         counts = [sum(1 for it in items if it['answer'] == k_) for k_ in range(4)]
-        out.append(dict(ex, questions=items, answerSpread=counts))
+        items, written = printed_paper(items, ex['id'])
+        out.append(dict(ex, questions=items, answerSpread=counts, sourceOrder=written))
     body = json.dumps(dict(meta, exams=out), ensure_ascii=False, indent=2)
     ts = ts_header('MockSet') + f"const mocks: MockSet = {body};\n\nexport default mocks;\n"
     if explain is not None:

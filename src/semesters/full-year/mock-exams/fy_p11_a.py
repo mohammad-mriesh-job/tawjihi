@@ -9,8 +9,8 @@ from s1_helpers import *
 from fy_helpers import *
 
 # ------------------------------------------------------------------ figures and helpers of this half
-F11Q14 = [(0, 2), (2, 4), (4, 3), (6, 7)]        # f11q14: graph of f; x = 5 lies on the rising piece of slope 2, f(5) = 5
-G11Q14 = [(0, 5), (2, 6), (4, 2), (6, 0)]        # f11q14: graph of g; x = 5 lies on the falling piece of slope -1, g(5) = 1
+G11Q11 = -R(2, 9)*x**3 - x**2 + 5                # f11q11: g(x); smooth minimum (-3, 2), smooth maximum (0, 5)
+XT11, YT11 = t + exp(-t), t**2 - 6*t             # f11q13: the parametric curve (t real); horizontal tangent at t = 3, vertical at t = 0
 C11_25 = -2 + 0j                                 # f11q25: centre of the ring (the number -2)
 R11_25 = both(outside(C11_25, 1), disk(C11_25, 3, strict=True))
 PR11_25 = [('arc', C11_25, 3, True, (0.0, 2*math.pi)), ('arc', C11_25, 1, False, (0.0, 2*math.pi))]
@@ -33,6 +33,27 @@ def fig_rect11():
         ax.text(-0.25, 0.97, r'$1$', fontsize=10)
         ax.text(2.55, 0.2, r'$y=e^{-x}$', fontsize=11, color='#1f5fbf')
     return draw
+
+
+def fig_g11():
+    """graph of the smooth g (f11q11) on a grid: a local minimum at (-3, 2) and a local maximum at (0, 5), both marked."""
+    g_num = lambdify(x, G11Q11, 'numpy')
+
+    def draw(fig, ax):
+        axes_style(ax, (-5.4, 2.4), (-0.7, 6.6), grid=True)
+        ax.set_xticks([-5, -4, -3, -2, -1, 1, 2]); ax.set_yticks(range(1, 7)); ax.tick_params(labelsize=8)
+        xs = np.linspace(-4.7, 1.75, 300)
+        ax.plot(xs, g_num(xs), color='#1f5fbf', lw=2)
+        ax.plot([-3, 0], [2, 5], 'o', color='#1f5fbf', ms=4)
+        ax.text(1.0, 4.6, r'$g(x)$', color='#1f5fbf', fontsize=12)
+    return draw
+
+
+def htan_param11(xt_, yt_):
+    """f11q13: the single real t where dy/dt = 0 and dx/dt != 0 (horizontal tangent of a parametric curve) -> the point (x, y)."""
+    ts_ = [r_ for r_ in solve(diff(yt_, t), t) if r_.is_real and simplify(diff(xt_, t).subs(t, r_)) != 0]
+    assert len(ts_) == 1, ts_
+    return Tuple(xt_.subs(t, ts_[0]), yt_.subs(t, ts_[0]))
 
 
 A11 = [
@@ -64,15 +85,15 @@ Q('f11q3', U1[2], 'medium',
   r"بتعويض $x=2$: $24=B(2)(-3)=-6B \Rightarrow B=-4$",
   truth=lambda: limit((x-2)*(7*x+10)/(x**3-7*x**2+10*x), x, 2), tag='تجزئة: عوامل خطية مختلفة'),
 # ---------------- unit 2
-# [i1] 2026 #5: simplest form, use 1 of the new set: cos(x + angle) + k sin x with the angle 2pi/3 and a factor 2, the sin x terms cancel
-# (published: cos(x + pi/3) + (sqrt3/2) sin x, sin(x + 2pi/3) - (sqrt3/2) cos x, 4cos(x - pi/3) - 2sqrt3 sin x); options = sign of cos(2pi/3)
-# (2nd quadrant) x its value (reference angle pi/3 vs pi/6: -sqrt3/2), sin(2pi/3) right in all four so the sin x terms always cancel
+# [n29-5] NEW idea (not in papers 1-10; first form f29q5): the value of an expression in sin x and cos x from tan x alone, divided through by a power of
+# cos x (no quadrant and no triangle needed); source: 2008 book u2-l1 (quotient identity), as f29q5; template 2026 #4 (a value from one given ratio): here
+# a QUADRATIC expression, (sin^2 x + 2cos^2 x)/(sin x cos x) with tan x = 4, divided by cos^2 x -> (tan^2 x + 2)/tan x = 18/4 = 9/2 (f29q5: the linear
+# (sin x + cos x)/(sin x - cos x) divided by cos x, tan x = 3); options = the fraction inverted (2/9) x the square of tan x lost ((4 + 2)/4 = 3/2)
 Q('f11q4', U2[1], 'medium',
-  F(r"أبسط صورة للمقدار: $«0»$ هي:", (r'2\cos\left(x+\frac{2\pi}{3}\right)+\sqrt{3}\sin x', 2*cos(x+2*P/3)+sqrt(3)*sin(x))),
-  [O(r'-\cos x', -cos(x)), O(r'\cos x', cos(x)), O(r'-\sqrt{3}\cos x', -sqrt(3)*cos(x)), O(r'\sqrt{3}\cos x', sqrt(3)*cos(x))],
-  r"$2\cos\left(x+\frac{2\pi}{3}\right)=2\left(\cos x\cos\frac{2\pi}{3}-\sin x\sin\frac{2\pi}{3}\right)=-\cos x-\sqrt3\sin x$" "\n"
-  r"بإضافة $\sqrt3\sin x$ يُحذف حدّا $\sin x$ ويبقى: $-\cos x$",
-  truth=2*cos(x+2*P/3)+sqrt(3)*sin(x), tag='تبسيط باستعمال متطابقات المجموع والفرق'),
+  F(r"إذا كان: $\tan x=4$ ، فإنّ قيمة المقدار $«0»$ هي:", (r'\dfrac{\sin^{2}x+2\cos^{2}x}{\sin x\cos x}', (sin(x)**2+2*cos(x)**2)/(sin(x)*cos(x)))),
+  [O(r'\frac{9}{2}', R(9, 2)), O(r'\frac{2}{9}', R(2, 9)), O(r'\frac{3}{2}', R(3, 2)), O(r'\frac{2}{3}', R(2, 3))],
+  r"نقسم البسط والمقام على $\cos^2x$: $\dfrac{\tan^2x+2}{\tan x}$" "\n" r"$\dfrac{16+2}{4}=\dfrac{18}{4}=\dfrac92$",
+  truth=lambda: simplify(((sin(x)**2+2*cos(x)**2)/(sin(x)*cos(x))).subs(x, atan(4))), tag='قيمة مقدار مثلثي بمعلومية الظل'),
 # [i5] E (expected; WB u2-l1 #3), template 2026 #5: the book's (sec^2 x - 1)/sec^2 x -> sin^2 x (published: (csc^2 x - 1)/csc^2 x, (1 + tan^2 x)/tan^2 x,
 # (1 + sin x)/(1 + csc x)); options = list, not the published set: the denominator forgotten (tan^2 x), the «1 -» lost after splitting (cos^2 x),
 # the fraction inverted (csc^2 x)
@@ -81,15 +102,17 @@ Q('f11q5', U2[1], 'easy',
   [O(r'\sin^{2}x', sin(x)**2), O(r'\tan^{2}x', tan(x)**2), O(r'\cos^{2}x', cos(x)**2), O(r'\csc^{2}x', csc(x)**2)],
   r"$\sec^2x-1=\tan^2x$ ، إذن: $\dfrac{\tan^2x}{\sec^2x}=\dfrac{\sin^2x}{\cos^2x}\cdot\cos^2x=\sin^2x$",
   truth=(sec(x)**2-1)/sec(x)**2, tag='المتطابقات الأساسية'),
-# [d8] E (expected; WB u2-l2 #7-9: tan 202.5 deg), template 2026 #4: half-angle exact value of a TANGENT, tan 112.5 deg = tan(225 deg / 2) in the
-# 2nd quadrant (published: sin(7 pi/8), cos(5 pi/8), sin 195 deg, all sin or cos); options = sign (quadrant of 112.5 deg vs that of 225 deg)
-# x sign of cos 225 deg (1 + sqrt2 vs sqrt2 - 1)
+# [n24-6] NEW idea (not in papers 1-10; first form f24q6): theta in standard position given by a point on its terminal side with a SURD distance, then a
+# double-angle value (the surd disappears in r^2); source: book (trig ratios of an angle in standard position) with the double angle of u2-l2, as f24q6;
+# template 2026 #4 (a value of a multiple angle from one ratio and a quadrant): here (-2, 7) in the 2nd quadrant, r = sqrt53, and the COSINE of the
+# double angle, cos 2theta = (x^2 - y^2)/r^2 = -45/53 (f24q6: (-1, -8) in the 3rd quadrant, sin 2theta); options = the published d3 grid: cos 2theta
+# vs sin 2theta (2xy/r^2 = -28/53) x the sign (the difference taken as sin^2 - cos^2, or the 2nd-quadrant cosine taken positive)
 Q('f11q6', U2[2], 'medium',
-  r"القيمة الدقيقة لـ $\tan 112.5^\circ$ هي:",
-  [O(r'-1-\sqrt{2}', -1-sqrt(2)), O(r'1+\sqrt{2}', 1+sqrt(2)), O(r'1-\sqrt{2}', 1-sqrt(2)), O(r'\sqrt{2}-1', sqrt(2)-1)],
-  r"$112.5^\circ=\frac12\times225^\circ$ في الربع الثاني فظلّها سالب، و $\cos225^\circ=-\frac{\sqrt2}{2}$" "\n"
-  r"$\tan112.5^\circ=-\sqrt{\dfrac{1+\frac{\sqrt2}{2}}{1-\frac{\sqrt2}{2}}}=-\sqrt{\dfrac{2+\sqrt2}{2-\sqrt2}}=-\sqrt{3+2\sqrt2}=-(1+\sqrt2)$",
-  truth=tan(5*pi/8), tag='نصف الزاوية مع تحديد الربع'),
+  r"إذا كانت $\theta$ زاوية في الوضع القياسي يمرّ ضلع انتهائها بالنقطة $(-2,\,7)$ ، حيث $0<\theta<2\pi$ ، فإنّ قيمة $\cos2\theta$ هي:",
+  [O(r'-\frac{45}{53}', -R(45, 53)), O(r'\frac{45}{53}', R(45, 53)), O(r'-\frac{28}{53}', -R(28, 53)), O(r'\frac{28}{53}', R(28, 53))],
+  r"$r=\sqrt{(-2)^2+7^2}=\sqrt{53}$ ، فـ $\cos\theta=-\frac{2}{\sqrt{53}}$ ، $\sin\theta=\frac{7}{\sqrt{53}}$ ($\theta$ في الربع الثاني)" "\n"
+  r"$\cos2\theta=\cos^2\theta-\sin^2\theta=\frac{4}{53}-\frac{49}{53}=-\frac{45}{53}$",
+  truth=cos(2*atan2(7, -2)), tag='ضعف الزاوية بمعلومية نسبة'),
 # [e22] E (expected), template 2026 #7: use 1 of the new set, cos 2x with cos x: cos 2x + 5 cos x = 2 -> (2 cos x - 1)(cos x + 3) = 0, cos x = -3 rejected
 # in the interval (-pi, pi), so the 4th-quadrant solution is written -pi/3 (published: cos 2x - 3 cos x = 1 with cos x = -1/2; cos 2x + 7 sin x = 4;
 # cos 2x - 5 sin x = 3, all in [0, 2pi); in [0, 2pi) the answer pi/3, 5pi/3 and its slips would repeat the option set of f9q7); options = list: sign of
@@ -126,15 +149,17 @@ Q('f11q10', U3[1], 'medium',
   [O('11', 11, units='m'), O('7', 7, units='m'), O('3', 3, units='m'), O('4', 4, units='m')],
   r"$v(t)=4\cos t=0 \Rightarrow t=\frac{\pi}{2}$ (أوّل قيمة موجبة)" "\n" r"$s\left(\frac{\pi}{2}\right)=7+4(1)=11\ \text{m}$",
   truth=lambda: (7+4*sin(t)).subs(t, min(r_ for r_ in solve(diff(7+4*sin(t), t), t) if r_ > 0)), tag='الحركة: اتجاه الحركة والسكون'),
-# [7h] 2026 #11 and WB u3-l3 #22 (f'' = k^2 f): use 2, f'' + k f (k = -1) for the difference e^x - e^(-2x), the e^x terms cancel (published: e^(2x) + e^(-4x)
-# with f'' - 16f, e^(2x) + e^(-x) with f'' - 4f, sums with f' in papers 2 and 4; e^(3x) - e^(-x) is 2026 #29, e^(4x) - e^(-x) is taken); options = sign slip
-# in f'' ((-2)^2 kept negative: 5) x sign slip when distributing the minus over f (-5), both (3), as f2q11
+# [7c3] 2025s #3: h = g(x) times a second factor, g from a graph (a smooth curve with a marked maximum and minimum), h' where g' = 0 (published: g e^(-x)
+# at its maximum x = 3, e^(2x) g at (-1, 3), g e^(-x) at (-2, 3); f28q11: the quotient g/x at a minimum; always an exponential or x with g); here a ROOT
+# factor, h = g(x) sqrt(1 - x) at the smooth MINIMUM (-3, 2) of a new cubic (g' = 0 there, sqrt(1 - (-3)) = 2): h'(-3) = 2 x (-1/(2 x 2)) = -1/2; the
+# one graph item of unit 3 in this paper; options = the chain factor -1 of sqrt(1 - x) kept or lost (1/2) x the 1/2 of the root's derivative kept or
+# lost (-1)
 Q('f11q11', U3[2], 'medium',
-  F(r"إذا كان: $f(x)=«0»$ ، فإنّ $f''(x)-f(x)$ هي:", (r'e^{x}-e^{-2x}', exp(x)-exp(-2*x))),
-  [O(r'-3e^{-2x}', -3*exp(-2*x)), O(r'5e^{-2x}', 5*exp(-2*x)), O(r'-5e^{-2x}', -5*exp(-2*x)), O(r'3e^{-2x}', 3*exp(-2*x))],
-  r"$f'(x)=e^{x}+2e^{-2x}$ ، $f''(x)=e^{x}-4e^{-2x}$" "\n"
-  r"$f''(x)-f(x)=e^{x}-4e^{-2x}-e^{x}+e^{-2x}=-3e^{-2x}$",
-  truth=diff(exp(x)-exp(-2*x), x, 2)-(exp(x)-exp(-2*x)), tag='المشتقات العليا وتراكيبها'),
+  r"يُبيّن الشكل الآتي منحنى الاقتران $g(x)$. إذا كان: $h(x)=g(x)\sqrt{1-x}$ ، فإنّ $h'(-3)$ هي:",
+  [O(r'-\frac{1}{2}', -R(1, 2)), O(r'\frac{1}{2}', R(1, 2)), O('-1', -1), O('1', 1)],
+  r"$h'(x)=g'(x)\sqrt{1-x}+g(x)\cdot\dfrac{-1}{2\sqrt{1-x}}$ ، ومن الشكل: $g(-3)=2$ و $g'(-3)=0$ (قاع أملس، المماس عنده أفقي)" "\n"
+  r"$h'(-3)=0\cdot2+2\cdot\dfrac{-1}{2\sqrt4}=-\dfrac12$",
+  truth=diff(G11Q11*sqrt(1 - x), x).subs(x, -3), figure=figure('f11q11', fig_g11(), 3.4, 3.4), tag='المشتقة من التمثيل البياني'),
 # [7e1] 2026 #12: use 1, a decreasing quantity k/(t + c)^2 in a new context, the depth of a rain puddle 72/(t + 4)^2 cm at t = 2 h (published: a ball's
 # speed 48/(t + 3)^2, a patient's temperature 37 + 3/(t + 1)^2, the ice on a lake 54/(t + 2)^2, a baby's mass a - k/(t + c)); units in the stem and the options; options = sign x the factor 2 of the
 # power dropped (2026 #12 grid)
@@ -144,30 +169,37 @@ Q('f11q12', U3[2], 'medium',
   [O(r'-\frac{2}{3}', -R(2, 3), units='cm/h'), O(r'\frac{2}{3}', R(2, 3), units='cm/h'), O(r'-\frac{1}{3}', -R(1, 3), units='cm/h'), O(r'\frac{1}{3}', R(1, 3), units='cm/h')],
   r"$D(t)=72(t+4)^{-2} \Rightarrow D'(t)=-144(t+4)^{-3}=-\dfrac{144}{(t+4)^3}$" "\n" r"$D'(2)=-\dfrac{144}{216}=-\dfrac23\ \text{cm/h}$",
   truth=diff(72/(t+4)**2, t).subs(t, 2), tag='معدل التغير في سياق حياتي'),
-# [8f1] 2026 #13: log base a of (c + ln x), use 1 asked at x = e^2 with a new constant c = 7 (published (a, c): (5, 1), (2, 3), (3, 2) model, (2, 4) at e^2,
-# (2, 5), (5, 6) at 1; any base with the same c is the same item up to a scale); options = e^2 vs 1/e^2 x ln(2^9) vs ln(2^8) (ln e^2 read as 1), the model's grid
+# [n22-14] NEW idea (not in papers 1-10; first form f22q14): the point of a HORIZONTAL tangent of a parametric curve (dy/dt = 0 with dx/dt != 0; papers
+# 1-10 ask only dy/dx of a parametric curve); source: the book's parametric lesson (WB u3-l3 #24-26: where the tangent is vertical / horizontal), as
+# f22q14; template 2026 #15 (the parametric stem) with the question of 2023 #7 (the point of a horizontal tangent): here an EXPONENTIAL x, x = t + e^(-t),
+# y = t^2 - 6t for every real t (f22q14: two polynomials, t > 0): dy/dt = 2t - 6 = 0 at t = 3 -> (3 + e^(-3), -9); options = dy/dt = 0 vs dx/dt = 0 (the
+# vertical tangent at t = 0: (1, 0)) x the point written (x, y) vs (t, y) ((3, -9), (0, 0))
 Q('f11q13', U3[3], 'medium',
-  F(r"إذا كان: $f(x)=«0»$ ، فإنّ $f'(e^{2})$ هي:", (r'\log_{2}(7+\ln x)', log(7+log(x), 2))),
-  [O(r'\frac{1}{e^{2}\ln 512}', 1/(E**2*log(512))), O(r'\frac{1}{e^{2}\ln 256}', 1/(E**2*log(256))), O(r'\frac{e^{2}}{\ln 512}', E**2/log(512)), O(r'\frac{e^{2}}{\ln 256}', E**2/log(256))],
-  r"$f'(x)=\dfrac{1}{(7+\ln x)\ln2}\cdot\dfrac1x$ ، و $\ln\left(e^2\right)=2$" "\n" r"$f'(e^2)=\dfrac{1}{(7+2)\ln2\cdot e^2}=\dfrac{1}{e^2\cdot9\ln2}=\dfrac{1}{e^2\ln512}$",
-  truth=Dx(log(7+log(x), 2)).subs(x, E**2), tag='مشتقة اللوغاريتم لأساس غير e'),
-# [8k1] 2026 #14: two piecewise-linear graphs (figure), use 2 of the three new forms: h = (f - g)^2, h'(5) = 2(f(5) - g(5))(f'(5) - g'(5)) with f(5) = 5,
-# f'(5) = 2, g(5) = 1, g'(5) = -1 (published: f^2 - g, g^2 + 3f, f^2 + g^2, f^2 - 2g, g^2 + 2f, f(g(x))); options = sign of f'(5) x sign of g'(5) (+-24, +-8)
+  F(r"إذا أُعطي منحنى بالمعادلتين الوسيطيتين: $x=«0»$ ، $y=«1»$ ، فإنّ النقطة التي يكون عندها للمنحنى مماس أفقي هي:",
+    (r't+e^{-t}', XT11), (r't^{2}-6t', YT11)),
+  [O(r'(3+e^{-3},\ -9)', Tuple(3 + exp(-3), -9), 'tuple'), O(r'(3,\ -9)', Tuple(3, -9), 'tuple'), O(r'(1,\ 0)', Tuple(1, 0), 'tuple'), O(r'(0,\ 0)', Tuple(0, 0), 'tuple')],
+  r"$\dfrac{dy}{dx}=\dfrac{2t-6}{1-e^{-t}}$ ، والمماس أفقي عندما $2t-6=0$ (والمقام لا يساوي صفرًا) $\Rightarrow t=3$" "\n"
+  r"$x=3+e^{-3}$ ، $y=9-18=-9$ ، فالنقطة $\left(3+e^{-3},\,-9\right)$",
+  truth=lambda: htan_param11(XT11, YT11), tag='مماس أفقي لمنحنى وسيطي'),
+# [n26-15] NEW idea (not in papers 1-10; first form f26q15): the chain rule for a function known only by the rule of its derivative (papers 1-10 give f
+# through values, a list or a graph); source: the 2008 book's chain-rule lesson (composites of a function given only through f'), as f26q15; template
+# 2025s #9 ((f o g)'(a)): here a RATIONAL f'(x) = 6/(x + 2) with the inner x^2 (f26q15: sqrt(x^2 + 5) with the inner sqrt x), h(x) = f(x^2), h'(2) =
+# f'(4) x 2(2) = 1 x 4 = 4; options = f' evaluated at g(2) = 4 vs at 2 (6/4) x the chain factor 2x = 4 kept or lost
 Q('f11q14', U3[3], 'medium',
-  r"يُبيّن الشكل الآتي منحنيي الاقترانين $f(x)$ و $g(x)$. إذا كان: $h(x)=\big(f(x)-g(x)\big)^{2}$ ، فإنّ $h'(5)$ هي:",
-  [O('24', 24), O('-8', -8), O('8', 8), O('-24', -24)],
-  r"$h'(x)=2\big(f(x)-g(x)\big)\big(f'(x)-g'(x)\big)$ ، ومن الشكل: $f(5)=5$ ، $f'(5)=2$ ، $g(5)=1$ ، $g'(5)=-1$" "\n"
-  r"$h'(5)=2(5-1)\big(2-(-1)\big)=2(4)(3)=24$",
-  truth=lambda: (lambda fv, fs, gv, gs: 2*(fv(5)-gv(5))*(fs(5)-gs(5)))(*pw(F11Q14), *pw(G11Q14)),
-  figure=figure('f11q14', draw_two(F11Q14, G11Q14, 6, 7, (4.45, 6.3), (5.25, 1.05)), 3.6, 3.6), tag='المشتقة من التمثيل البياني'),
-# [8g] 2025 #8: f'(0) of c e^(-x^2) sqrt(kx + b), the first term vanishes at 0 (published: 6e^(x^2) sqrt(3x + 4), 2e^(x^4) sqrt(5x + 1), 4e^(x^3) sqrt(2x + 9),
-# 3e^(x^2) sqrt(2x + 1); here a negative exponent); options = small values (the inner factor 6 lost, the 1/2 of the root lost, 0)
+  F(r"إذا كان: $f'(x)=«0»$ ، وكان: $h(x)=f\left(x^{2}\right)$ ، فإنّ $h'(2)$ هي:", (r'\frac{6}{x+2}', 6/(x + 2))),
+  [O('4', 4), O('6', 6), O('1', 1), O(r'\frac{3}{2}', R(3, 2))],
+  r"$h'(x)=f'\left(x^2\right)\cdot2x$" "\n" r"$h'(2)=f'(4)\cdot4=\dfrac{6}{4+2}\cdot4=1\times4=4$",
+  truth=lambda: diff(Integral(6/(X + 2), (X, 0, x**2)), x).subs(x, 2), tag='قاعدة السلسلة بمعلومية قاعدة المشتقة'),
+# [n30-14] NEW idea (not in papers 1-10; first form f30q14): the chain rule on f composed with ITSELF, (f o f)'(a) = f'(f(a)) f'(a); source: the 2008
+# book, chain rule ((f o g)'(a) with g = f), as f30q14; template 2025s #9 ((f o g)'(a) = f'(g(a)) g'(a)): here a ROOT, f(x) = sqrt x at a = 16 (f(16) = 4,
+# so f' is needed at 4 and at 16: (1/4)(1/8) = 1/32; f30q14: the polynomial x^2 - 3 at 2); options = f' evaluated at f(16) = 4 or at 16 again (1/64) x
+# the chain factor f'(16) kept or lost (1/4, 1/8)
 Q('f11q15', U3[3], 'medium',
-  F(r"إذا كان: $f(x)=«0»$ ، فإنّ $f'(0)$ هو:", (r'8e^{-x^{2}}\sqrt{6x+16}', 8*exp(-x**2)*sqrt(6*x+16))),
-  [O('6', 6), O('1', 1), O('12', 12), O('0', 0)],
-  r"$f'(x)=8\left(-2xe^{-x^2}\sqrt{6x+16}+e^{-x^2}\cdot\dfrac{6}{2\sqrt{6x+16}}\right)$" "\n"
-  r"$f'(0)=8\left(0+1\cdot\dfrac{6}{2\cdot4}\right)=8\cdot\dfrac34=6$",
-  truth=Dx(8*exp(-x**2)*sqrt(6*x+16)).subs(x, 0), tag='مشتقة الضرب'),
+  F(r"إذا كان: $f(x)=«0»$ ، فإنّ $(f\circ f)'(16)$ هي:", (r'\sqrt{x}', sqrt(x))),
+  [O(r'\frac{1}{32}', R(1, 32)), O(r'\frac{1}{64}', R(1, 64)), O(r'\frac{1}{4}', R(1, 4)), O(r'\frac{1}{8}', R(1, 8))],
+  r"$(f\circ f)'(16)=f'\big(f(16)\big)\cdot f'(16)$ ، و $f(16)=4$ ، $f'(x)=\dfrac{1}{2\sqrt x}$" "\n"
+  r"$(f\circ f)'(16)=f'(4)\cdot f'(16)=\dfrac14\times\dfrac18=\dfrac{1}{32}$",
+  truth=Dx(sqrt(x).subs(x, sqrt(x))).subs(x, 16), tag='قاعدة السلسلة من قيم معطاة'),
 # [9b2] 2024 #10: use 2, y = (ln x)^x by logarithmic differentiation, answer in x and y (published: x^(3/x), x^(sin x), x^(sqrt x), x^(ln x), x^(1/x^2));
 # options = factor y kept/forgotten x the chain factor 1/x of ln(ln x) kept or forgotten (x/ln x)
 Q('f11q16', U3[4], 'medium',
@@ -198,13 +230,17 @@ Q('f11q18', U3[5], 'hard',
   truth=diff(x*exp(-x), x).subs(x, 3)*4,
   figure=figure('f11q18', fig_rect11(), 4.0, 2.5), tag='معدلات مرتبطة: مستطيل تحت منحنى'),
 # ---------------- unit 4
-# [11c] 2024 #19: z = c + ai with |z| given -> the positive a, here a real part 2 times a surd (-2 sqrt5: both factors must be squared; published: -sqrt5,
-# -2, 2); options = 2 x 2 value grid: (-2 sqrt5)^2 = 20 vs -20 under the root (16 vs 56) x root taken or forgotten
+# [n22-21] NEW idea (not in papers 1-10; first form f22q21): Arg z and Arg(-conj z) are linked by the reflection in the imaginary axis (the conjugate
+# reflects in the real axis, the minus turns through pi); source: 2008 book u4-l1 (conj z and -z in the Argand plane), as f22q21; template 2024 #20 (the
+# Arg of a related number from Arg z = alpha) and 2025s #20 (Arg(conj z)): here the REVERSE question, Arg(-conj z) = 3pi/4 is given and Arg z is asked
+# (undo the minus, then the conjugate: pi - 3pi/4 = pi/4; f22q21: Arg z = 2pi/3 given -> Arg(-conj z) = pi/3); options = the conjugate undone or not x
+# the minus undone or not (-pi/4 = Arg(conj z), -3pi/4 = Arg(-z), 3pi/4 kept as it is)
 Q('f11q19', U4[1], 'easy',
-  F(r"إذا كان: $z=«0»$ ، حيث $|z|=6$ ، فإنّ القيمة الموجبة للثابت $a$ هي:", (r'-2\sqrt{5}+ai', -2*sqrt(5)+a*I)),
-  [O('4', 4), O('16', 16), O(r'2\sqrt{14}', 2*sqrt(14)), O('56', 56)],
-  r"$|z|=\sqrt{(-2\sqrt5)^2+a^2}=6 \Rightarrow 20+a^2=36$" "\n" r"$a^2=16 \Rightarrow a=4$ (القيمة الموجبة)",
-  truth=lambda: [r_ for r_ in solve(20+X**2-36, X) if r_ > 0][0], tag='إيجاد ثابت بمعلومية المقياس', lead=NOTE_I(19, 25)),
+  r"إذا كان $z$ عددًا مركّبًا، وكان: $\text{Arg}(-\bar{z})=\frac{3\pi}{4}$ ، فإنّ $\text{Arg}(z)$ هي:",
+  [O(r'\frac{\pi}{4}', P/4), O(r'-\frac{\pi}{4}', -P/4), O(r'-\frac{3\pi}{4}', -3*P/4), O(r'\frac{3\pi}{4}', 3*P/4)],
+  r"$\bar z=-(-\bar z)$ يقابل $-\bar z$ عبر نقطة الأصل: $\text{Arg}(\bar z)=\frac{3\pi}{4}-\pi=-\frac{\pi}{4}$" "\n"
+  r"$z$ انعكاس $\bar z$ في المحور الحقيقي: $\text{Arg}(z)=\frac{\pi}{4}$",
+  truth=lambda: arg(-conjugate(pol(2, 3*pi/4))), tag='السعة الرئيسة', lead=NOTE_I(19, 25)),
 # [11k] 2025s #18: |z^2| for z = 4 - 3i (published: 5 - 2i, 4 - i, |z^2| = 40 in a shared stem); options = |z| (5), Re(z^2) (7), the square root of |z^2|
 # forgotten (625)
 Q('f11q20', U4[1], 'easy',

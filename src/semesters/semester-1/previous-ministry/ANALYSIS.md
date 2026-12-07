@@ -23,8 +23,12 @@ The rest of the folder (2020–2022 papers) was scanned page by page for format 
   Semester 1 = items 1–25: unit 1 items 1–3, unit 2 items 4–8, unit 3 items 9–18, unit 4 items 19–25.
   (Our 30-item / 90-minute semester-1 mocks keep this order, scaled to 4 · 6 · 12 · 8.)
 - Options are `a) b) c) d)` on the question paper; the bubble sheet uses أ ب ج د. Options are one per line, short.
-- Items follow the lesson order of the book inside each unit; there is **no separation by difficulty** —
-  a hard item can sit between two easy ones.
+- The **units** keep the book order with fixed item ranges in every paper (2023–2026), but **inside a unit the lessons
+  are mixed** (checked item by item, 2026-12-04): in 2026, #2 (partial fractions) sits between two remainder items, #4
+  (half angle) comes before the identities-1 items 5–6, and #24 (lesson 1) after the operations items 20–23; the 2023–2025
+  papers and 2026r mix the differentiation lessons more (2025s by the 2008 lessons: l1 l1 l2 l2 l1 l1 l2 l1 l3 l1 l3 l5).
+  There is **no separation by difficulty** — a hard item can sit between two easy ones. Our mock papers are written lesson
+  by lesson and printed with the lessons of each unit mixed (`printed_paper` in `qb.py`).
 - `❖ ملحوظة: في جميع الفقرات من 19 إلى 25، فإنّ i = √−1 حيثما وردت.` before the complex-numbers block.
 - Exactly one shared stem in semester 1: `❖ إذا كان: z = 2 + 3i, w = −2 + 10i ، فاعتمد ذلك للإجابة عن الفقرتين (20) و (21) الآتيتين:`
   (the 2023–2025 papers have the same device, also for complex numbers; older papers used it for graphs).
@@ -1026,6 +1030,8 @@ The item-by-item list (item → model → option grid) is in `QUALITY.md`; below
 
 ## 12. The full-year papers (both semesters in one paper, added 2026-12-02)
 
+Since 2026-12-04 every paper is printed with the lessons of each unit mixed and unit 7 in order (section 1); item numbers and ids in this section are the written order.
+
 Ten 50-item papers in `src/semesters/full-year/mock-exams` follow the 2026 paper itself: semester 1 = items 1–25 (unit 1 → 1–3,
 unit 2 → 4–8, unit 3 → 9–18, unit 4 → 19–25; lesson mixes 2·1 | 2·1·2 or 1·2·2 | 2·2·3·2·1 or 1·3·3·2·1 | 2·4·1 or 3·3·1), item 19 with the
 `i` note, one shared z, w stem per paper. Their semester-1 items use 186 pattern codes (184 of section 11 and the two new ones below) (every 2026 pattern in two
@@ -1041,3 +1047,35 @@ figure, the book's other form), and second uses of the codes the ministry asks m
 at most once per paper, and any two of papers 11–20 share at most 6 codes. A second use never takes the function of the model or of
 another ministry item of the same pattern, nor a published item rescaled, shifted or with one number changed, nor a published context
 with new numbers (the unit-3 speed bump of `l3b` became a tunnel entrance).
+
+Papers 21–30 (added 2026-12-04, the user's request: the new papers cover the ideas papers 1–20 did not, in the ministry's style, so
+that no item of the exam surprises the student) keep the layout and the lesson mixes. Every section-11 code was already in papers 1–20,
+so each paper carries ideas no item of the twenty asks (`[n<k>-<item>]` in the comment, each idea once in the ten, written with a
+ministry template and never harder than the ministry items of its lesson): 67 in semester 1 (unit 1: 7, unit 2: 13, unit 3: 29,
+unit 4: 18), from the 2008 book and workbook exercises, the essays and the old curriculum. Examples: the factor theorem read backwards
+(a cubic from its zeros and f(0), a + b from f(1) = 0, a condition quadratic in k, k in the divisor and in f), equal remainders of two
+polynomials on one divisor, partial fractions after factoring a cubic; cos C = −cos(A + B) in a triangle,
+sin 3x/sin x − cos 3x/cos x, sin⁴x + cos⁴x and sin x + cos x from sin 2x, sin 3θ from sin θ, a ratio of sin x
+and cos x from tan x, equations by sum-to-product or from tan x + cot x, the equation with no solution read from the ranges of the
+ratios; the x-intercept of the normal, the inclination of the tangent,
+horizontal tangents of x + 2 cos x and of parametric and implicit curves, the tangent through the origin, constants from a given
+tangent line, a high derivative from the period, the product rule for three factors, (f∘f)′, f known by its derivative, a log with a
+variable base, x as a function of y, logarithmic differentiation of a quotient, k from the slope of an implicit curve, related rates
+with two formulas of one solid, a cylinder whose r and h both change, a trough, a lamp-post shadow, a tower's shadow, a ladder's angle,
+two moving vehicles; Arg(−z̄) and Arg(iz), a "negative modulus", sums of powers of i, quadratics with complex roots, z + |z| = a + bi,
+z from z ± z̄, 1/z in trig form, the fourth vertex of a parallelogram, (2 − i)z = 5i, powers by squaring first, and six new drawn
+regions (an annular sector, a half-plane cut by a wedge, a quarter-plane of two bisectors, a crescent, a wedge with a hole, a lens).
+The other items take the codes papers 1–20 practised least, each in a form different from
+every earlier use, with at least one 2026-modelled item per unit and the shared z, w stem in ten new forms; 147 semester-1 codes, any
+two of papers 21–30 share at most 5 codes besides the shared z, w stem (semesters together).
+
+On 2026-12-07 (the user's request: a student who finished papers 1–10 found the papers repeating the same ideas; "each paper must
+cover ideas the paper before it did not") papers 11–20 and 21–30 were re-dealt for variety. Measured by idea = pattern code in its
+lesson, papers 11–20 had 365 distinct ideas in 480 items (115 repeats, 35 ideas in two consecutive papers, only 91 items with an idea
+papers 1–10 did not ask) and papers 21–30 411 (69 repeats, 17 consecutive). 200 items were rewritten in place (123 in 11–20, 77 in
+21–30): inside a group an idea at most once (a second use, in another form, only in u5-l3, u5-l5, u6-l1, u6-l2, u7-l1 and u7-l2, at
+least two papers apart), no idea in two consecutive papers, no family twice in a paper, one unit-3 graph item and one geometric and one
+binomial item per paper, every 2026 item modelled in each group. Papers 11–20 now hold 440 ideas, 190 of their items asking an idea
+papers 1–10 did not (18–20 per paper; 94 of these ideas were first written for papers 21–30, in another form, marked
+`NEW idea (not in papers 1-10; first form f<k>q<i>)`); papers 21–30 hold 441. Together papers 11–30 practise 550 of the 563 ideas
+of the thirty papers (the other 13 are in papers 1–10).

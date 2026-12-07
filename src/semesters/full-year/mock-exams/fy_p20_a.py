@@ -15,10 +15,19 @@ SA20, SB20, SC20 = symbols('A B C')              # f20q3: the constants of the d
 F20Q15 = [(0, 1), (4, 7), (6, 3)]                # f20q15: graph of f; slope 3/2 on [0, 4] (through x = 2), -2 on [4, 6]
 G20Q15 = [(0, 0), (4, 4), (6, 0)]                # f20q15: graph of g; g(5) = 2 on the falling piece of slope -2
 Z20_19 = 2 + 5*I                                 # f20q19: the number shown in the figure
-V20_25 = 2j                                      # f20q25: vertex of the wedge (the disc is centred at O, its circle dashed)
-R20_25 = both(disk(0j, 3, strict=True), sector(V20_25, -2*math.pi/3, -math.pi/6))
-PR20_25 = [('arc', 0j, 3, True, (0.0, 2*math.pi)), ('seg', V20_25, V20_25 + 5.6*cmath.exp(-2j*math.pi/3), False),
-           ('seg', V20_25, V20_25 + 5.6*cmath.exp(-1j*math.pi/6), False), ('open', V20_25)]
+F20Q11 = 2*x + 1                                 # f20q11: a function with f(1) = 3, f'(1) = 2 (the truth only; the stem gives the four values)
+G20Q11 = 5 - 4*x                                 # f20q11: a function with g(1) = 1, g'(1) = -4
+A20_25, B20_25 = -2 + 0j, -3 + 3j                # f20q25: the bisected segment (A on the real axis)
+L20_25 = [('seg', complex(-5, 2/3), complex(5, 4), False)]      # f20q25: l is y = (x + 7)/3 (it meets the imaginary axis between two tick labels)
+
+
+def z_conj20():
+    """f20q24: z = X + iY solved from z + conj z = 4 and z conj z = 20 (two roots), the one with a negative imaginary part."""
+    zz_ = X + Y*I
+    e1_, e2_ = expand(zz_ + conjugate(zz_) - 4), expand(zz_*conjugate(zz_) - 20)
+    s_ = [q_ for q_ in solve([re(e1_), im(e1_), re(e2_), im(e2_)], [X, Y], dict=True) if q_[Y] < 0]
+    assert len(s_) == 1
+    return s_[0][X] + s_[0][Y]*I
 
 
 def no_flat20(f_):
@@ -107,6 +116,25 @@ def fig_vec20(p_, nm, off, lim):
     return draw
 
 
+def fig_bisector20():
+    """line l = perpendicular bisector of AB, A(-2, 0) on the real axis and B(-3, 3) marked, equal halves and the right angle
+    marked (2023 #25 style, f20q25); l is y = (x + 7)/3 and does not pass through O."""
+    def draw(fig, ax):
+        complex_axes(ax, 5)
+        ax.plot([-5, 5], [2/3, 4], color=LINE, lw=1.8); ax.text(4.2, 3.2, r'$l$', fontsize=13, color=LINE)
+        ax.plot([-2, -3], [0, 3], color='#d04a1a', lw=1.1, ls=':')
+        for (px, py), nm, off in [((-2, 0), 'A', (0.2, 0.2)), ((-3, 3), 'B', (-0.5, 0.25))]:
+            ax.plot(px, py, 'x', color='#d04a1a', ms=8, mew=1.6); ax.text(px + off[0], py + off[1], f'${nm}$', fontsize=11, color='#d04a1a')
+        tk = np.array([3, 1])/math.sqrt(10)*0.2                  # equal-length ticks across the two halves (parallel to l)
+        for mx, my in [(-2.25, 0.75), (-2.75, 2.25)]:
+            ax.plot([mx - tk[0], mx + tk[0]], [my - tk[1], my + tk[1]], color='#d04a1a', lw=1.2)
+        d1, d2 = np.array([3, 1])/math.sqrt(10)*0.32, np.array([-1, 3])/math.sqrt(10)*0.32      # right-angle mark at the midpoint (-2.5, 1.5)
+        m0 = np.array([-2.5, 1.5])
+        corner = np.array([m0 + d1, m0 + d1 + d2, m0 + d2])
+        ax.plot(corner[:, 0], corner[:, 1], color='#d04a1a', lw=1.0)
+    return draw
+
+
 A20 = [
 # ---------------- unit 1
 # [c3] 2026 #3: quartic with the unknown p in the x^3 term (the model and the published uses have px or px^2), equal remainders on (x + 2) and (x - 2)
@@ -139,35 +167,38 @@ Q('f20q3', U1[2], 'medium',
   truth=lambda: solve(Poly(3*x**2+1-SA20*(x**2+1)-(SB20*x+SC20)*(x+1), x).all_coeffs(), [SA20, SB20, SC20])[SC20],
   tag='إيجاد ثوابت في التجزئة'),
 # ---------------- unit 2
-# [i2] 2026 #6 (cos x + sin x tan x = sec x): which is equivalent (use 1 of the second set: the answer csc x), (csc^2 x - cot^2 x)/(cos x tan x): Pythagorean
-# identity (csc^2 x - cot^2 x = 1), quotient identity (cos x tan x = sin x), one reciprocal function (published starts: cos x/(1 - sin^2 x), sec^2 x/tan x - tan x,
-# (csc x - sin x)/cos^2 x, sin x + cos x cot x, tan x + cot x, (1 + tan^2 x)/tan^2 x; paper 14: (1 + cot^2 x) sin x cos x); options = the reciprocal named
-# wrongly (sec x), the reciprocal not taken (sin x), the identity with its sign reversed (csc^2 x - cot^2 x = -1 gives -csc x)
-Q('f20q4', U2[1], 'easy',
-  F(r"أيُّ الآتية مكافئ للمقدار: $«0»$ ؟", (r'\frac{\csc^{2}x-\cot^{2}x}{\cos x\tan x}', (csc(x)**2-cot(x)**2)/(cos(x)*tan(x)))),
-  [O(r'\csc x', csc(x)), O(r'\sec x', sec(x)), O(r'\sin x', sin(x)), O(r'-\csc x', -csc(x))],
-  r"$\csc^2x-\cot^2x=1$ (من $1+\cot^2x=\csc^2x$) ، و $\cos x\tan x=\cos x\cdot\dfrac{\sin x}{\cos x}=\sin x$" "\n"
-  r"إذن المقدار يساوي $\dfrac{1}{\sin x}=\csc x$",
-  truth=(csc(x)**2-cot(x)**2)/(cos(x)*tan(x)), tag='المتطابقات الأساسية'),
-# [i7] E (expected; WB u2-l1 #11-12), template 2026 #5: exact value of sin(13 pi/12) = sin(5 pi/6 + pi/4) by the sum formula, an angle in the 3rd quadrant
-# in radians (published: cos 165 deg, sin 345 deg, tan(11 pi/12), tan(7 pi/12), cos 285 deg; the book: sin 105 deg, tan(19 pi/12));
-# options = sign of cos(5 pi/6) x sign of sin(5 pi/6) (the standard surd set)
+# [n23-5] NEW idea (not in papers 1-10; first form f23q5): the product of the sum and the difference of the same two angles, cos(A + B) cos(A - B) =
+# cos^2 A - sin^2 B; source: as f23q5 (book u2-l1, sum and difference identities); template 2026 #5 (simplest form with the sum and difference identities):
+# here the COSINE product with two variables, cos(x + y) cos(x - y) -> cos^2 x - sin^2 y (f23q5: the sine product with pi/6, sin^2 x - 1/4); options =
+# the cosine result vs the sine product's result (sin^2 x - sin^2 y) x the difference in the right or the reversed order (cos^2 x - sin^2 y = cos^2 y - sin^2 x
+# reversed: sin^2 x - cos^2 y; sin^2 x - sin^2 y reversed: cos^2 x - cos^2 y)
+Q('f20q4', U2[1], 'medium',
+  F(r"أبسط صورة للمقدار: $«0»$ هي:", (r'\cos(x+y)\cos(x-y)', cos(x+y)*cos(x-y))),
+  [O(r'\cos^{2}x-\sin^{2}y', cos(x)**2-sin(y)**2), O(r'\sin^{2}x-\sin^{2}y', sin(x)**2-sin(y)**2),
+   O(r'\sin^{2}x-\cos^{2}y', sin(x)**2-cos(y)**2), O(r'\cos^{2}x-\cos^{2}y', cos(x)**2-cos(y)**2)],
+  r"$\cos(x+y)\cos(x-y)=(\cos x\cos y-\sin x\sin y)(\cos x\cos y+\sin x\sin y)=\cos^2x\cos^2y-\sin^2x\sin^2y$" "\n"
+  r"$\cos^2x\,(1-\sin^2y)-(1-\cos^2x)\sin^2y=\cos^2x-\sin^2y$",
+  truth=cos(x+y)*cos(x-y), tag='تبسيط باستعمال متطابقات المجموع والفرق'),
+# [n22-4] NEW idea (not in papers 1-10; first form f22q4): the third angle of a triangle, C = pi - (A + B), by the sum formula with the related angle pi - theta;
+# source: as f22q4 (2008 book u2-l1); template 2026 #4 (a ratio from given ratios, options a sign grid): here the TANGENT, tan C = -tan(A + B) from tan A = 1
+# and tan B = 4 (tan(A + B) = 5/(1 - 4) = -5/3, an acute C; the pairs (2, 3), (3, 1/2), (1/2, 1/3) are tan(A + B) items of paper 8 and the unit-2 bank;
+# f22q4: cos C from sin A and cos B, an obtuse C); options = the minus of tan(pi - theta) kept or lost x the denominator 1 - tan A tan B or 1 + tan A tan B (5/5 = 1)
 Q('f20q5', U2[1], 'easy',
-  F(r"القيمة الدقيقة لـ $«0»$ هي:", (r'\sin\frac{13\pi}{12}', sin(13*pi/12))),
-  [O(r'\frac{\sqrt{2}-\sqrt{6}}{4}', (sqrt(2)-sqrt(6))/4), O(r'\frac{\sqrt{6}+\sqrt{2}}{4}', (sqrt(6)+sqrt(2))/4),
-   O(r'-\frac{\sqrt{6}+\sqrt{2}}{4}', -(sqrt(6)+sqrt(2))/4), O(r'\frac{\sqrt{6}-\sqrt{2}}{4}', (sqrt(6)-sqrt(2))/4)],
-  r"$\sin\dfrac{13\pi}{12}=\sin\left(\dfrac{5\pi}{6}+\dfrac{\pi}{4}\right)=\sin\dfrac{5\pi}{6}\cos\dfrac{\pi}{4}+\cos\dfrac{5\pi}{6}\sin\dfrac{\pi}{4}$" "\n"
-  r"$\dfrac12\cdot\dfrac{\sqrt2}{2}+\left(-\dfrac{\sqrt3}{2}\right)\cdot\dfrac{\sqrt2}{2}=\dfrac{\sqrt2-\sqrt6}{4}$",
-  truth=sin(13*pi/12), tag='قيم دقيقة بمتطابقات المجموع والفرق'),
-# [d3] E (expected), template 2026 #4: use 1 of the second set, cos 2theta from tan theta = -2/3 in the 2nd quadrant, a surd hypotenuse sqrt13 (published:
-# sin theta = 5/13, tan theta = -1/4, sin theta = -8/17, cos theta = -2/3; paper 12: sin theta = -1/3); options = sign (sin^2 - cos^2 written) x
-# cos 2theta vs sin 2theta, as the published uses
+  r"إذا كانت $A$ و $B$ و $C$ قياسات زوايا مثلث، وكان: $\tan A=1$ ، $\tan B=4$ ، فإنّ قيمة $\tan C$ هي:",
+  [O(r'\frac{5}{3}', R(5, 3)), O(r'-\frac{5}{3}', -R(5, 3)), O('-1', -1), O('1', 1)],
+  r"$C=\pi-(A+B)$ ، فإنّ $\tan C=\tan\big(\pi-(A+B)\big)=-\tan(A+B)$" "\n"
+  r"$\tan(A+B)=\dfrac{\tan A+\tan B}{1-\tan A\tan B}=\dfrac{1+4}{1-4}=-\dfrac53$ ، إذن $\tan C=\dfrac53$",
+  truth=tan(pi-atan(1)-atan(4)), tag='المجموع والفرق بمعلومية نسب في أرباع مختلفة'),
+# [n25-6] NEW idea (not in papers 1-10; first form f25q6): which is equivalent to a tangent form of a double-angle identity (1 + tan^2 = sec^2, then the double
+# angle); source: as f25q6 (2008 book u2-l2, double-angle identities proved with the Pythagorean identities); template 2026 #6 (which is equivalent): here the
+# COSINE form with a HALF angle, (1 - tan^2(x/2))/(1 + tan^2(x/2)) = cos^2(x/2) - sin^2(x/2) -> cos x (f25q6: 2 tan x/(1 + tan^2 x) -> sin 2x); options = cosine
+# vs sine (the tangent forms of cos 2theta and sin 2theta swapped) x the angle doubled from x/2 (x) or from x (2x)
 Q('f20q6', U2[2], 'medium',
-  r"إذا كان: $\tan\theta=-\frac{2}{3}$ ، $\frac{\pi}{2}<\theta<\pi$ ، فإنّ قيمة $\cos2\theta$ هي:",
-  [O(r'\frac{5}{13}', R(5, 13)), O(r'-\frac{5}{13}', -R(5, 13)), O(r'-\frac{12}{13}', -R(12, 13)), O(r'\frac{12}{13}', R(12, 13))],
-  r"الوتر $\sqrt{2^2+3^2}=\sqrt{13}$ ، وفي الربع الثاني: $\sin\theta=\dfrac{2}{\sqrt{13}}$ ، $\cos\theta=-\dfrac{3}{\sqrt{13}}$" "\n"
-  r"$\cos2\theta=\cos^2\theta-\sin^2\theta=\dfrac{9}{13}-\dfrac{4}{13}=\dfrac{5}{13}$",
-  truth=cos(2*(pi-atan(R(2, 3)))), tag='ضعف الزاوية بمعلومية نسبة'),
+  F(r"أيُّ الآتية مكافئ للمقدار: $«0»$ ؟", (r'\frac{1-\tan^{2}\frac{x}{2}}{1+\tan^{2}\frac{x}{2}}', (1-tan(x/2)**2)/(1+tan(x/2)**2))),
+  [O(r'\cos x', cos(x)), O(r'\sin x', sin(x)), O(r'\cos 2x', cos(2*x)), O(r'\sin 2x', sin(2*x))],
+  r"$1+\tan^2\dfrac x2=\sec^2\dfrac x2$ ، فالمقدار $\left(1-\tan^2\dfrac x2\right)\cos^2\dfrac x2=\cos^2\dfrac x2-\sin^2\dfrac x2$" "\n"
+  r"وهذا $\cos\left(2\cdot\dfrac x2\right)=\cos x$",
+  truth=(1-tan(x/2)**2)/(1+tan(x/2)**2), tag='متطابقة ضعف الزاوية بدلالة الظل'),
 # [e15] E (expected; WB u2-l3 #13-14), template 2026 #18 (figure, units in the options): Ferris wheel h = 18 - 18 cos theta, one turn in 30 min, first time
 # at 9 m, below the centre so cos theta = +1/2 (published u2e7q11: 40 - 40 cos theta, 24 min, 60 m above the centre); options = cos theta = 1/2 vs -1/2 x
 # first vs second angle (5 pi/3 -> 25 min, 2 pi/3 -> 10 min, 4 pi/3 -> 20 min)
@@ -205,26 +236,26 @@ Q('f20q10', U3[1], 'easy',
   [O(r'2\sqrt{3}-4', 2*sqrt(3)-4), O(r'2\sqrt{3}+4', 2*sqrt(3)+4), O(r'2\sqrt{3}', 2*sqrt(3)), O('-4', -4)],
   r"$f'(x)=\sec x\tan x-\sec^2x$" "\n" r"$\sec\frac{\pi}{3}=2$ ، $\tan\frac{\pi}{3}=\sqrt3$ ، إذن $f'\left(\frac{\pi}{3}\right)=2\sqrt3-4$",
   truth=Dx(sec(x)-(2+tan(x))).subs(x, pi/3), tag='مشتقات الاقترانات المثلثية'),
-# [7e1] 2026 #12: use 2, a quantity a - k/(t + c) in a new context, the area of an oil slick 8 - 24/(t + 3) km^2 at t = 1 h (published: a ball's speed, a patient's
-# temperature, the ice on a lake, a baby's mass 9 - 12/(t + 2); paper 11: a rain puddle 72/(t + 4)^2); units in the stem and the options;
-# options = sign (the derivative of -k/(t + c) is positive) x the denominator not squared (24/4 = 6)
+# [n26-12] NEW idea (not in papers 1-10; first form f26q12): the quotient rule from a list of four values, no graph; source: as f26q12 (the 2008 book's
+# product/quotient-rule exercises with given values); template 2026r #3 (f/(g + c) read from graphs) with the list of values of 2025s #9: here h = f/(g - 3)
+# at x = 1 from f(1) = 3, f'(1) = 2, g(1) = 1, g'(1) = -4 (f26q12: f/g at 3; u3e7q5: f/(g + 2) from graphs), the constant kept in the denominator
+# g(1) - 3 = -2 and in its square, (-4 + 12)/4 = 2; options = the order of the numerator x the constant -3 kept or dropped (h read as f/g: 14)
 Q('f20q11', U3[2], 'medium',
-  F(r"إذا أمكن التعبير عن مساحة بقعة زيت تسرّبت على سطح البحر بالاقتران: $A(t)=«0»$ ، حيث $t$ الزمن بالساعات، و $A$ المساحة بالكيلومترات المربعة، فإنّ معدّل تغيّر مساحة البقعة عندما $t=1$ هو:",
-    (r'8-\frac{24}{t+3}', 8-24/(t+3))),
-  [O(r'\frac{3}{2}', R(3, 2), units='km^2/h'), O(r'-\frac{3}{2}', -R(3, 2), units='km^2/h'), O('6', 6, units='km^2/h'), O('-6', -6, units='km^2/h')],
-  r"$A(t)=8-24(t+3)^{-1} \Rightarrow A'(t)=24(t+3)^{-2}=\dfrac{24}{(t+3)^2}$" "\n" r"$A'(1)=\dfrac{24}{16}=\dfrac32\ \text{km}^2\text{/h}$",
-  truth=diff(8-24/(t+3), t).subs(t, 1), tag='معدل التغير في سياق حياتي'),
-# [l2c] E (expected; WB u3-l2 #13: x^2/(x^2 + 1)), template 2023 #7: the points of a horizontal tangent of x^2/(x + 2), a linear denominator (published:
-# (x^2 - 4)/(x^2 + 2), x/(x^2 + 9)); options = points (the sign of the negative denominator lost in f(-4), y taken from f' = 0, x(x + 4) = 0 read as x = 4)
+  r"إذا كان: $f(1)=3$ ، $f'(1)=2$ ، $g(1)=1$ ، $g'(1)=-4$ ، وكان: $h(x)=\dfrac{f(x)}{g(x)-3}$ ، فإنّ $h'(1)$ هي:",
+  [O('2', 2), O('-2', -2), O('14', 14), O('-14', -14)],
+  r"$h'(1)=\dfrac{f'(1)\big(g(1)-3\big)-f(1)\,g'(1)}{\big(g(1)-3\big)^2}=\dfrac{(2)(-2)-(3)(-4)}{(-2)^2}=\dfrac{-4+12}{4}=2$",
+  truth=Dx(F20Q11/(G20Q11-3)).subs(x, 1), tag='مشتقة القسمة'),
+# [n24-12] NEW idea (not in papers 1-10; first form f24q12): a derivative of a high order from the period of the pattern; source: as f24q12 (2008 book u3-l2,
+# higher derivatives); template 2024 #5 (a higher derivative at a point, a term that vanishes: csc x + e^2) with the high order of f24q12: here the VALUE at a
+# point, f^(2025)(pi/3) of x^3 + 2 sin x (x^3 vanishes after four derivatives; 2025 = 4(506) + 1 gives 2 cos x; f24q12: the expression f^(2026) of
+# cos x - e^(-x); the semester-1 mock: sin x + cos x, order 2027); options = the four members of the cycle at pi/3 (2 cos x -> 1; a full cycle, 2 sin x ->
+# sqrt3; the remainder read as 3, -2 cos x -> -1; as 2, -2 sin x -> -sqrt3)
 Q('f20q12', U3[2], 'medium',
-  F(r"النقطتان اللتان يكون عندهما لمنحنى الاقتران: $f(x)=«0»$ مماس أفقي هما:", (r'\frac{x^{2}}{x+2}', x**2/(x+2))),
-  [O(r'(0,\ 0),\ (-4,\ -8)', S_(Tuple(0, 0), Tuple(-4, -8)), 'tset'),
-   O(r'(0,\ 0),\ (-4,\ 8)', S_(Tuple(0, 0), Tuple(-4, 8)), 'tset'),
-   O(r'(0,\ 0),\ (-4,\ 0)', S_(Tuple(0, 0), Tuple(-4, 0)), 'tset'),
-   O(r'(0,\ 0),\ (4,\ \frac{8}{3})', S_(Tuple(0, 0), Tuple(4, R(8, 3))), 'tset')],
-  r"$f'(x)=\dfrac{2x(x+2)-x^2(1)}{(x+2)^2}=\dfrac{x^2+4x}{(x+2)^2}=\dfrac{x(x+4)}{(x+2)^2}$" "\n"
-  r"$f'(x)=0 \Rightarrow x=0$ أو $x=-4$ ، و $f(0)=0$ ، $f(-4)=\dfrac{16}{-2}=-8$",
-  truth=lambda: FiniteSet(*[Tuple(r_, (x**2/(x+2)).subs(x, r_)) for r_ in solve(Dx(x**2/(x+2)), x)]), tag='نقاط المماس الأفقي'),
+  F(r"إذا كان: $f(x)=«0»$ ، فإنّ قيمة $f^{(2025)}\left(\frac{\pi}{3}\right)$ هي:", (r'x^{3}+2\sin x', x**3+2*sin(x))),
+  [O('1', 1), O(r'\sqrt{3}', sqrt(3)), O('-1', -1), O(r'-\sqrt{3}', -sqrt(3))],
+  r"$x^3$ تصبح صفرًا بعد الاشتقاق الرابع، ومشتقات $\sin x$ تتكرّر كل $4$: $\cos x,\ -\sin x,\ -\cos x,\ \sin x$" "\n"
+  r"$2025=4(506)+1$ ، إذن $f^{(2025)}(x)=2\cos x$ ، و $f^{(2025)}\left(\dfrac{\pi}{3}\right)=2\cos\dfrac{\pi}{3}=1$",
+  truth=diff(x**3+2*sin(x), x, 2025).subs(x, pi/3), tag='المشتقات العليا: النمط الدوري'),
 # [8f1] 2026 #13: log base a of (c + ln x), use 2 asked at x = e with a new constant c = 9 and base 7 (published (a, c): (5, 1), (2, 3), (3, 2) model,
 # (2, 4) at e^2, (2, 5), (5, 6) at 1; paper 11: (2, 7) at e^2; any base with the same c is the same item up to a scale); options = e vs 1/e x the factor
 # (c + 1) = 10 vs c = 9 (ln e forgotten), written as products as f5q13
@@ -316,25 +347,23 @@ Q('f20q23', U4[2], 'medium',
   [O(r'\pm(2-5i)', S_(2-5*I, -2+5*I), 'set'), O(r'\pm(2+5i)', S_(2+5*I, -2-5*I), 'set'), O(r'\pm(5-2i)', S_(5-2*I, -5+2*I), 'set'), O(r'\pm(5+2i)', S_(5+2*I, -5-2*I), 'set')],
   r"نفرض $(a+bi)^2=-21-20i$: $a^2-b^2=-21$ ، $2ab=-20 \Rightarrow ab=-10$ ، ومن المقياس: $a^2+b^2=\sqrt{441+400}=29$" "\n" r"$2a^2=8 \Rightarrow |a|=2$ ، $|b|=5$ ، والإشارتان مختلفتان لأنّ $ab<0$ ، إذن $\pm(2-5i)$",
   truth=lambda: croots(z**2+21+20*I), tag='الجذور التربيعية للعدد المركب'),
-# [12a1] 2023 #21: (a^2 + b^2)/(a + bi) = -2 - 5i -> a x b, a right side in the 3rd quadrant (the quotient is the conjugate a - bi; published right sides: 5 - 2i,
-# 4 + 2i, -3 + 5i); options = product vs sum x sign of b (the quotient read as a + bi)
-Q('f20q24', U4[2], 'medium',
-  r"إذا كان: $\dfrac{a^{2}+b^{2}}{a+bi}=-2-5i$ ، حيث $a$ و $b$ عددان حقيقيان لا يساوي أيٌّ منهما الصفر، فإنّ قيمة $a\times b$ هي:",
-  [O('-10', -10), O('10', 10), O('3', 3), O('-7', -7)],
-  r"$\dfrac{a^2+b^2}{a+bi}\cdot\dfrac{a-bi}{a-bi}=\dfrac{(a^2+b^2)(a-bi)}{a^2+b^2}=a-bi$" "\n"
-  r"$a-bi=-2-5i \Rightarrow a=-2$ ، $b=5$ ، و $a\times b=-10$",
-  truth=lambda: [s_[X]*s_[Y] for s_ in solve([re(expand((-2-5*I)*(X+Y*I)-(X**2+Y**2))), im(expand((-2-5*I)*(X+Y*I)-(X**2+Y**2)))], [X, Y], dict=True)
-                 if s_[X] != 0][0], tag='تساوي عددين مركبين'),
-# [13f] 2026 #25: use 2, a disc centred at the origin with its circle dashed (|z| < 3) cut by a wedge from the imaginary point 2i, both rays solid
-# (-2 pi/3 and -pi/6, no vertical ray so no ray lies on an axis; published vertices: -2, -i, i, 1, 1 - i, -1 + i; paper 13: O); options = vertex sign x
-# which boundary is strict (the circle or the rays)
-IndexQ('f20q25', U4[3], 'hard',
-  r"نظام المتباينات (بدلالة $z$) الذي يُمثِّل المحل الهندسي المُمثَّل بالمنطقة المُظلَّلة في الشكل الآتي هو:",
-  [T(r'$|z|<3$ ، $-\frac{2\pi}{3}\le\text{Arg}(z-2i)\le-\frac{\pi}{6}$', R20_25),
-   T(r'$|z|\le3$ ، $-\frac{2\pi}{3}<\text{Arg}(z-2i)<-\frac{\pi}{6}$', both(disk(0j, 3), sector(V20_25, -2*math.pi/3, -math.pi/6, lo_open=True, hi_open=True))),
-   T(r'$|z|<3$ ، $-\frac{2\pi}{3}\le\text{Arg}(z+2i)\le-\frac{\pi}{6}$', both(disk(0j, 3, strict=True), sector(-V20_25, -2*math.pi/3, -math.pi/6))),
-   T(r'$|z|\le3$ ، $-\frac{2\pi}{3}<\text{Arg}(z+2i)<-\frac{\pi}{6}$', both(disk(0j, 3), sector(-V20_25, -2*math.pi/3, -math.pi/6, lo_open=True, hi_open=True)))],
-  r"الدائرة متقطّعة، مركزها الأصل ونصف قطرها $3$: $|z|<3$" "\n"
-  r"الشعاعان يبدآن من $(0,2)$ أي العدد $2i$: $\text{Arg}(z-2i)$ ، وكلاهما متصل: $-\frac{2\pi}{3}\le\text{Arg}(z-2i)\le-\frac{\pi}{6}$",
-  truth=region_truth(R20_25, PR20_25, 5), figure=figure('f20q25', fig_region2(R20_25, PR20_25, 5), 3.4, 3.4), tag='منطقة في المستوى المركب من الشكل'),
+# [n22-24] NEW idea (not in papers 1-10; first form f22q24): z from values of expressions in z and conj z (z + conj z = 2 Re z); source: as f22q24
+# (2008 book u4-l2, properties of the conjugate); template 2025 #19 (an equation in z and conj z -> z): here the SUM and the PRODUCT, z + conj z = 4 and
+# z conj z = |z|^2 = 20, so a = 2 and b^2 = 16, and the sign of Im z given (negative) picks b = -4 -> z = 2 - 4i (f22q24: the sum and the difference,
+# z - conj z = -6i, no condition); options = 2x2 grid: the root of b^2 chosen by the condition or the other root (2 + 4i, the conjugate) x z + conj z
+# halved or not (a = 4, b^2 = 20 - 16 = 4: 4 -+ 2i, which also give z conj z = 20)
+Q('f20q24', U4[2], 'easy',
+  r"إذا كان $z$ عددًا مركّبًا جزؤه التخيّلي سالب، وكان: $z+\bar{z}=4$ ، $z\bar{z}=20$ ، فإنّ $z$ هو:",
+  [O('2-4i', 2 - 4*I), O('2+4i', 2 + 4*I), O('4-2i', 4 - 2*I), O('4+2i', 4 + 2*I)],
+  r"$z=a+bi \Rightarrow z+\bar z=2a=4 \Rightarrow a=2$" "\n" r"$z\bar z=a^2+b^2=4+b^2=20 \Rightarrow b^2=16 \Rightarrow b=\pm4$ ، والجزء التخيّلي سالب: $b=-4$ ، إذن $z=2-4i$",
+  truth=z_conj20, tag='معادلة فيها العدد ومرافقه'),
+# [13b] 2023 #25: perpendicular bisector drawn on a grid with its two points A(-2, 0) and B(-3, 3), A on the real axis so one term is |z + 2| (the line
+# y = (x + 7)/3 does not pass through O; published points: (-2, 3)/(2, 1), (-3, -2)/(1, 2), (3, 3)/(1, -1), (0, 3)/(4, 1); paper 10: (-3, 2)/(1, -2));
+# options = sign of each point's term
+IndexQ('f20q25', U4[3], 'medium',
+  r"معتمدًا الشكل الآتي، ما معادلة المستقيم $l$ (بدلالة $z$) المُمثَّل بيانيًّا؟",
+  [T(r'$|z+2|=|z+3-3i|$', bisector(A20_25, B20_25)), T(r'$|z-2|=|z-3+3i|$', bisector(-A20_25, -B20_25)),
+   T(r'$|z+2|=|z-3+3i|$', bisector(A20_25, -B20_25)), T(r'$|z-2|=|z+3-3i|$', bisector(-A20_25, B20_25))],
+  r"$l$ عمود منصّف للقطعة $AB$ ، حيث $A(-2,0)$ أي $-2$ ، و $B(-3,3)$ أي $-3+3i$" "\n" r"$|z-(-2)|=|z-(-3+3i)| \Rightarrow |z+2|=|z+3-3i|$",
+  truth=region_truth(bisector(A20_25, B20_25), L20_25, 5), figure=figure('f20q25', fig_bisector20(), 3.4, 3.4), tag='كتابة معادلة محل هندسي'),
 ]

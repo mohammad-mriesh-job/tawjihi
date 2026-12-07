@@ -14,6 +14,12 @@ FP14Q15 = -5 + R(9, 4)*(x + 1)                    # f14q15: an f' with f'(-1) = 
 Z14, W14 = 2 + 2j, -3 + 3j                        # f14q24: the two drawn numbers
 
 
+def flat_points14(G):
+    """f14q16: the points of the curve G(x, y) = 0 where dy/dx = -G_x/G_y is zero (G_x = 0 there and G_y is not)."""
+    pts = solve([diff(G, x), G], [x, y], dict=True)
+    return FiniteSet(*[Tuple(p_[x], p_[y]) for p_ in pts if p_[x].is_real and p_[y].is_real and diff(G, y).subs(p_) != 0])
+
+
 def fig_cam14():
     """a camera hanging on cables above a football pitch follows a player running toward the point below it (f14q18): the height
     20 m, the distance x and the angle theta at the camera between the vertical and the line of sight."""
@@ -157,26 +163,28 @@ Q('f14q11', U3[2], 'medium',
   r"$f'(x)=\frac13x^{-\frac23}(x+b)+\sqrt[3]{x}$ ، و $\sqrt[3]{-8}=-2$ ، $(-8)^{\frac23}=4$" "\n"
   r"$f'(-8)=\dfrac{b-8}{12}-2=-1 \Rightarrow \dfrac{b-8}{12}=1 \Rightarrow b=20$",
   truth=lambda: solve(diff(-(-x)**R(1, 3)*(x+b), x).subs(x, -8)+1, b)[0], tag='إيجاد ثابت بمعلومية قيمة المشتقة'),
-# [l2a] E (expected; WB u3-l2 #19-20), template 2026 #12 (rate of a rational model, units in the options): v(t) = 12/(2t + 1) of a sled on an icy track,
-# acceleration at t = 1 (published: a motorcycle 45/(3t + 2), a cart 20/(2t + 3)); options = list of the three likely mistakes (sign of (1/u)', chain factor 2
-# dropped, the denominator not squared)
+# [n25-12] NEW idea (not in papers 1-10; first form f25q12): a combination of derivatives of a PRODUCT (the product rule twice); source: the 2008
+# book's higher derivatives (as f25q12); template 2026 #11 (a combination of f'' and f' in which terms cancel): another function family, a
+# polynomial times a trig function, f = x sin x, and the combination f'' + f = 2 cos x (the x sin x terms cancel; f25q12: e^(-x) sin x with
+# f'' + 2f'); options = the grid of f25q12: the sign of (cos x)' kept or slipped to +sin x in f'' x the combination or f'' alone (f not added)
 Q('f14q12', U3[2], 'easy',
-  F(r"يُمثّل الاقتران: $v(t)=«0»\ ,\ t\ge 0$ سرعة زلّاجة (بالمتر لكل ثانية) تنزلق على مسار جليدي مستقيم، حيث $t$ الزمن بالثواني. تسارع الزلّاجة عندما $t=1$ هو:",
-    (r'\frac{12}{2t+1}', 12/(2*t+1))),
-  [O(r'-\frac{8}{3}', -R(8, 3), units='m/s^2'), O(r'\frac{8}{3}', R(8, 3), units='m/s^2'), O(r'-\frac{4}{3}', -R(4, 3), units='m/s^2'),
-   O('-8', -8, units='m/s^2')],
-  r"$a(t)=v'(t)=-\dfrac{12\times2}{(2t+1)^2}=-\dfrac{24}{(2t+1)^2}$" "\n"
-  r"$a(1)=-\dfrac{24}{9}=-\dfrac{8}{3}\ \text{m/s}^2$",
-  truth=diff(12/(2*t+1), t).subs(t, 1), tag='الحركة: السرعة والتسارع'),
-# [8d1] 2026 #15: use 1 of the second set, x = a sec t, y = b tan t at pi/3: x = 2 sec t, y = 3 tan t (published: 5 sec t, tan t + 3 at pi/6; 3 sec t, tan t - 1
-# at pi/3; 4 csc t, 2 cot t + 1 at pi/4; 1 + 2 tan t, sec t at pi/6); options = dy/dx vs dx/dy x (sec t)' taken as sec^2 t (dy/dx = 3/2)
+  F(r"إذا كان: $f(x)=«0»$ ، فإنّ $f''(x)+f(x)$ هي:", (r'x\sin x', x*sin(x))),
+  [O(r'2\cos x', 2*cos(x)), O(r'2\cos x+2x\sin x', 2*cos(x)+2*x*sin(x)), O(r'2\cos x-x\sin x', 2*cos(x)-x*sin(x)),
+   O(r'2\cos x+x\sin x', 2*cos(x)+x*sin(x))],
+  r"$f'(x)=\sin x+x\cos x$" "\n"
+  r"$f''(x)=\cos x+\cos x-x\sin x=2\cos x-x\sin x$" "\n"
+  r"$f''(x)+f(x)=2\cos x-x\sin x+x\sin x=2\cos x$",
+  truth=Dx(Dx(x*sin(x))) + x*sin(x), tag='المشتقات العليا وتراكيبها'),
+# [8g] 2025 #8 (f'(0) of c e^(x^n) sqrt(kx + b), one term vanishes at 0): another form, the ROOT term vanishes: e^(-2x) sqrt(x^2 + 9), where
+# (sqrt(x^2 + 9))' = x/sqrt(x^2 + 9) is 0 at x = 0 and the exponential, with a linear exponent, survives (published: 6e^(x^2) sqrt(3x + 4),
+# 2e^(x^4) sqrt(5x + 1), 4e^(x^3) sqrt(2x + 9), 3e^(x^2) sqrt(2x + 1), 8e^(-x^2) sqrt(6x + 16), 6 sqrt(4x + 9) cos 2x: the root of a linear inner
+# always survives there); options = sign x magnitude of the chain factor -2 of e^(-2x) (its minus lost: 6; the factor 2 lost: -3; both: 3)
 Q('f14q13', U3[3], 'medium',
-  F(r"إذا أُعطي منحنى بالمعادلتين الوسيطيتين: $x=«0»$ ، $y=«1»$ ، حيث: $-\frac{\pi}{2}<t<\frac{\pi}{2}$ ، فإنّ $\dfrac{dy}{dx}$ عندما $t=\frac{\pi}{3}$ هو:",
-    (r'2\sec t', 2*sec(t)), (r'3\tan t', 3*tan(t))),
-  [O(r'\sqrt{3}', sqrt(3)), O(r'\frac{\sqrt{3}}{3}', sqrt(3)/3), O(r'\frac{3}{2}', R(3, 2)), O(r'\frac{2}{3}', R(2, 3))],
-  r"$\dfrac{dy}{dt}=3\sec^2t$ ، $\dfrac{dx}{dt}=2\sec t\tan t$ ، إذن $\dfrac{dy}{dx}=\dfrac{3\sec^2t}{2\sec t\tan t}=\dfrac{3\sec t}{2\tan t}=\dfrac32\csc t$" "\n"
-  r"عند $t=\frac{\pi}{3}$: $\csc\frac{\pi}{3}=\dfrac{2}{\sqrt3}$ ، فـ $\dfrac{dy}{dx}=\dfrac32\cdot\dfrac{2}{\sqrt3}=\sqrt3$",
-  truth=(diff(3*tan(t), t)/diff(2*sec(t), t)).subs(t, pi/3), tag='مشتقة المعادلات الوسيطية'),
+  F(r"إذا كان: $f(x)=«0»$ ، فإنّ $f'(0)$ هي:", (r'e^{-2x}\sqrt{x^{2}+9}', exp(-2*x)*sqrt(x**2+9))),
+  [O('-6', -6), O('6', 6), O('-3', -3), O('3', 3)],
+  r"$f'(x)=-2e^{-2x}\sqrt{x^2+9}+e^{-2x}\cdot\dfrac{2x}{2\sqrt{x^2+9}}=-2e^{-2x}\sqrt{x^2+9}+\dfrac{x\,e^{-2x}}{\sqrt{x^2+9}}$" "\n"
+  r"$f'(0)=-2(1)(3)+0=-6$",
+  truth=Dx(exp(-2*x)*sqrt(x**2+9)).subs(x, 0), tag='مشتقة الضرب'),
 # [8k3] E (expected: chain rule from one graph), template 2026 #14: h = f(2x) from a piecewise-linear graph (figure; published: sqrt(f(x)) and f(x^2));
 # options = chain factor 2 kept or lost x f' read at 2x = 4 (the falling piece) or at x = 2 (the rising piece)
 Q('f14q14', U3[3], 'medium',
@@ -194,15 +202,20 @@ Q('f14q15', U3[3], 'easy',
   r"$h'(x)=f'(g(x))\cdot g'(x)$ ، إذن $h'(3)=f'(g(3))\cdot g'(3)=f'(-1)\cdot g'(3)$" "\n"
   r"$h'(3)=(-5)(2)=-10$",
   truth=lambda: diff(integrate(FP14Q15, x).subs(x, G14Q15), x).subs(x, 3), tag='قاعدة السلسلة من قيم معطاة'),
-# [9a1] 2026 #16 (4^x ln y = x/y - 1): use 1, a^x ln y = another right side with a new base: 9^x ln y = y/x - 1, y = 1 gives x = 1 at once
-# (published: 2^x ln y = x/y - 1, 5^x ln y = xy - 1, 7^x ln y = x - y^2, 3^x ln y = y - x, 6^x ln y = x/y - 2); options = unit fractions (the quotient
-# rule's numerator reversed y - x y': 1/10; the y' of the right side dropped, y treated as a constant: -1/9; sign slip x y' + y: 1/8)
+# [n29-17] NEW idea (not in papers 1-10; first form f29q17): the points of a horizontal tangent of an IMPLICIT curve; source: WB u3-l4 (as f29q17);
+# template 2023 #7 (the points of a horizontal tangent) with 2026 #16 (implicit slope): another curve family, a CUBIC in y, x^2 + y^3 = 9y (published
+# implicit curves: 2x^2 - xy + 2y^2 = 30 (f29q17); x^2 + xy + y^2 = 12 and x^2 + 4y^2 - 4x - 8y = 8 in the semester-1 mocks), dy/dx = 2x/(9 - 3y^2) = 0
+# -> x = 0 -> y^3 - 9y = 0 -> three points; options = the 2x2 grid of the two root slips: y = 0 kept or lost (y^3 = 9y divided by y) x y = -3 kept
+# or lost (the square root of 9 taken as 3 only)
 Q('f14q16', U3[4], 'medium',
-  F(r"إذا كان: $«0»=«1»$ ، فإنّ $\dfrac{dy}{dx}$ عندما $y=1$ هو:", (r'9^{x}\ln y', 9**x*log(y)), (r'\frac{y}{x}-1', y/x-1)),
-  [O(r'-\frac{1}{8}', -R(1, 8)), O(r'\frac{1}{10}', R(1, 10)), O(r'-\frac{1}{9}', -R(1, 9)), O(r'\frac{1}{8}', R(1, 8))],
-  r"$y=1 \Rightarrow 9^x\ln1=\frac1x-1 \Rightarrow 0=\frac1x-1 \Rightarrow x=1$" "\n"
-  r"$9^x\ln9\cdot\ln y+9^x\cdot\dfrac{y'}{y}=\dfrac{xy'-y}{x^2}$ ، وعند $(1,\,1)$: $9y'=y'-1 \Rightarrow 8y'=-1 \Rightarrow y'=-\frac18$",
-  truth=imp(9**x*log(y)-y/x+1, (1, 1)), tag='الاشتقاق الضمني عند نقطة'),
+  F(r"النقاط التي يكون عندها لمنحنى العلاقة: $«0»=9y$ مماس أفقي هي:", (r'x^{2}+y^{3}', x**2+y**3)),
+  [O(r'(0,\ 0),\ (0,\ 3),\ (0,\ -3)', S_(Tuple(0, 0), Tuple(0, 3), Tuple(0, -3)), 'tset'),
+   O(r'(0,\ 3),\ (0,\ -3)', S_(Tuple(0, 3), Tuple(0, -3)), 'tset'),
+   O(r'(0,\ 0),\ (0,\ 3)', S_(Tuple(0, 0), Tuple(0, 3)), 'tset'),
+   O(r'(0,\ 3)', S_(Tuple(0, 3)), 'tset')],
+  r"$2x+3y^2\dfrac{dy}{dx}=9\dfrac{dy}{dx} \Rightarrow \dfrac{dy}{dx}=\dfrac{2x}{9-3y^2}$" "\n"
+  r"المماس أفقي: $2x=0 \Rightarrow x=0$ ، وبالتعويض: $y^3=9y \Rightarrow y(y^2-9)=0 \Rightarrow y=0,\ 3,\ -3$ (والمقام $9-3y^2\ne0$ عندها)",
+  truth=lambda: flat_points14(x**2+y**3-9*y), tag='نقاط المماس الأفقي'),
 # [9c] 2026 #17 (sqrt x + sqrt y = 5): use 1, sqrt x + sqrt y = 4 at the lattice point (9, 1), the X-intercept (published c: 6, 7; and sqrt x - sqrt y = 1 for the
 # x-intercept); options = values from slips (sign slip when solving for x: 6; stopped at x - 9 = 3: 3; the y-intercept: 4)
 Q('f14q17', U3[4], 'medium',
@@ -231,15 +244,16 @@ Q('f14q19', U4[1], 'medium',
   r"الحقيقيان: $3x-y=2x+1 \Rightarrow x-y=1$ ، والتخيليان: $x+y=7-y \Rightarrow x+2y=7$" "\n"
   r"بالطرح: $3y=6 \Rightarrow y=2$ (و $x=3$)",
   truth=lambda: solve([3*X-Y-(2*X+1), X+Y-(7-Y)], [X, Y])[Y], tag='تساوي عددين مركبين', lead=NOTE_I(19, 25)),
-# [11n2] 2026r #18: trig form of k i (a + bi), expand first: 3i(1 + sqrt3 i) = -3 sqrt3 + 3i, 2nd quadrant, modulus 6 (published: 2i(-sqrt3 + i), -2i(sqrt3 + i),
-# 5i(-1 + i)); options = the i^2 = +1 slip (3 sqrt3 + 3i: pi/6), the reference angle pi/3 from tan inverted (2 pi/3), the 3rd-quadrant rule (-5 pi/6)
+# [n29-21] NEW idea (not in papers 1-10; first form f29q21): a number written like a trig form but with a NEGATIVE modulus is not a trig form; source:
+# 2008 book u4-l1 (the trig form needs r > 0; as f29q21); template 2025s #20 / 2026 #19 (the argument of a given number): another quadrant,
+# -4(cos 5pi/6 + i sin 5pi/6) = 2 sqrt3 - 2i lies in the 4th quadrant (f29q21: the angle pi/3 of the 1st quadrant sent to the 3rd), Arg = -pi/6;
+# options = the slips of f29q21: the minus dropped (5pi/6), the minus put into the angle as -theta (-5pi/6), pi added without the principal value (11pi/6)
 Q('f14q20', U4[1], 'medium',
-  r"الصورة المثلثية للعدد المركّب $w=3i(1+\sqrt{3}\,i)$ هي:",
-  [O(trig('6', r'\frac{5\pi}{6}'), 6*(cos(5*P/6)+I*sin(5*P/6))), O(trig('6', r'\frac{\pi}{6}'), 6*(cos(P/6)+I*sin(P/6))),
-   O(trig('6', r'\frac{2\pi}{3}'), 6*(cos(2*P/3)+I*sin(2*P/3))), O(trig('6', r'-\frac{5\pi}{6}'), 6*(cos(-5*P/6)+I*sin(-5*P/6)))],
-  r"$w=3i+3\sqrt3\,i^2=-3\sqrt3+3i$ (الربع الثاني) ، و $|w|=\sqrt{27+9}=6$" "\n"
-  r"زاوية الإسناد: $\tan\theta=\dfrac{3}{3\sqrt3}=\dfrac{1}{\sqrt3} \Rightarrow \theta=\dfrac{\pi}{6}$ ، $\text{Arg}(w)=\pi-\dfrac{\pi}{6}=\dfrac{5\pi}{6}$",
-  truth=expand(3*I*(1+sqrt(3)*I)), tag='كتابة العدد بالصورة المثلثية'),
+  r"إذا كان: $z=-4\left(\cos\frac{5\pi}{6}+i\sin\frac{5\pi}{6}\right)$ ، فإنّ $\text{Arg}(z)$ هي:",
+  [O(r'-\frac{\pi}{6}', -P/6), O(r'\frac{5\pi}{6}', 5*P/6), O(r'-\frac{5\pi}{6}', -5*P/6), O(r'\frac{11\pi}{6}', 11*P/6)],
+  r"$z=-4\left(-\frac{\sqrt3}{2}+\frac12i\right)=2\sqrt3-2i$ (الربع الرابع)" "\n"
+  r"زاوية الإسناد: $\tan\theta=\dfrac{2}{2\sqrt3}=\dfrac{1}{\sqrt3} \Rightarrow \theta=\dfrac{\pi}{6}$ ، إذن $\text{Arg}(z)=-\dfrac{\pi}{6}$",
+  truth=lambda: arg(expand(-4*(cos(5*pi/6)+I*sin(5*pi/6)))), tag='السعة الرئيسة'),
 # [12F] 2026 #20 (z + iw + k): first item of the shared stem, 2iz + w (form 9 of the ten pairs of the second set); options = real part (i^2 = -1 vs +1 in 2iz:
 # 1 vs 9) x imaginary part (the product 2i(-1) = -2i kept or taken as +2i: -5 vs -1)
 Q('f14q21', U4[2], 'easy',

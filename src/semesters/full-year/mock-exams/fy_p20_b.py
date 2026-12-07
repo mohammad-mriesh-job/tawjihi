@@ -12,7 +12,7 @@ import numpy as np
 ap20 = Symbol('a', positive=True)
 mu20 = Symbol('mu', positive=True)
 kq_20 = Symbol('k')
-cc20 = Symbol('c')
+k36_20 = Symbol('k', real=True)                  # item 36: the dividing line x = k
 PG39_20 = {'A': (0.0, 0.0), 'B': (3.2, 0.0), 'C': (4.2, 1.8), 'D': (1.0, 1.8), 'M': (2.32, 0.72)}   # M = B + (2/5)(D - B)
 RC41_20 = {'A': (0.0, 0.0), 'B': (3.4, 0.0), 'C': (3.4, 1.8), 'D': (0.0, 1.8)}
 G43_20, N43_20 = (0, 4, 0), (2, 0, 2)                    # item 43: the vertex G and N, the centre of the face OEAD
@@ -31,16 +31,17 @@ Q('f20q26', U5[1], 'easy',
   r"$\displaystyle\int\sin(ax+b)\,dx=-\frac{\cos(ax+b)}{a}+C$ ، وهنا $a=-\dfrac12$" "\n"
   r"$\displaystyle\int\sin\left(4-\frac x2\right)dx=-\frac{\cos\left(4-\frac x2\right)}{-\frac12}+C=2\cos\left(4-\frac x2\right)+C$",
   truth=sin(4 - x/2), tag='تكامل الاقترانات المثلثية'),
-# [t5] 2023 #3: the integral of cot(-x) = ln|csc x| + C (the factor -1 of the inner, the answer written through csc);
-# published: cot(-2x) (f10q26), tan(-x) (u5e17q1); here tan(-4x) = -tan 4x -> -(1/4) ln|sec 4x| + C; options = the model's
-# grid: sign (the -1 of the inner ignored) x the argument sec 4x or the product sec 4x tan 4x (the model's filler)
+# [n25-29] NEW idea (not in papers 1-10; first form f25q29): a double-angle identity used to cancel a denominator before integrating; source: as f25q29
+# (2008 book u5-l1, integrals with an identity first); template 2026 #28 (a definite integral of a trig function after an identity): here the SINE form,
+# sin 2x = 2 sin x cos x, so sin 2x/cos x = 2 sin x, in a DEFINITE integral on [0, pi/3] -> [-2 cos x] = 1 (f25q29: (1 - cos 2x)/sin x = 2 sin x,
+# indefinite); options = 2x2 grid: the sign of the integral of sin (-cos x, slipped to +cos x) x the 2 of 2 sin x cos x kept or lost (sin 2x taken as
+# sin x cos x)
 Q('f20q27', U5[1], 'medium',
-  F(r"ناتج: $\displaystyle\int «0»\,dx$ هو:", (r'\tan(-4x)', tan(-4*x))),
-  [A(r'-\frac{1}{4}\ln|\sec 4x|+C', -log(sec(4*x))/4), A(r'\frac{1}{4}\ln|\sec 4x|+C', log(sec(4*x))/4),
-   A(r'-\frac{1}{4}\ln|\sec 4x\tan 4x|+C', -log(sec(4*x)*tan(4*x))/4), A(r'\frac{1}{4}\ln|\sec 4x\tan 4x|+C', log(sec(4*x)*tan(4*x))/4)],
-  r"$\tan(-4x)=-\tan4x$ ، و $\displaystyle\int\tan4x\,dx=\frac14\ln|\sec4x|+C$" "\n"
-  r"إذن $\displaystyle\int\tan(-4x)\,dx=-\frac14\ln|\sec4x|+C$",
-  truth=tan(-4*x), tag='تكامل الاقترانات المثلثية'),
+  F(r"قيمة: $\displaystyle\int_{0}^{\frac{\pi}{3}}«0»\,dx$ هي:", (r'\frac{\sin 2x}{\cos x}', sin(2*x)/cos(x))),
+  [O('1', 1), O('-1', -1), O(r'\frac{1}{2}', R(1, 2)), O(r'-\frac{1}{2}', -R(1, 2))],
+  r"$\sin2x=2\sin x\cos x$ ، إذن $\dfrac{\sin2x}{\cos x}=\dfrac{2\sin x\cos x}{\cos x}=2\sin x$" "\n"
+  r"$\displaystyle\int_0^{\frac{\pi}{3}}2\sin x\,dx=\Big[-2\cos x\Big]_0^{\frac{\pi}{3}}=-2\left(\frac12\right)+2(1)=1$",
+  truth=num(Integral(sin(2*x)/cos(x), (x, 0, pi/3))), tag='تكامل باستعمال متطابقات ضعف الزاوية'),
 # [x1] 2026 #27: integral of 2^(2x+2)/ln 2 (the chain factor 2 = 2^1 absorbed in the exponent: 2^(2x+1)/(ln 2)^2);
 # published: chain factors equal to the base or to its square (4^(4x-1), 2^(4x+3), 3^(3x+2), 5^(5x+2), 2^(2x+3)/ln 4); here
 # the reciprocal form, a chain factor 1/3 = 3^(-1): dividing by 1/3 multiplies by 3, so the exponent RISES by one,
@@ -53,19 +54,17 @@ Q('f20q28', U5[1], 'medium',
   r"$\displaystyle\int3^{\frac x3-1}dx=\frac{3^{\frac x3-1}}{\frac13\ln3}=\frac{3\cdot3^{\frac x3-1}}{\ln3}=\frac{3^{\frac x3}}{\ln3}$" "\n"
   r"وبالقسمة على الثابت $\ln3$: الناتج $\dfrac{3^{\frac x3}}{(\ln3)^2}+C$",
   truth=3**(x/3 - 1)/log(3), tag='تكامل الاقتران الأسي'),
-# [b2] 2024 #4: integral from 0 to 4 of |x - 2| + 1 read from its graph (two triangles and a rectangle); published:
-# |x - 3| + 2 on [0, 6], |x + 1| + 2 on [-3, 1] (both intervals symmetric about the vertex); here |x - 1| + 3 on [-1, 5], an
-# interval NOT symmetric about the vertex (triangles 2 and 8 on a rectangle 18); options = list: the right value, the +3
-# not integrated (the two triangles only), the 3 added once, the absolute value dropped (the left triangle counted
-# negative: 18 + 8 - 2)
+# [n23-30] NEW idea (not in papers 1-10; first form f23q30): the laws of exponents first (two exponentials with the same exponent make one, a^x b^x =
+# (ab)^x), then the integral of a^x; source: as f23q30 (2008 book u5-l1, integrals of exponential functions: simplify first); template 2026 #27 (an
+# exponential whose answer carries ln a in the denominator): here one factor is e^x, 2^x e^x = (2e)^x with ln(2e) = 1 + ln 2 (f23q30: 5^x 2^x = 10^x,
+# ln 10); options = 2x2 grid: the logarithm of the base 2e (1 + ln 2) or ln e forgotten (ln 2) x divided by it or multiplied by it
 Q('f20q29', U5[1], 'medium',
-  F(r"معتمدًا على الشكل الآتي الذي يُمثّل منحنى الاقتران: $f(x)=«0»$ ، فإنّ قيمة $\displaystyle\int_{-1}^{5}f(x)\,dx$ هي:", (r'\left|x-1\right|+3', Abs(x - 1) + 3)),
-  [O('28', 28), O('10', 10), O('13', 13), O('24', 24)],
-  r"المنطقة تحت المنحنى من $-1$ إلى $5$: مستطيل مساحته $6\times3=18$ ، وفوقه مثلثان: الأيسر $\frac12\times2\times2=2$ والأيمن $\frac12\times4\times4=8$" "\n"
-  r"$\displaystyle\int_{-1}^{5}f(x)\,dx=18+2+8=28$",
-  truth=num(Integral(Abs(x - 1) + 3, (x, -1, 5))),
-  figure=figure('f20q29', abs_fig(1, 3, (-1.9, 5.3), (-2.7, 6.6), (-0.6, 8.6), [-2, -1, 1, 2, 3, 4, 5, 6], [1, 2, 3, 4, 5, 6, 7, 8], (4.2, 5.0)), 3.8, 3.4),
-  tag='التكامل المحدود: القيمة المطلقة'),
+  F(r"ناتج: $\displaystyle\int «0»\,dx$ هو:", (r'2^{x}\,e^{x}', 2**x*exp(x))),
+  [A(r'\frac{(2e)^{x}}{1+\ln 2}+C', (2*E)**x/(1 + log(2))), A(r'\frac{(2e)^{x}}{\ln 2}+C', (2*E)**x/log(2)),
+   A(r'(2e)^{x}(1+\ln 2)+C', (2*E)**x*(1 + log(2))), A(r'(2e)^{x}\ln 2+C', (2*E)**x*log(2))],
+  r"$2^xe^x=(2e)^x$ ، وهو اقتران أسّي أساسه $2e$ ، و $\ln(2e)=\ln2+\ln e=1+\ln2$" "\n"
+  r"$\displaystyle\int(2e)^x\,dx=\frac{(2e)^x}{\ln(2e)}+C=\frac{(2e)^x}{1+\ln2}+C$",
+  truth=2**x*exp(x), tag='تكامل الاقتران الأسي'),
 # [b4] 2025s #2: |2x - 3|/(3 - 2x) on [2, 4] (a constant integrand -1); published: |4x - 7|/(7 - 4x), |5 - 2x|/(2x - 5),
 # |2 - x|/(2 - x), all with the absolute value in the numerator; here the absolute value in the DENOMINATOR, (x - 6)/|6 - x|
 # on [-3, 4], where 6 - x > 0, so the integrand is the constant -1 (length 7: a value set nobody used); options = sign
@@ -126,20 +125,17 @@ Q('f20q35', U5[5], 'easy',
   [O(r'e^{7}', E**7), O(r'e^{8}', E**8), O(r'e^{12}', E**12), O(r'e^{84}', E**84)],
   r"$\displaystyle\int_1^a\frac{12}{x}\,dx=12\big[\ln x\big]_1^a=12\ln a-12\ln1=12\ln a$ ، و $12\ln a=84 \Rightarrow \ln a=7 \Rightarrow a=e^7$",
   truth=lambda: solve(ig(12/x, (x, 1, ap20)) - 84, ap20)[0], tag='المساحة: إيجاد ثابت'),
-# [a9] E (expected; essays 2024s Q3a, 2024 Q3b, 2026r Q3a, 2023 Q3a), template 2026 #36: washers from a figure; use 2: a root
-# over a cubic, sqrt x above x^3 on [0, 1] (published pairs: x^2 & y = 1, x & 1/x & x = 2, 2x - x^2 & x^2, x + 1 & (x - 1)^2,
-# x & x^3, 3 - x^2 & x^2 + 1, sqrt x & x, sqrt x & x^2, 2x & x^2, 5 - x^2 & x + 3, 9 - x^2 & y = 5, sqrt x & y = 1 & x = 4;
-# the powers 1/2 and 3 together are not a scaled copy of any of them); options = pi times the integral of (f - g)^2
-# (25pi/126), pi forgotten, the radii not squared (pi times the area of the region: 5pi/12)
-Q('f20q36', U5[5], 'hard',
-  F(r"اعتمادًا على الشكل الآتي الذي يُبيّن منحنيي الاقترانين: $f(x)=«0»$ و $g(x)=«1»$ ، فإنّ حجم المُجسَّم الناتج من دوران المنطقة المُظلَّلة حول المحور $x$ (بالوحدات المكعبة) هو:", (r'\sqrt{x}', sqrt(x)), (r'x^{3}', x**3)),
-  [O(r'\frac{5\pi}{14}', 5*pi/14), O(r'\frac{25\pi}{126}', 25*pi/126), O(r'\frac{5}{14}', R(5, 14)), O(r'\frac{5\pi}{12}', 5*pi/12)],
-  r"التقاطع: $\sqrt x=x^3 \Rightarrow x=x^6 \Rightarrow x(1-x^5)=0$ ، أي عند $x=0$ و $x=1$ ، و $\sqrt x\ge x^3$ بينهما" "\n"
-  r"$V=\pi\displaystyle\int_0^1\left((\sqrt x)^2-(x^3)^2\right)dx=\pi\int_0^1(x-x^6)\,dx=\pi\left(\frac12-\frac17\right)=\frac{5\pi}{14}$",
-  truth=(lambda r_: pi*integrate(sqrt(x)**2 - (x**3)**2, (x, min(r_), max(r_))))([s_ for s_ in solve(x**6 - x, x) if s_.is_real and s_ >= 0]),
-  figure=figure('f20q36', bare_fill([(sqrt(x), '#1f5fbf'), (x**3, '#d04a1a')], (sqrt(x), x**3, 0, 1), (-0.4, 1.55), (-0.45, 1.6),
-                                    [(1.28, 0.9, r'$f(x)$', '#1f5fbf'), (0.72, 1.38, r'$g(x)$', '#d04a1a')]), 3.4, 3.0),
-  tag='الحجوم الدورانية: طريقة الحلقات'),
+# [n28-36] NEW idea (not in papers 1-10; first form f28q36): the vertical line x = k that divides the area under a curve into two equal areas -> k; source:
+# as f28q36 (the 2008 book, areas: a line dividing a region); template 2026 #35 (the area under 4/x from 1 to a equals 12 -> a): here an EXPONENTIAL,
+# e^x between x = 0 and x = ln 5 (the whole area 5 - 1 = 4, each part 2: e^k - 1 = 2 -> k = ln 3; f28q36: 5/x on [3, 27]); options = list: the right k,
+# the midpoint of [0, ln 5] (halving the interval, not the area: ln sqrt5), e^0 = 1 dropped in the whole area and in the part (e^k = 5/2), e^0 = 1 dropped
+# in the part only (e^k = 2)
+Q('f20q36', U5[5], 'medium',
+  F(r"إذا كان المستقيم $x=k$ يقسم المنطقة المحصورة بين منحنى الاقتران: $f(x)=«0»$ والمحور $x$ والمستقيمين: $x=0\ ,\ x=\ln 5$ إلى منطقتين متساويتين في المساحة، فإنّ قيمة الثابت $k$ هي:", (r'e^{x}', exp(x))),
+  [O(r'\ln 3', log(3)), O(r'\ln\sqrt{5}', log(sqrt(5))), O(r'\ln\frac{5}{2}', log(R(5, 2))), O(r'\ln 2', log(2))],
+  r"المساحة كلها: $\displaystyle\int_0^{\ln5}e^x\,dx=e^{\ln5}-e^0=5-1=4$ ، فمساحة كل جزء $2$" "\n"
+  r"$\displaystyle\int_0^{k}e^x\,dx=e^k-1=2 \Rightarrow e^k=3 \Rightarrow k=\ln3$",
+  truth=lambda: solve(ig(exp(x), (x, 0, k36_20)) - ig(exp(x), (x, k36_20, log(5))), k36_20)[0], tag='المساحة: إيجاد ثابت'),
 # [e3] 2023 #13: dy = sec x tan x dx through (pi, -4), sec(pi) = -1; first use (a single trig derivative; published:
 # sec^2 x, csc x cot x, csc^2 x and the model's sec x tan x; cos x and sin x appear only beside an exponential term, f3q37
 # and f17q37); here dy = cos x dx alone through (3pi/2, 4), where sin(3pi/2) = -1 plays the model's sec(pi) = -1; options =
@@ -198,16 +194,19 @@ Q('f20q41', U6[1], 'medium',
   figure=figure('f20q41', poly_fig(RC41_20, [('A', 'B'), ('B', 'C'), ('C', 'D'), ('D', 'A')], [],
                                    {'A': (-0.3, -0.25), 'B': (0.08, -0.25), 'C': (0.08, 0.04), 'D': (-0.3, 0.04)}), 3.4, 2.0),
   tag='متوازي الأضلاع في الفضاء'),
-# [L2] 2023 #18: a point with one unknown coordinate lies on a line (use 1); published: the unknown in y or z with t from x
-# (f3q43, u6e4q7, n7q22); here the unknown is the x-coordinate and t comes from y: 1 - 2t = -3 (z confirms t = 2); options =
-# the 2x2 grid of the published siblings: t right (2) or sign-slipped (-2) x the line's point added or forgotten
+# [n23-43] NEW idea (not in papers 1-10; first form f23q43): the point of a line at a given distance from the line's own point (AP = t d, |t||d| = the
+# distance); source: as f23q43 (the 2008 book, lines in space); template 2024 #18 / 2026r #14 (a vector of a given magnitude along v): here the point is
+# chosen by the SIGN OF A COORDINATE (its z positive), which picks the NEGATIVE root: |d| = 7 and |AP| = 14 give t = +-2, and z = 2 - 6t > 0 only for
+# t = -2 (f23q43: t > 0 picks the positive root, |d| = 3, distance 9); options = 2x2 grid: t = -2 or the other root t = 2 (the condition ignored, the
+# positive root taken by habit) x the line's point A added or forgotten (the vector AP = -2d given as P)
 Q('f20q42', U6[2], 'medium',
-  r"إذا كانت النقطة $(c,\,-3,\,-2)$ تقع على المستقيم: $\vec{\mathbf{r}}=\langle -3,\,1,\,4\rangle+t\langle 2,\,-2,\,-3\rangle$ ، فإنّ قيمة الثابت $c$ هي:",
-  [O('1', 1), O('-7', -7), O('4', 4), O('-4', -4)],
-  r"نساوي المركبات: من $y$: $1-2t=-3 \Rightarrow t=2$ ، ومن $z$ للتحقّق: $4-3(2)=-2$ ✔" "\n"
-  r"من $x$: $c=-3+2(2)=1$",
-  truth=lambda: (lambda s_: s_[cc20])(solve(list(V(-3, 1, 4) + t*V(2, -2, -3) - V(cc20, -3, -2)), [t, cc20], dict=True)[0]),
-  tag='نقطة على مستقيم وإيجاد ثابت'),
+  r"إذا كانت $P$ نقطة تقع على المستقيم: $\vec{\mathbf{r}}=\langle 1,\,4,\,2\rangle+t\langle 3,\,-2,\,-6\rangle$ ، وتبعد $14$ وحدة عن النقطة $A(1,\,4,\,2)$ ، وكان الإحداثي $z$ للنقطة $P$ موجبًا، فإنّ إحداثيات النقطة $P$ هي:",
+  [pt_opt(-5, 8, 14), pt_opt(7, 0, -10), pt_opt(-6, 4, 12), pt_opt(6, -4, -12)],
+  r"$\overrightarrow{AP}=t\langle 3,\,-2,\,-6\rangle$ ، و $|\overrightarrow{AP}|=|t|\sqrt{9+4+36}=7|t|=14 \Rightarrow t=\pm2$" "\n"
+  r"$t=-2$: $P=(1-6,\ 4+4,\ 2+12)=(-5,\,8,\,14)$ ، وإحداثيها $z$ موجب ✔ (أمّا $t=2$ فتعطي $(7,\,0,\,-10)$)",
+  truth=lambda: (lambda t_: T3(V(1, 4, 2) + t_*V(3, -2, -6)))(
+      [r_ for r_ in solve((t*V(3, -2, -6)).dot(t*V(3, -2, -6)) - 196, t) if 2 - 6*r_ > 0][0]),
+  tag='نقطة على مستقيم على بعد معلوم'),
 # [L4] 2025 #19: a cube in the ministry's drawing, the line through a named vertex and the centre of the cube; published:
 # E and the centre of the top face (f2q42), C or A and the centre of the cube (n9q23, u6e5q8), G and A of a cuboid (u6e8q9);
 # here G on the y-axis and N, the centre of the face OEAD (the face in the xz-plane), edge 4; options = the grid of u6e5q8:
@@ -220,16 +219,17 @@ IndexQ('f20q43', U6[2], 'medium',
   truth=lambda vals: only(vals, lambda ln: on_line(G43_20, ln) and on_line(N43_20, ln)),
   figure=figure('f20q43', iso_box(4, 4, 4, marks=[('N', N43_20, (0.0, 0.075))]), 3.4, 3.4),
   tag='المستقيم المار بنقطتين من شكل ثلاثي الأبعاد'),
-# [D5] 2026 #45: triangle area from two side vectors whose dot product is zero (the right angle not stated); use 3: the right
-# angle at B with AB and CB given (both point INTO B; BA . BC = AB . CB = 0); legs 11 and 22 (published 6 & 12, 6 & 9, 6 & 15,
-# 7 & 14, 9 & 18, 9 & 12, 3 & 12); options = the model's list: (1/2)|AB||CB|, without the 1/2, the two lengths added, |AB|
-# taken as the sum of its components (5)
+# [n26-45] NEW idea (not in papers 1-10; first form f26q45): a vector perpendicular to BOTH given vectors (two dot products, each zero); source: as f26q45
+# (the 2008 book, the dot product lesson); template 2023 #19 (perpendicular vectors: the dot product is zero -> a constant): here the vector has two
+# UNKNOWN components, w = <a, b, 4> perpendicular to u = <2, 0, -3> and v = <0, 4, 1>, each dot product gives one unknown (2a - 12 = 0, 4b + 4 = 0;
+# f26q45: which of four given vectors); options = 2x2 grid: perpendicular to u or not x perpendicular to v or not (the sign of a, the sign of b)
 Q('f20q44', U6[3], 'medium',
-  r"إذا كان $ABC$ مثلثًا فيه: $\overrightarrow{AB}=\langle 9,\,-6,\,2\rangle$ ، $\overrightarrow{CB}=\langle 4,\,12,\,18\rangle$ ، فإنّ مساحته بالوحدات المربعة تساوي:",
-  [O('121', 121), O('242', 242), O('33', 33), O('55', 55)],
-  r"$\overrightarrow{AB}\cdot\overrightarrow{CB}=36-72+36=0$ ، و $\overrightarrow{BA}\cdot\overrightarrow{BC}=(-\overrightarrow{AB})\cdot(-\overrightarrow{CB})=0$ ، إذن الزاوية $B$ قائمة" "\n"
-  r"$|\overrightarrow{AB}|=\sqrt{81+36+4}=11$ ، $|\overrightarrow{CB}|=\sqrt{16+144+324}=22$ ، والمساحة $\dfrac12\times11\times22=121$",
-  truth=(lambda u_, v_: (u_.cross(v_)).norm()/2)(V(9, -6, 2), V(4, 12, 18)), tag='مساحة مثلث باستعمال الضرب القياسي'),
+  r"إذا كان المتجه $\vec{\mathbf{w}}=\langle a,\,b,\,4\rangle$ يُعامد كلًّا من المتجهين: $\vec{\mathbf{u}}=\langle 2,\,0,\,-3\rangle$ ، $\vec{\mathbf{v}}=\langle 0,\,4,\,1\rangle$ ، فإنّ المتجه $\vec{\mathbf{w}}$ هو:",
+  [vec_opt(6, -1, 4), vec_opt(-6, -1, 4), vec_opt(6, 1, 4), vec_opt(-6, 1, 4)],
+  r"$\vec{\mathbf{w}}\cdot\vec{\mathbf{u}}=2a+0-12=0 \Rightarrow a=6$" "\n"
+  r"$\vec{\mathbf{w}}\cdot\vec{\mathbf{v}}=0+4b+4=0 \Rightarrow b=-1$ ، إذن $\vec{\mathbf{w}}=\langle 6,\,-1,\,4\rangle$",
+  truth=lambda: (lambda s_: T3(V(s_[a], s_[b], 4)))(solve([V(a, b, 4).dot(V(2, 0, -3)), V(a, b, 4).dot(V(0, 4, 1))], [a, b], dict=True)[0]),
+  tag='متجه يعامد متجهين معلومين'),
 # [D10] E (expected; the book: properties of the dot product, a . a = |a|^2), template 2026 #43: published |a - b| from |a|,
 # |b|, a . b (f7q45), (2a - b) . (a + 3b) (n4q24), the angle from |a + b| (n5q24); here |2a - b| with |a| = 2, |b| = 5,
 # a . b = 3 (the directive's form): 4|a|^2 - 4 a.b + |b|^2 = 29; options = the cross term with its sign (sqrt 29), forgotten
@@ -267,15 +267,18 @@ Q('f20q48', U7[2], 'easy',
   r"$34=30+4$ و $26=30-4$ متماثلتان حول الوسط $30$ ، إذن $P(X<26)=P(X>34)=0.31$" "\n" r"$P(X>26)=1-P(X<26)=1-0.31=0.69$",
   truth=lambda: (lambda s_: R(str(round(float(1 - (1 + erf((26 - 30)/(s_*sqrt(2))))/2), 4))))(4/(sqrt(2)*erfinv(R(38, 100)))),
   tag='التوزيع الطبيعي: التماثل'),
-# [N6] 2026 #49: P(-k/c < Z < k/c) given -> k; use 3, the model's Z form with c = 30 (published c = 12, 5, 8, 20, 10, 6, 15, 7,
-# 4; paper 16: the X form) and P = 0.8064 (z = 1.3, unused); options = c z (right), c times the neighbouring entry 1.4, the
-# probability looked up directly (closest entry 0.8051: z = 0.86), c/z (the equation inverted)
+# [n25-48] NEW idea (not in papers 1-10; first form f25q48): the expected NUMBER of individuals, N x P, with the normal table; source: as f25q48 (the 2008
+# book, the normal distribution: the expected number of individuals); template 2026 #49 (an interval symmetric about the mean, P(-z < Z < z) = 2P(Z < z) - 1)
+# with the count of f25q48: here a SYMMETRIC INTERVAL, 2500 chickens with masses N(2, 0.25^2) kg between 1.65 and 2.35 kg -> z = +-1.4, P = 2(0.9192) - 1 =
+# 0.8384 -> 2096 (f25q48: the upper tail, 600 cows; f16q49: the lower tail, 5000 bottles); options = 2x2 grid: both sides of the interval or one side only
+# (P(Z < 1.4) = 0.9192: 2298) x the asked part or its complement (404, 202)
 Q('f20q49', U7[2], 'medium',
-  r"إذا كان $Z$ متغيّرًا عشوائيًّا طبيعيًّا معياريًّا، وكان: $P\left(-\dfrac{k}{30}<Z<\dfrac{k}{30}\right)=0.8064$ ، حيث $k>0$ ، فإنّ قيمة الثابت $k$ هي:",
-  [O('39', 39), O('42', 42), D('25.8'), D('23.08')],
-  r"$2P\left(Z<\dfrac{k}{30}\right)-1=0.8064 \Rightarrow P\left(Z<\dfrac{k}{30}\right)=0.9032$ ، ومن الجدول $\dfrac{k}{30}=1.3$ ، إذن $k=39$",
-  truth=lambda: 30*zclosest((1 + R(8064, 10000))/2, ZS20),
-  lead=ztable_note([49, 50], *ZS20), group=2, tag='التوزيع الطبيعي: فترة متماثلة وإيجاد ثابت'),
+  r"تُربّي مزرعة دواجن $2500$ دجاجة، وتتوزّع كتل الدجاجات فيها توزيعًا طبيعيًّا وسطه الحسابي $2\ \text{kg}$ وانحرافه المعياري $0.25\ \text{kg}$. العدد المتوقَّع للدجاجات التي تتراوح كتلها بين $1.65\ \text{kg}$ و $2.35\ \text{kg}$ هو:",
+  [O('2096', 2096), O('2298', 2298), O('404', 404), O('202', 202)],
+  r"$z_1=\dfrac{1.65-2}{0.25}=-1.4$ ، $z_2=\dfrac{2.35-2}{0.25}=1.4$" "\n"
+  r"$P(-1.4<Z<1.4)=2P(Z<1.4)-1=2(0.9192)-1=0.8384$ ، والعدد المتوقَّع $2500\times0.8384=2096$ دجاجة",
+  truth=lambda: 2500*(Ph(R(235 - 200, 25)) - Ph(R(165 - 200, 25))),
+  lead=ztable_note([49, 50], *ZS20), group=2, tag='التوزيع الطبيعي: العدد المتوقع من الجدول'),
 # [N8] 2023s #25: X ~ N(mu, mu^2/4) -> P(X > 2 mu) from the table (z = 2); use 1 (P(X > 2 mu)) with the variance 25 mu^2/36
 # (sigma = 5 mu/6, z = 1.2; published z: 2, 1.25, 1.5, -2.5); options = the model's grid: z right (1.2) or the factor of
 # sigma inverted (5/6 = 0.83) x the complement or the table value

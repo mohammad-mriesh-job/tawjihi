@@ -13,8 +13,10 @@ import '@fontsource/cairo/700.css';
 import '@fontsource/cairo/800.css';
 import theme from './theme';
 import App from './App';
+import { carryOverWrittenOrder } from './lib/mockStore';
 
 const rtlCache = createCache({ key: 'muirtl', stylisPlugins: [prefixer, rtlPlugin] });
+carryOverWrittenOrder();
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

@@ -10,11 +10,10 @@ from fy_helpers import *
 import numpy as np
 
 ap16 = Symbol('a', positive=True)                                  # item 35
-kp16 = Symbol('k', positive=True)                                  # item 30
 uu16 = Symbol('u', nonnegative=True)                               # item 32: u = x + 4
 DEG16 = {'circ': 1}                                                # item 45: options in degrees
 vt16 = [(0, 2), (1, 2), (3, -2), (5, -2), (7, 2)]                  # item 29: forward, backward for 2 s, forward again
-K41_16 = (4, 5, 0)                                                 # item 41: the labelled vertex (the bottom front corner)
+L43_16 = ((4, -1, -2), (2, 1, -3))                                 # item 43: the line l (a point of it and its direction)
 ZS16 = (R(1, 2), R(61, 100), R(3, 4), 1, R(11, 10), R(3, 2))       # the one table of items 49-50
 
 
@@ -35,52 +34,6 @@ def tri_fig16(fig, ax):
         ax.plot(*p_, 'o', color='#222', ms=3.5)
         ax.text(p_[0] + off[0], p_[1] + off[1], f'${nm}$', fontsize=14)
     ax.set_xlim(-0.6, 5.2); ax.set_ylim(-0.8, 3.1)
-
-
-def cuboid_fig16(dx_, dy_, dz_, name, pt, off=(0.0, -0.5)):
-    """2023 #14 as the ministry draws it, here a cuboid: shaded, in the first octant with its hidden back vertex at the
-    origin (not labelled), x toward the lower left, y toward the lower right, z up (the three edges on the axes dashed);
-    the three edge lengths written on three visible edges, and only the vertex pt labelled (off = the label's offset)"""
-    from matplotlib.patches import Polygon
-
-    def proj(p_):
-        x_, y_, z_ = p_
-        return np.array([-0.7*x_ + y_, -0.5*x_ - 0.25*y_ + z_], dtype=float)
-
-    def draw(fig, ax):
-        ax.axis('off'); ax.set_aspect('equal')
-        s = max(dx_, dy_, dz_)
-        vtx = {'O': (0, 0, 0), 'E': (dx_, 0, 0), 'F': (dx_, dy_, 0), 'G': (0, dy_, 0),
-               'D': (0, 0, dz_), 'A': (dx_, 0, dz_), 'B': (dx_, dy_, dz_), 'C': (0, dy_, dz_)}
-        for face, col in (('DABC', '#e4e4e4'), ('EFBA', '#c8c8c8'), ('GFBC', '#d6d6d6')):
-            ax.add_patch(Polygon([proj(vtx[q_]) for q_ in face], closed=True, facecolor=col, edgecolor='none', alpha=0.9, zorder=1))
-        for e in ('EF', 'FG', 'EA', 'FB', 'GC', 'DA', 'AB', 'BC', 'CD'):
-            p1, p2 = proj(vtx[e[0]]), proj(vtx[e[1]])
-            ax.plot([p1[0], p2[0]], [p1[1], p2[1]], color='#444', lw=1.4, zorder=3)
-        for e in ('OE', 'OG', 'OD'):
-            p1, p2 = proj(vtx[e[0]]), proj(vtx[e[1]])
-            ax.plot([p1[0], p2[0]], [p1[1], p2[1]], color='#444', lw=1.2, ls='--', zorder=2)
-        seen = [proj(v_) for v_ in vtx.values()]
-        for v_, lab in (('E', 'x'), ('G', 'y'), ('D', 'z')):
-            p1 = proj(vtx[v_]); u_ = p1/np.linalg.norm(p1); p2 = p1 + 0.4*s*u_
-            ax.plot([p1[0], p2[0]], [p1[1], p2[1]], color='#1f5fbf', lw=1.2, zorder=3)
-            ax.annotate('', xy=p2, xytext=p2 - 0.1*s*u_, arrowprops=dict(arrowstyle='-|>', color='#1f5fbf', lw=1.2))
-            ax.text(*(p2 + 0.1*s*u_), f'${lab}$', color='#1f5fbf', fontsize=13, ha='center', va='center')
-            seen.append(p2 + 0.1*s*u_)
-        # the edge lengths: dy on EF (front bottom, parallel to y), dx on FG (parallel to x), dz on GC (vertical)
-        for (p_, q_), val, o_ in ((('E', 'F'), dy_, (-0.35, -0.45)), (('F', 'G'), dx_, (0.4, -0.4)), (('G', 'C'), dz_, (0.4, 0.0))):
-            lab = (proj(vtx[p_]) + proj(vtx[q_]))/2 + np.array(o_)
-            ax.text(*lab, f'${val}$', fontsize=13, ha='center', va='center', zorder=4)
-            seen.append(lab)
-        q_ = proj(pt)
-        ax.plot(*q_, 'o', color='#222', ms=3.5, zorder=4)
-        lab = q_ + np.array(off)
-        ax.text(*lab, f'${name}$', fontsize=13, ha='center', va='center', zorder=4)
-        seen.append(lab)
-        xs, ys = [p_[0] for p_ in seen], [p_[1] for p_ in seen]
-        pad = 0.08*s
-        ax.set_xlim(min(xs) - pad, max(xs) + pad); ax.set_ylim(min(ys) - pad, max(ys) + pad)
-    return draw
 
 
 B16 = [
@@ -124,16 +77,16 @@ Q('f16q29', U5[1], 'medium',
   [O('4', 4, units='m'), O('-2', -2, units='m'), O('16', 16, units='m'), O('10', 10, units='m')],
   r"الإزاحة: $(2+1+1)-(1+4+1)=-2\ \text{m}$ (المساحة فوق المحور ناقص المساحة تحته)، والموقع النهائي: $6+(-2)=4\ \text{m}$",
   truth=6 + pw_integral(vt16, 0, 7), figure=figure('f16q29', vt5(vt16, 7, -2, 2), 4.0, 3.0), tag='الحركة من منحنى السرعة–الزمن'),
-# [o3] E (old curriculum: 2021s #8: the integral from 0 to k of x(2 - x) = 0 -> k = 3, the zero 2 of the integrand a trap;
-# 2022s #6, 2021 #14), template 2025 #4: the directive's second form, two equal integrals: the integral from 0 to k of x^2
-# = the integral from 0 to k of 6x -> k^3/3 = 3k^2, k = 9 (published: 3x^2 - 8x = 0 and x^2 - 5x = 0); options = the right
-# k, the meeting point 6 of the two integrands (x^2 = 6x), 6x integrated as 6x^2 (k = 18), x^2 integrated as x^3 (k = 3)
+# [m2] 2024 #6 / 2023 #6: displacement = the integral of v on an interval ending at a special angle; here v = 10 cos 5t on
+# [0, pi/6]: the inner factor MULTIPLIES t (published: 2cos(t/3), 3cos(t/4), 4cos(t/5), 6sin(t/3), all with t divided), so the
+# antiderivative is (10/5) sin 5t and the end angle 5pi/6 lies in the 2nd quadrant (sin = 1/2, the reference angle pi/6); v changes
+# sign at pi/10 as in the model, and the displacement needs no split; options = sign (the integral of cos taken as -sin) x the
+# special value (sin 5pi/6 = 1/2 or the cosine -sqrt3/2 read instead)
 Q('f16q30', U5[1], 'medium',
-  F(r"إذا كان: $\displaystyle\int_{0}^{k}«0»\,dx=\int_{0}^{k}«1»\,dx$ ، حيث $k>0$ ، فإنّ قيمة الثابت $k$ هي:", (r'x^{2}', x**2), (r'6x', 6*x)),
-  [O('9', 9), O('6', 6), O('18', 18), O('3', 3)],
-  r"$\displaystyle\int_0^kx^2\,dx=\frac{k^3}{3}$ ، و $\displaystyle\int_0^k6x\,dx=3k^2$" "\n"
-  r"$\dfrac{k^3}{3}=3k^2 \Rightarrow k^2(k-9)=0 \Rightarrow k=9$ (لأن $k>0$)",
-  truth=lambda: solve(Eq(ig(x**2, (x, 0, kp16)), ig(6*x, (x, 0, kp16))), kp16)[0], tag='التكامل المحدود: إيجاد ثابت'),
+  F(r"يتحرّك جُسيم في مسار مستقيم، وتُعطى سرعته بالاقتران: $v(t)=«0»$ ، حيث $v$ السرعة بالمتر لكل ثانية، و $t$ الزمن بالثواني. إنّ إزاحة الجُسيم بالأمتار في الفترة $\left[0,\,\frac{\pi}{6}\right]$ هي:", (r'10\cos 5t', 10*cos(5*t))),
+  [O('1', 1), O('-1', -1), O(r'-\sqrt{3}', -sqrt(3)), O(r'\sqrt{3}', sqrt(3))],
+  r"الإزاحة: $\displaystyle\int_0^{\frac{\pi}{6}}10\cos5t\,dt=\left[2\sin5t\right]_0^{\frac{\pi}{6}}=2\sin\frac{5\pi}{6}-2\sin0=2\times\frac12=1$",
+  truth=ig(10*cos(5*t), (t, 0, pi/6)), tag='الحركة: الإزاحة من السرعة'),
 # [r1] 2026 #32: sin^2 3x/cos^4 3x = tan^2 3x sec^2 3x; here sin^3(x/3)/cos^5(x/3) = tan^3(x/3) sec^2(x/3) (u = tan(x/3);
 # published (power, k) = (4, 3), (2, 1/2), (2, 4), (3, 2) and the cot form (2, 2)); options = the model's grid: coefficient
 # 3/4 (divided by the chain factor 1/3 and the power 4) or 1/12 (multiplied by the chain factor) x tan vs sec
@@ -239,15 +192,18 @@ Q('f16q40', U6[1], 'easy',
   [vopt((va + vb)/2), vopt(va + vb), vopt((vb - va)/2), vopt(vb - va)],
   r"$\overrightarrow{OM}=\overrightarrow{OK}+\overrightarrow{KM}=\vec{\mathbf{a}}+\dfrac12\left(\vec{\mathbf{b}}-\vec{\mathbf{a}}\right)=\dfrac12\vec{\mathbf{a}}+\dfrac12\vec{\mathbf{b}}$ (لأن $M$ منتصف $\overline{KL}$)",
   truth=(va + vb)/2, figure=figure('f16q40', tri_fig16, 3.6, 2.6), tag='المتجهات: الجمع الهندسي من الشكل'),
-# [v14b] 2023 #14: the coordinates of one labelled vertex read from the ministry's drawing; here a cuboid with its edge
-# lengths 4, 5, 2 written on the edges and the bottom front vertex asked (in the xy plane, z = 0; published: the vertex
-# above the x-axis end, the one above the y-axis end, the top front one); options = other vertices of the solid (the
-# x-axis end, the y-axis end, the one above it)
+# [n24-41] NEW idea (not in papers 1-10; first form f24q41): the point on a coordinate axis at equal distances from two given
+# points; source: as f24q41 (the 2008 book, the distance between two points in space); template 2024s #15 (|PQ| = |QR| with an
+# unknown coordinate -> the unknown): here on the y-axis and one of the two points is the ORIGIN (f24q41: the z-axis, two points
+# off the axes): P(0, b, 0), |OP|^2 = b^2 = |PA|^2 = 16 + (2 - b)^2 + 4 -> 4b = 24, b = 6, one bracket only; options = points on the
+# y-axis, 2x2 grid: the bracket (2 - b) right or with the sign slipped (2 + b) x the middle term -4b doubled or not (-2b)
 Q('f16q41', U6[1], 'easy',
-  r"اعتمادًا على الشكل الآتي الذي يُمثّل متوازي مستطيلات أحد رؤوسه نقطة الأصل، وأطوال أحرفه بالوحدات مكتوبة عليه، فإنّ إحداثيات الرأس $K$ هي:",
-  [pt_opt(4, 5, 0), pt_opt(4, 0, 0), pt_opt(0, 5, 0), pt_opt(4, 5, 2)],
-  r"$K$ هو الرأس الأمامي السفلي: يبعد $4$ في اتجاه المحور $x$ (طول الأحرف الموازية له)، و $5$ في اتجاه المحور $y$ ، ويقع على قاعدة متوازي المستطيلات في المستوى $xy$ ، إذن $K(4,\,5,\,0)$",
-  truth=Tuple(*K41_16), figure=figure('f16q41', cuboid_fig16(4, 5, 2, 'K', K41_16), 3.4, 3.0), tag='المتجهات من شكل ثلاثي الأبعاد'),
+  r"إذا كانت النقطة $P$ تقع على المحور $y$ ، وكان بُعدها عن نقطة الأصل يساوي بُعدها عن النقطة $A(4,\,2,\,2)$ ، فإنّ إحداثيات النقطة $P$ هي:",
+  [pt_opt(0, 6, 0), pt_opt(0, -6, 0), pt_opt(0, 12, 0), pt_opt(0, -12, 0)],
+  r"$P(0,\,b,\,0)$: $|\overrightarrow{OP}|^2=b^2$ ، $|\overrightarrow{PA}|^2=16+(2-b)^2+4$" "\n"
+  r"$b^2=20+4-4b+b^2 \Rightarrow 4b=24 \Rightarrow b=6$",
+  truth=lambda: (lambda s_: Tuple(0, s_[0], 0))(solve(Eq(V(0, b, 0).dot(V(0, b, 0)), (V(4, 2, 2) - V(0, b, 0)).dot(V(4, 2, 2) - V(0, b, 0))), b)),
+  tag='نقطة على محور متساوية البعد عن نقطتين'),
 # [L2] 2024s #19: a point whose coordinates all contain the unknown lies on a line; use 2: (a + 1, 3 - 2a, 2a) on
 # <6, -7, 1> + t<-1, 2, 1> (a = 2, t = 3; published: (2a - 1, a + 3, -3a), (1 - a, a, a + 3), (2a, a + 1, -a)); options = a,
 # the parameter t (3), t = a - 5 (the sign of t lost in x: a = -4), t taken equal to a in z (a = 1)
@@ -258,24 +214,33 @@ Q('f16q42', U6[2], 'medium',
   r"تحقّق من المركبة $y$: $3-2(2)=-1$ و $-7+2(3)=-1$ ✔",
   truth=lambda: solve(list(V(a + 1, 3 - 2*a, 2*a) - V(6, -7, 1) - t*V(-1, 2, 1)), [a, t], dict=True)[0][a],
   tag='نقطة على مستقيم وإيجاد ثابت'),
-# [L3] 2024 #19 / 2025s #17: the point where a line meets a coordinate plane; use 2: the xy plane (z = -3 + t = 0, t = 3;
-# published xy: <-1, 5, 4> + t<1, -1, -2>, <-3, 6, -4> + t<3, -2, 2>, <3, -2, 4> + t<1, 2, -2>; paper 11: yz); options =
-# the right point, the sign of t slipped (t = -3), the points on the other planes (xz, yz)
-Q('f16q43', U6[2], 'medium',
-  r"إذا كانت: $\vec{\mathbf{r}}=\langle 4,\,1,\,-3\rangle+t\langle 2,\,-1,\,1\rangle$ معادلة متجهة للمستقيم $l$ ، فإنّ إحداثيات نقطة تقاطع المستقيم $l$ مع المستوى $xy$ هي:",
-  [pt_opt(10, -2, 0), pt_opt(-2, 4, 0), pt_opt(6, 0, -2), pt_opt(0, 3, -5)],
-  r"على المستوى $xy$ يكون $z=0$: $-3+t=0 \Rightarrow t=3$" "\n" r"النقطة: $(4+2(3),\ 1-3,\ 0)=(10,\,-2,\,0)$",
-  truth=lambda: (lambda p_: T3(p_.subs(t, solve(p_[2], t)[0])))(V(4, 1, -3) + t*V(2, -1, 1)), tag='تقاطع مستقيم مع مستوى إحداثي'),
-# [D5] 2026 #45: triangle area from two side vectors whose dot product is zero (the right angle not stated); use 1: the
-# right angle at A, AB = <2, -2, 1> (length 3) and AC = <4, 8, 8> (length 12; published legs 6 & 9, 7 & 14, 6 & 12, 6 & 15,
-# 9 & 18, 9 & 12); options = the model's list: (1/2)|AB||AC|, without the 1/2, the two lengths added (15), |AC| taken as
-# the sum of its components (1/2 x 3 x 20 = 30)
+# [n28-43] NEW idea (not in papers 1-10; first form f28q43): a line has infinitely many vector equations (any point of it with
+# any vector parallel to it); source: as f28q43 (the 2008 book, lesson "lines in space": the equation of a line is not unique);
+# template 2026 #38 (each option names its own line): here the question turned round, which one is NOT an equation of
+# l = <4, -1, -2> + t<2, 1, -3> (f28q43: which one is another equation): all four directions are multiples of d, m and p keep l's own
+# point (with -d and 3d) and n takes the point at t = 1 (with 2d), so at most one point is checked; q has the parallel direction -2d
+# through (8, 1, 8), a sign slip of the point (8, 1, -8) at t = 2, off l; options = the four named lines (the parallel line off l)
+IndexQ('f16q43', U6[2], 'medium',
+  r"إذا كانت: $\vec{\mathbf{r}}=\langle 4,\,-1,\,-2\rangle+t\langle 2,\,1,\,-3\rangle$ معادلة متجهة للمستقيم $l$ ، فأيُّ الآتية ليست معادلة متجهة للمستقيم $l$ نفسه؟",
+  [named_line('q', (8, 1, 8), (-4, -2, 6)), named_line('m', (4, -1, -2), (-2, -1, 3)),
+   named_line('n', (6, 0, -5), (4, 2, -6)), named_line('p', (4, -1, -2), (6, 3, -9))],
+  r"اتجاهات الخيارات الأربعة توازي $\langle 2,\,1,\,-3\rangle$ (مضاعفاته $-2$ ، $-1$ ، $2$ ، $3$)، فنفحص النقاط:" "\n"
+  r"$\vec{\mathbf{m}}$ و $\vec{\mathbf{p}}$ تمرّان بالنقطة $(4,\,-1,\,-2)$ نفسها، و $(6,\,0,\,-5)$ تقع على $l$ عند $t=1$" "\n"
+  r"أمّا $(8,\,1,\,8)$: من المركبة $x$: $4+2t=8 \Rightarrow t=2$ ، لكنّ $z=-2-3(2)=-8\ne8$ ، فالمستقيم $\vec{\mathbf{q}}$ يوازي $l$ ولا ينطبق عليه",
+  truth=lambda vals: only(vals, lambda ln: not (par(ln[1], L43_16[1]) and on_line(ln[0], L43_16))),
+  tag='المستقيم نفسه بمعادلة متجهة أخرى'),
+# [n29-45] NEW idea (not in papers 1-10; first form f29q45): the angle between a vector and a coordinate axis (the axis taken as
+# its unit vector); source: as f29q45 (the book, u6-l3, the angles a vector makes with the axes); template 2025 #20 (the angle
+# from the dot product, options special angles): here the positive y-axis, j = <0, 1, 0>, the vector in brackets with |v| = 4
+# and the answer in radians (f29q45: -i + j + sqrt2 k with the x-axis, |v| = 2, 120 degrees): v = <-2, -2sqrt2, 2>,
+# cos = -2sqrt2/4 = -sqrt2/2 -> 3pi/4; options = the sign of the cosine kept or dropped (pi/4) x the y-component read or the
+# first (x) component read (-1/2: 2pi/3; both: pi/3)
 Q('f16q44', U6[3], 'medium',
-  r"إذا كان $ABC$ مثلثًا فيه: $\overrightarrow{AB}=\langle 2,\,-2,\,1\rangle$ ، و $\overrightarrow{AC}=\langle 4,\,8,\,8\rangle$ ، فإنّ مساحته بالوحدات المربعة تساوي:",
-  [O('18', 18), O('36', 36), O('15', 15), O('30', 30)],
-  r"$\overrightarrow{AB}\cdot\overrightarrow{AC}=8-16+8=0$ ، فالزاوية $A$ قائمة" "\n"
-  r"$|\overrightarrow{AB}|=\sqrt{4+4+1}=3$ ، $|\overrightarrow{AC}|=\sqrt{16+64+64}=12$ ، والمساحة $\frac12\times3\times12=18$",
-  truth=V(2, -2, 1).cross(V(4, 8, 8)).norm()/2, tag='مساحة مثلث باستعمال الضرب القياسي'),
+  r"قياس الزاوية بين المتجه $\vec{\mathbf{v}}=\langle -2,\,-2\sqrt{2},\,2\rangle$ والاتجاه الموجب للمحور $y$ هو:",
+  [O(r'\frac{3\pi}{4}', 3*pi/4), O(r'\frac{\pi}{4}', pi/4), O(r'\frac{2\pi}{3}', 2*pi/3), O(r'\frac{\pi}{3}', pi/3)],
+  r"الاتجاه الموجب للمحور $y$ هو $\hat{j}=\langle 0,\,1,\,0\rangle$ ، و $|\vec{\mathbf{v}}|=\sqrt{4+8+4}=4$" "\n"
+  r"$\cos\theta=\dfrac{\vec{\mathbf{v}}\cdot\hat{j}}{|\vec{\mathbf{v}}|\,|\hat{j}|}=\dfrac{-2\sqrt2}{4\times1}=-\dfrac{\sqrt2}{2} \Rightarrow \theta=\dfrac{3\pi}{4}$",
+  truth=lambda: acos(V(-2, -2*sqrt(2), 2).dot(V(0, 1, 0))/V(-2, -2*sqrt(2), 2).norm()), tag='الزاوية بين متجهين'),
 # [D8] E (expected; the book: the angle between two vectors given by components), template 2025 #20; use 1: an acute
 # special angle, here 30 degrees (published: 45 degrees, pi/3, 2pi/3): u = <1, -2, -1>, v = <2, -2, 0>, u . v = 6,
 # |u| = sqrt 6, |v| = 2 sqrt 2, cos = 6/(2 sqrt 12) = sqrt3/2; options in degrees: 30, the obtuse angle of the same reference
@@ -287,13 +252,16 @@ Q('f16q45', U6[3], 'medium',
   r"$\cos\theta=\dfrac{6}{\sqrt6\cdot2\sqrt2}=\dfrac{6}{2\sqrt{12}}=\dfrac{6}{4\sqrt3}=\dfrac{\sqrt3}{2} \Rightarrow \theta=30^{\circ}$",
   truth=lambda: acos(V(1, -2, -1).dot(V(2, -2, 0))/(V(1, -2, -1).norm()*V(2, -2, 0).norm()))*180/pi, tag='الزاوية بين متجهين'),
 # ---------------- unit 7
-# [G1] 2026r #21: repeated trials until the first success in a context; use 3: P(X = 2) with fractions (an archer, p = 3/4;
-# f7q46: a generator, 2/5); options = q p, p (X = 1), q^2 p (X = 3), q (p forgotten)
-Q('f16q46', U7[1], 'easy',
-  r"يرمي رامٍ سهامًا نحو هدف واحدًا تلو الآخر، على أن يتوقّف عند أوّل سهم يُصيب الهدف. إذا كان احتمال أن يُصيب السهم الواحد الهدف هو $\frac{3}{4}$ ، فإنّ احتمال أن يتوقّف الرامي بعد رميه سهمين بالضبط هو:",
-  [O(r'\frac{3}{16}', R(3, 16)), O(r'\frac{3}{4}', R(3, 4)), O(r'\frac{3}{64}', R(3, 64)), O(r'\frac{1}{4}', R(1, 4))],
-  r"$X\sim Geo\left(\frac34\right)$: يتوقّف بعد سهمين إذا أخطأ الأول وأصاب الثاني: $P(X=2)=\left(\frac14\right)\left(\frac34\right)=\frac{3}{16}$",
-  truth=geo(R(3, 4), 2), tag='التوزيع الهندسي: تجربة حتى أول نجاح'),
+# [G4] 2026 #46: a ratio of two geometric probabilities -> E(X); published: the ratio as a fraction in the stem of X ~ Geo(p),
+# 1 - p = 5/6, 4/5, 3/5, 3/4, 8/9 (f4q46, f9q47, f10q46, f12q46, f26q46); here in a CONTEXT (a call centre redials a customer
+# until the first answer) and the ratio written as a multiple: P(X = 2) = 9 P(X = 4) -> (1 - p)^2 = 1/9, 1 - p = 1/3, p = 2/3
+# (above one half, as the model's p) -> E(X) = 3/2; options = the model's list: 1/p, p, 1 - p, 1/(1 - p)
+Q('f16q46', U7[1], 'medium',
+  r"يتّصل موظّف في مركز لخدمة العملاء بأحد الزبائن مرّةً بعد أخرى حتى يردّ الزبون أوّل مرّة، والمحاولات مستقلّة واحتمال الردّ في كل محاولة ثابت. إذا كان احتمال أن يردّ الزبون أوّل مرّة في المحاولة الثانية يساوي $9$ أمثال احتمال أن يردّ أوّل مرّة في المحاولة الرابعة، فإنّ العدد المتوقَّع من المحاولات حتى يردّ الزبون أوّل مرّة هو:",
+  [O(r'\frac{3}{2}', R(3, 2)), O(r'\frac{2}{3}', R(2, 3)), O(r'\frac{1}{3}', R(1, 3)), O('3', 3)],
+  r"$X\sim Geo(p)$: $P(X=2)=9P(X=4) \Rightarrow (1-p)p=9(1-p)^3p \Rightarrow (1-p)^2=\dfrac19 \Rightarrow 1-p=\dfrac13$" "\n"
+  r"$p=\dfrac23$ ، و $E(X)=\dfrac1p=\dfrac32$",
+  truth=lambda: 1/[s_ for s_ in solve(geo(p, 2) - 9*geo(p, 4), p) if 0 < s_ < 1][0], tag='التوزيع الهندسي: نسبة احتمالين والتوقع'),
 # [B2] 2023s #22 / 2024 #21: P(X = k) of a binomial variable in a short context; use 1 (fractions): a basketball player
 # scores a free throw with probability 2/3, 3 throws, exactly 2 -> 3(2/3)^2(1/3) = 4/9 (paper 3: seeds, paper 8: a
 # multiple-choice guess); options = 2x2 grid: the coefficient C(3, 2) kept or forgotten x the exponents right or swapped
@@ -302,26 +270,30 @@ Q('f16q47', U7[1], 'easy',
   [O(r'\frac{4}{9}', R(4, 9)), O(r'\frac{4}{27}', R(4, 27)), O(r'\frac{2}{9}', R(2, 9)), O(r'\frac{2}{27}', R(2, 27))],
   r"$X\sim B\left(3,\,\frac23\right)$: $P(X=2)=\binom32\left(\frac23\right)^2\left(\frac13\right)^1=3\times\frac49\times\frac13=\frac49$",
   truth=binom(3, R(2, 3), 2), tag='توزيع ذي الحدين: حساب احتمال'),
-# [N2] 2023 #24: P between mu - 2 sigma and mu + sigma by the empirical rule (figure and note); use 1 (form 1, the
-# directive's own interval; f7q48 took mu - sigma to mu + 2 sigma): ambulance response times N(12, 2^2), between 8 min and 14 min;
-# options = neighbouring band sums: the right three bands (0.815), mu +- 2 sigma (0.95), mu +- sigma (0.68), everything
-# below mu + sigma (0.84)
+# [n24-48] NEW idea (not in papers 1-10; first form f24q48): a matched pair of values with the same standard value z in two normal
+# distributions; source: as f24q48 (the 2008 book, the standard value z = (x - mu)/sigma, comparing two values); template 2024 #24
+# (the standard value of a given x): here ANOTHER question on the pair, the MEAN of the second distribution from both matched values
+# (f24q48 and f12q48 ask the matched value, f29q49 the second variance): systolic blood pressure N(115, 64) at ages 20-29, 131 -> z = 2;
+# ages 60-69 with sigma = 12, and 158 has the same z -> mu = 158 - 2(12) = 134; options = 2x2 grid: z right (2) or the variance 64 used
+# as sigma (z = 0.25) x mu = x - z sigma (right) or x + z sigma (the sign slipped when solving for mu)
 Q('f16q48', U7[2], 'easy',
-  r"تتوزّع أزمنة وصول سيارات الإسعاف إلى مواقع البلاغات في إحدى المدن توزيعًا طبيعيًّا وسطه الحسابي $12\ \text{min}$ وانحرافه المعياري $2\ \text{min}$. إذا اختير بلاغ عشوائيًّا، فإنّ احتمال أن يتراوح زمن وصول سيارة الإسعاف إليه بين $8\ \text{min}$ و $14\ \text{min}$ هو:" "\n"
-  r"ملحوظة: يمكنك الاستفادة من القاعدة التجريبية المبيّنة في الشكل الآتي.",
-  [D('0.815'), D('0.95'), D('0.68'), D('0.84')],
-  r"$8=12-2(2)=\mu-2\sigma$ ، و $14=12+2=\mu+\sigma$ ، ومن الشكل: $0.135+0.34+0.34=0.815$",
-  truth=emp(-2, 1), figure=figure('f16q48', emp_fig, 4.4, 2.4), tag='التوزيع الطبيعي: القاعدة التجريبية'),
-# [N1] 2024 #25: P(a < X < b) on both sides of the mean with the table (use 3), shared by items 49-50: X ~ N(25, 4),
-# P(23 < X < 28) -> z = -1 and 1.5 (f2q49: N(12, 4), z = -0.5 and 1.5; f13q49: the Z form); options = the 2x2 grid of
-# f2q49: z right or with the variance used as sigma (-0.5, 0.75) x the negative z handled by symmetry or its sign ignored
+  r"يتبع ضغط الدم الانقباضي (بالمليمتر زئبق) لدى الأشخاص في الفئة العمرية من $20$ إلى $29$ سنة التوزيع الطبيعي $N(115,\,64)$ ، ويتبع لدى الأشخاص في الفئة العمرية من $60$ إلى $69$ سنة توزيعًا طبيعيًّا انحرافه المعياري $12$. إذا كان ضغط شخص من الفئة الأولى $131$ ، وضغط شخص من الفئة الثانية $158$ ، وللقيمتين القيمة المعيارية $z$ نفسها، فإنّ الوسط الحسابي لضغط الدم الانقباضي في الفئة الثانية هو:",
+  [O('134', 134), O('182', 182), O('155', 155), O('161', 161)],
+  r"في الفئة الأولى: $\sigma=\sqrt{64}=8$ ، و $z=\dfrac{131-115}{8}=2$" "\n"
+  r"في الفئة الثانية: $\dfrac{158-\mu}{12}=2 \Rightarrow 158-\mu=24 \Rightarrow \mu=134$",
+  truth=lambda: solve(Eq((158 - m)/12, R(131 - 115)/sqrt(64)), m)[0], tag='التوزيع الطبيعي: القيمة المعيارية والمقارنة'),
+# [n25-48] NEW idea (not in papers 1-10; first form f25q48): the expected NUMBER of individuals, N x P, with the normal table;
+# source: as f25q48 (the 2008 book, the normal distribution: the expected number of items); template 2026 #48 (a probability with
+# the short table): here the LOWER tail in a production context (f25q48: the upper tail, 600 cows, z = 1): 5000 medicine
+# bottles a day, N(120, 4) mL, rejected below 117 mL -> z = -1.5, P = 1 - 0.9332 = 0.0668 -> 334; options = 2x2 grid: z right
+# (-1.5) or the variance used as sigma (-0.75: 0.2266, 1133) x the lower tail or its complement (4666, 3867)
 Q('f16q49', U7[2], 'medium',
-  r"إذا كان: $X\sim N(25,\,4)$ ، فإنّ $P(23<X<28)$ هو:",
-  [D('0.7745'), D('0.0919'), D('0.4649'), D('0.0819')],
-  r"$\sigma=2$ ، $z_1=\dfrac{23-25}{2}=-1$ ، $z_2=\dfrac{28-25}{2}=1.5$" "\n"
-  r"$P(-1<Z<1.5)=P(Z<1.5)-\big(1-P(Z<1)\big)=0.9332-0.1587=0.7745$",
-  truth=lambda: Ph(R(28 - 25)/sqrt(4)) - Ph(R(23 - 25)/sqrt(4)),
-  lead=ztable_note([49, 50], *ZS16), group=2, tag='التوزيع الطبيعي: حساب احتمال'),
+  r"تُعبّئ آلة في أحد مصانع الأدوية $5000$ قارورة دواء يوميًّا، وتتبع كمية الدواء في القارورة (بالمللتر) التوزيع الطبيعي: $X\sim N(120,\,4)$. إذا كانت القارورة تُستبعد عندما تقلّ كمية الدواء فيها عن $117\ \text{mL}$ ، فإنّ العدد المتوقَّع للقوارير المستبعدة يوميًّا هو:",
+  [O('334', 334), O('4666', 4666), O('1133', 1133), O('3867', 3867)],
+  r"$\sigma=\sqrt4=2$ ، و $z=\dfrac{117-120}{2}=-1.5$ ، و $P(X<117)=P(Z<-1.5)=1-P(Z<1.5)=1-0.9332=0.0668$" "\n"
+  r"العدد المتوقَّع $5000\times0.0668=334$ قارورة",
+  truth=lambda: 5000*Ph(R(117 - 120)/sqrt(4)),
+  lead=ztable_note([49, 50], *ZS16), group=2, tag='التوزيع الطبيعي: العدد المتوقع من الجدول'),
 # [N6] 2026 #49: a symmetric interval with a given probability -> k; use 2, the directive's second form P(mu - k < X < mu + k):
 # X ~ N(70, 100), 2P(Z < k/10) - 1 = 0.7286 -> P(Z < k/10) = 0.8643, k/10 = 1.1, k = 11 (paper 2: N(45, 16) and 0.7888;
 # paper 12: the Z form with 0.8904); options = sigma z (right), sigma times the neighbouring entry 1 (10), the probability

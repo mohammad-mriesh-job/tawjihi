@@ -1,6 +1,7 @@
 """Ten full mock papers for semester 1 (units 1-4), modelled on the ministry paper of
 2 July 2026 (items 1-25) and the official half-year trial format (30 items / 90 minutes).
-Per paper: U1 items 1-4, U2 items 5-10, U3 items 11-22, U4 items 23-30.
+Per paper: U1 items 1-4, U2 items 5-10, U3 items 11-22, U4 items 23-30, written lesson by lesson and printed with
+the lessons of each unit mixed, as in the ministry paper (qb.printed_paper, since 2026-12-04).
 Papers 6-10 are appended after 1-5 so the seeded answer positions of papers 1-5 never change
 (students' saved attempts refer to them)."""
 from qb import build_mock

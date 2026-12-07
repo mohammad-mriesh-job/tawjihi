@@ -9,7 +9,6 @@ from fy_helpers import *
 
 # ------------------------------------------------------------------ figures and helpers of this half
 S15_10 = 4*cos(pi*(t - 1)/4)                     # f15q10: s(t) on [0, 7]; maximum (1, 4), minimum (5, -4), s = 0 at t = 3 and t = 7
-G15_11 = (x - 1)**2*(2*x + 7)/9                  # f15q11: g(x); smooth maximum (-2, 3), minimum (1, 0)
 AL15_20 = arg(-1 + 4*I)                          # f15q20: alpha = Arg(-1 + 4i), a number of the 2nd quadrant
 
 
@@ -28,20 +27,6 @@ def fig_st15():
         ax.set_xticks(range(1, 8)); ax.set_yticks([-4, -3, -2, -1, 1, 2, 3, 4]); ax.tick_params(labelsize=8)
         ts = np.linspace(0, 7, 300)
         ax.plot(ts, s_num(ts), color='#1f5fbf', lw=2)
-    return draw
-
-
-def fig_g15():
-    """graph of the smooth g (f15q11) on a grid: a local maximum at (-2, 3) and a local minimum at (1, 0), both marked."""
-    g_num = lambdify(x, G15_11, 'numpy')
-
-    def draw(fig, ax):
-        axes_style(ax, (-4.5, 3.0), (-2.8, 4.4), grid=True)
-        ax.set_xticks(range(-4, 3)); ax.set_yticks(range(-2, 5)); ax.tick_params(labelsize=8)
-        xs = np.linspace(-3.9, 2.45, 300)
-        ax.plot(xs, g_num(xs), color='#1f5fbf', lw=2)
-        ax.plot([-2, 1], [3, 0], 'o', color='#1f5fbf', ms=4)
-        ax.text(1.95, 3.35, r'$g(x)$', color='#1f5fbf', fontsize=12)
     return draw
 
 
@@ -93,14 +78,17 @@ Q('f15q5', U2[1], 'medium',
   r"$2\sin\left(x-\frac{5\pi}{6}\right)=2\left(\sin x\cos\frac{5\pi}{6}-\cos x\sin\frac{5\pi}{6}\right)=-\sqrt3\sin x-\cos x$" "\n"
   r"$-\sqrt3\sin x-\cos x+\cos x=-\sqrt3\sin x$",
   truth=2*sin(x-5*P/6)+cos(x), tag='تبسيط باستعمال متطابقات المجموع والفرق'),
-# [d1] 2026 #4 (use 1 of 2: theta in the 2nd quadrant with sin theta given, cos theta found first): tan(theta/2) from sin theta = 12/13
-# (cos theta = -5/13; published cos values -12/13, -15/17, -8/17, -5/7, 7/25); options = sign (quadrant of theta/2) x reciprocal (2/3 = cos theta taken +5/13)
+# [n27-6] NEW idea (not in papers 1-10; first form f27q6): sin x +- cos x from a given sin 2x and an interval, squaring backwards; source: as
+# f27q6 (book u2-l2, the double angle with the Pythagorean identity); template 2026 #4 (a ratio and an interval -> another value, the sign from
+# the interval): here the DIFFERENCE, (sin x - cos x)^2 = 1 - sin 2x, from a positive sin 2x = 24/25 with 0 < x < pi/4, where cos x > sin x, so
+# sin x - cos x = -1/5 (f27q6: the sum from sin 2x = -8/9 in (3pi/4, pi); the d14 items go the other way, sin x - cos x = 1/2, 2/3, 2/5 -> sin 2x);
+# options = sign (cos x > sin x below pi/4) x 1 - sin 2x or 1 + sin 2x under the root (the square of the sum: 7/5)
 Q('f15q6', U2[2], 'medium',
-  r"إذا كان: $\frac{\pi}{2}<\theta<\pi$ ، $\sin\theta=\frac{12}{13}$ ، فإنّ قيمة $\tan\frac{\theta}{2}$ تساوي:",
-  [O(r'\frac{3}{2}', R(3, 2)), O(r'-\frac{3}{2}', -R(3, 2)), O(r'\frac{2}{3}', R(2, 3)), O(r'-\frac{2}{3}', -R(2, 3))],
-  r"$\cos\theta=-\sqrt{1-\frac{144}{169}}=-\frac{5}{13}$ (الربع الثاني) ، و $\frac{\pi}{4}<\frac{\theta}{2}<\frac{\pi}{2}$ فالظل موجب" "\n"
-  r"$\tan\frac{\theta}{2}=\sqrt{\dfrac{1-\cos\theta}{1+\cos\theta}}=\sqrt{\dfrac{18/13}{8/13}}=\sqrt{\dfrac{9}{4}}=\dfrac{3}{2}$",
-  truth=tan((pi-asin(R(12, 13)))/2), tag='نصف الزاوية مع تحديد الربع'),
+  r"إذا كان: $\sin2x=\frac{24}{25}$ ، حيث $0<x<\frac{\pi}{4}$ ، فإنّ قيمة $\sin x-\cos x$ هي:",
+  [O(r'-\frac{1}{5}', -R(1, 5)), O(r'\frac{1}{5}', R(1, 5)), O(r'-\frac{7}{5}', -R(7, 5)), O(r'\frac{7}{5}', R(7, 5))],
+  r"$(\sin x-\cos x)^2=\sin^2x+\cos^2x-2\sin x\cos x=1-\sin2x=1-\frac{24}{25}=\frac{1}{25}$" "\n"
+  r"في الفترة $\left(0,\,\frac{\pi}{4}\right)$: $\cos x>\sin x$ ، فالفرق سالب: $\sin x-\cos x=-\frac15$",
+  truth=lambda: (lambda x0: sin(x0)-cos(x0))(asin(R(24, 25))/2), tag='ضعف الزاوية بالتربيع'),
 # [e12] E (expected; WB u2-l3 #12: sin(x + pi/4) + sin(x - pi/4) = 1), template 2026 #5: here the cos form cos(x + pi/4) + cos(x - pi/4) = -1
 # -> sqrt2 cos x = -1 (published: the sin form with pi/6 and sqrt3/2); options = surviving function (cos vs sin) x quadrants of a negative vs a positive value
 Q('f15q7', U2[3], 'medium',
@@ -139,15 +127,18 @@ Q('f15q10', U3[1], 'medium',
   r"المماس أفقي عند القمة $(1,\,4)$ وعند القاع $(5,\,-4)$ ، إذن: $t=1$ و $t=5$",
   truth=lambda: solveset(diff(S15_10, t), t, Interval(0, 7)),
   figure=figure('f15q10', fig_st15(), 3.8, 3.2), tag='الحركة: اتجاه الحركة والسكون'),
-# [7c3] 2025s #3: h = g(x) e^(-x), g from a graph (a smooth curve with a marked maximum and minimum), h' at the smooth maximum (-2, 3) where
-# g' = 0 (published: e^(-x) at the maximum x = 3, e^(2x) at (-1, 3), e^x f(x)); here a negative point, so e^(-(-2)) = e^2;
-# options = the chain factor -1 of e^(-x) kept or lost x e^(-x) at x = -2 read as e^(-2)
+# [7e2] 2025s #4 (plant height t^2/(4 + t^2) at t = 1): another function family and another sign, a DECREASING model with a non-zero start
+# and limit, a pollutant's concentration in a water-treatment basin after the treatment begins, (3t^2 + 9)/(t^2 + 1) = 3 + 6/(t^2 + 1) mg/L,
+# falling from 9 to 3, asked at t = 1 day (published: a plant's height t^2/(4 + t^2) and 30t^2/(t^2 + 9), a salt crystal 8t^2/(t^2 + 3) (f3q10), snow depth
+# t^2/(6 + t^2), drug concentrations 20t/(t^2 + 4) and 5t/(t^2 + 4): all a t^2/(t^2 + c) or a t/(t^2 + c), all c != 1); units in the stem and
+# the options; options = sign (numerator order of the quotient rule) x the denominator not squared (-12/2 = -6)
 Q('f15q11', U3[2], 'medium',
-  r"يُبيّن الشكل الآتي منحنى الاقتران $g(x)$. إذا كان: $h(x)=g(x)e^{-x}$ ، فإنّ $h'(-2)$ هي:",
-  [O(r'-3e^{2}', -3*exp(2)), O(r'3e^{2}', 3*exp(2)), O(r'-3e^{-2}', -3*exp(-2)), O(r'3e^{-2}', 3*exp(-2))],
-  r"$h'(x)=g'(x)e^{-x}-g(x)e^{-x}$ ، ومن الشكل: $g(-2)=3$ و $g'(-2)=0$ (قمة ملساء، المماس عندها أفقي)" "\n"
-  r"$h'(-2)=(0-3)e^{2}=-3e^{2}$",
-  truth=diff(G15_11*exp(-x), x).subs(x, -2), figure=figure('f15q11', fig_g15(), 3.4, 3.4), tag='المشتقة من التمثيل البياني'),
+  F(r"إذا أمكن التعبير عن تركيز مادة ملوِّثة في مياه أحد أحواض المعالجة بعد بدء معالجتها بالاقتران: $C(t)=«0»$ ، حيث $C$ التركيز بالملّيغرام لكل لتر، و $t$ الزمن بالأيام بعد بدء المعالجة، فإنّ معدّل تغيّر تركيز المادة الملوِّثة بالنسبة إلى الزمن عندما $t=1$ هو:",
+    (r'\frac{3t^{2}+9}{t^{2}+1}', (3*t**2+9)/(t**2+1))),
+  [O('-3', -3, units='mg/L/day'), O('3', 3, units='mg/L/day'), O('-6', -6, units='mg/L/day'), O('6', 6, units='mg/L/day')],
+  r"$C'(t)=\dfrac{6t(t^2+1)-(3t^2+9)(2t)}{(t^2+1)^2}=\dfrac{6t^3+6t-6t^3-18t}{(t^2+1)^2}=\dfrac{-12t}{(t^2+1)^2}$" "\n"
+  r"$C'(1)=\dfrac{-12}{(1+1)^2}=-3\ \text{mg/L/day}$",
+  truth=diff((3*t**2+9)/(t**2+1), t).subs(t, 1), tag='معدل التغير في سياق حياتي'),
 # [7b3] 2024 #5: f''(pi/4) of sqrt2 sec x + e^2 (published: 3 csc x + e^2 at pi/4, sec x - pi^2 at pi/3, sqrt3 csc x + pi^2 at pi/3); the
 # coefficient sqrt2 clears the root (answer 6); options = a product-rule term dropped (2) x the constant e^2 differentiated as a power (e^2 -> 2e -> 2)
 Q('f15q12', U3[2], 'medium',
