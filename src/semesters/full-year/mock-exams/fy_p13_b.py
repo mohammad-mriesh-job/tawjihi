@@ -343,13 +343,14 @@ IndexQ('f13q49', U7[2], 'easy',
   r"الانحراف المعياري يحدّد انتشار المنحنى: المنحنى $A$ أضيق (وأكثر ارتفاعًا لأن المساحة تحت كلّ منحنى $1$)، إذن $\sigma_A<\sigma_B$",
   truth=lambda vals: only(vals, lambda v_: v_ == (sign(MU49_13['A'] - MU49_13['B']), sign(SG49_13['A'] - SG49_13['B']))),
   figure=figure('f13q49', fig_curves13, 4.2, 2.4), tag='التوزيع الطبيعي: مقارنة منحنيين'),
-# [N7] 2026 #50: sigma from the percentage above a value (closest table entry, two decimals); use 2: a percentage BELOW a
-# value under the mean, in a new context: juice cans N(330, sigma^2) mL, 7 % below 321 mL, P(Z < z) = 0.93 -> the closest
-# entry 1.48 (0.9306; 1.47 gives 0.9292); options = sigma, the z itself, d z, z/d
+# [N7] 2026 #50: sigma from the percentage above a value (the closest table entry below, two decimals); use 2: a percentage BELOW a
+# value under the mean, in a new context: juice cans N(330, sigma^2) mL, 7 % below 321 mL, P(Z < z) = 0.93 -> the book's
+# entry, the closest BELOW 0.93: 1.47 (0.9292; 1.48 gives 0.9306); options = sigma, the z itself, d z, z/d
+# (2026-12-08: read by the book's rule; it took the nearest entry 1.48 before, sigma 6.08, which the book's rule never gives)
 Q('f13q50', U7[2], 'hard',
   r"يدلّ المتغيّر العشوائي الطبيعي: $X\sim N(330,\,\sigma^2)$ على كمية العصير (بالمللتر) في العبوات التي تملؤها آلة في أحد المصانع. إذا كانت $7\%$ من العبوات تحوي أقلّ من $321\ \text{mL}$ ، فإنّ قيمة الانحراف المعياري لكمية العصير في العبوات (مُقرَّبًا إلى أقرب منزلتين عشريتين) هي:",
-  [D('6.08', 'mL'), D('1.48', 'mL'), D('13.32', 'mL'), D('0.16', 'mL')],
-  r"$P(X<321)=0.07$ ، و $321$ أقل من الوسط، فقيمة $z$ سالبة: $P(Z<-z)=0.07 \Rightarrow P(Z<z)=0.93$ ، وأقرب قيمة في الجدول $P(Z<1.48)=0.9306$" "\n"
-  r"$\dfrac{321-330}{\sigma}=-1.48 \Rightarrow \sigma=\dfrac{9}{1.48}\approx6.08\ \text{mL}$",
+  [D('6.12', 'mL'), D('1.47', 'mL'), D('13.23', 'mL'), D('0.16', 'mL')],
+  r"$P(X<321)=0.07$ ، و $321$ أقل من الوسط، فقيمة $z$ سالبة: $P(Z<-z)=0.07 \Rightarrow P(Z<z)=0.93$ ، وأقرب قيمة أقلّ منها في الجدول $P(Z<1.47)=0.9292$" "\n"
+  r"$\dfrac{321-330}{\sigma}=-1.47 \Rightarrow \sigma=\dfrac{9}{1.47}\approx6.12\ \text{mL}$",
   truth=lambda: R(str(round(float(9/zclosest(R(93, 100), ZS13)), 2))), lead=ZNOTE13, group=1, tag='التوزيع الطبيعي: إيجاد الانحراف المعياري'),
 ]

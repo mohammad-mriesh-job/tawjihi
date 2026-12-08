@@ -1079,3 +1079,33 @@ binomial item per paper, every 2026 item modelled in each group. Papers 11–20 
 papers 1–10 did not (18–20 per paper; 94 of these ideas were first written for papers 21–30, in another form, marked
 `NEW idea (not in papers 1-10; first form f<k>q<i>)`); papers 21–30 hold 441. Together papers 11–30 practise 550 of the 563 ideas
 of the thirty papers (the other 13 are in papers 1–10).
+
+Papers 31–40 (added 2026-12-08, the user's request: cover every idea of the curriculum still missing, each paper as
+comprehensive as possible and like the next ministry paper) keep the layout, the lesson mixes and the variety rules. First every
+page of the 2008 student book was compared with papers 1–30: `full-year/mock-exams/BOOK_GAPS.md` lists 208 ideas of the book
+that the thirty papers do not ask, or ask only in part, 113 of them in semester 1 (unit 1: 22, unit 2: 34, unit 3: 35,
+unit 4: 22). Papers 31–40 ask each of the 208 exactly once (`[bg<unit>.<lesson>-<n>]` in the comment; 20–21 per paper, the 21
+high-priority ones two or three per paper; the last column of BOOK_GAPS.md names the item). Each is written with a ministry
+template, inside the 2008 curriculum and no harder than the ministry items of its lesson. Semester-1 examples: a repeated zero
+(a squared factor in the complete factorisation), grouping that leaves an irreducible quadratic, the degree facts of the
+division algorithm, the rational zeros when the constant term is 0, irrational roots from the quotient, the remainder on a
+quadratic divisor from two remainders, a zero read off the graph of a cubic, the book's grid (box) division; partial fractions
+with two different repeated factors, a factor of multiplicity three, a literal numerator, prescribed denominators, the unknown
+in a denominator factor, an improper fraction with an irreducible quadratic factor; sin A + cos A as one sine, the angle
+between two lines from their slopes, the sum formula for cot, tan(α − β) with algebraic tangents, angles and half angles given
+by points on circles, the difference formula on inverse-trig values, sum to product for an exact value, the triple angle of
+tan, a rectangle in a semicircle (area r² sin 2θ), sin⁶x + cos⁶x, power reduction under a root (the absolute value and the
+interval), the general solution, an equation with no solution for a parameter, a non-special value through the inverse
+function, squaring both sides and rejecting the extraneous roots, cos(sin x) = 1 settled by the range; the speed while the
+velocity is negative, simple harmonic motion, a particle that never returns, the normal and the vertical tangent of a parametric
+curve, a self-intersecting parametric curve with two slopes at one point, the triangle a tangent cuts from the axes, the
+meaning of a derivative value in context, the tangent perpendicular to a given line, related rates of a wetted lateral area, two
+carts on one rope over a pulley, a rotating beam on a wall, a point of a rotating wheel, two paths at a non-right angle (law of
+cosines), a shadow on a wall from a lamp on the ground, a runner on a circular track, a cone whose height is tied to its base;
+Arg with a non-special reference angle, the principal argument of an angle outside (−π, π], the smaller angle between two
+numbers, products of roots of negative numbers, the square roots of a pure imaginary number, a linear system in two complex
+unknowns, the fundamental theorem of algebra with conjugate pairs, a real cubic from one complex root, the Apollonius circle,
+a ray without its vertex, the Cartesian equation of |z − z₀| = r, the intersection of two perpendicular bisectors. The other
+items model every 2026 item again in a new form and take the codes papers 21–30 practised least, each in a form different
+from every earlier use, with the shared z, w stem in ten new forms. No semester-1 idea is asked twice in the ten papers (the
+shared stem aside), and each paper has one unit-3 graph item.

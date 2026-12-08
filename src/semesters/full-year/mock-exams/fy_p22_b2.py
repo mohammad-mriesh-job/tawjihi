@@ -158,16 +158,17 @@ Q('f22q48', U7[2], 'medium',
   r"$x=\mu+z\sigma=50+(-0.8)(5)=46$",
   truth=lambda: 50 - 5*zclosest(1 - (R(1, 2) - R(2881, 10000)), ZS22),
   lead=ztable_note([48, 49, 50], *ZS22), group=3, tag='التوزيع الطبيعي: إيجاد قيمة من احتمال'),
-# [N7] 2026 #50: sigma from a percentage (closest table entry, two decimals); published: a percentage above a value (f1q49,
+# [N7] 2026 #50: sigma from a percentage (the closest table entry below, two decimals); published: a percentage above a value (f1q49,
 # f17q50), below a value (f4q50, f13q50), mu from a percentage below or above with the variance given (f7q50, f19q50);
 # here the percentage BETWEEN the mean and a value: 35 % of the delivery times between 45 and 50 min -> P(Z < z) = 0.85,
-# the closest entry 1.04 (0.8508; 1.03 gives 0.8485) -> sigma = 5/1.04 = 4.81; options = the model's list: sigma, the z
-# itself, d z (5.2), z/d (0.21)
+# the book's entry, the closest BELOW 0.85: 1.03 (0.8485; 1.04 gives 0.8508) -> sigma = 5/1.03 = 4.85; options = the
+# model's list: sigma, the z itself, d z (5.15), z/d (0.21)
+# (2026-12-08: read by the book's rule; it took the nearest entry 1.04 before, sigma 4.81, which the book's rule never gives)
 Q('f22q49', U7[2], 'hard',
   r"يدلّ المتغيّر العشوائي الطبيعي: $X\sim N(45,\,\sigma^2)$ على الزمن (بالدقائق) الذي يستغرقه توصيل الطلبات في أحد المطاعم. إذا كان زمن توصيل $35\%$ من الطلبات بين $45$ دقيقة و $50$ دقيقة، فإنّ قيمة الانحراف المعياري $\sigma$ (مُقرَّبًا إلى أقرب منزلتين عشريتين) هي:",
-  [D('4.81'), D('1.04'), D('5.2'), D('0.21')],
-  r"$P(45<X<50)=0.35 \Rightarrow P(X<50)=0.5+0.35=0.85$ ، وأقرب قيمة في الجدول $P(Z<1.04)=0.8508$ ، إذن $\dfrac{50-45}{\sigma}=1.04$" "\n"
-  r"$\sigma=\dfrac{5}{1.04}\approx4.81$",
+  [D('4.85'), D('1.03'), D('5.15'), D('0.21')],
+  r"$P(45<X<50)=0.35 \Rightarrow P(X<50)=0.5+0.35=0.85$ ، وأقرب قيمة أقلّ منها في الجدول $P(Z<1.03)=0.8485$ ، إذن $\dfrac{50-45}{\sigma}=1.03$" "\n"
+  r"$\sigma=\dfrac{5}{1.03}\approx4.85$",
   truth=lambda: R(str(round(float(5/zclosest(R(1, 2) + R(35, 100), ZS22)), 2))),
   tag='التوزيع الطبيعي: إيجاد الانحراف المعياري'),
 # [n22-50] NEW (not in papers 1-10; another form in f11q50, f15q48): mu (and sigma) from two given tail percentages, two equations mu + z sigma = x; source:

@@ -2,7 +2,7 @@
 from explain_common import E
 from explain_u5_common import POW, SUB, SUBD, PARTS, FTC, SEP, AX, TANCOT, PFR, AREA
 from explain_u6_common import MAG, PAR, MID, IJK, LINE, SIGN, DOT, RATIO
-from explain_u7_common import GEO, GEOGT, BIN, STD, SYM, TABLE, CLOSEST
+from explain_u7_common import GEO, GEOGT, BIN, STD, SYM, TABLE, CLOSEST, BELOW
 
 EXPLAIN = {
 'f13q26': E(
@@ -531,25 +531,25 @@ EXPLAIN = {
     tip=r"عند مقارنة منحنيين طبيعيين: $\mu$ من موقع القمّة يمينًا أو يسارًا، و $\sigma$ من الانتشار؛ والمنحنى الأضيق أعلى دائمًا لأنّ المساحة تحت كل منحنى $1$.",
 ),
 'f13q50': E(
-    idea=r"نعرف نسبة القيم الأقل من $321$ ، وهي أقل من الوسط ← قيمة $z$ سالبة؛ نجد $|z|$ من الجدول (أقرب قيمة)، ثم نحلّ $z=\dfrac{x-\mu}{\sigma}$ لإيجاد $\sigma$.",
+    idea=r"نعرف نسبة القيم الأقل من $321$ ، وهي أقل من الوسط ← قيمة $z$ سالبة؛ نجد $|z|$ من الجدول (أقرب قيمة أقلّ من الاحتمال، كما في الكتاب)، ثم نحلّ $z=\dfrac{x-\mu}{\sigma}$ لإيجاد $\sigma$.",
     steps=[
         STD,
         "## أولًا: ترجمة المعطى",
         r"$P(X<321)=0.07$ ، و $321<330$ ، فقيمة $z$ المقابلة سالبة",
         "## ثانيًا: قيمة z من الجدول",
         r"بالتماثل: $P(Z<-z_0)=0.07 \Rightarrow P(Z<z_0)=1-0.07=0.93$",
-        CLOSEST,
-        r"في الجدول: $P(Z<1.47)=0.9292$ و $P(Z<1.48)=0.9306$ و $P(Z<1.49)=0.9319$ ؛ الأقرب إلى $0.93$ هو $0.9306$ (الفرق $0.0006$)، إذن $z=-1.48$",
+        BELOW,
+        r"في الجدول: $P(Z<1.47)=0.9292$ و $P(Z<1.48)=0.9306$ و $P(Z<1.49)=0.9319$ ؛ القيمة $0.93$ غير موجودة، وأقرب قيمة أقلّ منها $0.9292$ ، إذن $z_0=1.47$ و $z=-1.47$",
         "## ثالثًا: الانحراف المعياري",
-        r"$\dfrac{321-330}{\sigma}=-1.48 \Rightarrow \dfrac{-9}{\sigma}=-1.48 \Rightarrow \sigma=\dfrac{9}{1.48}$",
-        r"$\sigma\approx6.081\approx6.08\ \text{mL}$",
+        r"$\dfrac{321-330}{\sigma}=-1.47 \Rightarrow \dfrac{-9}{\sigma}=-1.47 \Rightarrow \sigma=\dfrac{9}{1.47}$",
+        r"$\sigma\approx6.122\approx6.12\ \text{mL}$",
         "## تحقّق",
-        r"$z=\dfrac{321-330}{6.08}\approx-1.48$ ، و $P(Z<-1.48)=1-0.9306=0.0694\approx7\%$ ✔",
+        r"$z=\dfrac{321-330}{6.12}\approx-1.47$ ، و $P(Z<-1.47)=1-0.9292=0.0708\approx7\%$ ✔",
     ],
     wrong={
-        1: r"هذه قيمة $z$ نفسها ($1.48$)؛ يجب بعدها حلّ $\frac{x-\mu}{\sigma}=z$ لإيجاد $\sigma$.",
-        2: r"ضُرب الفرق $9$ في $z$ بدل القسمة عليها: $9\times1.48=13.32$.",
-        3: r"قُسمت $z$ على الفرق بالعكس: $\frac{1.48}{9}\approx0.16$.",
+        1: r"هذه قيمة $z$ نفسها ($1.47$)؛ يجب بعدها حلّ $\frac{x-\mu}{\sigma}=z$ لإيجاد $\sigma$.",
+        2: r"ضُرب الفرق $9$ في $z$ بدل القسمة عليها: $9\times1.47=13.23$.",
+        3: r"قُسمت $z$ على الفرق بالعكس: $\frac{1.47}{9}\approx0.16$.",
     },
     tip=r"من $z=\dfrac{x-\mu}{\sigma}$ يكون $\sigma=\dfrac{x-\mu}{z}$ ؛ وإذا كانت $x$ أقل من الوسط فالبسط والمقام سالبان والناتج موجب.",
 ),

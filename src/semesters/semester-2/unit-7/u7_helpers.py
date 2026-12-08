@@ -40,10 +40,13 @@ def bell(a_, b_, labels):
     return draw
 
 def zclosest(target, zs):
-    """the table entry z whose P(Z<z) is closest to target (how the student reads a table that lacks the exact value)"""
-    best = sorted(zs, key=lambda z_: abs(Phi4(z_) - nsimplify(target)))
-    assert abs(Phi4(best[0]) - nsimplify(target)) < abs(Phi4(best[1]) - nsimplify(target)), 'two entries equally close'
-    return nsimplify(best[0])
+    """the table entry z the student reads when the table lacks the exact probability, by the book's rule (student book,
+    semester 2, p. 193: «أستعمل أقرب قيمة أقلّ من الاحتمال المطلوب»): the largest P(Z<z) that is not above target.
+    Until 2026-12-08 this took the nearest entry, which differs when the entry above is nearer (0.93 -> 1.48, 0.85 -> 1.04)."""
+    t_ = nsimplify(target)
+    below = [z_ for z_ in zs if Phi4(z_) <= t_]
+    assert below, 'no table entry at or below the target'
+    return nsimplify(max(below, key=Phi4))
 
 
 EMP_PARTS = {(-3, -2): R(235, 10000), (-2, -1): R(135, 1000), (-1, 0): R(34, 100), (0, 1): R(34, 100),

@@ -153,15 +153,15 @@ Q('f30q49', U7[2], 'easy',
   r"$\sigma=\sqrt{4}=2$ ، و $z_1=\dfrac{27-30}{2}=-1.5$ ، $z_2=\dfrac{34-30}{2}=2$" "\n"
   r"إذن $P(27<X<34)=P(-1.5<Z<2)$",
   truth=lambda: '(%s, %s)' % (R(27 - 30, 2), R(34 - 30, 2)), tag='التوزيع الطبيعي: حساب احتمال'),
-# [N7] 2026 #50: sigma from the percentage above a value (N(3.2, sigma^2), 2 % above 4 kg, closest table entry, two
+# [N7] 2026 #50: sigma from the percentage above a value (N(3.2, sigma^2), 2 % above 4 kg, the closest table entry below, two
 # decimals); published: a percentage above a value (f1q49, f17q50), below a value (f4q50, f13q50), mu instead of sigma
 # (f7q50, f19q50); the other new papers take a percentage between the mean and a value; here the share above a value given
-# as a COUNT out of N (40 of 500 watermelons heavier than 8.1 kg, N(6, sigma^2)) -> 8 % above -> P(Z < z) = 0.92, closest
-# entry 1.4 (0.9192) -> sigma = 2.1/1.4 = 1.50; options = the model's list (as f17q50): sigma = d/z, the z itself, d z, z/d
+# as a COUNT out of N (40 of 500 watermelons heavier than 8.1 kg, N(6, sigma^2)) -> 8 % above -> P(Z < z) = 0.92, the closest
+# entry below, 1.4 (0.9192) -> sigma = 2.1/1.4 = 1.50; options = the model's list (as f17q50): sigma = d/z, the z itself, d z, z/d
 Q('f30q50', U7[2], 'hard',
   r"يدلّ المتغيّر العشوائي الطبيعي: $X\sim N(6,\,\sigma^2)$ على كُتل ثمار البطيخ (بالكيلوغرام) في أحد الحقول. إذا قُطفت $500$ ثمرة من الحقل، فكانت كُتل $40$ منها تزيد على $8.1\ \text{kg}$ ، فإنّ قيمة الانحراف المعياري لكُتل الثمار (مُقرَّبًا إلى أقرب منزلتين عشريتين) هي:",
   [D('1.50', 'kg'), D('1.40', 'kg'), D('2.94', 'kg'), D('0.67', 'kg')],
-  r"نسبة الثمار التي تزيد كُتلها على $8.1$ هي $\dfrac{40}{500}=0.08$ ، إذن $P(X<8.1)=1-0.08=0.92$ ، وأقرب قيمة في الجدول $P(Z<1.4)=0.9192$ ، إذن $z=1.4$" "\n"
+  r"نسبة الثمار التي تزيد كُتلها على $8.1$ هي $\dfrac{40}{500}=0.08$ ، إذن $P(X<8.1)=1-0.08=0.92$ ، وأقرب قيمة أقلّ منها في الجدول $P(Z<1.4)=0.9192$ ، إذن $z=1.4$" "\n"
   r"$\dfrac{8.1-6}{\sigma}=1.4 \Rightarrow \sigma=\dfrac{2.1}{1.4}=1.50\ \text{kg}$",
   truth=lambda: R(str(round(float(R(21, 10)/zclosest(1 - R(40, 500), ZS30)), 2))), tag='التوزيع الطبيعي: إيجاد الانحراف المعياري'),
 ]

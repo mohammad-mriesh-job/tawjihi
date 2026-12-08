@@ -30,8 +30,10 @@ const REVISION: Record<string, number> = {
   's1-m1': 2, 's1-m2': 2, 's1-m3': 2, 's1-m4': 2, 's1-m5': 2,
   's1-m6': 3, 's1-m7': 3, 's1-m8': 3, 's1-m9': 3, 's1-m10': 3,
   // 2026-12-07: full-year papers 11-20 partly rewritten so that each paper brings ideas the papers before it did not ask
-  'fy-m11': 2, 'fy-m12': 2, 'fy-m13': 2, 'fy-m14': 2, 'fy-m15': 2,
+  // 2026-12-08: f13q50 and f22q49 read the normal table by the book's rule (the closest entry below), new options
+  'fy-m11': 2, 'fy-m12': 2, 'fy-m13': 3, 'fy-m14': 2, 'fy-m15': 2,
   'fy-m16': 2, 'fy-m17': 2, 'fy-m18': 2, 'fy-m19': 2, 'fy-m20': 2,
+  'fy-m22': 2,
 };
 const rev = (id: string) => (REVISION[id] ? `@${REVISION[id]}` : '');
 

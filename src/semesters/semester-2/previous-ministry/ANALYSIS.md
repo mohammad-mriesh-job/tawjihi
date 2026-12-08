@@ -104,7 +104,7 @@ scaled, σ vs σ², complement or not, p vs 1 − p.
 | 47 | binomial | 7 chips, 10 % defective, reject if 2 or more | 0.1497 |
 | 48 | normal (table) | N(105, 225), P(X < 96) | 0.2743 |
 | 49 | normal (table) | P(−k/16 < Z < k/16) = 0.516 | k = 11.2 |
-| 50 | normal (table) | σ from 2 % above 4 kg, closest entry | 0.39 kg |
+| 50 | normal (table) | σ from 2 % above 4 kg, the closest entry below 0.98 (0.9798, z = 2.05) | 0.39 kg |
 
 2026 is short and direct: most items take one or two steps with one trap, and the difficulty comes from options that
 differ by exactly that trap. Three figures only (#36, #41, #44).
@@ -177,6 +177,11 @@ The list mock papers must cover. Items marked † were asked in two or more pape
   with no numbers on the axes (the limits come from the formula), a box or cube on an isometric grid, a parallelogram or
   triangle with labelled side vectors, a spinner of congruent sectors, a square.
 - Numbers are exact and small; decimals appear in statistics (4 decimals from the table) and in context derivatives.
+- Reading the table backwards (a z from a probability that is not in the table): the book takes the closest entry **below**
+  the probability, «أستعمل أقرب قيمة أقلّ من الاحتمال المطلوب» (student book S2 p. 190: 0.75 → 0.7486, z = 0.67; p. 193:
+  0.98 → 0.9798, z = 2.05), and rounds z to two decimals. `zclosest()` in `unit-7/u7_helpers.py` follows this rule since
+  2026-12-08 (it took the nearest entry before; f13q50 and f22q49 of the full-year papers were rewritten for it). "Closest
+  table entry" in the item comments means this entry.
 
 ## 7. Trend 2023 → 2026
 
@@ -581,3 +586,32 @@ binomial item per paper, every 2026 item modelled in each group. Papers 11–20 
 papers 1–10 did not (18–20 per paper; 94 of these ideas were first written for papers 21–30, in another form, marked
 `NEW idea (not in papers 1-10; first form f<k>q<i>)`); papers 21–30 hold 441. Together papers 11–30 practise 550 of the 563 ideas
 of the thirty papers (the other 13 are in papers 1–10).
+
+Papers 31–40 (added 2026-12-08, the user's request: cover every idea of the curriculum still missing, each paper as
+comprehensive as possible and like the next ministry paper) keep the layout and the variety rules.
+`full-year/mock-exams/BOOK_GAPS.md` lists the 208 ideas of the 2008 book that papers 1–30 do not ask, or ask only in part, 95 of them in semester 2
+(unit 5: 61, unit 6: 19, unit 7: 15); papers 31–40 ask each exactly once (`[bg<unit>.<lesson>-<n>]`, the last column of
+BOOK_GAPS.md names the item), with a ministry template and no harder than the ministry items of the lesson. Semester-2
+examples: the angle-sum formula read backwards before integrating, dividing by a trig function to reveal f′/f, a parameter in
+the integrand and in its limits, the integrals of sec x and csc x, sin⁴x by power reduction twice, multiplying by the conjugate
+(1/(1 ± sin x)), cos⁴kx − sin⁴kx, a piecewise velocity, an unknown limit from two log terms; even powers of tan and odd powers
+of cot alone, a nested logarithm, the back-substitution of eˣ, a rational function of a root, a fractional power of sin;
+u = eˣ before partial fractions, a sum of cubes as the irreducible quadratic, a trig substitution before partial fractions, an
+improper fraction over a factorable quadratic; the tabular method, (ln x)² by parts twice, ln(ax + b) by parts, sec³x,
+x sec x tan x, an area that needs parts; which integral gives an area, a chord whose equation is found first, curves crossing
+inside the interval, the area between a curve and the y-axis; separable equations whose x side needs parts or partial
+fractions, the time at which a growth model reaches a value, the relaxation model dT/dt = a − bT, the logistic dP/dt = kP(M − P),
+a second-order equation checked by substitution; a sphere on a given diameter, a point inside or outside a sphere, a cube from
+three vertices, a magnitude equation that is a full quadratic; parallel segments in a triangle and the area they cut off,
+collinearity without coordinates, intersecting lines with an unknown, the points of a line at a given distance from the origin,
+a line of the plane as y = mx + b; the kind of a quadrilateral from its vertices, a triangle's area through sin B, a point on
+the line at distance 0, the work of a constant force, the volume of a cube and the area of a rectangle from vertices; the
+values a geometric variable takes, two-sided geometric and binomial intervals, p as a relative frequency, the expected number of
+trials before the first success, n and p from E(X) and Var(X) and then a probability, an event on a linear function of X, p from
+a quadratic; discrete and continuous variables, P(X = a) = 0, the book's rule for the table (the closest entry below the
+probability, `zclosest` in unit-7 `u7_helpers.py`; on 2026-12-08 f13q50 and f22q49, which took the nearest entry, were
+rewritten by it), two tails in a given ratio, the properties of the normal curve, the empirical rule with a decimal variance. The
+other items model every 2026 item again in a new form (the shared vector stem in four papers) and take the codes papers 21–30
+practised least, each in a form different from every earlier use. Second uses only in u7-l2 (nine ideas) and u5-l5 (a6, a9 and
+n22-36, so that seven papers ask an area and a volume, as 2026 #35–36 do), three to seven papers apart; one geometric and one
+binomial item per paper.

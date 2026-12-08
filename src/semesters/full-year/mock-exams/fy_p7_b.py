@@ -229,13 +229,14 @@ Q('f7q49', U7[2], 'medium',
   r"$P(X<x)=0.5+0.4332=0.9332$ ، ومن الجدول $z=1.5$ ، إذن $x=\mu+z\sigma=48+1.5\times5=55.5$",
   truth=lambda: 48 + 5*zclosest(R(1, 2) + R(4332, 10000), ZS7),
   lead=ztable_note([49, 50], *ZS7), group=2, tag='التوزيع الطبيعي: إيجاد قيمة من احتمال'),
-# [N7] 2026 #50: sigma from the percentage above a value (closest table entry, two decimals); use 3: mu, from the percentage
-# below a value with the variance in N(mu, 0.16) (iron rods: 13 % shorter than 50 cm, P(Z < z) = 0.87 -> closest entry
-# 1.13); options = 2x2 grid: x + z sigma or x - z sigma (the sign slip) x sigma or the variance 0.16 used
+# [N7] 2026 #50: sigma from the percentage above a value (the closest table entry below, two decimals); use 3: mu, from the percentage
+# below a value with the variance in N(mu, 0.16) (iron rods: 13 % shorter than 50 cm, P(Z < z) = 0.87 -> the book's entry,
+# the closest below: 1.12 (2026-12-08; the nearest, 1.13, gave the same rounded options)); options = 2x2 grid: x + z sigma
+# or x - z sigma (the sign slip) x sigma or the variance 0.16 used
 Q('f7q50', U7[2], 'hard',
   r"يدلّ المتغيّر العشوائي الطبيعي: $X\sim N(\mu,\,0.16)$ على أطوال القضبان الحديدية (بالسنتيمتر) التي تقطعها آلة في أحد المصانع. إذا كانت أطوال $13\%$ من القضبان تقلّ عن $50\ \text{cm}$ ، فإنّ قيمة $\mu$ (مُقرَّبًا إلى أقرب منزلتين عشريتين) هي:",
   [D('50.45', 'cm'), D('49.55', 'cm'), D('50.18', 'cm'), D('49.82', 'cm')],
-  r"$P(X<50)=0.13$ ، فالقيمة $50$ أقلّ من الوسط، و $P(Z<z)=0.87$ أقرب قيمة لها في الجدول $0.8708$ عند $z=1.13$" "\n"
-  r"$\dfrac{50-\mu}{0.4}=-1.13 \Rightarrow \mu=50+1.13\times0.4=50.452\approx50.45\ \text{cm}$",
+  r"$P(X<50)=0.13$ ، فالقيمة $50$ أقلّ من الوسط، و $P(Z<z)=0.87$ أقرب قيمة أقلّ منها في الجدول $0.8686$ عند $z=1.12$" "\n"
+  r"$\dfrac{50-\mu}{0.4}=-1.12 \Rightarrow \mu=50+1.12\times0.4=50.448\approx50.45\ \text{cm}$",
   truth=lambda: R(str(round(float(50 + R(4, 10)*zclosest(R(87, 100), ZS7)), 2))), tag='التوزيع الطبيعي: إيجاد الوسط الحسابي'),
 ]

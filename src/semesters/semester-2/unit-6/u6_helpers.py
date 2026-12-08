@@ -115,11 +115,12 @@ def poly_fig(points, edges, arrows, labels, dashed=(), thick=()):
     return draw
 
 
-def iso_box(dx, dy, dz, marks=(), segs=()):
+def iso_box(dx, dy, dz, marks=(), segs=(), sides=None):
     """Cuboid drawn like the ministry's figure (2026 #41): O at the back (its three edges dashed), x toward the
     lower left, y toward the lower right, z up; vertices E(dx,0,0) F(dx,dy,0) G(0,dy,0) D(0,0,dz) A(dx,0,dz)
     B(dx,dy,dz) C(0,dy,dz). marks: [(name, (x, y, z), (dx, dy))] extra points with their label offsets;
-    segs: [((x, y, z), (x, y, z))] extra segments, dashed red."""
+    segs: [((x, y, z), (x, y, z))] extra segments, dashed red; sides: {vertex: (u, v)} label offsets in units of
+    the usual label distance, for a flat box whose hidden vertex O falls next to the front edge AB."""
     import numpy as np
     def proj(p_):
         x_, y_, z_ = p_
@@ -148,6 +149,8 @@ def iso_box(dx, dy, dz, marks=(), segs=()):
         for k_, p_ in vtx.items():
             q_ = proj(p_); off = np.array(side[k_], dtype=float)
             off = off/np.linalg.norm(off)*0.085*sp
+            if sides and k_ in sides:
+                off = np.array(sides[k_], dtype=float)*0.085*sp
             ax.plot(*q_, 'o', color='#222', ms=3)
             ax.text(*(q_ + off), f'${k_}$', fontsize=12, ha='center', va='center')
             seen += [q_, q_ + off]

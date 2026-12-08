@@ -26,12 +26,14 @@ src/
                                units 1–4 the same: added exams in uN_exams_a_b.py, with helpers and drawers from
                                mock-exams/s1_helpers.py, explain_uN_eK.py + explain_uN_common.py)
       mock-exams/              mock_sN.py (entry) · sN_papers_*.py · sN_helpers.py · explain_sN*.py · sN.ts (GENERATED) · fig/
-      previous-ministry/       official past papers (PDF), README.md index, ANALYSIS.md (ministry item analysis)
+      previous-ministry/       official past papers (PDF), the semester's student book (student-book-2025-semesterN.pdf),
+                               README.md index, ANALYSIS.md (ministry item analysis)
   full-year/
     index.ts                   the full-year mock set (both semesters in one paper, as the ministry paper since 2026)
     mock-exams/                mock_fy.py (entry) · fy_p<k>_a.py (items 1–25) · fy_p<k>_b.py (items 26–50) · fy_helpers.py ·
-                               explain_fy_p<k>_a/b.py · fy.ts (GENERATED) · fig/ · PAPERS.md (item → model, generated)
-                               (papers 21–30: fy_p<k>_a/b.py only join the parts fy_p<k>_a1.py (U1, U2, U4), _a2.py (U3),
+                               explain_fy_p<k>_a/b.py · fy.ts (GENERATED) · fig/ · PAPERS.md (item → model, generated) ·
+                               BOOK_GAPS.md (book ideas papers 1–30 do not ask, each with the item of papers 31–40 that asks it)
+                               (papers 21–40: fy_p<k>_a/b.py only join the parts fy_p<k>_a1.py (U1, U2, U4), _a2.py (U3),
                                _b1.py (U5), _b2.py (U6, U7), each with its explain_fy_p<k>_<part>.py)
 ```
 
@@ -66,7 +68,7 @@ change a figure, restore it with `git checkout -- <svg>` so diffs stay clean.
   lesson by lesson. Saved answers are by printed position: those saved before the mix are carried over once at start-up
   (`carryOverWrittenOrder` in `mockStore.ts`, from `sourceOrder`; new sessions carry `mixed`).
 - If a published paper or unit exam must be rewritten anyway (semester-1 papers 6–10 on 2026-10-15; exams of units
-  5–7 on 2026-11-02; all ten semester-1 papers on 2026-11-03; full-year papers 11–20 on 2026-12-07, at the user's request), add it to `REVISION` in `src/global/lib/mockStore.ts` (papers) or `src/global/lib/storage.ts`
+  5–7 on 2026-11-02; all ten semester-1 papers on 2026-11-03; full-year papers 11–20 on 2026-12-07; full-year papers 13 and 22 on 2026-12-08, one normal-table item each, at the user's request), add it to `REVISION` in `src/global/lib/mockStore.ts` (papers) or `src/global/lib/storage.ts`
   (unit exams), or bump its number, so saved sessions/results of the old questions are not replayed against the new
   ones.
 - Do not modify published papers when asked to improve "new" ones (the user's explicit rule: e.g. restyle semester-1
@@ -129,7 +131,16 @@ In short:
    consecutive papers, no two codes of one family (6a1, 6a2) in a paper, one unit-3 graph item and one geometric and one binomial
    item per paper, every 2026 item modelled in each group. Papers 11–20 take first the ideas papers 1–10 did not ask (18–20 per
    paper, many of them ideas first written for papers 21–30, in another form: `# [n<k>-<i>] NEW idea (not in papers 1-10; first
-   form f<k>q<i>)`). 200 items were rewritten in place (same id, lesson and slot; the other items byte-identical).
+   form f<k>q<i>)`). 200 items were rewritten in place (same id, lesson and slot; the other items byte-identical). The ideas of
+   the 2008 student book that papers 1–30 do not ask, or ask only in part (208, 21 of them high priority; the user's request on
+   2026-12-07: later papers cover them), are listed lesson by lesson in `BOOK_GAPS.md` there, with the book page, the nearest
+   items and a suggested ministry-style item; new papers take their new ideas from it and cite the id
+   (`# [bg5.3-1] BOOK gap (not in papers 1-30): …`). Papers 31–40 (added 2026-12-08, the user's request: cover every idea of
+   the curriculum still missing, each paper as comprehensive as possible and like the next ministry paper) keep the layout and
+   the variety rules; together they ask every one of the 208 BOOK_GAPS ideas exactly once (20–21 per paper, the high-priority
+   ones 2–3 per paper; the last column of BOOK_GAPS.md names the item), model every 2026 item again in new forms, and fill the
+   other slots with the codes papers 21–30 practised least, each in a form different from every earlier use. The normal table
+   is read by the book's rule, the closest entry below the probability (`zclosest` in unit-7 `u7_helpers.py`).
 2. **Stay inside the 2008 curriculum.** Lesson ids are in each `uN.py` `meta`. Extrema, monotonicity, concavity,
    optimisation, limits/continuity appear in 2023–2025 papers but are NOT in the 2008 semester-1 units.
 3. **Phrase like the ministry**: `إذا كان: …، فإنّ … هو/هي:` · `أيُّ الآتية …؟` · `حلول المعادلة … في الفترة … هي:`;
@@ -176,6 +187,11 @@ In short:
   2026 "الثاني عشر الأكاديمي" is the 2008 generation (the blueprint); 2020–2023 `old-curriculum/` uses Arabic
   notation and older content. Not included: 2023 supplementary paper 1 (not in the archive), 2020 supplementary
   (branch unreadable), 2018–2019 (handwritten model answers only).
+- The 2008 student book of each semester is in the same folder: `student-book-2025-semester1.pdf` (units 1–4, 200 pages)
+  and `student-book-2025-semester2.pdf` (units 5–7, 207 pages), the official 2025 PDFs of the National Center for
+  Curriculum Development, unmodified (https://nccd.gov.jo/ar/pages/TextBooksGrade/83; use the bare `nccd.gov.jo`, whose certificate does
+  not cover `www.`; the page also has the workbook and the answer books). Book page = PDF page; each README lists the
+  lessons with their pages. Check there that a skill is in the 2008 curriculum and how the book phrases it.
 - When a new session is published: add it with the same pipeline, update the README index, re-read its semester
   items and update `ANALYSIS.md` (blueprint table, grid frequency, new contexts) before writing new mock papers.
 
@@ -183,4 +199,5 @@ In short:
 
 `README.md` (Arabic, for maintainers), `QUALITY.md` (sources, verification, per-mock-set coverage),
 `previous-ministry/ANALYSIS.md` (ministry item-writing analysis), `full-year/mock-exams/PAPERS.md` (item → model of the
-full-year papers). Update them when content changes.
+full-year papers), `full-year/mock-exams/BOOK_GAPS.md` (2008-book ideas the full-year papers do not ask yet). Update them when
+content changes.
