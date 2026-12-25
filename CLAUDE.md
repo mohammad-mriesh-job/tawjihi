@@ -35,6 +35,8 @@ src/
                                BOOK_GAPS.md (book ideas papers 1–30 do not ask, each with the item of papers 31–40 that asks it)
                                (papers 21–40: fy_p<k>_a/b.py only join the parts fy_p<k>_a1.py (U1, U2, U4), _a2.py (U3),
                                _b1.py (U5), _b2.py (U6, U7), each with its explain_fy_p<k>_<part>.py)
+    ministry-papers/           original ministry papers as timed exams: mock_ministry.py (entry) · ministry_2026.py (the 50 items
+                               as printed) · explain_ministry.py + explain_ministry_2026_a/b.py · ministry.ts (GENERATED) · fig/
 ```
 
 Nothing content-related lives outside `src/` (only `public/favicon.svg`). `previous-ministry/` PDFs are reference
@@ -47,6 +49,7 @@ npm run dev | npm run lint | npm run build          # lint + build must pass (CI
 python3 -m venv .venv && .venv/bin/pip install sympy "antlr4-python3-runtime==4.11" matplotlib numpy
 .venv/bin/python src/global/question-bank/run.py u3        # one generator (writes u3.ts + fig/ next to u3.py)
 .venv/bin/python src/global/question-bank/run.py mock_s1   # mock papers (mock_s2; mock_fy = the full-year papers)
+.venv/bin/python src/global/question-bank/run.py mock_ministry   # the original ministry papers
 .venv/bin/python src/global/question-bank/run.py all
 ```
 
@@ -67,6 +70,11 @@ change a figure, restore it with `git checkout -- <svg>` so diffs stay clean.
   unit 4. The order follows from each item's lesson, answer and lead, so a published paper keeps it; generator files stay
   lesson by lesson. Saved answers are by printed position: those saved before the mix are carried over once at start-up
   (`carryOverWrittenOrder` in `mockStore.ts`, from `sourceOrder`; new sessions carry `mixed`).
+- The original ministry paper (`ministry-2026`, added 2026-12-25 at the user's request) is a transcription, not a model:
+  wording, item order, option order and items per page stay as the ministry printed them (`build_mock(…, as_printed=True)`: no
+  seeded positions, no lesson mixing). Never "improve" its text or balance its key. Options are written in the printed order
+  a–d with the key in `KEY`; explanations key the wrong options by their printed letters. No official key came with the paper:
+  the answers are ours, computed by the generator. It is a separate set (`ministrySet`), not one of the 40 papers.
 - If a published paper or unit exam must be rewritten anyway (semester-1 papers 6–10 on 2026-10-15; exams of units
   5–7 on 2026-11-02; all ten semester-1 papers on 2026-11-03; full-year papers 11–20 on 2026-12-07; full-year papers 13 and 22 on 2026-12-08, one normal-table item each, at the user's request), add it to `REVISION` in `src/global/lib/mockStore.ts` (papers) or `src/global/lib/storage.ts`
   (unit exams), or bump its number, so saved sessions/results of the old questions are not replayed against the new

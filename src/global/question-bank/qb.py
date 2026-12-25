@@ -536,11 +536,13 @@ def printed_paper(items, key):
     return printed, order
 
 
-def build_mock(meta, exams, fname, seed=2026):
+def build_mock(meta, exams, fname, seed=2026, as_printed=False):
     """Mock papers: options keep a FIXED order (like a printed paper) with the correct answer
     placed so that a/b/c/d are used equally often in every paper. The items are printed in a seeded
     mixed order inside each unit (printed_paper); `sourceOrder` keeps each printed item's written index,
-    which carries over a session saved before the papers were mixed (2026-12-04)."""
+    which carries over a session saved before the papers were mixed (2026-12-04).
+    as_printed: an original ministry paper (full-year/ministry-papers), whose items and options stay exactly in the
+    ministry's order; each question then carries `place`, the printed position of its correct option."""
     stats = {'checked': 0, 'manual': 0}
     ids, out = set(), []
     rnd = random.Random(seed)
@@ -554,6 +556,8 @@ def build_mock(meta, exams, fname, seed=2026):
             if targets[i] == targets[i - 1] == targets[i - 2]:
                 j = next(j for j in range(len(targets)) if targets[j] != targets[i] and j not in (i - 1, i - 2))
                 targets[i], targets[j] = targets[j], targets[i]
+        if as_printed:
+            targets = [q.place for q in qs]
         items = []
         for q, tgt in zip(qs, targets):
             assert q.id not in ids, q.id
@@ -580,7 +584,7 @@ def build_mock(meta, exams, fname, seed=2026):
                 d_['group'] = q.group
             items.append(d_)
         counts = [sum(1 for it in items if it['answer'] == k_) for k_ in range(4)]
-        items, written = printed_paper(items, ex['id'])
+        items, written = (items, list(range(len(items)))) if as_printed else printed_paper(items, ex['id'])
         out.append(dict(ex, questions=items, answerSpread=counts, sourceOrder=written))
     body = json.dumps(dict(meta, exams=out), ensure_ascii=False, indent=2)
     ts = ts_header('MockSet') + f"const mocks: MockSet = {body};\n\nexport default mocks;\n"

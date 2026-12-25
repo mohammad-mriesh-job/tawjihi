@@ -18,9 +18,9 @@ import DescriptionOutlinedIcon from '@mui/icons-material/DescriptionOutlined';
 import WorkspacePremiumOutlinedIcon from '@mui/icons-material/WorkspacePremiumOutlined';
 import type { ReactNode } from 'react';
 import { mocks, units } from '../data';
-import { fullYearSet, mockSets, setInfo } from '../data/mocks';
+import { fullYearSet, ministrySet, mockSets, setInfo } from '../data/mocks';
 import { mockAttempts } from '../lib/mockStore';
-import type { MockSet, Unit } from '../data/types';
+import type { MockPaper, MockSet, Unit } from '../data/types';
 import { bestPercent } from '../lib/storage';
 import { formatMinutes } from '../lib/timing';
 
@@ -139,6 +139,32 @@ function MockPaperCards({ set, label }: { set: MockSet; label: string }) {
         );
       })}
     </Grid>
+  );
+}
+
+/** An original ministry paper: one wide card, so that it does not look like another numbered model. */
+function MinistryPaperCard({ paper }: { paper: MockPaper }) {
+  const att = mockAttempts(paper.id);
+  const best = att.length ? Math.max(...att.map((a) => Math.round((a.correct / a.total) * 100))) : null;
+  return (
+    <Card sx={{ display: 'flex', flexDirection: { xs: 'column', sm: 'row' }, alignItems: { sm: 'center' }, borderColor: '#c9c3b2', bgcolor: '#fffef9' }}>
+      <CardContent sx={{ flexGrow: 1 }}>
+        <Typography variant="h6">{paper.title}</Typography>
+        <Typography variant="body2" color="text.secondary" sx={{ my: 1 }}>
+          {paper.official?.session} · {paper.official?.date} · نموذج ({paper.model})
+        </Typography>
+        <Stack direction="row" sx={{ flexWrap: 'wrap', gap: 1 }}>
+          <Chip size="small" icon={<QuizOutlinedIcon />} label={`${paper.questions.length} فقرة`} />
+          <Chip size="small" icon={<TimerOutlinedIcon />} label={formatMinutes(paper.minutes)} />
+          {best !== null && <Chip size="small" color="success" label={`أفضل نتيجة ${best}%`} />}
+        </Stack>
+      </CardContent>
+      <Box sx={{ p: 2, pt: { xs: 0, sm: 2 }, minWidth: { sm: 220 } }}>
+        <Button component={RouterLink} to={`/mock/${paper.id}`} variant="contained" fullWidth>
+          {att.length ? 'إعادة' : 'ابدئي الورقة'}
+        </Button>
+      </Box>
+    </Card>
   );
 }
 
@@ -315,12 +341,25 @@ export default function Home() {
           )}
         </Box>
         <Stack spacing={4} sx={{ p: { xs: 2, md: 3 }, bgcolor: '#fdf4ec' }}>
+          <Box>
+            <SubHeading
+              icon={<WorkspacePremiumOutlinedIcon />}
+              color="#b45309"
+              title="1. ورقة الوزارة الأصلية"
+              hint="ليست محاكاة: الفقرات والبدائل وترتيبها كما جاءت من الوزارة. حُلّيها في جلسة واحدة متواصلة وفي ساعة الامتحان نفسها، ثم راجعي تحليل النتيجة والحلّ المفصّل لكل فقرة."
+            />
+            <Stack spacing={2}>
+              {ministrySet.exams.map((e) => (
+                <MinistryPaperCard key={e.id} paper={e} />
+              ))}
+            </Stack>
+          </Box>
           {fullYearSet.exams.length > 0 && (
             <Box>
               <SubHeading
                 icon={<DescriptionOutlinedIcon />}
                 color="#b45309"
-                title="1. نماذج وزارية كاملة — 50 فقرة في 3 ساعات"
+                title="2. نماذج وزارية كاملة — 50 فقرة في 3 ساعات"
                 hint={`${fullYearSet.exams.length} ${papersWord(fullYearSet.exams.length)} بشكل ورقة الوزارة وتوزيعها على الوحدات السبع (3 · 5 · 10 · 7 · 12 · 8 · 5)، بأسئلة جديدة لا تتكرّر في اختبارات الوحدات ولا في نماذج الفصلين${fullYearSet.exams.length > 30 ? '. النماذج 1–10 تحاكي فقرات ورقة 2026 نفسها، وفي كل مجموعة من عشرة بعدها يأتي كل نموذج بأفكار لم تأتِ في النموذج الذي قبله؛ تبدأ 11–20 بما لم تسأله النماذج العشرة الأولى، وتضيف 21–30 أفكارًا من أسئلة المقال وكتاب 2008 والمنهاج القديم، وتغطّي 31–40 كل فكرة في كتاب 2008 لم تسألها النماذج الثلاثون مع فقرات ورقة 2026 بصور جديدة، فمن تُنهي الأربعين تكون قد تدرّبت على كل فكرة في المنهاج' : fullYearSet.exams.length > 20 ? '. النماذج 1–10 تحاكي فقرات ورقة 2026 نفسها، وفي النماذج 11–20 ثم 21–30 يأتي كل نموذج بأفكار لم تأتِ في النماذج التي قبله من مجموعته، فلا تتكرّر فكرة في نموذجين متتاليين؛ تبدأ 11–20 بما لم تسأله النماذج العشرة الأولى، وتضيف 21–30 أفكارًا من أسئلة المقال وكتاب 2008 والمنهاج القديم، فمن تُنهي الثلاثين تكون قد تدرّبت على كل فكرة يمكن أن تأتي بها الوزارة' : fullYearSet.exams.length > 10 ? '. النماذج 1–10 تحاكي فقرات ورقة 2026 نفسها، والنماذج 11–20 تُكمل باقي أنماط الأوراق الوزارية والأفكار المتوقّعة، فمن تُنهي العشرين تكون قد تدرّبت على كل فكرة يمكن أن تأتي بها الوزارة' : '، تغطّي أفكار الأوراق الوزارية والأفكار المتوقّعة'}: ورقة أسئلة مطبوعة، وتظليل على ورقة القارئ الضوئي، ثم تحليل للنتيجة وحلّ مفصّل لكل فقرة.`}
               />
               <MockPaperCards set={fullYearSet} label={setInfo[fullYearSet.id].semester} />
@@ -330,7 +369,7 @@ export default function Home() {
             <SubHeading
               icon={<QuizOutlinedIcon />}
               color="#b45309"
-              title={fullYearSet.exams.length > 0 ? '2. امتحان شامل عشوائي من بنك الوحدات' : 'امتحان شامل عشوائي من بنك الوحدات'}
+              title="3. امتحان شامل عشوائي من بنك الوحدات"
               hint="50 سؤالًا تُسحب عشوائيًّا من اختبارات الوحدات بتوزيع الامتحان الوزاري نفسه؛ يتغيّر في كل محاولة."
             />
             <RandomExamCard mockKey="mock-full" />

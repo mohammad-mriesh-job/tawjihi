@@ -47,7 +47,11 @@ const ORDINAL = ['الأولى', 'الثانية', 'الثالثة', 'الراب
 const ANNOUNCE_AT = [30, 15, 5]; // minutes left
 
 /** items grouped into printed pages (a shared stem stays on the same page as both of its items) */
-function paginate(qs: MockQuestion[]): number[][] {
+function paginate({ questions: qs, itemsPerPage }: MockPaper): number[][] {
+  if (itemsPerPage) {
+    let next = 0;
+    return itemsPerPage.map((n) => Array.from({ length: n }, () => next++));
+  }
   const weight = (q: MockQuestion) => (q.figure ? 2.4 : 1) + (q.lead ? 0.3 : 0) + (q.options.some((o) => o.length > 60) ? 0.4 : 0);
   const blocks: number[][] = [];
   for (let i = 0; i < qs.length; i++) {
@@ -99,10 +103,12 @@ function Cover({ paper, pages, onStart, onShowResult, hasResult }: {
       </Button>
       <Paper variant="outlined" sx={{ p: { xs: 2, sm: 4 }, borderWidth: 2, borderColor: '#333', borderRadius: 1, bgcolor: '#fffef9' }}>
         <Typography align="center" sx={{ fontWeight: 800, mb: 0.5 }}>
-          امتحان تجريبي — محاكاة لامتحان شهادة الدراسة الثانوية العامة
+          {paper.official ? `${paper.official.session} — الورقة الأصلية` : 'امتحان تجريبي — محاكاة لامتحان شهادة الدراسة الثانوية العامة'}
         </Typography>
         <Typography align="center" variant="body2" color="text.secondary" sx={{ mb: 2 }}>
-          (للتدريب فقط — ليس صادرًا عن وزارة التربية والتعليم)
+          {paper.official
+            ? `(${paper.official.date} · الفقرات والبدائل وترتيبها كما في ورقة الوزارة، منقولة هنا للتدريب؛ الإجابات والحلول من إعداد الموقع)`
+            : '(للتدريب فقط — ليس صادرًا عن وزارة التربية والتعليم)'}
         </Typography>
         <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr 1fr' }, gap: 1, border: 1, borderColor: '#333', p: 1.5, mb: 2, fontSize: 15 }}>
           <div><b>المبحث:</b> الرياضيات (المستوى المتقدم)</div>
@@ -123,6 +129,7 @@ function Cover({ paper, pages, onStart, onShowResult, hasResult }: {
           <Box component="ul" sx={{ m: 0, pr: 2.5, lineHeight: 2 }}>
             <li>جهّزي ورقة مسودّة وقلمًا وآلة حاسبة غير مبرمجة، وأغلقي الهاتف والكتاب.</li>
             <li>خصّصي {duration} متواصلة دون مقاطعة، كما في الامتحان الحقيقي.</li>
+            {paper.official && <li>ابدئي في ساعة امتحانك نفسها: هذه أقرب تجربة إلى يوم الامتحان.</li>}
             <li>الإجابة تكون بالتظليل على ورقة القارئ الضوئي فقط (البدائل في ورقة الأسئلة للقراءة).</li>
             <li>سيُنبّهك «المراقب» عندما يبقى 30 و 15 و 5 دقائق، ويُسلَّم الامتحان تلقائيًّا عند انتهاء الوقت.</li>
             <li>ابدئي بالأسئلة السهلة ولا تتوقّفي طويلًا عند سؤال واحد: المعدّل المناسب {paceText} لكل فقرة.</li>
@@ -370,10 +377,20 @@ function Running({ paper, pages, session, onChange, onFinish }: {
   return (
     <Box sx={{ minHeight: '100vh', bgcolor: '#e9e7e1' }}>
       <AppBar position="sticky" color="inherit" elevation={1}>
-        <Toolbar sx={{ gap: 1.5 }}>
-          <Box sx={{ flexGrow: 1, minWidth: 0 }}>
+        {/* on a phone the title takes its own line above the timer and the buttons */}
+        <Toolbar sx={{ columnGap: 1.5, rowGap: 0.5, flexWrap: { xs: 'wrap', sm: 'nowrap' }, justifyContent: 'space-between', py: { xs: 1, sm: 0 } }}>
+          <Box
+            sx={{
+              flexGrow: 1,
+              minWidth: 0,
+              flexBasis: { xs: '100%', sm: 0 },
+              display: { xs: 'flex', sm: 'block' },
+              alignItems: 'baseline',
+              justifyContent: 'space-between',
+            }}
+          >
             <Typography variant="subtitle1" noWrap sx={{ fontWeight: 800 }}>
-              {wide ? `امتحان تجريبي — نموذج (${paper.model})` : `نموذج (${paper.model})`}
+              {paper.official ? paper.title : wide ? `امتحان تجريبي — نموذج (${paper.model})` : `نموذج (${paper.model})`}
             </Typography>
             <Typography variant="caption" color="text.secondary">
               ظلّلتِ {answered} من {paper.questions.length}
@@ -503,7 +520,7 @@ function Results({ paper, pages, result, onRetry }: { paper: MockPaper; pages: n
       </Button>
       <Paper variant="outlined" sx={{ p: { xs: 2.5, sm: 4 }, mb: 3, textAlign: 'center' }}>
         <Typography variant="overline" color="text.secondary">
-          نتيجة الامتحان التجريبي — نموذج ({paper.model})
+          {paper.official ? `نتيجة ${paper.title}` : `نتيجة الامتحان التجريبي — نموذج (${paper.model})`}
         </Typography>
         <Typography variant="h2" sx={{ fontWeight: 800, color: pct >= 50 ? 'success.main' : 'error.main' }}>
           {pct}%
@@ -528,7 +545,7 @@ function Results({ paper, pages, result, onRetry }: { paper: MockPaper; pages: n
         </Alert>
         <Stack direction="row" spacing={1.5} sx={{ justifyContent: 'center', mt: 2 }}>
           <Button variant="contained" onClick={onRetry}>
-            إعادة النموذج
+            {paper.official ? 'إعادة الورقة' : 'إعادة النموذج'}
           </Button>
           <Button variant="outlined" component={RouterLink} to="/">
             نموذج آخر
@@ -653,7 +670,7 @@ type Phase = 'cover' | 'running' | 'review';
 export default function MockPage() {
   const { paperId = '' } = useParams();
   const paper = useMemo(() => getPaper(paperId), [paperId]);
-  const pages = useMemo(() => (paper ? paginate(paper.questions) : []), [paper]);
+  const pages = useMemo(() => (paper ? paginate(paper) : []), [paper]);
   const [session, setSession] = useState<MockSession | null>(() => raw.get<MockSession>(key.session(paperId)));
   const [result, setResult] = useState<MockResult | null>(() => raw.get<MockResult>(key.result(paperId)));
   const [phase, setPhase] = useState<Phase>(() => (raw.get(key.session(paperId)) ? 'running' : 'cover'));

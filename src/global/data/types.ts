@@ -74,6 +74,10 @@ export interface MockPaper {
   answerSpread: number[];
   /** for each printed item, its index in the generator files (lesson by lesson), the order printed until 2026-12-04 */
   sourceOrder: number[];
+  /** number of items on each printed page, when the paper fixes its pages (the original ministry papers) */
+  itemsPerPage?: number[];
+  /** an original ministry paper, not a simulation: the exam it was set in and its date */
+  official?: { session: string; date: string };
 }
 
 export interface MockSet {
@@ -90,6 +94,8 @@ export interface FullYear {
   /** e.g. 'الوحدات من 1 إلى 7' */
   unitsLabel: string;
   mocks: MockSet;
+  /** the original ministry papers (ministry-papers/) */
+  ministry: MockSet;
 }
 
 /** One folder under src/semesters (semester-N/index.ts). */
