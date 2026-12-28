@@ -16,10 +16,12 @@ import AssignmentTurnedInOutlinedIcon from '@mui/icons-material/AssignmentTurned
 import MenuBookOutlinedIcon from '@mui/icons-material/MenuBookOutlined';
 import DescriptionOutlinedIcon from '@mui/icons-material/DescriptionOutlined';
 import WorkspacePremiumOutlinedIcon from '@mui/icons-material/WorkspacePremiumOutlined';
+import MapOutlinedIcon from '@mui/icons-material/MapOutlined';
 import type { ReactNode } from 'react';
 import { mocks, units } from '../data';
 import { fullYearSet, ministrySet, mockSets, setInfo } from '../data/mocks';
 import { mockAttempts } from '../lib/mockStore';
+import { allCards, loadMarks, tally } from '../lib/mapStore';
 import type { MockPaper, MockSet, Unit } from '../data/types';
 import { bestPercent } from '../lib/storage';
 import { formatMinutes } from '../lib/timing';
@@ -196,6 +198,38 @@ function RandomExamCard({ mockKey }: { mockKey: string }) {
   );
 }
 
+/** Entry of the recall map: the last days before the exam, after the papers. */
+function RecallMapCard() {
+  const t = tally(allCards, loadMarks());
+  const started = t.left < t.total;
+  return (
+    <Card sx={{ display: 'flex', flexDirection: { xs: 'column', sm: 'row' }, alignItems: { sm: 'center' }, borderColor: 'primary.main' }}>
+      <CardContent sx={{ flexGrow: 1 }}>
+        <Stack direction="row" spacing={1} sx={{ alignItems: 'center', color: 'primary.main' }}>
+          <MapOutlinedIcon />
+          <Typography variant="h6" sx={{ color: 'text.primary' }}>
+            خريطة المراجعة الأخيرة
+          </Typography>
+        </Stack>
+        <Typography variant="body2" color="text.secondary" sx={{ my: 1 }}>
+          للأيام الأخيرة قبل الامتحان: القوانين، والأفكار الوزارية، والأخطاء المتكررة، وإدارة وقت الامتحان. تذكّري الجواب
+          أولًا، ثم اكشفيه.
+        </Typography>
+        <Stack direction="row" sx={{ flexWrap: 'wrap', gap: 1 }}>
+          <Chip size="small" label={`${t.total} بطاقة`} />
+          {started && <Chip size="small" color="success" label={`تعرفين ${t.known}`} />}
+          {started && t.forgotten > 0 && <Chip size="small" color="warning" label={`نسيتِ ${t.forgotten}`} />}
+        </Stack>
+      </CardContent>
+      <Box sx={{ p: 2, pt: { xs: 0, sm: 2 }, minWidth: { sm: 220 } }}>
+        <Button component={RouterLink} to="/map" variant="contained" fullWidth>
+          {started ? 'أكملي المراجعة' : 'افتحي الخريطة'}
+        </Button>
+      </Box>
+    </Card>
+  );
+}
+
 function SemesterSection({ sem }: { sem: (typeof SEMESTERS)[number] }) {
   const semUnits = units.filter((u) => u.semester === sem.n);
   const set = mockSets.find((x) => x.id === `s${sem.n}`);
@@ -307,6 +341,8 @@ export default function Home() {
           ))}
         </Stack>
       </Paper>
+
+      <RecallMapCard />
 
       {SEMESTERS.map((sem) => (
         <SemesterSection key={sem.n} sem={sem} />

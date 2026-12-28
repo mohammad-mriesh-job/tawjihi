@@ -89,6 +89,31 @@ export interface MockSet {
   exams: MockPaper[];
 }
 
+/** One card of the recall map (full-year/recall-map): the student recalls `back` from `front`, then marks herself. */
+export interface RecallCard {
+  /** key of her mark in localStorage: never rename or reuse a published id */
+  id: string;
+  /** 1–7; 0 for the frequent slips, which belong to no single unit */
+  unit: number;
+  front: string;
+  back: string;
+  note?: string;
+  /** a short worked example */
+  ex?: string;
+  /** where the idea was asked (ministry papers, our papers) */
+  ref?: string;
+}
+
+export interface RecallMap {
+  laws: RecallCard[];
+  /** "when you see this, start with that" */
+  ideas: RecallCard[];
+  /** the slips the ministry builds its wrong options from */
+  mistakes: RecallCard[];
+  /** exam management: read, not marked; `clock` = the section that divides the 180 minutes */
+  exam: { title: string; clock?: boolean; items: { label?: string; text: string }[] }[];
+}
+
 /** src/semesters/full-year: mock papers that cover both semesters in one paper. */
 export interface FullYear {
   /** e.g. 'الفصلان الأول والثاني' */
@@ -98,6 +123,8 @@ export interface FullYear {
   mocks: MockSet;
   /** the original ministry papers (ministry-papers/) */
   ministry: MockSet;
+  /** the recall map of the last days (recall-map/) */
+  recall: RecallMap;
 }
 
 /** One folder under src/semesters (semester-N/index.ts). */

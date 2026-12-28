@@ -64,6 +64,11 @@ npm run dev        # ثم افتح الرابط الذي يظهر (عادة http
 طُبعت (الخميس 2/7/2026، نموذج 1)، بمؤقّت 3 ساعات وورقة قارئ ضوئي وحلّ مفصّل لكل فقرة. الإجابات من حسابنا (لا توجد إجابة نموذجية
 منشورة مع الورقة). المصدر: `src/semesters/full-year/ministry-papers/mock_ministry.py` (الفقرات في `ministry_2026.py`) ← `ministry.ts`.
 
+**خريطة المراجعة الأخيرة** (أُضيفت 2026-12-28، `#/map`): 165 بطاقة استرجاع للأيام الأخيرة قبل الامتحان: 81 قانونًا و 62 فكرة وزارية («إذا رأيتِ…
+ابدئي هكذا») موزّعة على الوحدات السبع، و 22 خطأ متكرّرًا، وقسم لإدارة وقت الامتحان. يظهر السؤال وحده، فتتذكّر الطالبة الجواب ثم تكشفه وتختار «أعرفها» أو
+«نسيتها»، وزر «اعرضي ما نسيته فقط» يجمع ما نسيته. نسخة الطباعة في `#/map/print`. المصدر: `src/semesters/full-year/recall-map/recall_map.py`
+← `map.ts`، والعلامات محفوظة في المتصفح بمعرّف البطاقة، فلا يُغيَّر معرّف بطاقة منشورة ولا يُعاد استعماله.
+
 **ترتيب الفقرات:** في كل النماذج تأتي الوحدات في مواضعها الثابتة كما في الورقة الوزارية، والدروس داخل كل وحدة مخلوطة كما تفعل الوزارة
 (الوحدة 7 بترتيبها، وجدول التوزيع الطبيعي في آخر الورقة). ملفات الأسئلة مكتوبة درسًا درسًا، و `printed_paper` في `qb.py` يطبعها مخلوطة
 بترتيب ثابت لكل نموذج (منذ 2026-12-04)؛ والإجابات المحفوظة قبل ذلك تُنقل مع أسئلتها عند فتح الموقع.
@@ -96,6 +101,7 @@ src/
       index.ts                النماذج الوزارية الكاملة (الفصلان في ورقة واحدة)
       mock-exams/             mock_fy.py · fy_p<k>_a.py · fy_p<k>_b.py (21–44: الأجزاء _a1 _a2 _b1 _b2) · fy_helpers.py · explain_fy_p*.py · fy.ts · fig/ · PAPERS.md · BOOK_GAPS.md
       ministry-papers/        ورقة الوزارة الأصلية: mock_ministry.py · ministry_2026.py · explain_ministry*.py · ministry.ts · fig/
+      recall-map/             خريطة المراجعة: recall_map.py · map_laws_s*.py · map_ideas_s*.py · map_mistakes.py · map_helpers.py · map.ts
 ```
 
 **إضافة وحدة:** أنشئ مجلدًا `unit-N/` داخل الفصل فيه `uN.py` و `explain_uN.py`، شغّل المولّد (انظر أدناه)، ثم أضف
@@ -129,4 +135,4 @@ python3 -m venv .venv && .venv/bin/pip install sympy "antlr4-python3-runtime==4.
 .venv/bin/python src/global/question-bank/run.py all   # كل الوحدات والنماذج
 ```
 
-لا تعدّل ملفات `uN.ts` و `sN.ts` و `fy.ts` و `ministry.ts` يدويًّا — فهي مولّدة (`mock_s1.py` و `mock_s2.py` و `mock_fy.py` تولّد النماذج، و `mock_ministry.py` يولّد ورقة الوزارة).
+لا تعدّل ملفات `uN.ts` و `sN.ts` و `fy.ts` و `ministry.ts` و `map.ts` يدويًّا — فهي مولّدة (`mock_s1.py` و `mock_s2.py` و `mock_fy.py` تولّد النماذج، و `mock_ministry.py` يولّد ورقة الوزارة، و `recall_map.py` يولّد الخريطة).

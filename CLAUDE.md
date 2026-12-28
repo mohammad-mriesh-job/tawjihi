@@ -38,6 +38,9 @@ src/
                                _b1.py (U5), _b2.py (U6, U7), each with its explain_fy_p<k>_<part>.py)
     ministry-papers/           original ministry papers as timed exams: mock_ministry.py (entry) · ministry_2026.py (the 50 items
                                as printed) · explain_ministry.py + explain_ministry_2026_a/b.py · ministry.ts (GENERATED) · fig/
+    recall-map/                the recall map of the last days (page `map`, print page `map/print`): recall_map.py (entry, exam-management text) ·
+                               map_laws_s1/s2.py (81 laws, book page in comments) · map_ideas_s1/s2.py (62 "when you see … start with …") ·
+                               map_mistakes.py (22 slips) · map_helpers.py (checks, typesetting, `refs`) · map.ts (GENERATED)
 ```
 
 Nothing content-related lives outside `src/` (only `public/favicon.svg`). `previous-ministry/` PDFs are reference
@@ -51,6 +54,7 @@ python3 -m venv .venv && .venv/bin/pip install sympy "antlr4-python3-runtime==4.
 .venv/bin/python src/global/question-bank/run.py u3        # one generator (writes u3.ts + fig/ next to u3.py)
 .venv/bin/python src/global/question-bank/run.py mock_s1   # mock papers (mock_s2; mock_fy = the full-year papers)
 .venv/bin/python src/global/question-bank/run.py mock_ministry   # the original ministry papers
+.venv/bin/python src/global/question-bank/run.py recall_map      # the recall map (reads mock-exams/fy.ts for the printed item numbers)
 .venv/bin/python src/global/question-bank/run.py all
 ```
 
@@ -80,6 +84,10 @@ change a figure, restore it with `git checkout -- <svg>` so diffs stay clean.
   5–7 on 2026-11-02; all ten semester-1 papers on 2026-11-03; full-year papers 11–20 on 2026-12-07; full-year papers 13 and 22 on 2026-12-08, one normal-table item each, at the user's request), add it to `REVISION` in `src/global/lib/mockStore.ts` (papers) or `src/global/lib/storage.ts`
   (unit exams), or bump its number, so saved sessions/results of the old questions are not replayed against the new
   ones.
+- Recall-map cards (added 2026-12-28 at the user's request): the card id (`l3-…` law, `i3-…` idea, `m0-…` slip; digit = unit) is the key of the
+  student's mark in localStorage (`map:marks`): never rename, reuse or re-purpose a published id. The map is for active recall: the page shows the
+  prompt alone and she marks a card only after revealing it; keep cards short (about ten per unit and part), only 2008-book content, and every
+  formula checked by `eq` / `dv` / `integ` / `ok` (`concept=True` for a rule in words only).
 - Do not modify published papers when asked to improve "new" ones (the user's explicit rule: e.g. restyle semester-1
   papers 6–10 only, never 1–5).
 - While a student is solving (unit exams, the comprehensive exam, mock papers) never show the question's lesson or
