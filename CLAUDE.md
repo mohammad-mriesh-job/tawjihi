@@ -32,8 +32,9 @@ src/
     index.ts                   the full-year mock set (both semesters in one paper, as the ministry paper since 2026)
     mock-exams/                mock_fy.py (entry) · fy_p<k>_a.py (items 1–25) · fy_p<k>_b.py (items 26–50) · fy_helpers.py ·
                                explain_fy_p<k>_a/b.py · fy.ts (GENERATED) · fig/ · PAPERS.md (item → model, generated) ·
-                               BOOK_GAPS.md (book ideas papers 1–30 do not ask, each with the item of papers 31–40 that asks it)
-                               (papers 21–40: fy_p<k>_a/b.py only join the parts fy_p<k>_a1.py (U1, U2, U4), _a2.py (U3),
+                               BOOK_GAPS.md (book ideas papers 1–30 do not ask, each with the item of papers 31–40 that asks it;
+                               then the second reading: the ideas no question asked before papers 41–44, each with its item)
+                               (papers 21–44: fy_p<k>_a/b.py only join the parts fy_p<k>_a1.py (U1, U2, U4), _a2.py (U3),
                                _b1.py (U5), _b2.py (U6, U7), each with its explain_fy_p<k>_<part>.py)
     ministry-papers/           original ministry papers as timed exams: mock_ministry.py (entry) · ministry_2026.py (the 50 items
                                as printed) · explain_ministry.py + explain_ministry_2026_a/b.py · ministry.ts (GENERATED) · fig/
@@ -74,7 +75,7 @@ change a figure, restore it with `git checkout -- <svg>` so diffs stay clean.
   wording, item order, option order and items per page stay as the ministry printed them (`build_mock(…, as_printed=True)`: no
   seeded positions, no lesson mixing). Never "improve" its text or balance its key. Options are written in the printed order
   a–d with the key in `KEY`; explanations key the wrong options by their printed letters. No official key came with the paper:
-  the answers are ours, computed by the generator. It is a separate set (`ministrySet`), not one of the 40 papers.
+  the answers are ours, computed by the generator. It is a separate set (`ministrySet`), not one of the 44 papers.
 - If a published paper or unit exam must be rewritten anyway (semester-1 papers 6–10 on 2026-10-15; exams of units
   5–7 on 2026-11-02; all ten semester-1 papers on 2026-11-03; full-year papers 11–20 on 2026-12-07; full-year papers 13 and 22 on 2026-12-08, one normal-table item each, at the user's request), add it to `REVISION` in `src/global/lib/mockStore.ts` (papers) or `src/global/lib/storage.ts`
   (unit exams), or bump its number, so saved sessions/results of the old questions are not replayed against the new
@@ -148,7 +149,17 @@ In short:
    the variety rules; together they ask every one of the 208 BOOK_GAPS ideas exactly once (20–21 per paper, the high-priority
    ones 2–3 per paper; the last column of BOOK_GAPS.md names the item), model every 2026 item again in new forms, and fill the
    other slots with the codes papers 21–30 practised least, each in a form different from every earlier use. The normal table
-   is read by the book's rule, the closest entry below the probability (`zclosest` in unit-7 `u7_helpers.py`).
+   is read by the book's rule, the closest entry below the probability (`zclosest` in unit-7 `u7_helpers.py`). Papers 41 and 42 (added
+   2026-12-28, the user's request after the student had finished the forty and found them repetitive: study every ministry paper since 2017,
+   not only 2026, and every idea of the book, and cover what is missing) keep the layout but not the "every 2026 item again" rule: each of
+   their items asks an idea or a combination that no question of the site asked before (3622 questions searched; `# [gap <code>] GAP book |
+   GAP ministry | NEW FORM: <idea>; source …. Site before: <nearest items>`), no idea twice. Papers 43 and 44 (added the same
+   day, the user's request: cover what is still missing) ask the ideas left over and 17 new combinations of two taught skills (N1–N17), so they do NOT have the ministry's
+   distribution: 50 items in 3 hours from units 2–7, 83 of the 100 in units 3 and 5 (written unit by unit; `SCOPE` in `mock_fy.py` puts the content and a note on the cover, field
+   `scope` of `MockPaper`). The second table of BOOK_GAPS.md names the item of every idea. An idea may have been asked in ANOTHER unit: search all
+   lessons of the site, not only the item's own (19 items first written for papers 43–44 repeated a published question that way or in their own
+   unit, and were replaced before publishing). **A new idea is one that changes what the student
+   must do; new numbers, a new function or a new context on an asked idea is a repeat** (the user's complaint about papers 1–40).
 2. **Stay inside the 2008 curriculum.** Lesson ids are in each `uN.py` `meta`. Extrema, monotonicity, concavity,
    optimisation, limits/continuity appear in 2023–2025 papers but are NOT in the 2008 semester-1 units.
 3. **Phrase like the ministry**: `إذا كان: …، فإنّ … هو/هي:` · `أيُّ الآتية …؟` · `حلول المعادلة … في الفترة … هي:`;

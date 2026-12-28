@@ -78,6 +78,8 @@ export interface MockPaper {
   itemsPerPage?: number[];
   /** an original ministry paper, not a simulation: the exam it was set in and its date */
   official?: { session: string; date: string };
+  /** a paper without the ministry's distribution of units: what the cover prints as its content */
+  scope?: { units: string; note: string };
 }
 
 export interface MockSet {

@@ -1109,3 +1109,25 @@ a ray without its vertex, the Cartesian equation of |z − z₀| = r, the inters
 items model every 2026 item again in a new form and take the codes papers 21–30 practised least, each in a form different
 from every earlier use, with the shared z, w stem in ten new forms. No semester-1 idea is asked twice in the ten papers (the
 shared stem aside), and each paper has one unit-3 graph item.
+
+Papers 41–42 (added 2026-12-28, the user's request after the student had finished the forty and found them repetitive: study every
+ministry paper since 2017, not only 2026, and every idea of the book) keep the layout and ask only what no question of the site asked
+before. The semester-1 half (50 items) takes 27 ideas from the book and 22 from the papers, among them the scanned 2017–2020 ones:
+the rule of a cubic from its graph, a remainder from two successive divisions and from a graph, one constant in several numerators;
+«أكتشف الخطأ» in a trigonometric simplification, sin 2x and cos 2x with a constant in one numerator, multiplying an equation by its denominator
+and grouping, sin x mixed with cot (x/2); f(g(x)) given and f′ at a number, f(h(x)) = x with f′ in terms of f, f′ as the outer function,
+y″ = a y′ + b y, the triangle between a tangent and a normal, the normal at a horizontal tangent, tangents from a point outside the curve,
+v as a function of the position, acceleration equal to a multiple of the velocity, dy/dx in x alone, a worker climbing a fixed ladder
+(law of cosines), the ring between two circles; a cubic with no root given, a quartic with one complex root and the area of its roots,
+z in a denominator, the angle and the area in the complex plane by the law of cosines, three conditions in one shaded region.
+
+Papers 43–44 (added 2026-12-28, the user's request: cover what is still missing) ask the ideas papers 41–42 left over and 17 new combinations of
+two taught skills, with no ministry distribution. Semester-1 half: 49 items, 41 of them in unit 3. Unit 2: fractions sin(A − B)/(cos A cos B) that telescope,
+sin 2x opened inside a sum, (1 + tan A)(1 + tan B) from A + B, a cubic in sin x with a root by trial. Unit 3:
+motion read from a graph, a falling body, two bodies with equal greatest heights, the position from a given velocity; dx/dy, a product or quotient used
+backwards or read from a tangent; f″ of a composite, f′ known only by its rule, a root inside a root, a derivative written through y; a line tangent to
+two curves, two curves with perpendicular tangents, a tangent that cuts the curve again; parametric curves (normal at a general point, dy/dx in x and y); implicit
+relations used a second time after differentiating, a relation in x/y only; related rates where the angle, the instant or the constant letter must be found first
+(circular track, sliding arm, a triangle with its vertex on a curve), water from a cone into a cylinder, the angle of the tangent at a moving point, a rectangle of
+constant area. Unit 4: a number that satisfies two conditions, positive integers from p² − q², the area of a sector region, the least distance between two
+circles. The item of every idea is in the second table of `full-year/mock-exams/BOOK_GAPS.md`.

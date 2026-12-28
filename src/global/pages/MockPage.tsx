@@ -114,10 +114,15 @@ function Cover({ paper, pages, onStart, onShowResult, hasResult }: {
           <div><b>المبحث:</b> الرياضيات (المستوى المتقدم)</div>
           <div><b>رقم النموذج:</b> ({paper.model})</div>
           <div><b>مدة الامتحان:</b> <span dir="ltr">{hm}</span></div>
-          <div><b>المحتوى:</b> {info ? `${info.semester} (${info.units})` : '—'}</div>
+          <div><b>المحتوى:</b> {info ? `${info.semester} (${paper.scope?.units ?? info.units})` : '—'}</div>
           <div><b>عدد الفقرات:</b> {paper.questions.length}</div>
           <div><b>عدد الصفحات:</b> {pages}</div>
         </Box>
+        {paper.scope && (
+          <Alert severity="info" sx={{ mb: 2 }}>
+            {paper.scope.note}
+          </Alert>
+        )}
         <Typography sx={{ lineHeight: 2.1, textAlign: 'justify' }}>
           <b style={{ textDecoration: 'underline' }}>ملحوظة مهمة:</b> اختر رمز الإجابة الصحيحة في كل فقرة ممّا يأتي، ثم ظلّل بشكل غامق
           الدائرة التي تشير إلى رمز الإجابة في <b>ورقة القارئ الضوئي</b>، وانتبه عند تظليل إجابتك أنّ رمز الإجابة <b dir="ltr">(a)</b> على

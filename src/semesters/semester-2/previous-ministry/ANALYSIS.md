@@ -615,3 +615,26 @@ other items model every 2026 item again in a new form (the shared vector stem in
 practised least, each in a form different from every earlier use. Second uses only in u7-l2 (nine ideas) and u5-l5 (a6, a9 and
 n22-36, so that seven papers ask an area and a volume, as 2026 #35–36 do), three to seven papers apart; one geometric and one
 binomial item per paper.
+
+Papers 41–42 (added 2026-12-28, the user's request after the student had finished the forty and found them repetitive: study every
+ministry paper since 2017, not only 2026, and every idea of the book) keep the layout and ask only what no question of the site asked
+before. The semester-2 half (50 items) takes its ideas from the two sources alike: a relation between an antiderivative and an integral
+(differentiate twice), two antiderivatives of one function, an integral from an area under the axis or from the areas between two crossing
+curves, integrals with opposite limits over one denominator, an equation in an unknown integral, substitution inside the integral of an unknown
+f, the greatest height of a thrown body, |x| in a substitution, (1 + sin²x)cot³x, a repeated and a quadratic factor integrated to the end, parts
+with dv = (2x + 1)⁻² and parts after a substitution, a region between three curves, the area between a curve and its tangent, dy on both sides of a
+differential equation, two fractions in y put over one denominator; a side from a known diagonal, an unknown ratio fixed by collinearity, a
+point on a sphere, a vertex of an oblique box, two lines given by two points each, paths that meet and bodies that do not, the foot of a
+perpendicular on a line through two points, the volume of a pyramid; the conditions of the geometric setting, E(X) and Var(X) that cannot
+belong to a binomial variable, B(n, p) against B(n, 1 − p), E(X²), the least integer mark, the total number from a count above a value, a
+normal probability used as p of a binomial one.
+
+Papers 43–44 (added 2026-12-28, the user's request: cover what is still missing) ask the ideas papers 41–42 left over and 17 new combinations of
+two taught skills, with no ministry distribution. Semester-2 half: 51 items, 43 of them in unit 5. Special integrals after three double-angle rewrites, a constant integrand in e, an integral as
+aπ + b, the integral of f″, limits given through ln a and ln b, from the acceleration to the position,
+two bodies that meet, a constant found from an antiderivative; substitution with a squared or trigonometric factor left
+over, a root that gives |sin x|, an unknown limit that is an angle, a definite integral that is not allowed; partial fractions after u = sin x or a
+nested root; parts after power reduction or a double angle, two integrals of which one cancels the other, a value of f from two given integrals; the area against |x|, up to the curve's own zero, with an unknown end; differential equations grouped with e⁻ʸ or 1/y, or with the
+double angle twice. Unit 6: a line through two points found first, a distance after an intersection, the angle between lines given by points, a dot-product
+expression with no meaning, the point on the other side of a line, a point that sees a segment at a right angle, the distance between parallel lines. Unit 7: the
+least number of trials for a given probability. The item of every idea is in the second table of `full-year/mock-exams/BOOK_GAPS.md`.
