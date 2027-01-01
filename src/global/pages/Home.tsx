@@ -212,8 +212,8 @@ function RecallMapCard() {
           </Typography>
         </Stack>
         <Typography variant="body2" color="text.secondary" sx={{ my: 1 }}>
-          للأيام الأخيرة قبل الامتحان: القوانين، والأفكار الوزارية، والأخطاء المتكررة، وإدارة وقت الامتحان. تذكّري الجواب
-          أولًا، ثم اكشفيه.
+          للأيام الأخيرة قبل الامتحان: خلاصة كل وحدة في صفحة، والقوانين، والأفكار الوزارية، والأخطاء المتكررة، وإدارة وقت
+          الامتحان. تذكّري الجواب أولًا، ثم اكشفيه.
         </Typography>
         <Stack direction="row" sx={{ flexWrap: 'wrap', gap: 1 }}>
           <Chip size="small" label={`${t.total} بطاقة`} />

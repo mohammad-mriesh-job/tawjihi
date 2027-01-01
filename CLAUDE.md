@@ -40,7 +40,8 @@ src/
                                as printed) · explain_ministry.py + explain_ministry_2026_a/b.py · ministry.ts (GENERATED) · fig/
     recall-map/                the recall map of the last days (page `map`, print page `map/print`): recall_map.py (entry, exam-management text) ·
                                map_laws_s1/s2.py (81 laws, book page in comments) · map_ideas_s1/s2.py (62 "when you see … start with …") ·
-                               map_mistakes.py (22 slips) · map_helpers.py (checks, typesetting, `refs`) · map.ts (GENERATED)
+                               map_more_s1/s2.py (second edition, 2027-01-01: 19 laws and 59 ideas, marked `new`) · map_sheets.py (one summary per
+                               unit, lesson by lesson, each card under its lesson) · map_mistakes.py (22 slips) · map_helpers.py (checks, typesetting, `refs`) · map.ts (GENERATED)
 ```
 
 Nothing content-related lives outside `src/` (only `public/favicon.svg`). `previous-ministry/` PDFs are reference
@@ -87,7 +88,8 @@ change a figure, restore it with `git checkout -- <svg>` so diffs stay clean.
 - Recall-map cards (added 2026-12-28 at the user's request): the card id (`l3-…` law, `i3-…` idea, `m0-…` slip; digit = unit) is the key of the
   student's mark in localStorage (`map:marks`): never rename, reuse or re-purpose a published id. The map is for active recall: the page shows the
   prompt alone and she marks a card only after revealing it; keep cards short (about ten per unit and part), only 2008-book content, and every
-  formula checked by `eq` / `dv` / `integ` / `ok` (`concept=True` for a rule in words only).
+  formula checked by `eq` / `dv` / `integ` / `ok` (`concept=True` for a rule in words only). New cards go after the published ones of their part
+  (`map_more_*`, `NEW[0] = True`) and into exactly one lesson of `map_sheets.py` (`check_sheets` asserts it); each unit summary must print on one A4 page.
 - Do not modify published papers when asked to improve "new" ones (the user's explicit rule: e.g. restyle semester-1
   papers 6–10 only, never 1–5).
 - While a student is solving (unit exams, the comprehensive exam, mock papers) never show the question's lesson or

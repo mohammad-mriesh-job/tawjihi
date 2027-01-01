@@ -2,6 +2,1111 @@
 import type { RecallMap } from '../../../global/data/types';
 
 const map: RecallMap = {
+  "sheets": [
+    {
+      "unit": 1,
+      "key": "أول سؤال: هل المطلوب **باقٍ أو عامل** (عوّضي الصفر)، أم **تجزئة كسر** (قارني الدرجتين ثم حلّلي المقام)؟",
+      "lessons": [
+        {
+          "id": "u1-l1",
+          "rows": [
+            {
+              "label": "علاقة القسمة",
+              "text": "$P(x)=D(x)\\,q(x)+r(x)$ ، ودرجة الباقي أقل من درجة المقسوم عليه، ودرجة الناتج فرق الدرجتين."
+            },
+            {
+              "label": "الباقي على $(x-c)$ وعلى $(ax-b)$",
+              "text": "$P(c)$ ، و $P\\left(\\frac{b}{a}\\right)$. على $(x+2)$ نعوّض $-2$"
+            },
+            {
+              "label": "$(ax-b)$ عامل",
+              "text": "$P\\left(\\frac{b}{a}\\right)=0$ ، وهذه معادلة تعطي الثابت المجهول."
+            },
+            {
+              "label": "المقسوم عليه تربيعي",
+              "text": "الباقي $ax+b$ ، وصفرا المقسوم عليه يعطيان معادلتين."
+            },
+            {
+              "label": "الأصفار النسبية المحتملة",
+              "text": "$\\frac{p}{q}$ : $p$ من عوامل الحدّ الثابت، و $q$ من عوامل المعامل الرئيس. إذا كان الحدّ الثابت صفرًا فأخرجي $x$ أولًا."
+            },
+            {
+              "label": "معادلة وأحد جذورها معلوم",
+              "text": "الحدود كلها في طرف واحد، ثم قسمة على عامل الجذر، ثم حلّ التربيعي بالتحليل أو بالقانون العام."
+            },
+            {
+              "label": "من الرسم",
+              "text": "يقطع المحور $x$ : عامل بسيط. يمسّه: عامل مربّع. والمعامل من نقطة مثل $f(0)$"
+            },
+            {
+              "label": "التحليل",
+              "text": "$a^{2}-b^{2}=(a-b)(a+b)$ • $a^{3}-b^{3}=(a-b)(a^{2}+ab+b^{2})$ • $a^{3}+b^{3}=(a+b)(a^{2}-ab+b^{2})$"
+            }
+          ],
+          "cards": [
+            "l1-remainder",
+            "l1-factor",
+            "l1-rational-zeros",
+            "l1-division",
+            "l1-factoring",
+            "l1-quadratic",
+            "i1-known-root",
+            "i1-two-remainders",
+            "i1-unknowns",
+            "i1-graph",
+            "i1-high-power",
+            "i1-volume"
+          ]
+        },
+        {
+          "id": "u1-l2",
+          "rows": [
+            {
+              "label": "قبل التجزئة",
+              "text": "درجة البسط أكبر من درجة المقام أو تساويها: قسمة أولًا. ثم حلّلي المقام تحليلًا كاملًا."
+            },
+            {
+              "label": "عوامل خطية مختلفة",
+              "text": "$\\frac{A}{ax+b}+\\frac{B}{cx+d}$"
+            },
+            {
+              "label": "عامل خطي مكرّر",
+              "text": "$\\frac{A}{x-a}+\\frac{B}{(x-a)^{2}}$ ، وكذلك لكل قوة حتى الأعلى."
+            },
+            {
+              "label": "عامل تربيعي لا يُحلَّل",
+              "text": "بسطه خطي: $\\frac{Bx+C}{x^{2}+c}$"
+            },
+            {
+              "label": "إيجاد الثوابت",
+              "text": "اضربي في المقام كله، ثم عوّضي أصفار العوامل، وما بقي فمن مقارنة المعاملات أو من تعويض عدد آخر."
+            },
+            {
+              "label": "تأكّدي",
+              "text": "عدد الثوابت يساوي درجة المقام."
+            }
+          ],
+          "cards": [
+            "l1-pf-linear",
+            "l1-pf-repeated",
+            "l1-pf-quadratic",
+            "l1-pf-improper",
+            "l1-pf-mixed",
+            "i1-one-constant"
+          ]
+        }
+      ]
+    },
+    {
+      "unit": 2,
+      "key": "أول سؤال: **تبسيط** (حوّلي إلى الجيب وجيب التمام)، أم **قيمة** (الربع أولًا ثم المتطابقة)، أم **معادلة** (وحّدي الزاوية ثم النسبة)؟",
+      "lessons": [
+        {
+          "id": "u2-l1",
+          "rows": [
+            {
+              "label": "النسبية والمقلوب",
+              "text": "$\\tan\\theta=\\frac{\\sin\\theta}{\\cos\\theta}$ • $\\cot\\theta=\\frac{\\cos\\theta}{\\sin\\theta}$ • $\\sec\\theta=\\frac{1}{\\cos\\theta}$ • $\\csc\\theta=\\frac{1}{\\sin\\theta}$"
+            },
+            {
+              "label": "فيثاغورس",
+              "text": "$\\sin^{2}\\theta+\\cos^{2}\\theta=1$ • $1+\\tan^{2}\\theta=\\sec^{2}\\theta$ • $1+\\cot^{2}\\theta=\\csc^{2}\\theta$"
+            },
+            {
+              "label": "المتتامتان والسالبة",
+              "text": "$\\sin\\!\\left(\\frac{\\pi}{2}-\\theta\\right)=\\cos\\theta$ • $\\sin(-\\theta)=-\\sin\\theta$ • $\\cos(-\\theta)=\\cos\\theta$ • $\\tan(-\\theta)=-\\tan\\theta$"
+            },
+            {
+              "label": "الموجب في كل ربع",
+              "text": "الأول: الكل. الثاني: $\\sin$. الثالث: $\\tan$. الرابع: $\\cos$. ومقلوب كل نسبة معها."
+            },
+            {
+              "label": "المجموع والفرق",
+              "text": "$\\sin(a\\pm b)=\\sin a\\cos b\\pm\\cos a\\sin b$ • $\\cos(a\\pm b)=\\cos a\\cos b\\mp\\sin a\\sin b$"
+            },
+            {
+              "label": "ظل المجموع",
+              "text": "$\\tan(a+b)=\\frac{\\tan a+\\tan b}{1-\\tan a\\tan b}$ ، ومنها $\\tan\\!\\left(\\frac{\\pi}{4}+x\\right)=\\frac{1+\\tan x}{1-\\tan x}$"
+            },
+            {
+              "label": "قيمة دقيقة",
+              "text": "$75^{\\circ}=45^{\\circ}+30^{\\circ}$ • $15^{\\circ}=45^{\\circ}-30^{\\circ}$ • $105^{\\circ}=60^{\\circ}+45^{\\circ}$ ، ثم قانون المجموع."
+            },
+            {
+              "label": "أبسط صورة",
+              "text": "كل شيء إلى $\\sin$ و $\\cos$ ، ثم توحيد المقامات، ثم فيثاغورس أو عامل مشترك. ومقام مثل $1-\\sin x$ : اضربي في المرافق."
+            },
+            {
+              "label": "الراديان والقطاع",
+              "text": "$180^{\\circ}=\\pi$ ، طول القوس $s=r\\theta$ ، ومساحة القطاع $\\frac{1}{2}r^{2}\\theta$ ، والزاوية بالراديان."
+            }
+          ],
+          "cards": [
+            "l2-reciprocal",
+            "l2-pythagoras",
+            "l2-cofunction",
+            "l2-negative",
+            "l2-quadrants",
+            "l2-sum",
+            "l2-tan-sum",
+            "l2-special",
+            "l2-reference",
+            "l2-point",
+            "i2-simplify",
+            "i2-conjugate",
+            "i2-exact",
+            "i2-two-angles"
+          ]
+        },
+        {
+          "id": "u2-l2",
+          "rows": [
+            {
+              "label": "ضعف الزاوية",
+              "text": "$\\sin 2\\theta=2\\sin\\theta\\cos\\theta$ • $\\cos 2\\theta=\\cos^{2}\\theta-\\sin^{2}\\theta=2\\cos^{2}\\theta-1=1-2\\sin^{2}\\theta$ • $\\tan 2\\theta=\\frac{2\\tan\\theta}{1-\\tan^{2}\\theta}$"
+            },
+            {
+              "label": "تقليص القوة",
+              "text": "$\\sin^{2}\\theta=\\frac{1-\\cos 2\\theta}{2}$ • $\\cos^{2}\\theta=\\frac{1+\\cos 2\\theta}{2}$"
+            },
+            {
+              "label": "نصف الزاوية",
+              "text": "$\\sin\\frac{\\theta}{2}=\\pm\\sqrt{\\frac{1-\\cos\\theta}{2}}$ • $\\cos\\frac{\\theta}{2}=\\pm\\sqrt{\\frac{1+\\cos\\theta}{2}}$ ، والإشارة من ربع $\\frac{\\theta}{2}$"
+            },
+            {
+              "label": "ضرب إلى مجموع",
+              "text": "$\\sin a\\cos b=\\frac{1}{2}(\\sin(a-b)+\\sin(a+b))$ • $\\cos a\\cos b=\\frac{1}{2}(\\cos(a-b)+\\cos(a+b))$ • $\\sin a\\sin b=\\frac{1}{2}(\\cos(a-b)-\\cos(a+b))$"
+            },
+            {
+              "label": "مجموع إلى ضرب",
+              "text": "$\\sin a+\\sin b=2\\sin\\!\\left(\\frac{a+b}{2}\\right)\\cos\\!\\left(\\frac{a-b}{2}\\right)$ • $\\cos a+\\cos b=2\\cos\\!\\left(\\frac{a+b}{2}\\right)\\cos\\!\\left(\\frac{a-b}{2}\\right)$ • $\\cos a-\\cos b=-2\\sin\\!\\left(\\frac{a+b}{2}\\right)\\sin\\!\\left(\\frac{a-b}{2}\\right)$"
+            },
+            {
+              "label": "$\\sin x\\pm\\cos x=k$",
+              "text": "ربّعي: $1\\pm\\sin 2x=k^{2}$"
+            },
+            {
+              "label": "نسبة وربع معلومان",
+              "text": "أوجدي $\\sin\\theta$ و $\\cos\\theta$ بإشارة الربع، ثم عوّضي."
+            }
+          ],
+          "cards": [
+            "l2-double",
+            "l2-power",
+            "l2-half",
+            "l2-product",
+            "l2-to-product",
+            "i2-quadrant",
+            "i2-square",
+            "i2-sum-product",
+            "i2-backwards"
+          ]
+        },
+        {
+          "id": "u2-l3",
+          "rows": [
+            {
+              "label": "الحل الآخر في الدورة",
+              "text": "$\\sin$ : $\\pi-\\alpha$. $\\cos$ : $2\\pi-\\alpha$. $\\tan$ : لا يوجد آخر، والدورة $\\pi$"
+            },
+            {
+              "label": "الحل العام",
+              "text": "أضيفي $2k\\pi$ للجيب وجيب التمام، و $k\\pi$ للظل."
+            },
+            {
+              "label": "الزاوية $kx$",
+              "text": "وسّعي الفترة $k$ مرة، واكتبي كل قيم $kx$ ، ثم اقسمي في آخر خطوة."
+            },
+            {
+              "label": "نسبتان أو زاويتان",
+              "text": "زاوية واحدة، ثم نسبة واحدة، ثم تحليل. ارفضي كل قيمة للجيب أو جيب التمام خارج $[-1,1]$"
+            },
+            {
+              "label": "عامل مشترك",
+              "text": "أخرجيه ولا تقسمي عليه."
+            },
+            {
+              "label": "مقلوب نسبة",
+              "text": "$\\sec x=k$ تعني $\\cos x=\\frac{1}{k}$ ، و $\\csc x=k$ تعني $\\sin x=\\frac{1}{k}$"
+            },
+            {
+              "label": "بعد التربيع",
+              "text": "تحقّقي من كل حلّ في المعادلة الأصلية."
+            },
+            {
+              "label": "قيمة ليست لزاوية خاصة",
+              "text": "$\\sin^{-1}$ أو $\\cos^{-1}$ أو $\\tan^{-1}$ ، ثم الحل الآخر كالمعتاد."
+            }
+          ],
+          "cards": [
+            "l2-equations",
+            "i2-mixed",
+            "i2-multiple",
+            "i2-common",
+            "i2-squared-equation",
+            "i2-general"
+          ]
+        }
+      ]
+    },
+    {
+      "unit": 3,
+      "key": "أول سؤال: **ما نوع القاعدة؟** ضرب، قسمة، سلسلة، ضمني، وسيطي. بسّطي قبل الاشتقاق كلما أمكن. وفي المعدلات المرتبطة: اكتبي العلاقة أولًا.",
+      "lessons": [
+        {
+          "id": "u3-l1",
+          "rows": [
+            {
+              "label": "القواعد",
+              "text": "$(x^{n})^{\\prime}=n x^{n-1}$ • $(e^{x})^{\\prime}=e^{x}$ • $(a^{x})^{\\prime}=a^{x}\\ln a$ • $(\\ln x)^{\\prime}=\\frac{1}{x}$ • $(\\log_{a}x)^{\\prime}=\\frac{1}{x\\ln a}$ • $(\\sin x)^{\\prime}=\\cos x$ • $(\\cos x)^{\\prime}=-\\sin x$"
+            },
+            {
+              "label": "تبسيط أولًا",
+              "text": "الجذر أسّ: $\\sqrt[3]{x^{2}}=x^{\\frac{2}{3}}$. واللوغاريتم: $\\ln\\frac{xy}{z}=\\ln x+\\ln y-\\ln z$ ، و $\\ln x^{p}=p\\ln x$"
+            },
+            {
+              "label": "المماس",
+              "text": "$y-f(a)=f^{\\prime}(a)(x-a)$. يوازي مستقيمًا: الميلان متساويان. أفقي: $f^{\\prime}(a)=0$"
+            },
+            {
+              "label": "العمودي على المماس",
+              "text": "ميله $-\\frac{1}{f^{\\prime}(a)}$ ، وإذا كان المماس أفقيًّا فمعادلة العمودي $x=a$"
+            },
+            {
+              "label": "الحركة",
+              "text": "$v=s^{\\prime}$ • $a=v^{\\prime}$. السكون $v=0$. القياسية $|v|$. العودة إلى البداية $s(t)=s(0)$. الأرض $s=0$ ، والسرعة عندها سالبة."
+            },
+            {
+              "label": "الاتجاه",
+              "text": "موجب حيث $v>0$ ، وسالب حيث $v<0$. يتغيّر الاتجاه إذا تغيّرت إشارة $v$"
+            }
+          ],
+          "cards": [
+            "l3-exp-log",
+            "l3-log-laws",
+            "l3-tangent",
+            "l3-motion",
+            "l3-power",
+            "l3-log-basics",
+            "i3-log",
+            "i3-parallel",
+            "i3-outside",
+            "i3-horizontal",
+            "i3-rest",
+            "i3-constant",
+            "i3-return",
+            "i3-ground",
+            "i3-intercept"
+          ]
+        },
+        {
+          "id": "u3-l2",
+          "rows": [
+            {
+              "label": "ضرب وقسمة",
+              "text": "$(fg)^{\\prime}=fg^{\\prime}+gf^{\\prime}$ • $\\left(\\frac{f}{g}\\right)^{\\prime}=\\frac{gf^{\\prime}-fg^{\\prime}}{g^{2}}$ • $\\left(\\frac{1}{f}\\right)^{\\prime}=\\frac{-f^{\\prime}}{f^{2}}$"
+            },
+            {
+              "label": "بقية النسب",
+              "text": "$(\\tan x)^{\\prime}=\\sec^{2}x$ • $(\\cot x)^{\\prime}=-\\csc^{2}x$ • $(\\sec x)^{\\prime}=\\sec x\\tan x$ • $(\\csc x)^{\\prime}=-\\csc x\\cot x$"
+            },
+            {
+              "label": "العليا",
+              "text": "مشتقات $\\sin x$ دورة من أربع. والمشتقة ذات الرتبة $n$ للاقتران $e^{kx}$ هي $k^{n}e^{kx}$"
+            },
+            {
+              "label": "من الرسم",
+              "text": "القاعدة بالرموز أولًا، ثم القيمة من ارتفاع المنحنى والمشتقة من ميل القطعة."
+            },
+            {
+              "label": "مسألة من الحياة",
+              "text": "المعدّل هو المشتقة عند اللحظة: إشارته، ثم وحدته (وحدة الكمية لكل وحدة زمن)."
+            }
+          ],
+          "cards": [
+            "l3-trig",
+            "l3-product",
+            "l3-higher",
+            "i3-graphs",
+            "i3-combination",
+            "i3-context"
+          ]
+        },
+        {
+          "id": "u3-l3",
+          "rows": [
+            {
+              "label": "قاعدة السلسلة",
+              "text": "$(f(g(x)))^{\\prime}=f^{\\prime}(g(x))\\cdot g^{\\prime}(x)$"
+            },
+            {
+              "label": "كل قاعدة مع $u$ بدل $x$",
+              "text": "$(e^{u})^{\\prime}=u^{\\prime}e^{u}$ • $(a^{u})^{\\prime}=u^{\\prime}a^{u}\\ln a$ • $(\\ln u)^{\\prime}=\\frac{u^{\\prime}}{u}$ • $(\\log_{a}u)^{\\prime}=\\frac{u^{\\prime}}{u\\ln a}$ • $(\\sin u)^{\\prime}=u^{\\prime}\\cos u$ • $(\\sqrt{u})^{\\prime}=\\frac{u^{\\prime}}{2\\sqrt{u}}$"
+            },
+            {
+              "label": "قوة مثل $\\cos^{3}5x$",
+              "text": "ثلاث طبقات: $3\\cos^{2}5x\\cdot(-\\sin 5x)\\cdot 5$"
+            },
+            {
+              "label": "الوسيطية",
+              "text": "$\\frac{dy}{dx}=\\frac{dy/dt}{dx/dt}$ ، والثانية: مشتقة $\\frac{dy}{dx}$ بالنسبة إلى $t$ ثم القسمة على $\\frac{dx}{dt}$ مرة أخرى."
+            },
+            {
+              "label": "نقطة أو مماس خاص",
+              "text": "أوجدي $t$ أولًا. أفقي: $\\frac{dy}{dt}=0$. رأسي: $\\frac{dx}{dt}=0$"
+            }
+          ],
+          "cards": [
+            "l3-chain",
+            "l3-parametric",
+            "i3-composite",
+            "i3-parametric-point"
+          ]
+        },
+        {
+          "id": "u3-l4",
+          "rows": [
+            {
+              "label": "الاشتقاق الضمني",
+              "text": "مشتقة $y^{n}$ : $ny^{n-1}\\frac{dy}{dx}$. ومشتقة $xy$ : $x\\frac{dy}{dx}+y$. اجمعي حدود $\\frac{dy}{dx}$ في طرف."
+            },
+            {
+              "label": "الميل عند نقطة",
+              "text": "الإحداثي الناقص من العلاقة الأصلية، ثم التعويض بعد الاشتقاق مباشرة."
+            },
+            {
+              "label": "المشتقة الثانية",
+              "text": "اشتقّي $\\frac{dy}{dx}$ وعوّضيها، ثم استعملي العلاقة الأصلية للاختصار."
+            },
+            {
+              "label": "الأساس والأسّ متغيّران",
+              "text": "$\\ln$ للطرفين: من $y=x^{x}$ ينتج $\\frac{dy}{dx}=x^{x}(\\ln x+1)$"
+            }
+          ],
+          "cards": [
+            "l3-implicit",
+            "i3-second-implicit",
+            "i3-implicit-point",
+            "i3-power-tower"
+          ]
+        },
+        {
+          "id": "u3-l5",
+          "rows": [
+            {
+              "label": "الخطوات",
+              "text": "رسم، ثم المعلوم والمطلوب، ثم العلاقة، ثم الاشتقاق بالنسبة إلى $t$ ، ثم التعويض، ثم الوحدة."
+            },
+            {
+              "label": "الدائرة",
+              "text": "$\\frac{dA}{dt}=2\\pi r\\frac{dr}{dt}$ • $\\frac{dC}{dt}=2\\pi\\frac{dr}{dt}$"
+            },
+            {
+              "label": "الكرة",
+              "text": "$\\frac{dV}{dt}=4\\pi r^{2}\\frac{dr}{dt}$ • $\\frac{dS}{dt}=8\\pi r\\frac{dr}{dt}$"
+            },
+            {
+              "label": "المكعب",
+              "text": "$\\frac{dV}{dt}=3x^{2}\\frac{dx}{dt}$ • $\\frac{dS}{dt}=12x\\frac{dx}{dt}$"
+            },
+            {
+              "label": "خزّان أسطواني",
+              "text": "$r$ ثابت: $\\frac{dV}{dt}=\\pi r^{2}\\frac{dh}{dt}$"
+            },
+            {
+              "label": "مخروط",
+              "text": "$r$ بدلالة $h$ من التشابه أو من النسبة، ثم الاشتقاق."
+            },
+            {
+              "label": "مثلث قائم (سُلّم، طريقان)",
+              "text": "$x\\frac{dx}{dt}+y\\frac{dy}{dt}=z\\frac{dz}{dt}$"
+            },
+            {
+              "label": "زاوية ارتفاع",
+              "text": "$\\tan\\theta=\\frac{h}{d}$ : $\\sec^{2}\\theta\\,\\frac{d\\theta}{dt}=\\frac{1}{d}\\frac{dh}{dt}$ حيث $d$ ثابت."
+            },
+            {
+              "label": "مثلث ضلعاه ثابتان",
+              "text": "$\\frac{dA}{dt}=\\frac{1}{2}ab\\cos\\theta\\frac{d\\theta}{dt}$ ، والضلع الثالث من $c^{2}=a^{2}+b^{2}-2ab\\cos\\theta$"
+            },
+            {
+              "label": "ظلّ أو مصباح",
+              "text": "تشابه مثلثين يعطي العلاقة بين الطولين."
+            },
+            {
+              "label": "دوران",
+              "text": "كل دورة $2\\pi$ راديان: $n$ دورة في الدقيقة تعني $\\frac{d\\theta}{dt}=2\\pi n$"
+            }
+          ],
+          "cards": [
+            "l3-related",
+            "l3-solids",
+            "l3-triangle",
+            "l3-surface",
+            "i3-cone",
+            "i3-angle",
+            "i3-pythagoras",
+            "i3-cylinder",
+            "i3-bridge",
+            "i3-elapsed",
+            "i3-on-curve",
+            "i3-triangle-angle"
+          ]
+        }
+      ]
+    },
+    {
+      "unit": 4,
+      "key": "أول خطوة دائمًا: **ارسمي النقطة أو المركز** في المستوى المركّب، فالربع يحسم إشارة السعة، والمركز يحسم شكل المعادلة.",
+      "lessons": [
+        {
+          "id": "u4-l1",
+          "rows": [
+            {
+              "label": "قوى $i$",
+              "text": "$i^{2}=-1$ • $i^{3}=-i$ • $i^{4}=1$ ، والباقي من القسمة على 4. و $\\sqrt{-a}=i\\sqrt{a}$ قبل أي ضرب."
+            },
+            {
+              "label": "المقياس والمرافق",
+              "text": "$|z|=\\sqrt{a^{2}+b^{2}}$ • $\\bar{z}=a-ib$ • $z\\bar{z}=|z|^{2}$"
+            },
+            {
+              "label": "السعة في كل ربع",
+              "text": "الأول $\\alpha$ ، الثاني $\\pi-\\alpha$ ، الثالث $-(\\pi-\\alpha)$ ، الرابع $-\\alpha$ ، حيث $\\tan\\alpha=\\left|\\frac{b}{a}\\right|$"
+            },
+            {
+              "label": "على المحاور",
+              "text": "موجب حقيقي $0$ ، سالب حقيقي $\\pi$ ، $i$ سعته $\\frac{\\pi}{2}$ ، $-i$ سعته $-\\frac{\\pi}{2}$"
+            },
+            {
+              "label": "الصورة المثلثية",
+              "text": "$z=r(\\cos\\theta+i\\sin\\theta)$ حيث $r>0$. إشارة سالبة بين الحدّين: غيّري إشارة الزاوية."
+            },
+            {
+              "label": "تساوي عددين",
+              "text": "الحقيقي يساوي الحقيقي، والتخيّلي يساوي التخيّلي."
+            },
+            {
+              "label": "الزاوية بين عددين",
+              "text": "فرق السعتين، وإذا زاد على $\\pi$ فاطرحيه من $2\\pi$"
+            }
+          ],
+          "cards": [
+            "l4-powers",
+            "l4-modulus",
+            "l4-argument",
+            "l4-polar",
+            "l4-equality",
+            "i4-constant-arg",
+            "i4-angle-between",
+            "i4-minus-form",
+            "i4-modulus-constant",
+            "i4-swap"
+          ]
+        },
+        {
+          "id": "u4-l2",
+          "rows": [
+            {
+              "label": "القسمة",
+              "text": "ضرب البسط والمقام في مرافق المقام."
+            },
+            {
+              "label": "ضرب وقسمة بالصورة المثلثية",
+              "text": "ضرب: $r_1r_2$ والسعة $\\theta_1+\\theta_2$. قسمة: $\\frac{r_1}{r_2}$ والسعة $\\theta_1-\\theta_2$. أعيدي الزاوية إلى $(-\\pi,\\pi]$"
+            },
+            {
+              "label": "المقياس",
+              "text": "$|zw|=|z||w|$ • $\\left|\\frac{z}{w}\\right|=\\frac{|z|}{|w|}$ • $|z^{n}|=|z|^{n}$"
+            },
+            {
+              "label": "الجذر التربيعي للعدد $a+ib$",
+              "text": "$x^{2}-y^{2}=a$ • $2xy=b$ • $x^{2}+y^{2}=|a+ib|$ ، والجذران متعاكسان."
+            },
+            {
+              "label": "$z$ و $\\bar{z}$ معًا",
+              "text": "$z=x+iy$ ثم مساواة الجزأين."
+            },
+            {
+              "label": "ناتج حقيقي أو تخيّلي",
+              "text": "بعد الضرب في المرافق: التخيّلي صفر، أو الحقيقي صفر."
+            },
+            {
+              "label": "معاملات حقيقية وجذر مركّب",
+              "text": "المرافق جذر أيضًا، والمعادلة: مربع $x$ ناقص المجموع في $x$ زائد حاصل الضرب يساوي صفرًا. ومعادلة من الدرجة $n$ لها $n$ جذرًا مع التكرار."
+            }
+          ],
+          "cards": [
+            "l4-polar-product",
+            "l4-properties",
+            "l4-division",
+            "l4-sqrt",
+            "l4-conjugate-roots",
+            "i4-real",
+            "i4-conjugate",
+            "i4-real-coefficients",
+            "i4-denominator",
+            "i4-power",
+            "i4-root-constant",
+            "i4-sum-squares"
+          ]
+        },
+        {
+          "id": "u4-l3",
+          "rows": [
+            {
+              "label": "$|z-z_0|=r$",
+              "text": "دائرة مركزها $z_0$. أصغر من $r$ : داخلها. أكبر: خارجها."
+            },
+            {
+              "label": "$|z-z_1|=|z-z_2|$",
+              "text": "المنصّف العمودي. وفي المتباينة: جهة النقطة الأقرب."
+            },
+            {
+              "label": "$\\text{Arg}(z-z_0)=\\theta$",
+              "text": "شعاع يبدأ من $z_0$ ولا يشملها."
+            },
+            {
+              "label": "الإشارة داخل المقياس",
+              "text": "$|z+2-3i|$ تعني المركز $(-2,3)$"
+            },
+            {
+              "label": "الخط",
+              "text": "متّصل مع $\\le$ و $\\ge$ ، ومتقطّع مع $<$ و $>$. افحصي كل حدّ وحده."
+            },
+            {
+              "label": "بين دائرتين أو قطاع",
+              "text": "$r_1\\le|z-z_0|\\le r_2$ ، و $\\theta_1\\le\\text{Arg}(z-z_0)\\le\\theta_2$ ، ثم جرّبي نقطة."
+            },
+            {
+              "label": "أكبر وأصغر مقياس على دائرة",
+              "text": "بُعد المركز عن الأصل $\\pm r$"
+            },
+            {
+              "label": "أكبر وأصغر سعة على دائرة",
+              "text": "سعة المركز $\\pm\\sin^{-1}\\frac{r}{d}$ ، حيث $d$ بُعد المركز عن الأصل."
+            }
+          ],
+          "cards": [
+            "l4-circle",
+            "l4-bisector",
+            "l4-ray",
+            "i4-region",
+            "i4-extreme",
+            "i4-intersection",
+            "i4-bisector-line",
+            "i4-annulus"
+          ]
+        }
+      ]
+    },
+    {
+      "unit": 5,
+      "key": "لكل تكامل أربعة أسئلة بالترتيب: **تبسيط؟** ثم **داخل ومشتقته؟** (تعويض) ثم **كسر يتحلّل مقامه؟** (كسور جزئية) ثم **ضرب نوعين أو لوغاريتم؟** (أجزاء). وكل تكامل غير محدود ينتهي بالثابت $C$",
+      "lessons": [
+        {
+          "id": "u5-l1",
+          "rows": [
+            {
+              "label": "قوى ولوغاريتم",
+              "text": "$\\int x^{n}\\,dx=\\frac{x^{n+1}}{n+1}$ • $\\int \\frac{1}{x}\\,dx=\\ln|x|$ • $\\int\\frac{f^{\\prime}}{f}\\,dx=\\ln|f|$"
+            },
+            {
+              "label": "أسّي",
+              "text": "$\\int e^{ax+b}\\,dx=\\frac{1}{a}e^{ax+b}$ • $\\int k^{ax+b}\\,dx=\\frac{k^{ax+b}}{a\\ln k}$"
+            },
+            {
+              "label": "مثلثي",
+              "text": "$\\int \\sin x\\,dx=-\\cos x$ • $\\int \\cos x\\,dx=\\sin x$ • $\\int \\sec^{2}x\\,dx=\\tan x$ • $\\int \\csc^{2}x\\,dx=-\\cot x$ • $\\int \\sec x\\tan x\\,dx=\\sec x$ • $\\int \\csc x\\cot x\\,dx=-\\csc x$"
+            },
+            {
+              "label": "لوغاريتمية",
+              "text": "$\\int \\tan x\\,dx=-\\ln|\\cos x|$ • $\\int \\cot x\\,dx=\\ln|\\sin x|$ • $\\int \\sec x\\,dx=\\ln|\\sec x+\\tan x|$ • $\\int \\csc x\\,dx=-\\ln|\\csc x+\\cot x|$"
+            },
+            {
+              "label": "المربعات",
+              "text": "$\\sin^{2}$ و $\\cos^{2}$ : تقليص القوة. $\\tan^{2}x=\\sec^{2}x-1$ • $\\cot^{2}x=\\csc^{2}x-1$"
+            },
+            {
+              "label": "ضرب جيب في جيب تمام",
+              "text": "$\\sin kx\\cos kx=\\frac{1}{2}\\sin 2kx$ ، وزاويتان مختلفتان: ضرب إلى مجموع."
+            },
+            {
+              "label": "المحدود",
+              "text": "$\\int_{a}^{b}=-\\int_{b}^{a}$ • $\\int_{a}^{b}=\\int_{a}^{c}+\\int_{c}^{b}$ • $\\int_{a}^{b}k\\,dx=k(b-a)$ ، وبالاقتران الأصلي $F(b)-F(a)$"
+            },
+            {
+              "label": "قيمة مطلقة أو متشعّب",
+              "text": "جزّئي عند الصفر أو عند نقطة التشعّب."
+            },
+            {
+              "label": "مشتقة ونقطة",
+              "text": "كاملي ثم أوجدي $C$ من النقطة."
+            },
+            {
+              "label": "الحركة",
+              "text": "الإزاحة $\\int v\\,dt$ ، المسافة $\\int|v|\\,dt$ ، الموقع = الابتدائي + الإزاحة. ومن منحنى السرعة: مساحات."
+            }
+          ],
+          "cards": [
+            "l5-power",
+            "l5-exp",
+            "l5-trig",
+            "l5-tan",
+            "l5-squares",
+            "l5-definite",
+            "l5-motion",
+            "l5-linear-power",
+            "l5-linearity",
+            "i5-log",
+            "i5-first-simplify",
+            "i5-absolute",
+            "i5-vt-graph",
+            "i5-initial",
+            "i5-method",
+            "i5-sin-cos",
+            "i5-trig-denominator",
+            "i5-figure-areas",
+            "i5-antiderivative",
+            "i5-rate"
+          ]
+        },
+        {
+          "id": "u5-l2",
+          "rows": [
+            {
+              "label": "متى نستعمله",
+              "text": "اقتران داخلي، ومشتقته (أو مضاعفها) موجودة خارجه."
+            },
+            {
+              "label": "في المحدود",
+              "text": "غيّري الحدّين إلى قيم $u$ ولا تعودي إلى $x$"
+            },
+            {
+              "label": "بقي $x$",
+              "text": "من فرضية $u$ نفسها: $u=x+1$ تعطي $x=u-1$"
+            },
+            {
+              "label": "قوة فردية للجيب أو جيب التمام",
+              "text": "افصلي عاملًا واحدًا، والباقي بفيثاغورس، و $u$ النسبة الأخرى."
+            },
+            {
+              "label": "$\\sec$ و $\\tan$",
+              "text": "$\\sec$ زوجية: $u=\\tan x$. $\\tan$ فردية ومعها $\\sec$ : $u=\\sec x$. $\\tan^{n}x$ وحدها: $\\tan^{2}x=\\sec^{2}x-1$"
+            },
+            {
+              "label": "داخل الاقتران $\\sqrt{x}$",
+              "text": "$u=\\sqrt{x}$ ، فإنّ $dx=2u\\,du$"
+            },
+            {
+              "label": "مشتقات مخفية",
+              "text": "$\\sin 2x$ مشتقة $\\sin^{2}x$ ، و $-\\frac{1}{x^{2}}$ مشتقة $\\frac{1}{x}$ ، و $\\frac{1}{x}$ مشتقة $\\ln x$"
+            }
+          ],
+          "cards": [
+            "l5-substitution",
+            "i5-odd-power",
+            "i5-sec-tan",
+            "i5-leftover",
+            "i5-root-inside",
+            "i5-given"
+          ]
+        },
+        {
+          "id": "u5-l3",
+          "rows": [
+            {
+              "label": "الترتيب",
+              "text": "قارني الدرجتين (قسمة؟)، ثم حلّلي المقام، ثم جزّئي، ثم كاملي كل حدّ."
+            },
+            {
+              "label": "عامل خطي",
+              "text": "$\\int \\frac{A}{ax+b}\\,dx=\\frac{A}{a}\\ln|ax+b|$"
+            },
+            {
+              "label": "عامل مكرّر",
+              "text": "$\\int \\frac{A}{(ax+b)^{2}}\\,dx=-\\frac{A}{a}\\cdot\\frac{1}{ax+b}$ ، ليس لوغاريتمًا."
+            },
+            {
+              "label": "عامل تربيعي",
+              "text": "$\\int \\frac{x}{x^{2}+c}\\,dx=\\frac{1}{2}\\ln|x^{2}+c|$"
+            },
+            {
+              "label": "فيه $e^{x}$ أو $\\sqrt{x}$ أو نسبة ومشتقتها",
+              "text": "تعويض أولًا ليصبح كسرًا جبريًّا، ثم تجزئة."
+            }
+          ],
+          "cards": [
+            "l5-fractions",
+            "i5-fraction",
+            "i5-exp-fraction"
+          ]
+        },
+        {
+          "id": "u5-l4",
+          "rows": [
+            {
+              "label": "القاعدة",
+              "text": "$\\int u\\,dv=uv-\\int v\\,du$ ، وفي المحدود نعوّض الحدّين في $uv$ أيضًا."
+            },
+            {
+              "label": "اختيار $u$",
+              "text": "اللوغاريتم، ثم كثير الحدود، ثم الأسّي أو المثلثي."
+            },
+            {
+              "label": "$\\ln x$",
+              "text": "$\\int \\ln x\\,dx=x\\ln x-x$ • $\\int \\frac{\\ln x}{x}\\,dx=\\frac{1}{2}(\\ln x)^{2}$ بالتعويض."
+            },
+            {
+              "label": "$x^{2}e^{x}$ وما يشبهه",
+              "text": "أجزاء مرتين أو طريقة الجدول، والإشارات بالتناوب."
+            },
+            {
+              "label": "$e^{x}\\cos x$ وما يشبهه",
+              "text": "أجزاء مرتين، ثم انقلي التكامل الأصلي واقسمي على 2."
+            },
+            {
+              "label": "$x\\,f^{\\prime}(x)$",
+              "text": "$x\\,f(x)-\\int f(x)\\,dx$ ثم القيم المعطاة."
+            }
+          ],
+          "cards": [
+            "l5-parts",
+            "i5-ln",
+            "i5-twice",
+            "i5-cyclic",
+            "i5-parts-values"
+          ]
+        },
+        {
+          "id": "u5-l5",
+          "rows": [
+            {
+              "label": "المساحة",
+              "text": "$\\int_{a}^{b}(f-g)\\,dx$ : العلوي ناقص السفلي. تحت المحور $x$ : سالب التكامل."
+            },
+            {
+              "label": "الحدود غير معطاة",
+              "text": "ساوي الاقترانين. وإذا تقاطعا داخل الفترة فجزّئي."
+            },
+            {
+              "label": "الحجم",
+              "text": "$\\pi\\int_{a}^{b}f^{2}\\,dx$ ، وبين منحنيين $\\pi\\int_{a}^{b}(f^{2}-g^{2})\\,dx$"
+            },
+            {
+              "label": "ثابت في الحدّ أو المساحة",
+              "text": "احسبي بدلالة الثابت ثم حلّي: $\\ln a=c$ تعني $a=e^{c}$"
+            }
+          ],
+          "cards": [
+            "l5-area",
+            "l5-volume",
+            "l5-axis-area",
+            "i5-region",
+            "i5-unknown-limit",
+            "i5-volume-root"
+          ]
+        },
+        {
+          "id": "u5-l6",
+          "rows": [
+            {
+              "label": "الخطوات",
+              "text": "كل $y$ مع $dy$ ، وكل $x$ مع $dx$ ، ثم تكامل الطرفين، ثم $C$ فورًا، ثم النقطة، ثم عزل $y$"
+            },
+            {
+              "label": "طرف أيمن مجموع",
+              "text": "عامل مشترك أولًا: $xy+x=x(y+1)$ ، و $e^{x+y}=e^{x}e^{y}$"
+            },
+            {
+              "label": "$\\ln|y|=g(x)+C$",
+              "text": "$y=Ae^{g(x)}$ ، لا $e^{g(x)}+C$"
+            },
+            {
+              "label": "نماذج",
+              "text": "$\\frac{dy}{dt}=ky$ : $y=y_0e^{kt}$. و $\\frac{dy}{dt}=ky(M-y)$ : كسور جزئية."
+            },
+            {
+              "label": "زمن الوصول إلى قيمة",
+              "text": "الثابت، ثم $k$ ، ثم $\\ln$ للطرفين."
+            }
+          ],
+          "cards": [
+            "l5-separable",
+            "l5-models",
+            "i5-separate",
+            "i5-ode-forms",
+            "i5-time",
+            "i5-logistic"
+          ]
+        }
+      ]
+    },
+    {
+      "unit": 6,
+      "key": "أول خطوة: **كل متجه = النهاية ناقص البداية**. توازٍ يعني نسبة واحدة، وتعامد يعني أن الضرب القياسي صفر، ونقطة على مستقيم تعني قيمة واحدة للمتغيّر $t$",
+      "lessons": [
+        {
+          "id": "u6-l1",
+          "rows": [
+            {
+              "label": "$\\overrightarrow{AB}$ ومقداره",
+              "text": "$B-A$ ، و $|\\vec{v}|=\\sqrt{v_1^{2}+v_2^{2}+v_3^{2}}$. والمسافة بين نقطتين $|\\overrightarrow{AB}|$"
+            },
+            {
+              "label": "المنتصف",
+              "text": "نصف مجموع الإحداثيات. والطرف الآخر: $B=2M-A$"
+            },
+            {
+              "label": "متجه وحدة",
+              "text": "$\\frac{\\vec{v}}{|\\vec{v}|}$ ، ومتجه مقداره $k$ في اتجاهه: $\\frac{k\\,\\vec{v}}{|\\vec{v}|}$"
+            },
+            {
+              "label": "بدلالة $\\hat{i}$ ، $\\hat{j}$ ، $\\hat{k}$",
+              "text": "$3\\hat{i}-2\\hat{k}=\\langle 3,0,-2\\rangle$"
+            },
+            {
+              "label": "قاعدة المثلث",
+              "text": "$\\overrightarrow{AB}+\\overrightarrow{BC}=\\overrightarrow{AC}$ ، وعكس السهم يعكس الإشارة."
+            },
+            {
+              "label": "متوازي أضلاع $ABCD$",
+              "text": "$\\overrightarrow{AB}=\\overrightarrow{DC}$ ، ومنها $D=A+C-B$"
+            },
+            {
+              "label": "مقدار معلوم وإحداثي مجهول",
+              "text": "ربّعي، ثم اختاري إحدى القيمتين بالشرط."
+            }
+          ],
+          "cards": [
+            "l6-vector",
+            "l6-midpoint",
+            "l6-unit",
+            "l6-triangle",
+            "l6-operations",
+            "i6-parallelogram",
+            "i6-magnitude",
+            "i6-box"
+          ]
+        },
+        {
+          "id": "u6-l2",
+          "rows": [
+            {
+              "label": "التوازي والاستقامة",
+              "text": "$\\vec{u}=k\\vec{v}$ ، و $\\overrightarrow{AB}=k\\overrightarrow{AC}$ : النسبة من المعلوم، ثم المجهول."
+            },
+            {
+              "label": "$AP:PB=m:n$",
+              "text": "$\\overrightarrow{AP}=\\frac{m}{m+n}\\overrightarrow{AB}$"
+            },
+            {
+              "label": "شكل فيه نسب",
+              "text": "اكتبي المطلوب مسارًا على أضلاع معلومة، وإذا وُجد مجهول فاكتبيه بطريقتين وقارني المعاملات."
+            },
+            {
+              "label": "معادلة المستقيم",
+              "text": "$\\vec{r}=\\vec{r}_0+t\\vec{v}$ ، ومن نقطتين الاتجاه $\\overrightarrow{AB}$"
+            },
+            {
+              "label": "نقطة على مستقيم",
+              "text": "$t$ من إحداثي معلوم، ثم الباقي."
+            },
+            {
+              "label": "قطع مستوى إحداثي",
+              "text": "المستوى $xy$ : $z=0$. المستوى $xz$ : $y=0$. المستوى $yz$ : $x=0$"
+            },
+            {
+              "label": "مستقيمان",
+              "text": "الاتجاهان متوازيان: متوازيان. وإلا فمعادلتان في $t$ و $u$ وتحقّق في الثالثة: متقاطعان أو متخالفان."
+            }
+          ],
+          "cards": [
+            "l6-parallel",
+            "l6-ratio",
+            "l6-line",
+            "l6-two-lines",
+            "i6-figure",
+            "i6-point-on-line",
+            "i6-plane",
+            "i6-collinear",
+            "i6-two-ways",
+            "i6-intersect"
+          ]
+        },
+        {
+          "id": "u6-l3",
+          "rows": [
+            {
+              "label": "الضرب القياسي",
+              "text": "$v_1w_1+v_2w_2+v_3w_3$ ، ويساوي $|\\vec{v}||\\vec{w}|\\cos\\theta$. الناتج عدد."
+            },
+            {
+              "label": "الإشارة",
+              "text": "موجب: حادّة. سالب: منفرجة. صفر: متعامدان."
+            },
+            {
+              "label": "زاوية في مثلث",
+              "text": "المتجهان يبدآن من الرأس نفسه."
+            },
+            {
+              "label": "زاوية حادّة بين مستقيمين",
+              "text": "من الاتجاهين، وإذا ظهرت منفرجة فاطرحيها من $180^{\\circ}$"
+            },
+            {
+              "label": "مسقط العمود والبعد",
+              "text": "$F$ بدلالة $t$ ، ثم $\\overrightarrow{PF}\\cdot\\vec{v}=0$ ، ثم $|\\overrightarrow{PF}|$"
+            },
+            {
+              "label": "مساحة المثلث",
+              "text": "$\\frac{1}{2}|\\overrightarrow{AB}||\\overrightarrow{AC}|\\sin\\theta$ ، ومتوازي الأضلاع ضعفها."
+            },
+            {
+              "label": "مقدار مجموع",
+              "text": "$|\\vec{u}+\\vec{v}|^{2}=|\\vec{u}|^{2}+2\\vec{u}\\cdot\\vec{v}+|\\vec{v}|^{2}$"
+            },
+            {
+              "label": "الشغل",
+              "text": "$W=\\vec{F}\\cdot\\vec{d}$ ، و $\\vec{d}$ متجه الإزاحة بين النقطتين."
+            }
+          ],
+          "cards": [
+            "l6-dot",
+            "l6-angle",
+            "l6-foot",
+            "l6-area",
+            "l6-dot-properties",
+            "i6-vertex-angle",
+            "i6-perpendicular",
+            "i6-nearest",
+            "i6-dot-sides",
+            "i6-dot-expand",
+            "i6-shape"
+          ]
+        }
+      ]
+    },
+    {
+      "unit": 7,
+      "key": "أول سؤال: **عدد المحاولات محدّد؟** ذو حدّين. **حتى أول نجاح؟** هندسي. **وسط وانحراف معياري؟** طبيعي: ارسمي وظلّلي قبل الجدول.",
+      "lessons": [
+        {
+          "id": "u7-l1",
+          "rows": [
+            {
+              "label": "الهندسي $Geo(p)$",
+              "text": "$P(X=x)=p(1-p)^{x-1}$ حيث $x=1,2,3,\\ldots$ ، و $E(X)=\\frac{1}{p}$"
+            },
+            {
+              "label": "أكثر من $k$ محاولة",
+              "text": "$P(X>k)=(1-p)^{k}$ ، و $P(X\\le k)=1-(1-p)^{k}$"
+            },
+            {
+              "label": "ذو الحدّين $B(n,p)$",
+              "text": "$P(X=r)=\\binom{n}{r}p^{r}(1-p)^{n-r}$ حيث $r=0,1,\\ldots,n$"
+            },
+            {
+              "label": "التوقّع والتباين",
+              "text": "$E(X)=np$ • $\\text{Var}(X)=np(1-p)$ ، ونسبتهما $1-p$"
+            },
+            {
+              "label": "مرة واحدة على الأقل",
+              "text": "$1-(1-p)^{n}$"
+            },
+            {
+              "label": "على الأقل وعلى الأكثر",
+              "text": "عدّي الحالات، واحسبي الأقل عددًا، والمتمّمة من $1$"
+            },
+            {
+              "label": "فترة",
+              "text": "القيم صحيحة: $2<X\\le 5$ تعني $3$ ، $4$ ، $5$"
+            },
+            {
+              "label": "نسبة احتمالين",
+              "text": "اكتبي القانونين واختصري القوى قبل الحساب."
+            },
+            {
+              "label": "الشروط",
+              "text": "محاولات مستقلة، ونجاح أو فشل، و $p$ ثابت. السحب دون إرجاع لا يحقّقها."
+            }
+          ],
+          "cards": [
+            "l7-conditions",
+            "l7-geometric",
+            "l7-geometric-tail",
+            "l7-binomial",
+            "l7-binomial-mean",
+            "l7-at-least",
+            "i7-which",
+            "i7-more-than",
+            "i7-ratio",
+            "i7-at-least",
+            "i7-mean-variance",
+            "i7-interval",
+            "i7-before"
+          ]
+        },
+        {
+          "id": "u7-l2",
+          "rows": [
+            {
+              "label": "المنحنى",
+              "text": "متماثل حول $\\mu$ ، والوسط = الوسيط = المنوال، والمساحة 1. زيادة $\\mu$ تزيحه يمينًا، وزيادة $\\sigma$ توسّعه."
+            },
+            {
+              "label": "القاعدة التجريبية",
+              "text": "$68\\%$ ، $95\\%$ ، $99.7\\%$. والشرائح من الوسط: $34\\%$ ثم $13.5\\%$ ثم $2.35\\%$ ثم $0.15\\%$"
+            },
+            {
+              "label": "المعيارية",
+              "text": "$z=\\frac{x-\\mu}{\\sigma}$ • $x=\\mu+z\\sigma$. وفي $N(\\mu,\\sigma^{2})$ العدد الثاني تباين."
+            },
+            {
+              "label": "الجدول حيث $z>0$",
+              "text": "يعطي $P(Z<z)$. والثلاثة الأخرى: $P(Z>z)=1-P(Z<z)$ • $P(Z<-z)=1-P(Z<z)$ • $P(Z>-z)=P(Z<z)$"
+            },
+            {
+              "label": "$P(-k<Z<k)=c$",
+              "text": "$P(Z<k)=\\frac{1+c}{2}$"
+            },
+            {
+              "label": "من نسبة إلى $x$",
+              "text": "مساحة اليسار، ثم $z$ بإشارتها، ثم $x$. القيمة غير الموجودة: الأقرب **الأقل**."
+            },
+            {
+              "label": "$\\mu$ أو $\\sigma$ مجهول",
+              "text": "$z$ من النسبة، ثم عوّضي في القانون. المجهولان معًا: معادلتان واطرحيهما."
+            },
+            {
+              "label": "عدد متوقّع",
+              "text": "الاحتمال ضرب العدد الكلي."
+            },
+            {
+              "label": "متّصل",
+              "text": "$P(X=a)=0$ ، فلا فرق بين $<$ و $\\le$"
+            }
+          ],
+          "cards": [
+            "l7-curve",
+            "l7-empirical",
+            "l7-standard",
+            "l7-table",
+            "l7-inverse",
+            "l7-continuous",
+            "l7-symmetry",
+            "i7-symmetric",
+            "i7-unknown",
+            "i7-empirical",
+            "i7-expected",
+            "i7-x-from-p",
+            "i7-two-values",
+            "i7-sigma-mu",
+            "i7-empirical-sigma"
+          ]
+        }
+      ]
+    }
+  ],
   "laws": [
     {
       "id": "l1-remainder",
@@ -56,6 +1161,30 @@ const map: RecallMap = {
       "unit": 1,
       "front": "متى نقسم قبل التجزئة؟ وما صورة الكسر بعد القسمة؟",
       "back": "إذا كانت درجة البسط أكبر من درجة المقام أو تساويها:$$\\frac{P(x)}{Q(x)}=q(x)+\\frac{r(x)}{Q(x)}$$ثم نجزّئ الكسر الأخير."
+    },
+    {
+      "id": "l1-factoring",
+      "unit": 1,
+      "front": "تحليل: $a^{2}-b^{2}$ ، $a^{3}-b^{3}$ ، $a^{3}+b^{3}$",
+      "back": "$$a^{2}-b^{2}=(a-b)(a+b)$$$$a^{3}-b^{3}=(a-b)(a^{2}+ab+b^{2})$$$$a^{3}+b^{3}=(a+b)(a^{2}-ab+b^{2})$$",
+      "note": "القوس التربيعي في المكعّبين لا يُحلَّل. والفكرة نفسها مع الأسّي: $e^{2x}-9=(e^{x}-3)(e^{x}+3)$",
+      "new": true
+    },
+    {
+      "id": "l1-quadratic",
+      "unit": 1,
+      "front": "القانون العام لحل $ax^{2}+bx+c=0$ ، وماذا تعني إشارة المميّز؟",
+      "back": "$$x=\\frac{-b\\pm\\sqrt{b^{2}-4ac}}{2a}$$موجب: جذران حقيقيان مختلفان.\nصفر: جذر مكرّر.\nسالب: جذران مركّبان مترافقان.",
+      "ex": "$x^{2}-2x+5=0$ : المميّز $-16$ ، فإنّ $x=\\frac{2\\pm 4i}{2}=1\\pm 2i$",
+      "new": true
+    },
+    {
+      "id": "l1-pf-mixed",
+      "unit": 1,
+      "front": "صورة التجزئة إذا كان المقام $x^{2}(x^{2}+c)$ حيث $c>0$ ، وإذا كان $(x-a)^{3}$",
+      "back": "$$\\frac{A}{x}+\\frac{B}{x^{2}}+\\frac{Cx+D}{x^{2}+c}$$$$\\frac{A}{x-a}+\\frac{B}{(x-a)^{2}}+\\frac{C}{(x-a)^{3}}$$",
+      "note": "عدد الثوابت يساوي درجة المقام دائمًا، فتأكّدي منه قبل الحل.",
+      "new": true
     },
     {
       "id": "l2-reciprocal",
@@ -141,6 +1270,31 @@ const map: RecallMap = {
       "note": "إذا خرج الناتج من الفترة أضفنا الدورة أو طرحناها: من $\\frac{7\\pi}{6}$ ينتج $-\\frac{\\pi}{6}$ ، أي $\\frac{11\\pi}{6}$. وإذا كانت الزاوية $kx$ قسمنا الدورة أيضًا على $k$"
     },
     {
+      "id": "l2-special",
+      "unit": 2,
+      "front": "قيم $\\sin$ ، $\\cos$ ، $\\tan$ للزوايا $30^{\\circ}$ ، $45^{\\circ}$ ، $60^{\\circ}$ ، وقيم $\\sin$ ، $\\cos$ للزوايا الربعية",
+      "back": "$$\\begin{array}{c|ccc}&30^{\\circ}&45^{\\circ}&60^{\\circ}\\\\[2pt]\\hline\\sin&\\frac{1}{2}&\\frac{\\sqrt{2}}{2}&\\frac{\\sqrt{3}}{2}\\\\[4pt]\\cos&\\frac{\\sqrt{3}}{2}&\\frac{\\sqrt{2}}{2}&\\frac{1}{2}\\\\[4pt]\\tan&\\frac{1}{\\sqrt{3}}&1&\\sqrt{3}\\end{array}$$$$\\begin{array}{c|cccc}&0&\\frac{\\pi}{2}&\\pi&\\frac{3\\pi}{2}\\\\[2pt]\\hline\\sin&0&1&0&-1\\\\\\cos&1&0&-1&0\\end{array}$$",
+      "note": "الظل غير معرّف عند $\\frac{\\pi}{2}$ و $\\frac{3\\pi}{2}$",
+      "new": true
+    },
+    {
+      "id": "l2-reference",
+      "unit": 2,
+      "front": "الزاوية المرجعية $\\alpha$ : ما الزاوية في كل ربع ضمن $[0,2\\pi)$ ؟",
+      "back": "الأول: $\\alpha$\nالثاني: $\\pi-\\alpha$\nالثالث: $\\pi+\\alpha$\nالرابع: $2\\pi-\\alpha$ .$$\\sin(\\pi-\\theta)=\\sin\\theta$$$$\\cos(\\pi-\\theta)=-\\cos\\theta$$$$\\tan(\\pi+\\theta)=\\tan\\theta$$",
+      "ex": "$\\cos\\frac{5\\pi}{6}=-\\cos\\frac{\\pi}{6}=-\\frac{\\sqrt{3}}{2}$",
+      "new": true
+    },
+    {
+      "id": "l2-point",
+      "unit": 2,
+      "front": "نقطة $(x,y)$ على ضلع انتهاء الزاوية $\\theta$ : ما $r$ ؟ وما النسب الثلاث؟",
+      "back": "$$r=\\sqrt{x^{2}+y^{2}}$$$$\\sin\\theta=\\frac{y}{r}$$$$\\cos\\theta=\\frac{x}{r}$$$$\\tan\\theta=\\frac{y}{x}$$",
+      "note": "$r$ موجب دائمًا، والإشارة من الإحداثيين.",
+      "ex": "$(-3,4)$ : $r=5$ ، و $\\sin\\theta=\\frac{4}{5}$ ، و $\\cos\\theta=-\\frac{3}{5}$",
+      "new": true
+    },
+    {
       "id": "l3-exp-log",
       "unit": 3,
       "front": "مشتقات: $e^{x}$ ، $a^{x}$ ، $\\ln x$ ، $\\log_{a}x$",
@@ -221,6 +1375,38 @@ const map: RecallMap = {
       "unit": 3,
       "front": "في مثلث معلوم فيه ضلعان والزاوية بينهما: المساحة، والضلع الثالث (قانون جيوب التمام)",
       "back": "$$A=\\frac{1}{2}\\,a\\,b\\sin\\theta$$$$c^{2}=a^{2}+b^{2}-2ab\\cos\\theta$$"
+    },
+    {
+      "id": "l3-power",
+      "unit": 3,
+      "front": "مشتقات: $x^{n}$ ، $\\sqrt{x}$ ، $\\frac{1}{x}$ ، ومشتقة $\\sqrt{f(x)}$",
+      "back": "$$\\frac{d}{dx}\\left(x^{n}\\right)=n x^{n-1}$$$$\\frac{d}{dx}\\left(\\sqrt{x}\\right)=\\frac{1}{2\\sqrt{x}}$$$$\\frac{d}{dx}\\left(\\frac{1}{x}\\right)=-\\frac{1}{x^{2}}$$$$\\frac{d}{dx}\\sqrt{f(x)}=\\frac{f^{\\prime}(x)}{2\\sqrt{f(x)}}$$",
+      "note": "حوّلي كل جذر وكل مقام إلى أسّ قبل الاشتقاق: $\\sqrt[3]{x^{2}}=x^{\\frac{2}{3}}$ ، و $\\frac{1}{x^{3}}=x^{-3}$",
+      "new": true
+    },
+    {
+      "id": "l3-log-basics",
+      "unit": 3,
+      "front": "خصائص اللوغاريتم: $\\log_{b}1$ ، $\\log_{b}b$ ، $\\log_{b}b^{x}$ ، $b^{\\log_{b}x}$ ، والصورة الأسّية للعلاقة $y=\\log_{b}x$",
+      "back": "$$\\log_{b}1=0\\ ,\\quad \\log_{b}b=1$$$$\\log_{b}b^{x}=x$$$$b^{\\log_{b}x}=x$$الصورة الأسّية: $x=b^{y}$",
+      "note": "ومنها $e^{\\ln x}=x$ و $\\ln e^{x}=x$ ، وتحويل الأساس: $\\log_{b}x=\\frac{\\ln x}{\\ln b}$",
+      "new": true
+    },
+    {
+      "id": "l3-higher",
+      "unit": 3,
+      "front": "المشتقات العليا: كيف تتكرّر مشتقات $\\sin x$ ؟ وما المشتقة ذات الرتبة $n$ للاقتران $e^{kx}$ ؟",
+      "back": "دورة من أربع مشتقات: $\\cos x$ ثم $-\\sin x$ ثم $-\\cos x$ ثم $\\sin x$ ، وتعاد.$$f^{(n)}(x)=k^{n}\\,e^{kx}$$",
+      "note": "نقسم الرتبة على 4 ونستعمل الباقي. ومع $\\sin kx$ نضرب أيضًا في $k^{n}$",
+      "new": true
+    },
+    {
+      "id": "l3-surface",
+      "unit": 3,
+      "front": "المكعب: الحجم ومساحة السطح. والمساحة الكلية للأسطوانة وللمخروط",
+      "back": "المكعب الذي طول ضلعه $x$ :$$V=x^{3}\\ ,\\quad S=6x^{2}$$الأسطوانة:$$S=2\\pi rh+2\\pi r^{2}$$المخروط:$$S=\\pi r\\sqrt{r^{2}+h^{2}}+\\pi r^{2}$$",
+      "note": "المساحة الجانبية وحدها: $2\\pi rh$ للأسطوانة، و $\\pi r\\sqrt{r^{2}+h^{2}}$ للمخروط.",
+      "new": true
     },
     {
       "id": "l4-powers",
@@ -304,6 +1490,15 @@ const map: RecallMap = {
       "front": "المحل الهندسي $\\text{Arg}(z-(a+ib))=\\theta$",
       "back": "شعاع يبدأ بالنقطة $(a,b)$ ولا يشملها، ويصنع زاوية $\\theta$ مع الاتجاه الموجب لمستقيم يوازي المحور الحقيقي.",
       "note": "بدايته دائرة مفرغة. وهو نصف مستقيم وليس مستقيمًا كاملًا."
+    },
+    {
+      "id": "l4-equality",
+      "unit": 4,
+      "front": "متى يتساوى $a+ib$ و $c+id$ ؟ وماذا نستفيد من معادلة مركّبة واحدة؟",
+      "back": "$$a=c\\ ,\\quad b=d$$معادلة مركّبة واحدة تعطي معادلتين حقيقيتين: الجزآن الحقيقيان، والجزآن التخيّليان.",
+      "ex": "$(x+y)+(x-y)i=5+i$ : $x+y=5$ و $x-y=1$ ، فإنّ $x=3$ و $y=2$",
+      "ref": "وزارة 2023 و2024",
+      "new": true
     },
     {
       "id": "l5-power",
@@ -396,6 +1591,38 @@ const map: RecallMap = {
       "note": "من $\\ln|y|=x^{2}+C$ ينتج $y=Ae^{x^{2}}$ ، لا $y=e^{x^{2}}+C$"
     },
     {
+      "id": "l5-linear-power",
+      "unit": 5,
+      "front": "تكاملات: $\\int(ax+b)^{n}\\,dx$ ، $\\int\\sqrt{x}\\,dx$ ، $\\int\\frac{1}{\\sqrt{x}}\\,dx$",
+      "back": "$$\\int (ax+b)^{n}\\,dx=\\frac{1}{a}\\cdot\\frac{(ax+b)^{n+1}}{n+1}+C$$$$\\int \\sqrt{x}\\,dx=\\frac{2}{3}x^{\\frac{3}{2}}+C$$$$\\int \\frac{1}{\\sqrt{x}}\\,dx=2\\sqrt{x}+C$$",
+      "note": "القسمة على $a$ تصحّ فقط إذا كان الداخل **خطيًّا**. أما $(x^{2}+1)^{5}$ وحدها فتحتاج إلى فكّ أو إلى $x$ خارج القوس.",
+      "new": true
+    },
+    {
+      "id": "l5-linearity",
+      "unit": 5,
+      "front": "خصائص التكامل: ضرب الاقتران في ثابت، ومجموع اقترانين، وتكامل الثابت وحده",
+      "back": "$$\\int_{a}^{b}k\\,f(x)\\,dx=k\\int_{a}^{b}f(x)\\,dx$$$$\\int_{a}^{b}(f\\pm g)\\,dx=\\int_{a}^{b}f\\,dx\\pm\\int_{a}^{b}g\\,dx$$$$\\int_{a}^{b}k\\,dx=k(b-a)$$",
+      "note": "لا توجد خاصية لضرب اقترانين أو قسمتهما: لا نكامل كل عامل وحده.",
+      "new": true
+    },
+    {
+      "id": "l5-axis-area",
+      "unit": 5,
+      "front": "المساحة بين منحنى $f$ والمحور $x$ : إذا كان فوق المحور، وتحته، وإذا قطعه",
+      "back": "فوق المحور: $\\int_{a}^{b}f(x)\\,dx$\nتحت المحور: $-\\int_{a}^{b}f(x)\\,dx$\nيقطعه: نجزّئ عند الأصفار ونجمع المساحات موجبة.",
+      "ex": "$f(x)=x^{2}-1$ من $0$ إلى $2$ : $\\int_{0}^{1}f\\,dx=-\\frac{2}{3}$ و $\\int_{1}^{2}f\\,dx=\\frac{4}{3}$ ، فالمساحة $\\frac{2}{3}+\\frac{4}{3}=2$",
+      "new": true
+    },
+    {
+      "id": "l5-models",
+      "unit": 5,
+      "front": "الحل العام للنموذجين: $\\frac{dy}{dt}=ky$ ، و $\\frac{dy}{dt}=a-by$",
+      "back": "$$y=y_{0}\\,e^{kt}$$$$y=\\frac{a}{b}+C\\,e^{-bt}$$",
+      "note": "إذا نسيتِ الثاني فافصلي المتغيّرين: $\\int\\frac{1}{a-by}\\,dy=-\\frac{1}{b}\\ln|a-by|$ ، وانتبهي إلى السالب.",
+      "new": true
+    },
+    {
       "id": "l6-vector",
       "unit": 6,
       "front": "إحداثيات المتجه $\\overrightarrow{AB}$ من نقطتين، ومقداره",
@@ -478,6 +1705,22 @@ const map: RecallMap = {
       "note": "المتجهان من الرأس نفسه. ومن $\\cos\\theta$ نجد $\\sin\\theta=\\sqrt{1-\\cos^{2}\\theta}$"
     },
     {
+      "id": "l6-operations",
+      "unit": 6,
+      "front": "جمع متجهين وطرحهما، وضرب متجه في عدد، ومتجه الموقع، والصورة بدلالة $\\hat{i}$ ، $\\hat{j}$ ، $\\hat{k}$",
+      "back": "$$\\vec{v}\\pm\\vec{w}=\\langle v_1\\pm w_1,\\ v_2\\pm w_2,\\ v_3\\pm w_3\\rangle$$$$c\\,\\vec{v}=\\langle cv_1,\\ cv_2,\\ cv_3\\rangle$$متجه الموقع $\\overrightarrow{OA}$ إحداثياته هي إحداثيات النقطة $A$",
+      "ex": "$3\\hat{i}-2\\hat{k}=\\langle 3,0,-2\\rangle$",
+      "new": true
+    },
+    {
+      "id": "l6-dot-properties",
+      "unit": 6,
+      "front": "خصائص الضرب القياسي: التبديل، والتوزيع، وإخراج العدد، و $\\vec{v}\\cdot\\vec{v}$",
+      "back": "$$\\vec{v}\\cdot\\vec{w}=\\vec{w}\\cdot\\vec{v}$$$$\\vec{u}\\cdot(\\vec{v}+\\vec{w})=\\vec{u}\\cdot\\vec{v}+\\vec{u}\\cdot\\vec{w}$$$$c(\\vec{u}\\cdot\\vec{v})=(c\\vec{u})\\cdot\\vec{v}$$$$\\vec{v}\\cdot\\vec{v}=|\\vec{v}|^{2}$$",
+      "note": "ومنها: $|\\vec{u}+\\vec{v}|^{2}=|\\vec{u}|^{2}+2\\,\\vec{u}\\cdot\\vec{v}+|\\vec{v}|^{2}$",
+      "new": true
+    },
+    {
       "id": "l7-conditions",
       "unit": 7,
       "front": "الشروط الثلاثة المشتركة بين التجربة الهندسية وذات الحدّين، والشرط الذي يميّز كلًّا منهما",
@@ -551,6 +1794,22 @@ const map: RecallMap = {
       "front": "من الاحتمال إلى $z$ : متى تكون $z$ سالبة؟ وماذا نقرأ من الجدول إذا لم نجد القيمة؟",
       "back": "إذا كانت المساحة يسار القيمة أقل من 0.5 فإنّ $z$ سالبة، ونقرأ من الجدول متمّمة المساحة.\nإذا لم نجد القيمة نأخذ أقرب قيمة **أقل** منها.",
       "note": "مثال الكتاب: عند $0.98$ نقرأ $0.9798$ ، أي $z=2.05$"
+    },
+    {
+      "id": "l7-continuous",
+      "unit": 7,
+      "front": "في أي توزيع يختلف $P(X<a)$ عن $P(X\\le a)$ ؟ وما $P(X=a)$ في التوزيع الطبيعي؟",
+      "back": "الطبيعي متّصل: $P(X=a)=0$ ، فلا فرق بين الإشارتين.\nالهندسي وذو الحدّين منفصلان: الفرق مهمّ، و $P(X\\ge k)=P(X>k-1)$",
+      "new": true
+    },
+    {
+      "id": "l7-symmetry",
+      "unit": 7,
+      "front": "تماثل المنحنى الطبيعي حول $\\mu$ : ما $P(X<\\mu)$ ؟ وبماذا تساوي $P(X<\\mu-a)$ ؟",
+      "back": "$$P(X<\\mu)=P(X>\\mu)=0.5$$$$P(X<\\mu-a)=P(X>\\mu+a)$$",
+      "ex": "$P(X>\\mu+a)=0.2$ : $P(\\mu<X<\\mu+a)=0.3$ ، و $P(\\mu-a<X<\\mu+a)=0.6$",
+      "ref": "وزارة 2025",
+      "new": true
     }
   ],
   "ideas": [
@@ -594,6 +1853,22 @@ const map: RecallMap = {
       "note": "إذا كان العامل مكرّرًا فهذا يعطي ثابت القوة الأعلى فقط، وثابت القوة الأولى من مقارنة المعاملات أو من تعويض عدد آخر.",
       "ex": "$\\frac{5x+1}{(x-1)(x+2)}=\\frac{A}{x-1}+\\frac{B}{x+2}$ : عند $x=1$ يكون $6=3A$ ، فإنّ $A=2$",
       "ref": "ورقة 2026، الفقرة 2 · النموذج 42، الفقرة 2"
+    },
+    {
+      "id": "i1-high-power",
+      "unit": 1,
+      "front": "باقي قسمة كثير حدود قواه كبيرة، مثل $x^{100}$",
+      "back": "لا تقسمي: عوّضي صفر المقسوم عليه مباشرة. والعدد $-1$ قوته الزوجية $1$ وقوته الفردية $-1$",
+      "ex": "$x^{100}-3x^{51}+2$ على $(x+1)$ : الباقي $1+3+2=6$",
+      "new": true
+    },
+    {
+      "id": "i1-volume",
+      "unit": 1,
+      "front": "حجم صندوق كثير حدود، وبُعدان معلومان، والمطلوب البُعد الثالث",
+      "back": "اقسمي الحجم على حاصل ضرب البُعدين المعلومين، أو اقسمي على كل بُعد وحده بالتتابع. الباقي يجب أن يكون صفرًا.",
+      "ex": "الحجم $x^{3}+6x^{2}+11x+6$ والبُعدان $(x+1)$ و $(x+2)$ : الثالث $(x+3)$",
+      "new": true
     },
     {
       "id": "i2-quadrant",
@@ -665,6 +1940,38 @@ const map: RecallMap = {
       "back": "عوّضي كل حلّ في المعادلة **الأصلية** قبل التظليل، واحذفي الحلول الدخيلة.",
       "ex": "$\\sin x+\\cos x=1$ : التربيع يعطي $x=0$ ، $\\frac{\\pi}{2}$ ، $\\pi$ ، $\\frac{3\\pi}{2}$ ، ويبقى $0$ و $\\frac{\\pi}{2}$ فقط.",
       "ref": "النموذج 41، الفقرة 6"
+    },
+    {
+      "id": "i2-exact",
+      "unit": 2,
+      "front": "القيمة الدقيقة لنسبة زاوية غير خاصة، مثل $75^{\\circ}$ أو $\\frac{7\\pi}{12}$",
+      "back": "اكتبي الزاوية مجموعًا أو فرقًا لزاويتين خاصتين، ثم قانون المجموع: $75^{\\circ}=45^{\\circ}+30^{\\circ}$ ، و $15^{\\circ}=45^{\\circ}-30^{\\circ}$ ، و $\\frac{7\\pi}{12}=\\frac{\\pi}{3}+\\frac{\\pi}{4}$",
+      "ex": "$\\sin 75^{\\circ}=\\frac{\\sqrt{2}}{2}\\cdot\\frac{\\sqrt{3}}{2}+\\frac{\\sqrt{2}}{2}\\cdot\\frac{1}{2}=\\frac{\\sqrt{6}+\\sqrt{2}}{4}$",
+      "new": true
+    },
+    {
+      "id": "i2-backwards",
+      "unit": 2,
+      "front": "مقدار طويل يشبه طرف متطابقة، مثل $2\\sin 15^{\\circ}\\cos 15^{\\circ}$ أو $\\sin 3x\\cos x+\\cos 3x\\sin x$",
+      "back": "اقرئي المتطابقة بالعكس: اكتبي طرفها القصير أولًا، ثم احسبي.",
+      "ex": "الأول $\\sin 30^{\\circ}=\\frac{1}{2}$ ، والثاني $\\sin 4x$ ، و $\\cos^{2}\\frac{\\pi}{8}-\\sin^{2}\\frac{\\pi}{8}=\\cos\\frac{\\pi}{4}$",
+      "new": true
+    },
+    {
+      "id": "i2-two-angles",
+      "unit": 2,
+      "front": "نسبة لزاوية $A$ ونسبة لزاوية $B$ في ربعين معلومين، والمطلوب $\\sin(A+B)$ أو ما يشبهه",
+      "back": "أوجدي النسبة الناقصة لكل زاوية بإشارة ربعها، فتصبح عندك أربع قيم، ثم عوّضيها في القانون.",
+      "ex": "$\\sin A=\\frac{3}{5}$ (الثاني) و $\\cos B=\\frac{5}{13}$ (الأول): $\\cos A=-\\frac{4}{5}$ ، $\\sin B=\\frac{12}{13}$ ، فإنّ $\\sin(A+B)=\\frac{15-48}{65}=-\\frac{33}{65}$",
+      "new": true
+    },
+    {
+      "id": "i2-general",
+      "unit": 2,
+      "front": "المطلوب «جميع حلول المعادلة»، أو قيمة النسبة ليست لزاوية خاصة",
+      "back": "أوجدي حلول دورة واحدة، ثم أضيفي $2k\\pi$ للجيب وجيب التمام، و $k\\pi$ للظل. وإذا لم تكن القيمة خاصة فاكتبي الزاوية بالمعكوس، والحل الآخر كالمعتاد.",
+      "ex": "$\\cos x=0.65$ في $[0,2\\pi)$ : $x=\\cos^{-1}0.65$ أو $x=2\\pi-\\cos^{-1}0.65$",
+      "new": true
     },
     {
       "id": "i3-log",
@@ -747,6 +2054,143 @@ const map: RecallMap = {
       "ref": "وزارة 2024 و2025 · النموذج 42، الفقرة 13"
     },
     {
+      "id": "i3-power-tower",
+      "unit": 3,
+      "front": "الأساس متغيّر والأسّ متغيّر، مثل $x^{x}$ أو $x^{\\sin x}$",
+      "back": "خذي $\\ln$ للطرفين وأنزلي الأسّ، ثم اشتقّي ضمنيًّا، ثم اضربي في $y$",
+      "note": "لا قاعدة القوة ولا قاعدة $a^{x}$ وحدها تصلح هنا.",
+      "ex": "$y=x^{x}$ : $\\ln y=x\\ln x$ ، فإنّ $\\frac{dy}{dx}=y(\\ln x+1)=x^{x}(\\ln x+1)$",
+      "ref": "وزارة 2023 و2024",
+      "new": true
+    },
+    {
+      "id": "i3-constant",
+      "unit": 3,
+      "front": "ثابت مجهول في قاعدة الاقتران، وقيمة المشتقة عند نقطة معلومة",
+      "back": "اشتقّي والثابت كأنه عدد، ثم عوّضي قيمة $x$ وساوي الناتج بالقيمة المعلومة.",
+      "ex": "$f(x)=(x-a)e^{x}$ و $f^{\\prime}(0)=3$ : $f^{\\prime}(x)=(x-a+1)e^{x}$ ، فإنّ $1-a=3$ و $a=-2$",
+      "ref": "ورقة 2026، الفقرة 10 · وزارة 2024 و2025",
+      "new": true
+    },
+    {
+      "id": "i3-combination",
+      "unit": 3,
+      "front": "مقدار يجمع مشتقات مختلفة، مثل $f^{\\prime\\prime}(x)+3f^{\\prime}(x)$ أو $f(x)\\,f^{\\prime}(x)$",
+      "back": "أوجدي كل مشتقة وحدها، ثم اجمعي الحدود المتشابهة: غالبًا يختفي حدّ أو تظهر متطابقة.",
+      "ex": "$f(x)=e^{3x}+e^{-3x}$ : $f^{\\prime\\prime}+3f^{\\prime}=18e^{3x}$ ، لأن حدّي $e^{-3x}$ يتعاكسان.",
+      "ref": "ورقة 2026، الفقرتان 9 و11",
+      "new": true
+    },
+    {
+      "id": "i3-implicit-point",
+      "unit": 3,
+      "front": "ميل منحنى علاقة ضمنية، والمعلوم إحداثي واحد فقط من النقطة",
+      "back": "عوّضي المعلوم في العلاقة **الأصلية** لتجدي الإحداثي الآخر، وقد تنتج نقطتان. ثم اشتقّي وعوّضي الإحداثيين فورًا، واعزلي $\\frac{dy}{dx}$ بعد التعويض.",
+      "ex": "$y^{2}=x$ عند $x=4$ : $y=\\pm 2$ ، ومن $2y\\,\\frac{dy}{dx}=1$ فإنّ الميل $\\pm\\frac{1}{4}$",
+      "ref": "ورقة 2026، الفقرة 16 · وزارة 2023 و2024",
+      "new": true
+    },
+    {
+      "id": "i3-intercept",
+      "unit": 3,
+      "front": "مماس لمنحنى، والمطلوب مقطعه مع أحد المحورين أو مساحة المثلث الذي يصنعه معهما",
+      "back": "اكتبي معادلة المماس كاملة أولًا، ثم ضعي $x=0$ للمقطع $y$ ، و $y=0$ للمقطع $x$. والمساحة نصف حاصل ضرب القيمتين المطلقتين للمقطعين.",
+      "ex": "$y=\\sqrt{x}$ عند $(4,2)$ : $y-2=\\frac{1}{4}(x-4)$ ، والمقطع $y$ هو $1$",
+      "ref": "ورقة 2026، الفقرة 17",
+      "new": true
+    },
+    {
+      "id": "i3-parametric-point",
+      "unit": 3,
+      "front": "معادلات وسيطية، والمعطى نقطة على المنحنى، أو مماس أفقي أو رأسي",
+      "back": "أوجدي $t$ أولًا. من النقطة: $t$ التي تحقّق الإحداثيين **معًا**. المماس الأفقي: $\\frac{dy}{dt}=0$. المماس الرأسي: $\\frac{dx}{dt}=0$",
+      "ex": "$x=t^{2}$ ، $y=t^{3}-3t$ عند $(4,2)$ : $t=2$ (لا $-2$)، والميل $\\frac{3t^{2}-3}{2t}=\\frac{9}{4}$",
+      "ref": "ورقة 2026، الفقرة 15 · وزارة 2023",
+      "new": true
+    },
+    {
+      "id": "i3-return",
+      "unit": 3,
+      "front": "حركة: السرعة عندما ينعدم التسارع، أو عندما يعود الجسم إلى موقعه الابتدائي",
+      "back": "انعدام التسارع: حلّي $a(t)=0$. العودة إلى البداية: حلّي $s(t)=s(0)$ حيث $t>0$. ثم عوّضي $t$ في المطلوب نفسه.",
+      "ex": "$s(t)=t^{3}-6t^{2}$ : $a=6t-12=0$ عند $t=2$ ، و $v(2)=-12$. ويعود إلى البداية عند $t=6$ ، و $v(6)=36$",
+      "ref": "وزارة 2024",
+      "new": true
+    },
+    {
+      "id": "i3-ground",
+      "unit": 3,
+      "front": "جسم قُذف أو سقط، والمطلوب سرعته لحظة وصوله إلى الأرض أو عند ارتفاع معيّن",
+      "back": "ساوي الارتفاع $s(t)$ بالقيمة المطلوبة (الأرض: صفر)، وخذي الزمن الموجب، ثم عوّضيه في $v(t)$. والجسم النازل سرعته المتجهة سالبة.",
+      "note": "إذا كان المعطى **المسافة المقطوعة** أثناء السقوط، فالارتفاع يساوي الارتفاع الأصلي ناقص المسافة.",
+      "ex": "$s(t)=45-5t^{2}$ : $s=0$ عند $t=3$ ، و $v(3)=-30$",
+      "ref": "وزارة 2020 و2021 · النموذج 44، الفقرة 9 · النموذج 43، الفقرة 11",
+      "new": true
+    },
+    {
+      "id": "i3-context",
+      "unit": 3,
+      "front": "نموذج من الحياة (حرارة، طول نبتة، مبيعات)، والمطلوب معدّل التغيّر عند لحظة",
+      "back": "المعدّل هو المشتقة: اشتقّي أولًا ثم عوّضي اللحظة. الناتج السالب يعني تناقصًا، والوحدة: وحدة الكمية لكل وحدة زمن.",
+      "ex": "$T(t)=\\frac{100}{t+1}$ بالدرجات و $t$ بالساعات: $T^{\\prime}(4)=\\frac{-100}{25}=-4$ ، أي $-4\\ ^{\\circ}\\text{C/h}$",
+      "ref": "ورقة 2026، الفقرة 12 · وزارة 2025",
+      "new": true
+    },
+    {
+      "id": "i3-pythagoras",
+      "unit": 3,
+      "front": "معدلات مرتبطة: طريقان متعامدان، أو سُلّم على جدار، أو أي مثلث قائم تتغيّر أضلاعه",
+      "back": "العلاقة فيثاغورس، ومشتقتها: $x\\frac{dx}{dt}+y\\frac{dy}{dt}=z\\frac{dz}{dt}$. أوجدي الضلع الثالث عند اللحظة أولًا، والمقترب معدّله سالب.",
+      "ex": "$x=3$ ، $y=4$ ، $z=5$ و $\\frac{dx}{dt}=2$ ، $\\frac{dy}{dt}=1$ : $\\frac{dz}{dt}=\\frac{6+4}{5}=2$",
+      "ref": "وزارة 2023",
+      "new": true
+    },
+    {
+      "id": "i3-cylinder",
+      "unit": 3,
+      "front": "معدلات مرتبطة: خزّان أسطواني يُملأ أو يُفرّغ، والمطلوب معدّل تغيّر الارتفاع",
+      "back": "نصف القطر **ثابت**، فعوّضيه قبل الاشتقاق: $\\frac{dV}{dt}=\\pi r^{2}\\,\\frac{dh}{dt}$. ووحّدي الوحدات أولًا.",
+      "ex": "$r=2\\ \\text{m}$ و $\\frac{dV}{dt}=0.4\\ \\text{m}^{3}\\text{/min}$ : $\\frac{dh}{dt}=\\frac{0.4}{4\\pi}=\\frac{1}{10\\pi}\\ \\text{m/min}$",
+      "ref": "ورقة 2026، الفقرة 18",
+      "new": true
+    },
+    {
+      "id": "i3-bridge",
+      "unit": 3,
+      "front": "معدلات مرتبطة: معلوم معدّل المساحة، والمطلوب معدّل المحيط أو الحجم للشكل نفسه",
+      "back": "البُعد المشترك ($r$ أو طول الضلع) هو الجسر: أوجدي معدّله من الكمية الأولى، ثم عوّضيه في مشتقة الثانية.",
+      "ex": "دائرة $r=5$ و $\\frac{dA}{dt}=20\\pi$ : $2\\pi(5)\\frac{dr}{dt}=20\\pi$ ، فإنّ $\\frac{dr}{dt}=2$ و $\\frac{dC}{dt}=2\\pi(2)=4\\pi$",
+      "ref": "وزارة 2024",
+      "new": true
+    },
+    {
+      "id": "i3-elapsed",
+      "unit": 3,
+      "front": "معدلات مرتبطة: المطلوب «بعد مرور زمن»، لا عند بُعد معلوم",
+      "back": "أوجدي البُعد عند تلك اللحظة أولًا: القيمة الابتدائية زائد المعدّل في الزمن. ثم أكملي كالمعتاد.",
+      "ex": "مكعب ضلعه $2$ يزداد بمعدّل $0.5$ كل ثانية: بعد $4$ ثوانٍ الضلع $4$ ، و $\\frac{dV}{dt}=3(4)^{2}(0.5)=24$",
+      "ref": "وزارة 2024",
+      "new": true
+    },
+    {
+      "id": "i3-on-curve",
+      "unit": 3,
+      "front": "نقطة تتحرّك على منحنى، ومعلوم معدّل تغيّر أحد إحداثييها",
+      "back": "اشتقّي معادلة المنحنى بالنسبة إلى $t$ : $\\frac{dy}{dt}=f^{\\prime}(x)\\cdot\\frac{dx}{dt}$ ، ثم عوّضي النقطة.",
+      "ex": "$y=x^{2}$ عند $x=3$ و $\\frac{dx}{dt}=2$ : $\\frac{dy}{dt}=2(3)(2)=12$",
+      "ref": "وزارة 2025",
+      "new": true
+    },
+    {
+      "id": "i3-triangle-angle",
+      "unit": 3,
+      "front": "مثلث ضلعاه ثابتان والزاوية بينهما تتغيّر، والمطلوب معدّل المساحة",
+      "back": "$A=\\frac{1}{2}ab\\sin\\theta$ ، والثابتان يبقيان: $\\frac{dA}{dt}=\\frac{1}{2}ab\\cos\\theta\\,\\frac{d\\theta}{dt}$",
+      "ex": "الضلعان $6$ و $\\theta=\\frac{\\pi}{3}$ و $\\frac{d\\theta}{dt}=0.1$ : $\\frac{dA}{dt}=18\\cdot\\frac{1}{2}\\cdot 0.1=0.9$",
+      "ref": "وزارة 2023",
+      "new": true
+    },
+    {
       "id": "i4-real",
       "unit": 4,
       "front": "ناتج قسمة فيه ثابت مجهول، والمطلوب أن يكون عددًا حقيقيًّا (أو تخيّليًّا)",
@@ -809,6 +2253,86 @@ const map: RecallMap = {
       "back": "اعزلي $\\frac{1}{z}$ في طرف وحده، ثم اقلبي، ثم اضربي في المرافق.",
       "ex": "$\\frac{2}{z}=1+i$ : $z=\\frac{2}{1+i}=1-i$",
       "ref": "النموذج 41، الفقرة 23"
+    },
+    {
+      "id": "i4-angle-between",
+      "unit": 4,
+      "front": "قياس الزاوية الصغرى بين عددين مركّبين",
+      "back": "أوجدي سعة كل عدد من ربعه، ثم خذي الفرق موجبًا. إذا زاد الفرق على $\\pi$ فاطرحيه من $2\\pi$",
+      "ex": "$i$ سعته $\\frac{\\pi}{2}$ ، و $-1-i$ سعته $-\\frac{3\\pi}{4}$ : الفرق $\\frac{5\\pi}{4}$ ، فالزاوية $\\frac{3\\pi}{4}$",
+      "ref": "ورقة 2026، الفقرة 24",
+      "new": true
+    },
+    {
+      "id": "i4-minus-form",
+      "unit": 4,
+      "front": "صورة مثلثية فيها إشارة سالبة: بين الحدّين، أو أمام القوس",
+      "back": "بين الحدّين: غيّري إشارة الزاوية. أمام القوس: أضيفي $\\pi$ إلى الزاوية أو اطرحيها لتبقى في المدى، ويصبح المعامل موجبًا.",
+      "ex": "$3(\\cos\\frac{\\pi}{5}-i\\sin\\frac{\\pi}{5})$ سعته $-\\frac{\\pi}{5}$ ، و $-2(\\cos\\frac{\\pi}{6}+i\\sin\\frac{\\pi}{6})$ مقياسه $2$ وسعته $-\\frac{5\\pi}{6}$",
+      "ref": "وزارة 2024",
+      "new": true
+    },
+    {
+      "id": "i4-modulus-constant",
+      "unit": 4,
+      "front": "مقياس العدد معلوم، وفيه ثابت مجهول",
+      "back": "ربّعي: $a^{2}+b^{2}=|z|^{2}$ ، فتنتج قيمتان. ثم اختاري بالشرط المعطى: إشارة الثابت، أو الربع، أو مدى السعة.",
+      "ex": "$z=k+3i$ و $|z|=5$ و $\\text{Arg}(z)>\\frac{\\pi}{2}$ : $k=\\pm 4$ ، والربع الثاني يعطي $k=-4$",
+      "ref": "ورقة 2026، الفقرة 19 · وزارة 2023 و2024 و2025",
+      "new": true
+    },
+    {
+      "id": "i4-power",
+      "unit": 4,
+      "front": "قوة لعدد مركّب، مثل $z^{3}$ أو $|z^{2}|$",
+      "back": "للمقياس: $|z^{n}|=|z|^{n}$ دون حساب القوة. وللقوة نفسها: احسبي $z^{2}$ وبسّطي، ثم اضربي في $z$",
+      "ex": "$(1+2i)^{2}=-3+4i$ ، فإنّ $(1+2i)^{3}=(-3+4i)(1+2i)=-11-2i$",
+      "ref": "وزارة 2024 و2025",
+      "new": true
+    },
+    {
+      "id": "i4-root-constant",
+      "unit": 4,
+      "front": "جذر تربيعي لعدد مركّب صورته معطاة وفيها ثابت",
+      "back": "ربّعي الصورة المعطاة، ثم ساوي الجزأين الحقيقيين والجزأين التخيّليين. لا حاجة إلى إيجاد الجذر من البداية.",
+      "ex": "$a+2i$ جذر للعدد $5+12i$ : $a^{2}-4=5$ و $4a=12$ ، فإنّ $a=3$",
+      "ref": "وزارة 2023 و2024",
+      "new": true
+    },
+    {
+      "id": "i4-sum-squares",
+      "unit": 4,
+      "front": "كسر بسطه $a^{2}+b^{2}$ ومقامه $a+ib$",
+      "back": "البسط هو $(a+ib)(a-ib)$ ، فاختصري مباشرة ويبقى مرافق المقام.",
+      "ex": "$\\frac{13}{2+3i}=2-3i$",
+      "ref": "وزارة 2023",
+      "new": true
+    },
+    {
+      "id": "i4-swap",
+      "unit": 4,
+      "front": "سعة $z=a+ib$ معلومة وتساوي $\\alpha$ في الربع الأول، والمطلوب سعة عدد تبدّل فيه الجزآن",
+      "back": "ارسمي النقطتين. $b+ia$ سعته $\\frac{\\pi}{2}-\\alpha$ ، و $-b+ia$ (وهو $iz$) سعته $\\frac{\\pi}{2}+\\alpha$",
+      "ref": "وزارة 2024",
+      "new": true
+    },
+    {
+      "id": "i4-bisector-line",
+      "unit": 4,
+      "front": "المعادلة الديكارتية للمنصّف العمودي $|z-z_1|=|z-z_2|$",
+      "back": "عوّضي $z=x+iy$ وربّعي الطرفين: تُختصر $x^{2}$ و $y^{2}$ ويبقى مستقيم. وللتحقّق السريع: منتصف القطعة يحقّق المعادلة.",
+      "ex": "$|z-2|=|z-4i|$ : $-4x+4=-8y+16$ ، أي $x-2y+3=0$. والمنتصف $(1,2)$ يحقّقها.",
+      "ref": "وزارة 2023 و2024",
+      "new": true
+    },
+    {
+      "id": "i4-annulus",
+      "unit": 4,
+      "front": "منطقة بين دائرتين لهما المركز نفسه",
+      "back": "متباينة واحدة مزدوجة: الأصغر من جهة اليسار والأكبر من جهة اليمين، والمساواة عند الخط المتّصل فقط.",
+      "ex": "المركز $(1,1)$ ، والداخلية نصف قطرها $2$ متّصلة، والخارجية $3$ متقطّعة: $2\\le|z-1-i|<3$",
+      "ref": "وزارة 2025",
+      "new": true
     },
     {
       "id": "i5-log",
@@ -923,6 +2447,135 @@ const map: RecallMap = {
       "ref": "النموذج 41، الفقرة 35 · النموذج 42، الفقرة 30"
     },
     {
+      "id": "i5-method",
+      "unit": 5,
+      "front": "تكامل لا تعرفين بأي طريقة يُحلّ",
+      "back": "اسألي بهذا الترتيب:\n1. هل يصبح مباشرًا بعد توزيع أو اختصار أو متطابقة؟\n2. هل فيه اقتران داخلي ومشتقته؟ تعويض.\n3. هل هو كسر يتحلّل مقامه؟ كسور جزئية.\n4. هل هو ضرب نوعين مختلفين، أو لوغاريتم؟ أجزاء.",
+      "note": "التعويض قد يكون الخطوة الأولى فقط، ثم تأتي الكسور الجزئية أو الأجزاء بعده.",
+      "new": true
+    },
+    {
+      "id": "i5-sin-cos",
+      "unit": 5,
+      "front": "تكامل ضرب $\\sin$ في $\\cos$ ، أو قوة زوجية لأحدهما",
+      "back": "زاوية واحدة: $\\sin kx\\cos kx=\\frac{1}{2}\\sin 2kx$. زاويتان مختلفتان: متطابقة الضرب إلى مجموع. قوة زوجية: تقليص القوة.",
+      "ex": "$\\int\\sin 3x\\cos 3x\\,dx=\\frac{1}{2}\\int\\sin 6x\\,dx=-\\frac{1}{12}\\cos 6x+C$",
+      "ref": "ورقة 2026، الفقرة 28 · وزارة 2024 و2025",
+      "new": true
+    },
+    {
+      "id": "i5-trig-denominator",
+      "unit": 5,
+      "front": "كسر مقامه نسبة مثلثية: حدّ واحد مثل $\\sin^{2}x$ ، أو حدّان مثل $1-\\sin x$",
+      "back": "حدّ واحد: وزّعي البسط عليه. حدّان: اضربي في مرافق المقام. والهدف أن تظهر $\\sec^{2}x$ أو $\\csc^{2}x$ أو $\\sec x\\tan x$ أو $\\csc x\\cot x$",
+      "ex": "$\\int\\frac{1+\\cos x}{\\sin^{2}x}\\,dx=\\int(\\csc^{2}x+\\csc x\\cot x)\\,dx=-\\cot x-\\csc x+C$",
+      "new": true
+    },
+    {
+      "id": "i5-figure-areas",
+      "unit": 5,
+      "front": "الشكل يعطي مساحات، والمطلوب قيمة تكامل (أو العكس)",
+      "back": "التكامل يساوي المساحات فوق المحور ناقص المساحات تحته. وإذا كانت المنطقة بين المنحنى وقطعة مستقيمة، فاجمعيها أو اطرحيها من مساحة الشكل الهندسي: مثلث، أو مستطيل، أو شبه منحرف.",
+      "ex": "شبه منحرف قاعدتاه $2$ و $6$ وارتفاعه $4$ مساحته $16$ ، والمنطقة بين القطعة والمنحنى تحتها $5$ : التكامل $16-5=11$",
+      "ref": "وزارة 2021 · النموذج 44، الفقرة 34",
+      "new": true
+    },
+    {
+      "id": "i5-antiderivative",
+      "unit": 5,
+      "front": "في السؤال كلمة «اقتران أصلي» للاقتران $f$",
+      "back": "إذا كان $F$ أصليًّا فإنّ $F^{\\prime}(x)=f(x)$ ، و $\\int_{a}^{b}f(x)\\,dx=F(b)-F(a)$ مباشرة دون تكامل. وإذا كان للاقتران نفسه أصليّان $F$ و $H$ فالفرق $F(x)-H(x)$ **عدد ثابت**.",
+      "ex": "$F(x)=x^{3}+2x$ أصلي للاقتران $f$ : $\\int_{1}^{2}f(x)\\,dx=F(2)-F(1)=12-3=9$",
+      "ref": "وزارة 2022 · النموذج 43، الفقرة 28 · النموذج 41، الفقرة 34",
+      "new": true
+    },
+    {
+      "id": "i5-given",
+      "unit": 5,
+      "front": "قيمة تكامل معلومة للاقتران $f$ ، والمطلوب تكامل آخر فيه $f$",
+      "back": "وزّعي التكامل وأخرجي الثوابت، ورتّبي الحدود بالتجزئة أو عكس الحدّين. وإذا كان ما بداخل $f$ ليس $x$ ، فعوّضي $u$ بدل الداخل وغيّري الحدّين.",
+      "ex": "$\\int_{2}^{6}f(x)\\,dx=10$ : $\\int_{2}^{6}(2f(x)+3)\\,dx=20+12=32$ ، و $\\int_{1}^{3}f(2x)\\,dx=\\frac{1}{2}(10)=5$",
+      "ref": "وزارة 2021 · النموذج 44، الفقرة 38",
+      "new": true
+    },
+    {
+      "id": "i5-twice",
+      "unit": 5,
+      "front": "كثير حدود من الدرجة الثانية فأكثر مضروب في أسّي أو مثلثي، مثل $x^{2}e^{x}$",
+      "back": "أجزاء أكثر من مرة، أو طريقة الجدول: عمود نشتقّ فيه كثير الحدود حتى الصفر، وعمود نكامل فيه الآخر، ثم نضرب قطريًّا بالإشارات: موجب، سالب، موجب، وهكذا.",
+      "ex": "$\\int x^{2}e^{x}\\,dx=x^{2}e^{x}-2xe^{x}+2e^{x}+C$",
+      "new": true
+    },
+    {
+      "id": "i5-cyclic",
+      "unit": 5,
+      "front": "أسّي مضروب في جيب أو جيب تمام، مثل $e^{x}\\cos x$",
+      "back": "أجزاء مرتين مع اختيار $u$ من النوع نفسه في المرتين، فيعود التكامل الأصلي بإشارة سالبة. انقليه إلى الطرف الآخر ثم اقسمي.",
+      "ex": "$2\\int e^{x}\\cos x\\,dx=e^{x}\\sin x+e^{x}\\cos x$ ، فالناتج $\\frac{1}{2}e^{x}(\\sin x+\\cos x)+C$",
+      "new": true
+    },
+    {
+      "id": "i5-parts-values",
+      "unit": 5,
+      "front": "تكامل $x\\,f^{\\prime}(x)$ ، وقيم $f$ أو تكامله معلومة",
+      "back": "أجزاء: $u=x$ و $dv=f^{\\prime}(x)\\,dx$ ، فينتج $x\\,f(x)-\\int f(x)\\,dx$ ، ثم عوّضي القيم المعطاة.",
+      "ex": "$f(2)=5$ و $\\int_{0}^{2}f(x)\\,dx=4$ : $\\int_{0}^{2}x\\,f^{\\prime}(x)\\,dx=2(5)-0-4=6$",
+      "ref": "وزارة 2023",
+      "new": true
+    },
+    {
+      "id": "i5-unknown-limit",
+      "unit": 5,
+      "front": "حدّ التكامل ثابت مجهول، وقيمة التكامل أو المساحة معلومة",
+      "back": "احسبي التكامل بدلالة الثابت، ثم حلّي المعادلة. إذا ظهر $\\ln a=c$ فإنّ $a=e^{c}$. وارفضي القيمة التي تخالف الشرط.",
+      "ex": "المساحة تحت $y=\\frac{3}{x}$ من $1$ إلى $a$ تساوي $6$ : $3\\ln a=6$ ، فإنّ $a=e^{2}$",
+      "ref": "ورقة 2026، الفقرة 35 · وزارة 2024",
+      "new": true
+    },
+    {
+      "id": "i5-rate",
+      "unit": 5,
+      "front": "معدّل تغيّر كمية معلوم (سكان، سعر، تركيز دواء)، والمطلوب الكمية نفسها",
+      "back": "الكمية = القيمة الابتدائية + تكامل المعدّل. وإذا كاملتِ تكاملًا غير محدود فأوجدي $C$ بالتعويض: ليست دائمًا مساوية للقيمة الابتدائية.",
+      "ex": "$N^{\\prime}(t)=100e^{0.5t}$ و $N(0)=500$ : $N(t)=200e^{0.5t}+C$ ، فإنّ $C=300$ ، لا $500$",
+      "ref": "وزارة 2024 و2025",
+      "new": true
+    },
+    {
+      "id": "i5-volume-root",
+      "unit": 5,
+      "front": "حجم دوران لاقتران فيه جذر، والحدّ السفلي غير مكتوب",
+      "back": "التربيع يحذف الجذر، فاكتبي $(f(x))^{2}$ قبل التكامل. والحدّ الناقص هو صفر الاقتران: حلّي $f(x)=0$",
+      "ex": "$y=\\sqrt{\\ln x}$ حتى $x=e$ : الصفر عند $x=1$ ، فإنّ $V=\\pi\\int_{1}^{e}\\ln x\\,dx=\\pi$",
+      "ref": "ورقة 2026، الفقرة 36",
+      "new": true
+    },
+    {
+      "id": "i5-ode-forms",
+      "unit": 5,
+      "front": "معادلة تفاضلية فيها $e^{x+y}$ أو $e^{x-y}$ ، أو نسب مثلثية في المقام",
+      "back": "افصلي الأسّ: $e^{x+y}=e^{x}e^{y}$. وانقلي كل $y$ مع $dy$ : القسمة على نسبة تصبح ضربًا في مقلوبها. ثم متطابقة قبل التكامل إذا لزم.",
+      "ex": "$\\frac{dy}{dx}=e^{x-y}$ : $e^{y}\\,dy=e^{x}\\,dx$ ، فإنّ $e^{y}=e^{x}+C$",
+      "ref": "ورقة 2026، الفقرة 37 · وزارة 2024",
+      "new": true
+    },
+    {
+      "id": "i5-time",
+      "unit": 5,
+      "front": "نموذج نموّ أو اضمحلال: متى تصل الكمية إلى قيمة معيّنة؟",
+      "back": "ثلاث خطوات: الثابت الأول من البداية، ثم $k$ من الشرط الثاني، ثم ساوي بالقيمة المطلوبة وخذي $\\ln$ للطرفين.",
+      "ex": "$y=100e^{kt}$ و $y(2)=400$ : $e^{2k}=4$ ، أي $e^{k}=2$. وتصل إلى $1600$ عندما $2^{t}=16$ ، أي $t=4$",
+      "new": true
+    },
+    {
+      "id": "i5-logistic",
+      "unit": 5,
+      "front": "معادلة تفاضلية من الصورة $\\frac{dy}{dt}=ky(M-y)$ (النموذج اللوجستي)",
+      "back": "افصلي المتغيّرين، ثم كسور جزئية: $\\frac{1}{y(M-y)}=\\frac{1}{M}\\left(\\frac{1}{y}+\\frac{1}{M-y}\\right)$. وانتبهي: $\\int\\frac{1}{M-y}\\,dy=-\\ln|M-y|$",
+      "ex": "$\\frac{dy}{dx}=y(8-y)$ : $\\frac{1}{8}\\ln\\left|\\frac{y}{8-y}\\right|=x+C$",
+      "new": true
+    },
+    {
       "id": "i6-parallelogram",
       "unit": 6,
       "front": "$ABCD$ متوازي أضلاع، والمطلوب إحداثيات الرأس الرابع $D$",
@@ -977,6 +2630,76 @@ const map: RecallMap = {
       "back": "اكتبي النقطة العامة $F$ على المستقيم بدلالة $t$ ، ثم $\\overrightarrow{PF}\\cdot\\vec{v}=0$ ، ثم احسبي $|\\overrightarrow{PF}|$",
       "ex": "من $P(2,0,5)$ إلى $\\langle t,0,2\\rangle$ : $\\overrightarrow{PF}=\\langle t-2,0,-3\\rangle$ ، و $t=2$ ، والبعد $3$",
       "ref": "النموذج 42، الفقرة 39 · النموذج 43، الفقرة 47"
+    },
+    {
+      "id": "i6-magnitude",
+      "unit": 6,
+      "front": "مقدار متجه معلوم، وأحد إحداثياته مجهول",
+      "back": "ربّعي: مجموع مربعات الإحداثيات يساوي مربع المقدار. تنتج قيمتان غالبًا، فاختاري بالشرط المعطى.",
+      "ex": "$\\vec{v}=\\langle 2,k,-1\\rangle$ و $|\\vec{v}|=3$ : $4+k^{2}+1=9$ ، فإنّ $k=\\pm 2$",
+      "ref": "ورقة 2026، الفقرة 40 · وزارة 2023 و2024 و2025",
+      "new": true
+    },
+    {
+      "id": "i6-box",
+      "unit": 6,
+      "front": "مكعب أو متوازي مستطيلات مرسوم، والمطلوب رأس أو متجه أو منتصف",
+      "back": "انتقلي على الأحرف من نقطة معلومة. الأحرف المتوازية في الاتجاه نفسه لها المتجه نفسه، وعكس السهم يعكس الإشارة. وإذا كان أحد الرؤوس نقطة الأصل، فكل إحداثي لأي رأس إمّا صفر وإمّا البُعد كاملًا.",
+      "ex": "أبعاده $2$ ، $4$ ، $6$ وأحد رؤوسه $(0,0,0)$ : الرأس المقابل قطريًّا $(2,4,6)$ ، ومركزه $(1,2,3)$",
+      "ref": "ورقة 2026، الفقرة 41 · وزارة 2023 · النموذج 42، الفقرة 41",
+      "new": true
+    },
+    {
+      "id": "i6-collinear",
+      "unit": 6,
+      "front": "متجهان متوازيان، أو ثلاث نقاط على استقامة واحدة، وفيها ثابت مجهول",
+      "back": "أوجدي النسبة $k$ من إحداثيين معلومين، ثم عوّضيها في الإحداثي المجهول. وللنقاط الثلاث ابدئي المتجهين من النقطة نفسها.",
+      "ex": "$\\langle 2,a,4\\rangle$ يوازي $\\langle 5,15,10\\rangle$ : $k=\\frac{2}{5}$ ، فإنّ $a=6$",
+      "ref": "ورقة 2026، الفقرة 42 · وزارة 2024 و2025",
+      "new": true
+    },
+    {
+      "id": "i6-two-ways",
+      "unit": 6,
+      "front": "ثابت مجهول في تركيبة من متجهين $\\vec{a}$ و $\\vec{b}$ غير متوازيين",
+      "back": "اكتبي المتجه نفسه بطريقتين، ثم ساوي معامل $\\vec{a}$ بمعامل $\\vec{a}$ ، ومعامل $\\vec{b}$ بمعامل $\\vec{b}$ ، فتنتج معادلتان.",
+      "ex": "$(m+n)\\vec{a}+(m-n)\\vec{b}=5\\vec{a}+\\vec{b}$ : $m+n=5$ و $m-n=1$ ، فإنّ $m=3$ و $n=2$",
+      "ref": "ورقة 2026، الفقرة 44 · وزارة 2024",
+      "new": true
+    },
+    {
+      "id": "i6-dot-sides",
+      "unit": 6,
+      "front": "مثلث معلوم فيه متجهان، والمطلوب ضرب قياسي لمتجهين أحدهما غير معطى",
+      "back": "أوجدي المتجه الناقص بقاعدة المثلث أولًا، ثم اضربي إحداثيًّا في إحداثي.",
+      "ex": "$\\overrightarrow{MN}=\\langle 1,2,0\\rangle$ و $\\overrightarrow{NP}=\\langle 2,-1,1\\rangle$ : $\\overrightarrow{MP}=\\langle 3,1,1\\rangle$ ، فإنّ $\\overrightarrow{MN}\\cdot\\overrightarrow{MP}=5$",
+      "ref": "ورقة 2026، الفقرة 43",
+      "new": true
+    },
+    {
+      "id": "i6-dot-expand",
+      "unit": 6,
+      "front": "المقداران والزاوية معلومة، والمطلوب $|\\vec{u}+\\vec{v}|$ أو ضرب قياسي لتركيبة",
+      "back": "وزّعي كالضرب الجبري، ثم $\\vec{u}\\cdot\\vec{u}=|\\vec{u}|^{2}$ و $\\vec{u}\\cdot\\vec{v}=|\\vec{u}|\\,|\\vec{v}|\\cos\\theta$",
+      "note": "ناتج $\\vec{u}\\cdot\\vec{v}$ عدد، فالعبارة $(\\vec{u}\\cdot\\vec{v})\\cdot\\vec{w}$ لا معنى لها.",
+      "ex": "$|\\vec{u}|=2$ ، $|\\vec{v}|=3$ ، $\\theta=60^{\\circ}$ : $|\\vec{u}+\\vec{v}|^{2}=4+2(3)+9=19$",
+      "ref": "وزارة 2024 و2025 · النموذج 43، الفقرة 46",
+      "new": true
+    },
+    {
+      "id": "i6-intersect",
+      "unit": 6,
+      "front": "مستقيمان متقاطعان، والمطلوب نقطة التقاطع أو ثابت مجهول",
+      "back": "اكتبي المتغيّر $t$ لأحدهما و $u$ للآخر، وساوي الإحداثيات الثلاثة. أوجدي $t$ و $u$ من معادلتين ليس فيهما الثابت، ثم عوّضي في الثالثة.",
+      "ex": "$\\langle 1,2,0\\rangle+t\\langle 1,1,1\\rangle$ و $\\langle 3,2,k\\rangle+u\\langle 0,1,-1\\rangle$ : $t=2$ ، $u=2$ ، ومن $2=k-2$ فإنّ $k=4$ ، والنقطة $(3,4,2)$",
+      "new": true
+    },
+    {
+      "id": "i6-shape",
+      "unit": 6,
+      "front": "رؤوس شكل رباعي معلومة، والمطلوب نوعه",
+      "back": "$\\overrightarrow{AB}=\\overrightarrow{DC}$ : متوازي أضلاع.\nومعه $\\overrightarrow{AB}\\cdot\\overrightarrow{BC}=0$ : مستطيل.\nأو معه $|\\overrightarrow{AB}|=|\\overrightarrow{BC}|$ : معيّن.\nالشرطان معًا: مربع.",
+      "new": true
     },
     {
       "id": "i7-which",
@@ -1048,6 +2771,58 @@ const map: RecallMap = {
       "back": "أوجدي الاحتمال لواحد، ثم اضربي في العدد الكلي. وإذا عُلم العدد وطُلب الكلي فاقسمي على الاحتمال.",
       "ex": "$1000\\times P(Z>1)=1000\\times 0.1587\\approx 159$",
       "ref": "النموذج 41، الفقرة 48 · النموذج 42، الفقرة 49"
+    },
+    {
+      "id": "i7-interval",
+      "unit": 7,
+      "front": "احتمال فترة في توزيع منفصل، مثل $P(2<X\\le 5)$",
+      "back": "اكتبي القيم الصحيحة واحدة واحدة مع مراعاة المساواة عند الطرفين، ثم اجمعي. وللهندسي أسرع: $P(a<X\\le b)=(1-p)^{a}-(1-p)^{b}$",
+      "ex": "$2<X\\le 5$ تعني $X=3$ ، $4$ ، $5$",
+      "new": true
+    },
+    {
+      "id": "i7-before",
+      "unit": 7,
+      "front": "هندسية: «كم محاولة نتوقّع **قبل** أول نجاح؟»",
+      "back": "عدد المحاولات حتى أول نجاح $\\frac{1}{p}$ يشمل محاولة النجاح نفسها، فاطرحي $1$",
+      "ex": "$p=\\frac{1}{5}$ : التوقّع $5$ محاولات، منها $4$ قبل النجاح.",
+      "new": true
+    },
+    {
+      "id": "i7-x-from-p",
+      "unit": 7,
+      "front": "نسبة معلومة (أعلى $10\\%$ ، أو أقل $5\\%$)، والمطلوب القيمة $x$",
+      "back": "ارسمي وظلّلي، وحوّلي النسبة إلى مساحة **يسار** القيمة، واقرئي $z$ بإشارتها، ثم $x=\\mu+z\\sigma$",
+      "ex": "$\\mu=70$ ، $\\sigma=10$ ، أعلى $10\\%$ : المساحة يسارها $0.9$ ، فإنّ $z=1.28$ و $x=70+12.8=82.8$",
+      "ref": "وزارة 2023 و2024 و2025",
+      "new": true
+    },
+    {
+      "id": "i7-two-values",
+      "unit": 7,
+      "front": "$\\mu$ و $\\sigma$ مجهولان معًا، وقيمتان معلومتان مع $z$ لكل منهما",
+      "back": "اكتبي $x=\\mu+z\\sigma$ لكل قيمة، واطرحي المعادلتين فتُحذف $\\mu$",
+      "ex": "$x=50$ عند $z=2$ ، و $x=35$ عند $z=-1$ : $3\\sigma=15$ ، فإنّ $\\sigma=5$ و $\\mu=40$",
+      "new": true
+    },
+    {
+      "id": "i7-sigma-mu",
+      "unit": 7,
+      "front": "$\\sigma$ معطاة بدلالة $\\mu$ ، مثل $\\sigma=\\frac{\\mu}{4}$",
+      "back": "عوّضي العلاقة في $x=\\mu+z\\sigma$ ، فيبقى مجهول واحد.",
+      "ex": "$\\sigma=\\frac{\\mu}{4}$ و $x=30$ عند $z=2$ : $\\mu+\\frac{\\mu}{2}=30$ ، فإنّ $\\mu=20$ و $\\sigma=5$",
+      "ref": "وزارة 2023 و2024",
+      "new": true
+    },
+    {
+      "id": "i7-empirical-sigma",
+      "unit": 7,
+      "front": "نسبة من القاعدة التجريبية مع فترة متماثلة حول الوسط، والمطلوب $\\mu$ أو $\\sigma$",
+      "back": "الوسط منتصف الفترة. ونصف طول الفترة يساوي $\\sigma$ عند $68\\%$ ، و $2\\sigma$ عند $95\\%$ ، و $3\\sigma$ عند $99.7\\%$",
+      "note": "ذيل واحد مساحته $2.5\\%$ يبدأ عند بُعد $2\\sigma$ عن الوسط، وذيل $16\\%$ عند بُعد $\\sigma$",
+      "ex": "$95\\%$ من القيم بين $60$ و $84$ : $\\mu=72$ ، و $2\\sigma=12$ ، فإنّ $\\sigma=6$",
+      "ref": "وزارة 2023 و2025",
+      "new": true
     }
   ],
   "mistakes": [

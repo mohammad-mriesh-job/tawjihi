@@ -11,6 +11,11 @@ const KEY = 'map:marks';
 export const recall = fullYear.recall;
 export const allCards: RecallCard[] = [...recall.laws, ...recall.ideas, ...recall.mistakes];
 
+const byId = new Map(allCards.map((c) => [c.id, c]));
+/** The cards of one lesson of a unit sheet. */
+export const cardsOfLesson = (ids: string[]) => ids.map((id) => byId.get(id)).filter((c): c is RecallCard => !!c);
+export const newCards = allCards.filter((c) => c.new);
+
 export const loadMarks = (): Marks => raw.get<Marks>(KEY) ?? {};
 export const saveMarks = (marks: Marks) => raw.set(KEY, marks);
 

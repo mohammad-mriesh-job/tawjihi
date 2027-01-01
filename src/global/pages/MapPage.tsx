@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
+import type { ReactNode } from 'react';
 import { Link as RouterLink } from 'react-router-dom';
 import Box from '@mui/material/Box';
 import Breadcrumbs from '@mui/material/Breadcrumbs';
@@ -16,8 +17,8 @@ import PrintOutlinedIcon from '@mui/icons-material/PrintOutlined';
 import ReplayIcon from '@mui/icons-material/Replay';
 import MathText from '../components/MathText';
 import { units } from '../data';
-import type { RecallCard } from '../data/types';
-import { KIND, allCards, cardsWord, kindOf, loadMarks, recall, saveMarks, tally } from '../lib/mapStore';
+import type { RecallCard, RecallSheet } from '../data/types';
+import { KIND, allCards, cardsOfLesson, cardsWord, kindOf, loadMarks, newCards, recall, saveMarks, tally } from '../lib/mapStore';
 import type { Mark, Marks } from '../lib/mapStore';
 
 const KNOWN = '#2e7d32';
@@ -26,16 +27,23 @@ const LEFT = '#d5dbe6';
 /** first semester blue, second semester green, as on the home page */
 const unitColor = (n: number) => (n <= 4 ? '#1d4e89' : '#0f766e');
 
-type View = { part: 'laws' | 'ideas'; unit: number } | { part: 'mistakes' } | { part: 'exam' } | { part: 'forgotten' };
+type View =
+  | { part: 'sheet' | 'laws' | 'ideas'; unit: number }
+  | { part: 'mistakes' }
+  | { part: 'exam' }
+  | { part: 'forgotten' }
+  | { part: 'new' };
 
 const cardsOf = (v: View, marks: Marks): RecallCard[] =>
   v.part === 'forgotten'
     ? allCards.filter((c) => marks[c.id] === 'forgotten')
-    : v.part === 'mistakes'
-      ? recall.mistakes
-      : v.part === 'exam'
-        ? []
-        : recall[v.part].filter((c) => c.unit === v.unit);
+    : v.part === 'new'
+      ? newCards.filter((c) => marks[c.id] !== 'known').sort((a, b) => a.unit - b.unit)
+      : v.part === 'mistakes'
+        ? recall.mistakes
+        : v.part === 'exam' || v.part === 'sheet'
+          ? []
+          : recall[v.part].filter((c) => c.unit === v.unit);
 
 const sameView = (a: View, b: View) =>
   a.part === b.part && ('unit' in a ? a.unit : 0) === ('unit' in b ? b.unit : 0);
@@ -118,6 +126,7 @@ function MapCard({ card, n, mark, open, onToggle, onMark }: {
           <MathText component="div" sx={{ fontSize: 17, fontWeight: 600 }}>
             {card.front}
           </MathText>
+          {card.new && <Chip size="small" label="جديدة" sx={{ height: 20, fontSize: 12, fontWeight: 700, bgcolor: '#e8eef6' }} />}
           {!open && (
             <Typography component="div" variant="body2" color="primary" sx={{ mt: 0.5, fontWeight: 700 }}>
               {kind.reveal}
@@ -176,6 +185,80 @@ function MapCard({ card, n, mark, open, onToggle, onMark }: {
   );
 }
 
+/** One unit on one page, lesson by lesson. With the answers covered she recalls a line, then touches it to check. */
+function UnitSheet({ sheet, color, renderCards }: { sheet: RecallSheet; color: string; renderCards: (cards: RecallCard[]) => ReactNode }) {
+  const [covered, setCovered] = useState(false);
+  const [shown, setShown] = useState<Record<string, boolean>>({});
+  const [lesson, setLesson] = useState<string | null>(null);
+  const lessons = units.find((u) => u.number === sheet.unit)?.lessons ?? [];
+  return (
+    <Stack spacing={2}>
+      <Box sx={{ p: 2, borderRadius: 2, bgcolor: `${color}12`, border: `1px solid ${color}` }}>
+        <Typography component="div" sx={{ fontWeight: 800, fontSize: 13, color }}>
+          مفتاح الوحدة
+        </Typography>
+        <MathText component="div">{sheet.key}</MathText>
+      </Box>
+      <Button
+        variant={covered ? 'contained' : 'outlined'}
+        sx={{ alignSelf: 'flex-start' }}
+        onClick={() => {
+          setCovered(!covered);
+          setShown({});
+        }}
+      >
+        {covered ? 'أظهري الأجوبة كلها' : 'غطّي الأجوبة واختبري نفسك'}
+      </Button>
+      {sheet.lessons.map((l) => {
+        const cards = cardsOfLesson(l.cards);
+        const open = lesson === l.id;
+        return (
+          <Paper key={l.id} variant="outlined" sx={{ overflow: 'hidden', borderColor: color }}>
+            <Typography component="h3" sx={{ fontWeight: 800, bgcolor: color, color: 'white', px: 2, py: 0.75 }}>
+              {lessons.find((x) => x.id === l.id)?.title}
+            </Typography>
+            {l.rows.map((row) => {
+              const key = l.id + row.label;
+              const hidden = covered && !shown[key];
+              return (
+                <Box
+                  key={key}
+                  sx={{
+                    display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '30% 1fr' }, columnGap: 2, px: 2, py: 0.75,
+                    borderTop: '1px solid #e2e6ee',
+                  }}
+                >
+                  <MathText component="div" sx={{ fontWeight: 700, fontSize: 15, color }}>
+                    {row.label}
+                  </MathText>
+                  {hidden ? (
+                    <ButtonBase
+                      onClick={() => setShown((s) => ({ ...s, [key]: true }))}
+                      sx={{ justifyContent: 'flex-start', px: 1.5, py: 0.5, borderRadius: 1, bgcolor: '#eef1f6', fontSize: 14, fontWeight: 700, color: 'primary.main', fontFamily: 'inherit' }}
+                    >
+                      تذكّري ثم اكشفي
+                    </ButtonBase>
+                  ) : (
+                    <MathText component="div" sx={{ fontSize: 16, minWidth: 0, overflowX: 'auto', overflowY: 'hidden' }}>
+                      {row.text}
+                    </MathText>
+                  )}
+                </Box>
+              );
+            })}
+            <Box sx={{ px: 2, py: 1, borderTop: '1px solid #e2e6ee', bgcolor: '#fbfcfe' }}>
+              <Button size="small" onClick={() => setLesson(open ? null : l.id)} aria-expanded={open}>
+                {open ? 'أخفي بطاقات هذا الدرس' : `بطاقات هذا الدرس (${cards.length})`}
+              </Button>
+              {open && <Box sx={{ mt: 1 }}>{renderCards(cards)}</Box>}
+            </Box>
+          </Paper>
+        );
+      })}
+    </Stack>
+  );
+}
+
 function ExamManagement() {
   const colors = ['#1d4e89', '#e07a1f', '#2e7d32'];
   return (
@@ -213,7 +296,7 @@ function ExamManagement() {
 export default function MapPage() {
   const [marks, setMarks] = useState<Marks>(loadMarks);
   const [view, setView] = useState<View | null>(null);
-  /** the forgotten cards when she opened that list: a card she now knows stays in it until she leaves */
+  /** the forgotten (or new) cards when she opened that list: a card she now knows stays in it until she leaves */
   const [frozen, setFrozen] = useState<RecallCard[]>([]);
   const [open, setOpen] = useState<Record<string, boolean>>({});
   const topRef = useRef<HTMLDivElement>(null);
@@ -226,14 +309,14 @@ export default function MapPage() {
 
   const all = tally(allCards, marks);
   const cards = useMemo(
-    () => (!view ? [] : view.part === 'forgotten' ? frozen : cardsOf(view, {})),
+    () => (!view ? [] : view.part === 'forgotten' || view.part === 'new' ? frozen : cardsOf(view, {})),
     [view, frozen],
   );
 
   const show = (v: View) => {
     setView(v);
     setOpen({});
-    if (v.part === 'forgotten') setFrozen(cardsOf(v, marks));
+    if (v.part === 'forgotten' || v.part === 'new') setFrozen(cardsOf(v, marks));
     requestAnimationFrame(() => listRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
   };
 
@@ -253,10 +336,40 @@ export default function MapPage() {
       ? 'إدارة الامتحان'
       : view.part === 'forgotten'
         ? 'ما نسيتِه'
-        : view.part === 'mistakes'
-          ? KIND.mistakes.title
-          : `الوحدة ${view.unit}: ${KIND[view.part].title}`;
+        : view.part === 'new'
+          ? 'البطاقات الجديدة'
+          : view.part === 'mistakes'
+            ? KIND.mistakes.title
+            : view.part === 'sheet'
+              ? `خلاصة الوحدة ${view.unit}: ${units.find((u) => u.number === view.unit)?.title}`
+              : `الوحدة ${view.unit}: ${KIND[view.part].title}`;
   const isOn = (v: View) => view !== null && sameView(view, v);
+  const newLeft = newCards.filter((c) => marks[c.id] !== 'known').length;
+  const sheet = view?.part === 'sheet' ? recall.sheets.find((s) => s.unit === view.unit) : undefined;
+  const mixed = view?.part === 'forgotten' || view?.part === 'new';
+
+  /** cards one under the other; a list from several units gets a heading where the unit changes */
+  const list = (cs: RecallCard[], headings = false) => (
+    <Stack spacing={1.5}>
+      {cs.map((c, i) => (
+        <Fragment key={c.id}>
+          {headings && (i === 0 || cs[i - 1].unit !== c.unit) && (
+            <Typography sx={{ fontWeight: 800, color: c.unit ? unitColor(c.unit) : '#b45309', pt: 1 }}>
+              {c.unit ? `الوحدة ${c.unit}: ${units.find((u) => u.number === c.unit)?.title}` : KIND.mistakes.title}
+            </Typography>
+          )}
+          <MapCard
+            card={c}
+            n={i + 1}
+            mark={marks[c.id]}
+            open={!!open[c.id]}
+            onToggle={() => setOpen((o) => ({ ...o, [c.id]: !o[c.id] }))}
+            onMark={(m) => setMark(c.id, m)}
+          />
+        </Fragment>
+      ))}
+    </Stack>
+  );
 
   return (
     <Stack spacing={3}>
@@ -272,7 +385,7 @@ export default function MapPage() {
           خريطة المراجعة الأخيرة
         </Typography>
         <Typography sx={{ mt: 1, maxWidth: 720, lineHeight: 1.9 }}>
-          اختاري مكانًا من الخريطة. في كل بطاقة اكتبي الجواب على ورقة أو قوليه بصوتٍ مسموع <strong>قبل</strong> أن تكشفيه،
+          ابدئي بخلاصة الوحدة: كل دروسها في صفحة واحدة. ثم انتقلي إلى البطاقات، وفي كل بطاقة اكتبي الجواب على ورقة أو قوليه بصوتٍ مسموع <strong>قبل</strong> أن تكشفيه،
           ثم احكمي بصدق: «أعرفها» أو «نسيتها».
         </Typography>
         <Stack direction="row" sx={{ flexWrap: 'wrap', gap: 1, mt: 2 }}>
@@ -283,6 +396,9 @@ export default function MapPage() {
         <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1} sx={{ mt: 2 }}>
           <Button variant="contained" color="secondary" disabled={!all.forgotten} onClick={() => show({ part: 'forgotten' })}>
             اعرضي ما نسيته فقط
+          </Button>
+          <Button variant="contained" disabled={!newLeft} onClick={() => show({ part: 'new' })}>
+            البطاقات الجديدة ({newLeft})
           </Button>
           <Button component={RouterLink} to="/map/print" variant="outlined" startIcon={<PrintOutlinedIcon />}>
             نسخة للطباعة
@@ -295,7 +411,7 @@ export default function MapPage() {
           {units.map((u) => (
             <Box
               key={u.id}
-              sx={{ display: 'grid', gap: 1, alignItems: 'stretch', gridTemplateColumns: { xs: '1fr 1fr', sm: '1.3fr 1fr 1fr' } }}
+              sx={{ display: 'grid', gap: 1, alignItems: 'stretch', gridTemplateColumns: { xs: '1fr 1fr', sm: '1.3fr 0.8fr 1fr 1fr' } }}
             >
               <Box sx={{ gridColumn: { xs: '1 / -1', sm: 'auto' }, display: 'flex', alignItems: 'center', gap: 1, pt: { xs: 0.75, sm: 0 } }}>
                 <Box
@@ -304,6 +420,16 @@ export default function MapPage() {
                   {u.number}
                 </Box>
                 <Typography sx={{ fontWeight: 700 }}>{u.title}</Typography>
+              </Box>
+              <Box sx={{ gridColumn: { xs: '1 / -1', sm: 'auto' }, display: 'grid' }}>
+                <Place
+                  title="خلاصة الوحدة"
+                  cards={[]}
+                  marks={marks}
+                  color={unitColor(u.number)}
+                  selected={isOn({ part: 'sheet', unit: u.number })}
+                  onOpen={() => show({ part: 'sheet', unit: u.number })}
+                />
               </Box>
               {(['laws', 'ideas'] as const).map((part) => (
                 <Place
@@ -332,19 +458,15 @@ export default function MapPage() {
           </Typography>
         )}
         {view?.part === 'exam' && <ExamManagement />}
-        <Stack spacing={1.5}>
-          {cards.map((c, i) => (
-            <MapCard
-              key={c.id}
-              card={c}
-              n={i + 1}
-              mark={marks[c.id]}
-              open={!!open[c.id]}
-              onToggle={() => setOpen((o) => ({ ...o, [c.id]: !o[c.id] }))}
-              onMark={(m) => setMark(c.id, m)}
-            />
-          ))}
-        </Stack>
+        {sheet && (
+          <UnitSheet
+            key={sheet.unit}
+            sheet={sheet}
+            color={unitColor(sheet.unit)}
+            renderCards={(cs) => list(cs)}
+          />
+        )}
+        {list(cards, mixed)}
         {view && (
           <Button sx={{ mt: 2 }} variant="outlined" onClick={() => topRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })}>
             العودة إلى الخريطة

@@ -102,9 +102,20 @@ export interface RecallCard {
   ex?: string;
   /** where the idea was asked (ministry papers, our papers) */
   ref?: string;
+  /** added in the second edition (2027-01-01): she can open these alone */
+  new?: boolean;
+}
+
+/** One unit on one page: each lesson in short lines, with the ids of its cards. */
+export interface RecallSheet {
+  unit: number;
+  /** the first question to ask herself in this unit */
+  key: string;
+  lessons: { id: string; rows: { label: string; text: string }[]; cards: string[] }[];
 }
 
 export interface RecallMap {
+  sheets: RecallSheet[];
   laws: RecallCard[];
   /** "when you see this, start with that" */
   ideas: RecallCard[];

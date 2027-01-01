@@ -6,6 +6,7 @@ check unless it is marked concept=True (a rule in words)."""
 import json
 import os
 import re
+from functools import lru_cache
 from sympy import Symbol, diff, log
 from qb import parse_tex, same
 
@@ -25,6 +26,7 @@ def _hit():
     _since[0] += 1
 
 
+@lru_cache(maxsize=None)  # the unit sheets repeat formulas of the cards: each one is verified once
 def eq(tex):
     """a chain of equal expressions: every side is parsed and compared with the first one"""
     sides = [_p(s_) for s_ in tex.split('=')]
@@ -33,16 +35,36 @@ def eq(tex):
     return f'$${tex}$$'
 
 
+@lru_cache(maxsize=None)
 def dv(f_, df_, var='x'):
     assert same(diff(_p(f_), Symbol(var)), _p(df_)), (f_, df_)
     _hit()
     return rf'$$\frac{{d}}{{d{var}}}\left({f_}\right)={df_}$$'
 
 
+@lru_cache(maxsize=None)
 def integ(f_, big, var='x'):
     assert same(diff(_p(big), Symbol(var)), _p(f_)), (f_, big)
     _hit()
     return rf'$$\int {f_}\,d{var}={big}+C$$'
+
+
+def eqi(tex):
+    """eq, printed inside a line (the unit sheets)"""
+    eq(tex)
+    return f'${_tall(tex)}$'
+
+
+def dvi(f_, df_):
+    """a derivative printed inside a line: (f)' = df"""
+    dv(f_, df_)
+    return rf'$({f_})^{{\prime}}={_tall(df_)}$'
+
+
+def integi(f_, big):
+    """an antiderivative printed inside a line; + C is said once at the top of the lesson"""
+    integ(f_, big)
+    return rf'$\int {f_}\,dx={_tall(big)}$'
 
 
 def ok(*conds):
@@ -83,6 +105,7 @@ def _set(t_):
 
 
 CARDS = {'laws': [], 'ideas': [], 'mistakes': []}
+NEW = [False]  # set by the files of the second edition (2027-01-01): their cards carry new=True, so she can open them alone
 
 
 def card(kind, cid, unit, front, back, *checks, note='', ex='', ref='', concept=False):
@@ -104,6 +127,8 @@ def card(kind, cid, unit, front, back, *checks, note='', ex='', ref='', concept=
     for k_, v_ in (('note', note), ('ex', ex), ('ref', ref)):
         if v_:
             out[k_] = v_
+    if NEW[0]:
+        out['new'] = True
     CARDS[kind].append(out)
 
 
@@ -117,6 +142,40 @@ def idea(cid, unit, front, back, *checks, **kw):
 
 def mistake(cid, front, back, *checks, **kw):
     card('mistakes', cid, 0, front, back, *checks, **kw)
+
+
+# ---------------------------------------------------------------- the sheet of a unit: every lesson on one page
+SHEETS = []
+
+
+def sheet(unit, key, *lessons):
+    """key = the first question to ask in this unit; lessons come from lesson()"""
+    assert unit == len(SHEETS) + 1, unit
+    SHEETS.append(dict(unit=unit, key=_set(key), lessons=list(lessons)))
+
+
+def lesson(lid, rows, cards):
+    """rows = (label, text) pairs, the lesson in short lines; cards = ids of the cards of this lesson, separated by spaces"""
+    out = []
+    for label, text in rows:
+        for t_ in (label, text):
+            assert t_.count('$') % 2 == 0, (lid, label)
+            for f_ in re.findall(r'\$([^$]+)\$', t_):
+                assert not re.search('[\u0600-\u06ff]', f_), (lid, 'Arabic inside a formula', f_)
+                assert not re.match(r'=|\\Rightarrow|\\to\b|\\approx', f_.strip()), (lid, 'formula starts with a relation', f_)
+        # two formulas one after the other are kept apart by a dot that is easier to see than a comma
+        out.append(dict(label=_set(label), text=re.sub(r'(=[^$]*)\$ ، \$(?=[^$]*=)', r'\1$ • $', _set(text))))
+    _since[0] = 0
+    return dict(id=lid, rows=out, cards=cards.split())
+
+
+def check_sheets():
+    """every card of units 1-7 belongs to exactly one lesson, and to a lesson of its own unit"""
+    listed = [(c_, s_['unit']) for s_ in SHEETS for l_ in s_['lessons'] for c_ in l_['cards']]
+    real = {c_['id']: c_['unit'] for k_ in ('laws', 'ideas') for c_ in CARDS[k_]}
+    assert len(SHEETS) == 7 and len(listed) == len({c_ for c_, _ in listed}), 'a card is listed twice'
+    assert {c_ for c_, _ in listed} == set(real), set(real) ^ {c_ for c_, _ in listed}
+    assert all(real[c_] == u_ for c_, u_ in listed)
 
 
 # ---------------------------------------------------------------- where an idea was asked
