@@ -37,7 +37,8 @@ src/
                                (papers 21–44: fy_p<k>_a/b.py only join the parts fy_p<k>_a1.py (U1, U2, U4), _a2.py (U3),
                                _b1.py (U5), _b2.py (U6, U7), each with its explain_fy_p<k>_<part>.py)
     ministry-papers/           original ministry papers as timed exams: mock_ministry.py (entry) · ministry_2026.py (the 50 items
-                               as printed) · explain_ministry.py + explain_ministry_2026_a/b.py · ministry.ts (GENERATED) · fig/
+                               as printed) · ministry_2027_01.py (the supplementary paper of 2 January 2027, our wording) · explain_ministry.py +
+                               explain_ministry_2026_a/b.py, explain_ministry_2027_01.py · ministry.ts (GENERATED) · fig/
     recall-map/                the recall map of the last days (page `map`, print page `map/print`): recall_map.py (entry, exam-management text) ·
                                map_laws_s1/s2.py (81 laws, book page in comments) · map_ideas_s1/s2.py (62 "when you see … start with …") ·
                                map_more_s1/s2.py (second edition, 2027-01-01: 19 laws and 59 ideas, marked `new`) · map_sheets.py (one summary per
@@ -81,6 +82,11 @@ change a figure, restore it with `git checkout -- <svg>` so diffs stay clean.
   seeded positions, no lesson mixing). Never "improve" its text or balance its key. Options are written in the printed order
   a–d with the key in `KEY`; explanations key the wrong options by their printed letters. No official key came with the paper:
   the answers are ours, computed by the generator. It is a separate set (`ministrySet`), not one of the 44 papers.
+- The second original paper (`ministry-2027-01`, added 2027-01-02, the day the student sat it, at the user's request) has the data, the options and
+  the order of model 1, but our own short stems (`official.reworded`: the paper was read on a news site only and is not in the project). `marks: 175`
+  makes the result page show the mark out of 175, every item weighing 3.5 (an assumption, stated there). She enters the answers she gave in the hall:
+  never change its order or options. When the ministry publishes its key, compare it with `KEY` in `ministry_2027_01.py`; if an answer changes, fix
+  the item and its explanation (saved answers stay valid, the mark is computed again when the page opens) and say so on the cover.
 - If a published paper or unit exam must be rewritten anyway (semester-1 papers 6–10 on 2026-10-15; exams of units
   5–7 on 2026-11-02; all ten semester-1 papers on 2026-11-03; full-year papers 11–20 on 2026-12-07; full-year papers 13 and 22 on 2026-12-08, one normal-table item each, at the user's request), add it to `REVISION` in `src/global/lib/mockStore.ts` (papers) or `src/global/lib/storage.ts`
   (unit exams), or bump its number, so saved sessions/results of the old questions are not replayed against the new

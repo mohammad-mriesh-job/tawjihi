@@ -76,8 +76,11 @@ export interface MockPaper {
   sourceOrder: number[];
   /** number of items on each printed page, when the paper fixes its pages (the original ministry papers) */
   itemsPerPage?: number[];
-  /** an original ministry paper, not a simulation: the exam it was set in and its date */
-  official?: { session: string; date: string };
+  /** an original ministry paper, not a simulation: the exam it was set in and its date; `reworded`: the items, options and
+   *  their order are the paper's, the stems are our own short wording */
+  official?: { session: string; date: string; reworded?: boolean };
+  /** the ministry's full mark of the subject: the result is also given out of it, every item weighing the same */
+  marks?: number;
   /** a paper without the ministry's distribution of units: what the cover prints as its content */
   scope?: { units: string; note: string };
 }

@@ -103,11 +103,13 @@ function Cover({ paper, pages, onStart, onShowResult, hasResult }: {
       </Button>
       <Paper variant="outlined" sx={{ p: { xs: 2, sm: 4 }, borderWidth: 2, borderColor: '#333', borderRadius: 1, bgcolor: '#fffef9' }}>
         <Typography align="center" sx={{ fontWeight: 800, mb: 0.5 }}>
-          {paper.official ? `${paper.official.session} — الورقة الأصلية` : 'امتحان تجريبي — محاكاة لامتحان شهادة الدراسة الثانوية العامة'}
+          {paper.official ? `${paper.official.session} — ${paper.official.reworded ? 'فقرات ورقة الوزارة' : 'الورقة الأصلية'}` : 'امتحان تجريبي — محاكاة لامتحان شهادة الدراسة الثانوية العامة'}
         </Typography>
         <Typography align="center" variant="body2" color="text.secondary" sx={{ mb: 2 }}>
           {paper.official
-            ? `(${paper.official.date} · الفقرات والبدائل وترتيبها كما في ورقة الوزارة، منقولة هنا للتدريب؛ الإجابات والحلول من إعداد الموقع)`
+            ? paper.official.reworded
+              ? `(${paper.official.date} · المعطيات والبدائل وترتيبها كما في النموذج ${paper.model} من ورقة الوزارة، وصياغة الأسئلة مختصرة؛ الإجابات والحلول من إعداد الموقع وليست الإجابة الرسمية)`
+              : `(${paper.official.date} · الفقرات والبدائل وترتيبها كما في ورقة الوزارة، منقولة هنا للتدريب؛ الإجابات والحلول من إعداد الموقع)`
             : '(للتدريب فقط — ليس صادرًا عن وزارة التربية والتعليم)'}
         </Typography>
         <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr 1fr' }, gap: 1, border: 1, borderColor: '#333', p: 1.5, mb: 2, fontSize: 15 }}>
@@ -123,6 +125,12 @@ function Cover({ paper, pages, onStart, onShowResult, hasResult }: {
             {paper.scope.note}
           </Alert>
         )}
+        {paper.marks && (
+          <Alert severity="info" sx={{ mb: 2 }}>
+            قدّمتِ هذا الامتحان؟ ظلّلي الإجابات التي اخترتِها في القاعة كما هي، ثم سلّمي الورقة: تظهر علامتك من {paper.marks}. إذا كان نموذجك
+            غير النموذج ({paper.model}) فقد يختلف ترتيب الفقرات أو البدائل، فاختاري حسب الناتج لا حسب الحرف.
+          </Alert>
+        )}
         <Typography sx={{ lineHeight: 2.1, textAlign: 'justify' }}>
           <b style={{ textDecoration: 'underline' }}>ملحوظة مهمة:</b> اختر رمز الإجابة الصحيحة في كل فقرة ممّا يأتي، ثم ظلّل بشكل غامق
           الدائرة التي تشير إلى رمز الإجابة في <b>ورقة القارئ الضوئي</b>، وانتبه عند تظليل إجابتك أنّ رمز الإجابة <b dir="ltr">(a)</b> على
@@ -134,7 +142,7 @@ function Cover({ paper, pages, onStart, onShowResult, hasResult }: {
           <Box component="ul" sx={{ m: 0, pr: 2.5, lineHeight: 2 }}>
             <li>جهّزي ورقة مسودّة وقلمًا وآلة حاسبة غير مبرمجة، وأغلقي الهاتف والكتاب.</li>
             <li>خصّصي {duration} متواصلة دون مقاطعة، كما في الامتحان الحقيقي.</li>
-            {paper.official && <li>ابدئي في ساعة امتحانك نفسها: هذه أقرب تجربة إلى يوم الامتحان.</li>}
+            {paper.official && !paper.marks && <li>ابدئي في ساعة امتحانك نفسها: هذه أقرب تجربة إلى يوم الامتحان.</li>}
             <li>الإجابة تكون بالتظليل على ورقة القارئ الضوئي فقط (البدائل في ورقة الأسئلة للقراءة).</li>
             <li>سيُنبّهك «المراقب» عندما يبقى 30 و 15 و 5 دقائق، ويُسلَّم الامتحان تلقائيًّا عند انتهاء الوقت.</li>
             <li>ابدئي بالأسئلة السهلة ولا تتوقّفي طويلًا عند سؤال واحد: المعدّل المناسب {paceText} لكل فقرة.</li>
@@ -201,9 +209,12 @@ function PrintedItem({ q, n, mode, chosen }: { q: MockQuestion; n: number; mode:
                   <Typography dir="ltr" sx={{ fontWeight: 700, minWidth: 24, fontSize: 16 }}>
                     {PAPER_LETTERS[k]})
                   </Typography>
-                  <MathText sx={{ fontSize: 16.5 }}>{o}</MathText>
-                  {isAns && <Chip size="small" color="success" label="الإجابة الصحيحة" sx={{ mr: 'auto' }} />}
-                  {isWrong && <Chip size="small" color="error" label="إجابتك" sx={{ mr: 'auto' }} />}
+                  {/* on a phone the label goes under a long option instead of out of the page */}
+                  <Stack direction="row" sx={{ flexGrow: 1, minWidth: 0, flexWrap: 'wrap', alignItems: 'center', columnGap: 1 }}>
+                    <MathText sx={{ fontSize: 16.5 }}>{o}</MathText>
+                    {isAns && <Chip size="small" color="success" label="الإجابة الصحيحة" sx={{ mr: 'auto' }} />}
+                    {isWrong && <Chip size="small" color="error" label="إجابتك" sx={{ mr: 'auto' }} />}
+                  </Stack>
                 </Stack>
               );
             })}
@@ -528,11 +539,16 @@ function Results({ paper, pages, result, onRetry }: { paper: MockPaper; pages: n
           {paper.official ? `نتيجة ${paper.title}` : `نتيجة الامتحان التجريبي — نموذج (${paper.model})`}
         </Typography>
         <Typography variant="h2" sx={{ fontWeight: 800, color: pct >= 50 ? 'success.main' : 'error.main' }}>
-          {pct}%
+          {paper.marks ? `${Math.round((correct / qs.length) * paper.marks * 10) / 10} من ${paper.marks}` : `${pct}%`}
         </Typography>
         <Typography variant="h6">
           {correct} من {qs.length} فقرة صحيحة · العلامة المكافئة {pct} من 100
         </Typography>
+        {paper.marks && (
+          <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>
+            علامة متوقّعة: {paper.marks / qs.length} لكل فقرة إذا تساوت أوزان الفقرات، بإجابات من إعداد الموقع لا بالإجابة الرسمية.
+          </Typography>
+        )}
         <Stack direction="row" sx={{ justifyContent: 'center', flexWrap: 'wrap', gap: 1, mt: 1.5 }}>
           <Chip label={`الوقت المستخدم: ${formatClock(used)}`} />
           <Chip label={`فقرات متروكة: ${blank}`} color={blank ? 'warning' : 'default'} />
@@ -545,9 +561,11 @@ function Results({ paper, pages, result, onRetry }: { paper: MockPaper; pages: n
             ))}
           </Stack>
         )}
-        <Alert severity={pct >= 50 ? 'success' : 'warning'} sx={{ mt: 2, textAlign: 'right' }}>
-          {verdict}
-        </Alert>
+        {!paper.marks && (
+          <Alert severity={pct >= 50 ? 'success' : 'warning'} sx={{ mt: 2, textAlign: 'right' }}>
+            {verdict}
+          </Alert>
+        )}
         <Stack direction="row" spacing={1.5} sx={{ justifyContent: 'center', mt: 2 }}>
           <Button variant="contained" onClick={onRetry}>
             {paper.official ? 'إعادة الورقة' : 'إعادة النموذج'}
